@@ -22,7 +22,7 @@ export class RouteDetailViewModel {
   readonly route = signal<AtlasRouteDetail | null>(null);
 
   readonly climbSearch = signal('');
-  readonly climbCategory = signal<ClimbCategoryFilter>('all');
+  readonly climbCategory = signal<ClimbCategoryFilter>('iconic');
   readonly townSearch = signal('');
 
   readonly gpxSizeLabel = computed(() => formatFileSizeMb(this.route()?.gpxSizeBytes ?? 0));
@@ -36,11 +36,27 @@ export class RouteDetailViewModel {
       { lat: first[0], lon: first[1], label: r.startLocation || 'Start', kind: 'start' },
       { lat: last[0], lon: last[1], label: r.endLocation || 'Finish', kind: 'summit' },
     ];
-    if (r.towns.length > 0) {
-      const step = Math.max(1, Math.floor(r.towns.length / 3));
-      for (let i = step; i < r.towns.length - 1 && markers.length < 5; i += step) {
-        const t = r.towns[i];
-        markers.push({ lat: t.lat, lon: t.lon, label: t.name, kind: 'town' });
+    if (r.towns.length > 0 && r.distanceKm > 0) {
+      const candidates = r.towns.filter(
+        (t) => t.routeKm >= r.distanceKm * 0.15 && t.routeKm <= r.distanceKm * 0.85,
+      );
+      const usedSlugs = new Set<string>();
+      for (const frac of [0.25, 0.5, 0.75]) {
+        const targetKm = r.distanceKm * frac;
+        let best: AtlasTownSummary | null = null;
+        let bestDist = Infinity;
+        for (const t of candidates) {
+          if (usedSlugs.has(t.slug)) continue;
+          const d = Math.abs(t.routeKm - targetKm);
+          if (d < bestDist) {
+            bestDist = d;
+            best = t;
+          }
+        }
+        if (best) {
+          usedSlugs.add(best.slug);
+          markers.push({ lat: best.lat, lon: best.lon, label: best.name, kind: 'town' });
+        }
       }
     }
     return markers;
@@ -83,7 +99,7 @@ export class RouteDetailViewModel {
     this.loading.set(true);
     this.notFound.set(false);
     this.climbSearch.set('');
-    this.climbCategory.set('all');
+    this.climbCategory.set('iconic');
     this.townSearch.set('');
 
     const data = await this.atlasData.getRoute(routeSlug);
@@ -94,6 +110,7 @@ export class RouteDetailViewModel {
       return;
     }
     this.route.set(data);
+    this.climbCategory.set(data.climbs.some((c) => c.isIconic) ? 'iconic' : 'all');
     this.loading.set(false);
 
     this.seo.setMeta({

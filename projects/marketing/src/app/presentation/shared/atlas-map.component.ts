@@ -3,31 +3,54 @@ import { AtlasMapMarker, AtlasTrackPoint } from '../../data';
 
 interface MapTile {
   readonly url: string;
-  readonly left: number;
-  readonly top: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+interface LabelBox {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
 }
 
 interface ProjectedMarker {
   readonly x: number;
   readonly y: number;
   readonly label: string;
+  readonly displayLabel: string;
   readonly color: string;
   readonly showLabel: boolean;
+  readonly labelX: number;
+  readonly labelY: number;
+  readonly labelW: number;
+  readonly labelH: number;
+  readonly textX: number;
+  readonly textY: number;
 }
 
 const TILE_SIZE = 256;
 
-function lonToWorldX(lon: number, zoom: number): number {
+export function lonToWorldX(lon: number, zoom: number): number {
   return ((lon + 180) / 360) * Math.pow(2, zoom) * TILE_SIZE;
 }
 
-function latToWorldY(lat: number, zoom: number): number {
+export function latToWorldY(lat: number, zoom: number): number {
   const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
   const rad = (clamped * Math.PI) / 180;
   return (
     ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) *
     Math.pow(2, zoom) *
     TILE_SIZE
+  );
+}
+
+function boxesOverlap(a: LabelBox, b: LabelBox, pad: number): boolean {
+  return !(
+    a.x + a.width + pad <= b.x ||
+    b.x + b.width + pad <= a.x ||
+    a.y + a.height + pad <= b.y ||
+    b.y + b.height + pad <= a.y
   );
 }
 
@@ -42,39 +65,44 @@ function latToWorldY(lat: number, zoom: number): number {
       role="img"
       [attr.aria-label]="ariaLabel()"
     >
-      <!-- Topographic contour grid fallback + Esri World Topo Map tiles -->
+      <!-- Topographic contour grid fallback -->
       <div
         class="pointer-events-none absolute inset-0 opacity-25"
         style="background-image: radial-gradient(circle at 25% 30%, rgba(46,160,67,0.18), transparent 55%), radial-gradient(circle at 75% 70%, rgba(0,217,255,0.14), transparent 55%), linear-gradient(rgba(48,54,61,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(48,54,61,0.35) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;"
       ></div>
 
       @if (layout(); as lay) {
-        <div
-          class="pointer-events-none absolute inset-0"
-          style="filter: brightness(0.45) contrast(1.15) saturate(0.75) hue-rotate(175deg);"
-        >
-          @for (tile of lay.tiles; track tile.url) {
-            <img
-              [src]="tile.url"
-              alt=""
-              width="256"
-              height="256"
-              loading="lazy"
-              decoding="async"
-              class="absolute max-w-none"
-              [style.left.px]="tile.left"
-              [style.top.px]="tile.top"
-              (error)="$any($event.target).style.display = 'none'"
-            />
-          }
-        </div>
-
-        <!-- SVG track & markers overlay -->
+        <!-- Unified Web Mercator SVG: tiles, track, and markers share one exact coordinate space -->
         <svg
-          [attr.viewBox]="'0 0 ' + viewW + ' ' + viewH"
-          preserveAspectRatio="xMidYMid slice"
-          class="absolute inset-0 h-full w-full"
+          [attr.viewBox]="'0 0 ' + lay.vbW + ' ' + lay.vbH"
+          preserveAspectRatio="xMidYMid meet"
+          class="absolute inset-0 h-full w-full overflow-hidden"
         >
+          <!-- Esri World Topo Map tiles -->
+          <g style="filter: brightness(0.58) contrast(1.12) saturate(0.7);">
+            @for (tile of lay.tiles; track tile.url) {
+              <image
+                [attr.href]="tile.url"
+                [attr.x]="tile.x"
+                [attr.y]="tile.y"
+                width="256"
+                height="256"
+                preserveAspectRatio="none"
+                (error)="$any($event.target).style.display = 'none'"
+              />
+            }
+          </g>
+
+          <!-- Subtle dark scrim for vector contrast -->
+          <rect
+            [attr.x]="lay.scrimX"
+            [attr.y]="lay.scrimY"
+            [attr.width]="lay.scrimW"
+            [attr.height]="lay.scrimH"
+            fill="#0b1220"
+            fill-opacity="0.22"
+          />
+
           <!-- Soft cyan corridor -->
           @if (lay.polyline) {
             <polyline
@@ -82,7 +110,7 @@ function latToWorldY(lat: number, zoom: number): number {
               fill="none"
               stroke="#00d9ff"
               stroke-opacity="0.22"
-              stroke-width="11"
+              [attr.stroke-width]="11 * lay.scale"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
@@ -91,7 +119,7 @@ function latToWorldY(lat: number, zoom: number): number {
               [attr.points]="lay.polyline"
               fill="none"
               [attr.stroke]="accentColor()"
-              stroke-width="3"
+              [attr.stroke-width]="3 * lay.scale"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
@@ -103,7 +131,7 @@ function latToWorldY(lat: number, zoom: number): number {
               [attr.points]="lay.highlightPolyline"
               fill="none"
               stroke="#f85149"
-              stroke-width="4"
+              [attr.stroke-width]="4 * lay.scale"
               stroke-linecap="round"
               stroke-linejoin="round"
             />
@@ -115,38 +143,38 @@ function latToWorldY(lat: number, zoom: number): number {
               <circle
                 [attr.cx]="m.x"
                 [attr.cy]="m.y"
-                r="8"
+                [attr.r]="8 * lay.scale"
                 [attr.fill]="m.color"
                 fill-opacity="0.22"
               />
               <circle
                 [attr.cx]="m.x"
                 [attr.cy]="m.y"
-                r="4.5"
+                [attr.r]="4.5 * lay.scale"
                 [attr.fill]="m.color"
                 stroke="#0d1117"
-                stroke-width="1.5"
+                [attr.stroke-width]="1.5 * lay.scale"
               />
-              @if (m.showLabel && m.label) {
+              @if (m.showLabel && m.displayLabel) {
                 <rect
-                  [attr.x]="m.x + 8"
-                  [attr.y]="m.y - 10"
-                  [attr.width]="Math.min(130, m.label.length * 6.5 + 12)"
-                  height="18"
-                  rx="4"
+                  [attr.x]="m.labelX"
+                  [attr.y]="m.labelY"
+                  [attr.width]="m.labelW"
+                  [attr.height]="m.labelH"
+                  [attr.rx]="4 * lay.scale"
                   fill="#0d1117"
                   fill-opacity="0.88"
                   stroke="#30363d"
-                  stroke-width="0.8"
+                  [attr.stroke-width]="0.8 * lay.scale"
                 />
                 <text
-                  [attr.x]="m.x + 14"
-                  [attr.y]="m.y + 3"
+                  [attr.x]="m.textX"
+                  [attr.y]="m.textY"
                   fill="#e6edf3"
-                  font-size="10"
+                  [attr.font-size]="10 * lay.scale"
                   font-family="JetBrains Mono, monospace"
                 >
-                  {{ m.label.length > 18 ? m.label.slice(0, 17) + '…' : m.label }}
+                  {{ m.displayLabel }}
                 </text>
               }
             </g>
@@ -179,10 +207,6 @@ export class AtlasMapComponent {
   readonly highlightStartKm = input<number | null>(null);
   readonly ariaLabel = input<string>('Topographic route map');
 
-  readonly viewW = 640;
-  readonly viewH = 360;
-  readonly Math = Math;
-
   readonly layout = computed(() => {
     const pts = this.track();
     const mk = this.markers();
@@ -211,21 +235,27 @@ export class AtlasMapComponent {
       maxLon += 0.01;
     }
 
-    // Choose zoom so track fits inside viewW x viewH with comfortable padding
-    let zoom = 12;
+    // Pick highest integer zoom where route fits comfortably inside 600x340 Web Mercator units
+    let zoom = 2;
     for (let z = 14; z >= 2; z--) {
       const dx = lonToWorldX(maxLon, z) - lonToWorldX(minLon, z);
       const dy = latToWorldY(minLat, z) - latToWorldY(maxLat, z);
-      if (dx <= this.viewW * 0.78 && dy <= this.viewH * 0.74) {
+      if (dx <= 600 && dy <= 340) {
         zoom = z;
         break;
       }
     }
 
+    const dx = lonToWorldX(maxLon, zoom) - lonToWorldX(minLon, zoom);
+    const dy = latToWorldY(minLat, zoom) - latToWorldY(maxLat, zoom);
+    const vbH = Math.max(dy * 1.32, 180);
+    const vbW = Math.max(dx * 1.45, vbH * (16 / 9));
+    const scale = vbH / 360;
+
     const centerX = 0.5 * (lonToWorldX(minLon, zoom) + lonToWorldX(maxLon, zoom));
     const centerY = 0.5 * (latToWorldY(minLat, zoom) + latToWorldY(maxLat, zoom));
-    const originX = centerX - this.viewW / 2;
-    const originY = centerY - this.viewH / 2;
+    const originX = centerX - vbW / 2;
+    const originY = centerY - vbH / 2;
 
     const toSvg = (lat: number, lon: number) => ({
       x: lonToWorldX(lon, zoom) - originX,
@@ -235,7 +265,7 @@ export class AtlasMapComponent {
     const polyline = pts
       .map((p) => {
         const pt = toSvg(p[0], p[1]);
-        return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+        return `${pt.x.toFixed(2)},${pt.y.toFixed(2)}`;
       })
       .join(' ');
 
@@ -246,7 +276,7 @@ export class AtlasMapComponent {
             .filter((p) => p[3] >= hlStart)
             .map((p) => {
               const pt = toSvg(p[0], p[1]);
-              return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
+              return `${pt.x.toFixed(2)},${pt.y.toFixed(2)}`;
             })
             .join(' ')
         : '';
@@ -263,34 +293,99 @@ export class AtlasMapComponent {
       other: '#94a3b8',
     };
 
+    const placedBoxes: LabelBox[] = [];
+    const boxH = 18 * scale;
+    const padX = 8 * scale;
+    const margin = 6 * scale;
     const markers: ProjectedMarker[] = mk.map((m, idx) => {
       const pt = toSvg(m.lat, m.lon);
+      const isEndpoint = m.kind === 'start' || m.kind === 'summit';
+      const wantsLabel = Boolean(m.label) && (mk.length <= 6 || idx < 2 || isEndpoint);
+      const displayLabel = m.label.length > 18 ? `${m.label.slice(0, 17)}…` : m.label;
+      const boxW = Math.min(130, displayLabel.length * 6.5 + 12) * scale;
+      const labelY = pt.y - boxH / 2 - 1 * scale;
+
+      const rightBox: LabelBox = { x: pt.x + padX, y: labelY, width: boxW, height: boxH };
+      const leftBox: LabelBox = { x: pt.x - padX - boxW, y: labelY, width: boxW, height: boxH };
+
+      let showLabel = wantsLabel;
+      let chosen = rightBox;
+      if (wantsLabel) {
+        const rightFits = rightBox.x + rightBox.width <= vbW - margin;
+        const rightHits = placedBoxes.some((b) => boxesOverlap(rightBox, b, 3 * scale));
+        const leftFits = leftBox.x >= margin;
+        const leftHits = placedBoxes.some((b) => boxesOverlap(leftBox, b, 3 * scale));
+
+        if (rightFits && !rightHits) {
+          chosen = rightBox;
+        } else if (leftFits && !leftHits) {
+          chosen = leftBox;
+        } else if (!rightHits) {
+          chosen = rightBox;
+        } else if (!leftHits) {
+          chosen = leftBox;
+        } else if (!isEndpoint) {
+          showLabel = false;
+        } else {
+          chosen = rightFits ? rightBox : leftBox;
+        }
+
+        if (showLabel) {
+          placedBoxes.push(chosen);
+        }
+      }
+
       return {
         x: pt.x,
         y: pt.y,
         label: m.label,
+        displayLabel,
         color: colorMap[m.kind] ?? '#94a3b8',
-        showLabel: mk.length <= 6 || idx < 2 || m.kind === 'start' || m.kind === 'summit',
+        showLabel,
+        labelX: chosen.x,
+        labelY: chosen.y,
+        labelW: chosen.width,
+        labelH: chosen.height,
+        textX: chosen.x + 6 * scale,
+        textY: chosen.y + 12.5 * scale,
       };
     });
 
-    // Compute visible Esri World_Topo_Map tiles
+    // Cover a generous padded extent around the viewBox so wide/tall containers never show empty edges
     const maxTile = Math.pow(2, zoom) - 1;
-    const minTileX = Math.max(0, Math.floor(originX / TILE_SIZE));
-    const maxTileX = Math.min(maxTile, Math.floor((originX + this.viewW) / TILE_SIZE));
-    const minTileY = Math.max(0, Math.floor(originY / TILE_SIZE));
-    const maxTileY = Math.min(maxTile, Math.floor((originY + this.viewH) / TILE_SIZE));
+    const minTileX = Math.max(0, Math.floor((originX - vbW * 0.65) / TILE_SIZE));
+    const maxTileX = Math.min(maxTile, Math.floor((originX + vbW * 1.65) / TILE_SIZE));
+    const minTileY = Math.max(0, Math.floor((originY - vbH * 0.65) / TILE_SIZE));
+    const maxTileY = Math.min(maxTile, Math.floor((originY + vbH * 1.65) / TILE_SIZE));
     const tiles: MapTile[] = [];
     for (let tx = minTileX; tx <= maxTileX; tx++) {
       for (let ty = minTileY; ty <= maxTileY; ty++) {
         tiles.push({
           url: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/${zoom}/${ty}/${tx}`,
-          left: tx * TILE_SIZE - originX,
-          top: ty * TILE_SIZE - originY,
+          x: tx * TILE_SIZE - originX,
+          y: ty * TILE_SIZE - originY,
         });
       }
     }
 
-    return { polyline, highlightPolyline, markers, tiles };
+    const scrimX = minTileX * TILE_SIZE - originX;
+    const scrimY = minTileY * TILE_SIZE - originY;
+    const scrimW = (maxTileX - minTileX + 1) * TILE_SIZE;
+    const scrimH = (maxTileY - minTileY + 1) * TILE_SIZE;
+
+    return {
+      zoom,
+      vbW,
+      vbH,
+      scale,
+      polyline,
+      highlightPolyline,
+      markers,
+      tiles,
+      scrimX,
+      scrimY,
+      scrimW,
+      scrimH,
+    };
   });
 }

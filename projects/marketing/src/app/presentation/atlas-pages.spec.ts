@@ -1,10 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { vi } from 'vitest';
-import { AtlasClimbDetail, AtlasTownDetail } from '../data';
+import { AtlasClimbDetail, AtlasRouteDetail, AtlasTownDetail } from '../data';
 import { AtlasDataService, SeoService } from '../system';
+import { AtlasMapComponent, latToWorldY, lonToWorldX } from './shared/atlas-map.component';
 import { ClimbDetailComponent } from './climb-detail/climb-detail.component';
 import { PaginationComponent } from './shared/pagination.component';
+import { RouteDetailComponent } from './route-detail/route-detail.component';
 import { TownDetailComponent } from './town-detail/town-detail.component';
 
 function buildMockClimb(): AtlasClimbDetail {
@@ -170,7 +172,7 @@ describe('Marketing Atlas components', () => {
     fixture.detectChanges();
 
     expect(fixture.componentInstance.vm.paginatedLeaderboard().length).toBe(10);
-    expect(fixture.nativeElement.textContent).toContain('98.6% UPPER HIKE-A-BIKE');
+    expect(fixture.nativeElement.textContent).toContain('98.6% OF RIDERS PUSH');
     expect(fixture.componentInstance.vm.peakArrivalHour()?.label).toBe('17:00');
 
     fixture.componentInstance.vm.setCategory('singlespeed');
@@ -199,5 +201,153 @@ describe('Marketing Atlas components', () => {
     fixture.componentInstance.vm.setGroup('grocery');
     expect(fixture.componentInstance.vm.filteredPlaces().length).toBe(5);
     expect(fixture.componentInstance.vm.currentPage()).toBe(1);
+  });
+
+  it('AtlasMapComponent renders tiles inside SVG aligned with marker Web Mercator coordinates', () => {
+    TestBed.configureTestingModule({ imports: [AtlasMapComponent] });
+    const fixture = TestBed.createComponent(AtlasMapComponent);
+    const banff = { lat: 51.16127, lon: -115.56016, label: 'Banff', kind: 'start' as const };
+    const antelope = { lat: 31.33343, lon: -108.53, label: 'Antelope Wells', kind: 'summit' as const };
+
+    fixture.componentRef.setInput('track', [
+      [banff.lat, banff.lon, 1408, 0],
+      [41.2, -109.5, 2100, 2200],
+      [antelope.lat, antelope.lon, 1420, 4312],
+    ]);
+    fixture.componentRef.setInput('markers', [banff, antelope]);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('img').length).toBe(0);
+    const images = Array.from(el.querySelectorAll('svg image'));
+    expect(images.length).toBeGreaterThan(0);
+
+    const lay = fixture.componentInstance.layout()!;
+    const expectedChecks = [
+      { marker: banff, projected: lay.markers[0] },
+      { marker: antelope, projected: lay.markers[1] },
+    ];
+    for (const { marker, projected } of expectedChecks) {
+      const worldX = lonToWorldX(marker.lon, lay.zoom);
+      const worldY = latToWorldY(marker.lat, lay.zoom);
+      const tx = Math.floor(worldX / 256);
+      const ty = Math.floor(worldY / 256);
+      const suffix = `/${lay.zoom}/${ty}/${tx}`;
+      const tileEl = images.find((img) => img.getAttribute('href')?.endsWith(suffix));
+      expect(tileEl).toBeTruthy();
+
+      const tileX = Number(tileEl!.getAttribute('x'));
+      const tileY = Number(tileEl!.getAttribute('y'));
+      expect(projected.x).toBeGreaterThanOrEqual(tileX);
+      expect(projected.x).toBeLessThanOrEqual(tileX + 256);
+      expect(projected.y).toBeGreaterThanOrEqual(tileY);
+      expect(projected.y).toBeLessThanOrEqual(tileY + 256);
+
+      expect(Math.abs(projected.x - tileX - (worldX - tx * 256))).toBeLessThan(0.5);
+      expect(Math.abs(projected.y - tileY - (worldY - ty * 256))).toBeLessThan(0.5);
+    }
+  });
+
+  it('RouteDetailComponent defaults climbCategory to iconic when available and falls back to all', async () => {
+    const baseRoute = (withIconic: boolean): AtlasRouteDetail => ({
+      routeSlug: 'demo-route',
+      routeId: 'demo-route',
+      name: 'Demo Route',
+      shortName: 'Demo',
+      badge: 'DM',
+      startLocation: 'Start',
+      endLocation: 'Finish',
+      description: 'Test',
+      distanceKm: 200,
+      elevationGainM: 3000,
+      highestElevationM: 2500,
+      highestPoint: 'Summit',
+      iconicCheckpoints: [],
+      bounds: [[49, -115], [50, -114]],
+      gpxUrl: 'assets/atlas/gpx/demo.gpx',
+      gpxSizeBytes: 100000,
+      poiCount: 0,
+      climbCount: 2,
+      townCount: 0,
+      hasEmpirical: false,
+      empiricalSummary: null,
+      track: [[49, -115, 1000, 0], [50, -114, 1500, 200]],
+      profile: [],
+      climbs: [
+        {
+          id: 'c1',
+          slug: 'iconic-pass',
+          name: 'Iconic Pass',
+          category: 'HC',
+          startKm: 10,
+          endKm: 20,
+          lengthKm: 10,
+          elevationGainM: 900,
+          avgGradePct: 9,
+          maxGradePct: 16,
+          startEleM: 1200,
+          summitEleM: 2100,
+          isIconic: withIconic,
+          hasHikeABike: false,
+          maxHabProbAll: 0,
+          hasLeaderboard: false,
+          attemptCount: 0,
+          recordSec: null,
+          recordRider: null,
+          recordYear: null,
+        },
+        {
+          id: 'c2',
+          slug: 'minor-hill',
+          name: 'Minor Hill',
+          category: 'Cat 4',
+          startKm: 50,
+          endKm: 52,
+          lengthKm: 2,
+          elevationGainM: 120,
+          avgGradePct: 6,
+          maxGradePct: 8,
+          startEleM: 1200,
+          summitEleM: 1320,
+          isIconic: false,
+          hasHikeABike: false,
+          maxHabProbAll: 0,
+          hasLeaderboard: false,
+          attemptCount: 0,
+          recordSec: null,
+          recordRider: null,
+          recordYear: null,
+        },
+      ],
+      towns: [],
+    });
+
+    const atlasMock = {
+      getRoute: vi
+        .fn()
+        .mockResolvedValueOnce(baseRoute(true))
+        .mockResolvedValueOnce(baseRoute(false)),
+    };
+    await TestBed.configureTestingModule({
+      imports: [RouteDetailComponent],
+      providers: [
+        provideRouter([]),
+        SeoService,
+        { provide: AtlasDataService, useValue: atlasMock },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(RouteDetailComponent);
+    expect(fixture.componentInstance.categoryFilters[0].key).toBe('iconic');
+
+    await fixture.componentInstance.vm.load('demo-route');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.vm.climbCategory()).toBe('iconic');
+    expect(fixture.componentInstance.vm.filteredClimbs().map((c) => c.slug)).toEqual(['iconic-pass']);
+
+    await fixture.componentInstance.vm.load('demo-route');
+    fixture.detectChanges();
+    expect(fixture.componentInstance.vm.climbCategory()).toBe('all');
+    expect(fixture.componentInstance.vm.filteredClimbs().length).toBe(2);
   });
 });

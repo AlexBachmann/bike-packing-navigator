@@ -205,8 +205,11 @@
                       {{ c.name }}
                     </a>
                     @if (c.hasHikeABike) {
-                      <span class="ml-2 inline-flex items-center rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-mono text-rose-400">
-                        HIKE-A-BIKE {{ c.maxHabProbAll }}%
+                      <span
+                        class="ml-2 inline-flex items-center rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-mono text-rose-400"
+                        [title]="c.maxHabProbAll + '% of riders push their bike on the steepest section of this climb'"
+                      >
+                        {{ c.maxHabProbAll }}% RIDERS WALK
                       </span>
                     }
                   </td>
@@ -249,8 +252,11 @@
                   {{ c.category }}
                 </span>
                 @if (c.hasHikeABike) {
-                  <span class="inline-flex rounded border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-mono text-rose-400">
-                    HIKE-A-BIKE {{ c.maxHabProbAll }}%
+                  <span
+                    class="inline-flex rounded border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-mono text-rose-400"
+                    [title]="c.maxHabProbAll + '% of riders push their bike on the steepest section of this climb'"
+                  >
+                    {{ c.maxHabProbAll }}% RIDERS WALK
                   </span>
                 }
               </div>

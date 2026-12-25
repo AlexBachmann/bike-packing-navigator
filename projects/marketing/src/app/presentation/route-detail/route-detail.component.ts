@@ -19,13 +19,13 @@ export class RouteDetailComponent implements OnInit {
   readonly vm = inject(RouteDetailViewModel);
 
   readonly categoryFilters: readonly { key: ClimbCategoryFilter; label: string }[] = [
+    { key: 'iconic', label: 'Iconic' },
     { key: 'all', label: 'All' },
     { key: 'HC', label: 'HC' },
     { key: 'Cat 1', label: 'Cat 1' },
     { key: 'Cat 2', label: 'Cat 2' },
     { key: 'Cat 3', label: 'Cat 3' },
     { key: 'Cat 4', label: 'Cat 4' },
-    { key: 'iconic', label: 'Iconic' },
   ];
 
   readonly formatDuration = formatDurationCompact;

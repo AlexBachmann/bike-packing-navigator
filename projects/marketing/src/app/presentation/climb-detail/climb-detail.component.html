@@ -38,8 +38,11 @@
                 {{ c.category }}
               </span>
               @if (c.hab.hasHikeABike) {
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-[11px] font-mono font-semibold text-rose-300">
-                  {{ c.hab.maxHabProbAll }}% UPPER HIKE-A-BIKE
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-[11px] font-mono font-semibold text-rose-300"
+                  [title]="c.hab.maxHabProbAll + '% of riders push their bike on the steepest section (' + c.hab.maxHabProbFast + '% of top-25% racers)'"
+                >
+                  {{ c.hab.maxHabProbAll }}% OF RIDERS PUSH
                 </span>
               }
               @if (c.isIconic) {
@@ -165,9 +168,9 @@
           </div>
           <div class="text-xs text-slate-400">
             @if (c.hab.habFloorKmh) {
-              Empirical floor: {{ c.hab.habFloorKmh.toFixed(2) }} km/h
+              Top-25% racers pushing on steepest pitch • {{ c.hab.habFloorKmh.toFixed(2) }} km/h floor
             } @else {
-              Top-25% hike-a-bike probability
+              Top-25% racers pushing on steepest pitch
             }
           </div>
         </div>
