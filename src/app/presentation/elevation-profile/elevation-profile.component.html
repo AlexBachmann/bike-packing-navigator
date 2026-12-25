@@ -162,12 +162,15 @@
     [padRight]="vm.padRight"
     [padTop]="vm.padTop"
     [padBottom]="vm.padBottom"
+    [surfaceSegments]="vm.surfaceStripSegments()"
+    [customWindowLabel]="vm.customWindow()?.label ?? null"
     (chartMouseMove)="handleMouseMove($event)"
     (chartClick)="handleClick($event)"
     (chartTouchStart)="handleTouchStart($event)"
     (chartTouchMove)="handleTouchMove($event)"
     (chartMouseLeave)="onMouseLeave()"
     (clearScrub)="vm.clearScrub($event)"
+    (clearCustomWindow)="vm.clearCustomWindow()"
     (jumpToMile)="jumpToMile($event)"
   />
 
@@ -342,6 +345,8 @@
             [isWeatherExpanded]="vm.isClimbWeatherExpanded(climb.id)"
             (jumpToMile)="jumpToMile($event)"
             (toggleWeatherBreakdown)="vm.toggleClimbWeatherBreakdown($event)"
+            (zoomClimb)="vm.zoomToClimb($event)"
+            (exportZwo)="vm.exportClimbZwift($event.climb, $event.mode)"
           />
         }
       </div>

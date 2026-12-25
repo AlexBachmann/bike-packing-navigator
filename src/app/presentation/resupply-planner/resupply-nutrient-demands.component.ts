@@ -300,15 +300,50 @@ import { DayScheduleSummary, NutrientTargets } from '../../data/models/resupply.
           </div>
         </div>
         <div class="bg-slate-950/60 p-2 rounded-xl border border-slate-800 col-span-2">
-          <div class="text-slate-400 text-[10px] font-bold">💧 Hydration</div>
+          <div class="text-slate-400 text-[10px] font-bold flex items-center justify-center gap-1.5">
+            <span>💧 Hydration</span>
+            @if (nutrientTargets().weatherAdjusted) {
+              <span
+                class="px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-700/70 text-[8.5px] font-mono"
+                data-testid="weather-adjusted-hydration-badge"
+              >
+                Weather-scaled
+              </span>
+            }
+          </div>
           <div class="font-black font-mono text-blue-300 mt-0.5">
             {{ (nutrientTargets().fluidsTargetMl / 1000).toFixed(1) }} L ({{
               nutrientTargets().fluidsTargetMl
             }}
             ml)
           </div>
+          @if (nutrientTargets().fluidRateMlPerHour) {
+            <div class="text-[9px] font-mono text-slate-400 mt-0.5">
+              {{ nutrientTargets().fluidRateMlPerHour }} mL/h • {{ nutrientTargets().sodiumRateMgPerHour }} mg Na/h
+            </div>
+          }
         </div>
       </div>
+
+      @if (nutrientTargets().carbsPerHourGrams !== undefined && nutrientTargets().carbsPerHourGrams! > 0) {
+        <div
+          class="bg-slate-950/80 border rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono"
+          [class]="giStatusBorderClass()"
+          data-testid="gi-carb-oxidation-gauge"
+        >
+          <div class="flex items-center gap-2">
+            <span aria-hidden="true">⚡</span>
+            <span class="text-slate-300">GI Carb Rate:</span>
+            <strong class="text-white">{{ nutrientTargets().carbsPerHourGrams }} g/hr</strong>
+          </div>
+          <span
+            class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border"
+            [class]="giStatusBadgeClass()"
+          >
+            {{ giStatusLabel() }}
+          </span>
+        </div>
+      }
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -332,5 +367,29 @@ export class ResupplyNutrientDemandsComponent {
 
   formatDuration(hours: number): string {
     return formatDurationHours(hours);
+  }
+
+  giStatusBorderClass(): string {
+    const s = this.nutrientTargets().giOxidationStatus;
+    if (s === 'excess') return 'border-rose-500/70 bg-rose-950/20';
+    if (s === 'high') return 'border-amber-500/70 bg-amber-950/20';
+    if (s === 'optimal') return 'border-emerald-500/60 bg-emerald-950/15';
+    return 'border-slate-700';
+  }
+
+  giStatusBadgeClass(): string {
+    const s = this.nutrientTargets().giOxidationStatus;
+    if (s === 'excess') return 'bg-rose-950 text-rose-300 border-rose-600';
+    if (s === 'high') return 'bg-amber-950 text-amber-300 border-amber-600';
+    if (s === 'optimal') return 'bg-emerald-950 text-emerald-300 border-emerald-600';
+    return 'bg-slate-800 text-slate-300 border-slate-700';
+  }
+
+  giStatusLabel(): string {
+    const s = this.nutrientTargets().giOxidationStatus;
+    if (s === 'excess') return 'Excess (>110g/h)';
+    if (s === 'high') return 'High (90-110g/h)';
+    if (s === 'optimal') return 'Optimal (45-90g/h)';
+    return 'Low (<45g/h)';
   }
 }

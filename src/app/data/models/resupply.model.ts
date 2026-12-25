@@ -8,6 +8,7 @@ export type GroceryDepartment =
   | 'Prepared/Deli';
 
 export type RecipeCategory = 'meal' | 'snack' | 'drink' | 'quick_bite';
+export type DietaryTag = 'vegan' | 'gluten_free' | 'nut_free' | 'dairy_free';
 
 export interface Ingredient {
   name: string;
@@ -35,6 +36,8 @@ export interface Recipe {
   isCustom?: boolean;
   category?: RecipeCategory;
   isDeleted?: boolean;
+  dietaryTags?: DietaryTag[];
+  weightGrams?: number;
 }
 
 export interface SelectedRecipeItem {
@@ -75,6 +78,37 @@ export interface NutrientTargets {
   potassiumTargetMg: number;
   magnesiumTargetMg: number;
   fluidsTargetMl: number;
+  carbsPerHourGrams?: number;
+  giOxidationStatus?: 'low' | 'optimal' | 'high' | 'excess';
+  fluidRateMlPerHour?: number;
+  sodiumRateMgPerHour?: number;
+  weatherAdjusted?: boolean;
+}
+
+export interface ResupplyLegPlan {
+  id: string;
+  label: string;
+  startMile: number;
+  endMile: number;
+  distanceKm: number;
+  distanceMiles: number;
+  estimatedRidingHours: number;
+  targetCalories: number;
+  packedCalories: number;
+  carryoverCaloriesOut: number;
+  targetFluidsMl: number;
+  packedFluidsMl: number;
+  packWeightKg: number;
+}
+
+export interface MultiStopItinerarySummary {
+  legs: ResupplyLegPlan[];
+  totalDistanceKm: number;
+  totalDistanceMiles: number;
+  totalRidingHours: number;
+  totalTargetCalories: number;
+  totalPackedCalories: number;
+  peakPackWeightKg: number;
 }
 
 export interface NutrientMetricFulfillment {

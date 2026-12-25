@@ -1,0 +1,175 @@
+{
+  "route": {
+    "routeSlug": "silk-road-mountain-race",
+    "routeId": "silk-road-mountain-race-2026",
+    "name": "Silk Road Mountain Race",
+    "shortName": "SRMR",
+    "badge": "SRMR",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/silk-road-mountain-race.gpx"
+  },
+  "climb": {
+    "id": "climb-29",
+    "slug": "climb-to-summit-at-mile-653-7",
+    "name": "Climb to Summit at Mile 653.7",
+    "category": "Cat 3",
+    "startKm": 1048.8,
+    "endKm": 1052.0,
+    "lengthKm": 3.2,
+    "elevationGainM": 166,
+    "avgGradePct": 5.1,
+    "maxGradePct": 9.2,
+    "startEleM": 3420,
+    "summitEleM": 3585,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Gravel & Dirt (grade2)",
+    "parkName": "Tian Shan Mountains",
+    "trailName": "Kyrgyz Mountain Track",
+    "landmark": "Summit Crest (11,763 ft)",
+    "state": "KG",
+    "notes": "Continuous ascent gaining 166m (543 ft) over 2.0 miles at 5.1% average gradient.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 1048.41,
+      "ele": 3438.6,
+      "gradePct": -4.8,
+      "hab": false
+    },
+    {
+      "km": 1048.8,
+      "ele": 3419.8,
+      "gradePct": -4.8,
+      "hab": false
+    },
+    {
+      "km": 1049.08,
+      "ele": 3429.9,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 1049.65,
+      "ele": 3459.8,
+      "gradePct": 5.3,
+      "hab": false
+    },
+    {
+      "km": 1049.97,
+      "ele": 3497.4,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 1050.25,
+      "ele": 3527.5,
+      "gradePct": 10.8,
+      "hab": false
+    },
+    {
+      "km": 1050.6,
+      "ele": 3554.5,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 1050.93,
+      "ele": 3564.4,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 1051.38,
+      "ele": 3567.6,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 1052.04,
+      "ele": 3585.3,
+      "gradePct": 2.7,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.80003,
+      76.36866,
+      3438.6,
+      1048.41
+    ],
+    [
+      40.80354,
+      76.36849,
+      3419.8,
+      1048.8
+    ],
+    [
+      40.80539,
+      76.37077,
+      3429.9,
+      1049.08
+    ],
+    [
+      40.80952,
+      76.37471,
+      3459.8,
+      1049.65
+    ],
+    [
+      40.81225,
+      76.37579,
+      3497.4,
+      1049.97
+    ],
+    [
+      40.81299,
+      76.37896,
+      3527.5,
+      1050.25
+    ],
+    [
+      40.81319,
+      76.38312,
+      3554.5,
+      1050.6
+    ],
+    [
+      40.8128,
+      76.38699,
+      3564.4,
+      1050.93
+    ],
+    [
+      40.81621,
+      76.38999,
+      3567.6,
+      1051.38
+    ],
+    [
+      40.8167,
+      76.39776,
+      3585.3,
+      1052.04
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "the-old-soviet-road-wall",
+    "name": "The Old Soviet Road Wall",
+    "category": "HC"
+  },
+  "nextClimb": {
+    "slug": "climb-to-summit-at-mile-714-9",
+    "name": "Climb to Summit at Mile 714.9",
+    "category": "Cat 3"
+  }
+}

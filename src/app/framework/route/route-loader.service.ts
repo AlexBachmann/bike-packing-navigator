@@ -9,6 +9,7 @@ import { OsmTurnDefinition } from '../../data/models/ride-cockpit.model';
 import { SurfaceInterval } from '../../data/models/physics.model';
 import { MILES_PER_KM } from '../../data/math/units';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
+import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { RouteManifestService } from './route-manifest.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
 import { NetworkStatusService } from '../../system/network/network-status.service';
@@ -113,6 +114,7 @@ export function mergeWaterPlaces(existingPlaces: Place[], waterWaypoints: any[])
 export class RouteLoaderService implements OnDestroy {
   private readonly http = inject(HttpClient);
   readonly etaPhysics = inject(EtaPhysicsService);
+  readonly empirical = inject(EmpiricalDataService);
   readonly manifestService = inject(RouteManifestService);
   readonly offlineStorage = inject(OfflineRouteDbService);
   readonly networkStatus = inject(NetworkStatusService);
@@ -128,6 +130,9 @@ export class RouteLoaderService implements OnDestroy {
   readonly passes = signal<MountainPass[]>([]);
   readonly milestones = signal<Milestone[]>([]);
   readonly turns = signal<OsmTurnDefinition[]>([]);
+  readonly corridorGeoJson = signal<unknown | null>(null);
+  readonly elevationLossMeters = signal<number>(0);
+  readonly lowestElevationMeters = signal<number>(0);
 
   readonly activeRouteId = signal<string | null>(null);
   readonly totalMilesSignal = signal<number>(0);
@@ -187,17 +192,22 @@ export class RouteLoaderService implements OnDestroy {
     this.passes.set([]);
     this.milestones.set([]);
     this.turns.set([]);
+    this.corridorGeoJson.set(null);
+    this.elevationLossMeters.set(0);
+    this.lowestElevationMeters.set(0);
     this.totalMilesSignal.set(0);
     this.totalKmSignal.set(0);
     this.etaPhysics.setTrackPoints([]);
     this.etaPhysics.setSurfaceIntervals([]);
     this.etaPhysics.invalidateCache();
+    this.empirical.clear();
 
     this.isLoading.set(true);
     this.isTrackLoading.set(true);
     this.error.set(null);
 
-    if (!this.networkStatus.isOnline()) {
+    const summary = this.manifestService.getRouteSummary(routeId);
+    if (summary?.isCustom || !this.networkStatus.isOnline()) {
       this.offlineStorage
         .getRoutePackage(routeId)
         .then((pkg) => {
@@ -205,7 +215,11 @@ export class RouteLoaderService implements OnDestroy {
           if (pkg) {
             this.applyRoutePackage(pkg);
           } else {
-            this.error.set(`Route ${routeId} is not cached for offline use.`);
+            this.error.set(
+              summary?.isCustom
+                ? `Custom route ${routeId} is missing from offline storage.`
+                : `Route ${routeId} is not cached for offline use.`
+            );
             this.isLoading.set(false);
             this.isTrackLoading.set(false);
           }
@@ -239,6 +253,7 @@ export class RouteLoaderService implements OnDestroy {
         this.trackPoints.set(pts);
         this.guidanceTrackPoints.set(pts);
         this.hasGuidanceTrack.set(false);
+        this.updateElevationStats(pts);
 
         if (track?.total_miles) {
           this.totalMilesSignal.set(track.total_miles);
@@ -277,7 +292,9 @@ export class RouteLoaderService implements OnDestroy {
             if (this.activeRouteId() !== routeId) return;
             void this.loadGuidanceTrack(routeId);
             void this.loadWaterAccess(routeId);
+            void this.loadCorridorGeoJson(routeId);
             this.loadTurns(routeId);
+            void this.loadEmpiricalData(routeId);
           });
       },
       error: (err) => {
@@ -316,6 +333,8 @@ export class RouteLoaderService implements OnDestroy {
     const gPts = pkg.guidanceTrack?.points && pkg.guidanceTrack.points.length > 0 ? pkg.guidanceTrack.points : pts;
     this.guidanceTrackPoints.set(gPts);
     this.hasGuidanceTrack.set(!!(pkg.guidanceTrack && pkg.guidanceTrack.points && pkg.guidanceTrack.points.length > 0));
+    this.updateElevationStats(pts);
+    this.corridorGeoJson.set(pkg.corridorGeoJson ?? null);
 
     if (pkg.track?.total_miles) {
       this.totalMilesSignal.set(pkg.track.total_miles);
@@ -329,17 +348,25 @@ export class RouteLoaderService implements OnDestroy {
     this.passes.set(pkg.passes || []);
     this.milestones.set(pkg.milestones || []);
     this.turns.set(pkg.turns || []);
+    this.empirical.applyBundle(pkg.empirical ?? null, pkg.routeId);
 
     this.isLoading.set(false);
     this.isTrackLoading.set(false);
 
-    if (this.networkStatus.isOnline() && pkg.routeId) {
+    const isCustom = !!this.manifestService.getRouteSummary(pkg.routeId)?.isCustom;
+    if (!isCustom && this.networkStatus.isOnline() && pkg.routeId) {
       if (!pkg.guidanceTrack || !pkg.guidanceTrack.points || pkg.guidanceTrack.points.length === 0) {
         void this.loadGuidanceTrack(pkg.routeId);
       }
       void this.loadWaterAccess(pkg.routeId);
+      if (!pkg.corridorGeoJson) {
+        void this.loadCorridorGeoJson(pkg.routeId);
+      }
       if (!pkg.turns || pkg.turns.length === 0) {
         this.loadTurns(pkg.routeId);
+      }
+      if (!pkg.empirical) {
+        void this.loadEmpiricalData(pkg.routeId);
       }
     }
   }
@@ -429,6 +456,41 @@ export class RouteLoaderService implements OnDestroy {
       });
   }
 
+  async loadCorridorGeoJson(routeId: string): Promise<void> {
+    if (!routeId) return;
+    try {
+      const url = resolveBaseHref(`/data/routes/${routeId}/corridor.geojson`);
+      const res = await fetch(url);
+      if (this.activeRouteId() !== routeId) return;
+      if (res && res.ok) {
+        const geoJson: unknown = await res.json();
+        if (this.activeRouteId() === routeId && geoJson) {
+          this.corridorGeoJson.set(geoJson);
+          await this.offlineStorage.patchRoutePackage(routeId, (pkg) => ({
+            ...pkg,
+            corridorGeoJson: geoJson
+          }));
+        }
+      }
+    } catch {
+      // Corridor GeoJSON is optional; gracefully ignore missing file or network error
+    }
+  }
+
+  async loadEmpiricalData(routeId: string): Promise<void> {
+    if (!routeId) return;
+    try {
+      const bundle = await this.empirical.loadForRoute(routeId);
+      if (this.activeRouteId() !== routeId || !bundle) return;
+      await this.offlineStorage.patchRoutePackage(routeId, (pkg) => ({
+        ...pkg,
+        empirical: bundle
+      }));
+    } catch {
+      // Empirical data is optional; gracefully ignore missing files or storage errors
+    }
+  }
+
   unloadRoute(): void {
     this.cancelSubscriptions();
     this.activeRouteId.set(null);
@@ -440,14 +502,44 @@ export class RouteLoaderService implements OnDestroy {
     this.passes.set([]);
     this.milestones.set([]);
     this.turns.set([]);
+    this.corridorGeoJson.set(null);
+    this.elevationLossMeters.set(0);
+    this.lowestElevationMeters.set(0);
     this.totalMilesSignal.set(0);
     this.totalKmSignal.set(0);
     this.etaPhysics.setTrackPoints([]);
     this.etaPhysics.setSurfaceIntervals([]);
     this.etaPhysics.invalidateCache();
+    this.empirical.clear();
     this.isLoading.set(false);
     this.isTrackLoading.set(false);
     this.error.set(null);
+  }
+
+  private updateElevationStats(pts: [number, number, number, number, number][]): void {
+    if (!pts || pts.length === 0) {
+      this.elevationLossMeters.set(0);
+      this.lowestElevationMeters.set(0);
+      return;
+    }
+
+    let loss = 0;
+    let lowest = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < pts.length; i++) {
+      const ele = pts[i][2];
+      if (Number.isFinite(ele) && ele < lowest) {
+        lowest = ele;
+      }
+      if (i > 0) {
+        const delta = pts[i][2] - pts[i - 1][2];
+        if (delta < 0 && Number.isFinite(delta)) {
+          loss += Math.abs(delta);
+        }
+      }
+    }
+
+    this.elevationLossMeters.set(Math.round(loss));
+    this.lowestElevationMeters.set(Number.isFinite(lowest) ? Math.round(lowest) : 0);
   }
 
   private cancelSubscriptions(): void {

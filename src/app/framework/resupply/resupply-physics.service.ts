@@ -1,23 +1,50 @@
 import { Injectable } from '@angular/core';
-import { formatDurationHours } from '../../data/math/units';
+import { KM_PER_MILE, formatDurationHours } from '../../data/math/units';
 import {
   DEFAULT_DAY_SCHEDULE_CONFIG,
   DayScheduleConfig,
   DayScheduleSummary,
+  MultiStopItinerarySummary,
   NutrientFulfillment,
   NutrientMetricFulfillment,
   NutrientProfile,
   NutrientTargets,
+  ResupplyLegPlan,
 } from '../../data/models/resupply.model';
+
+export interface RiderDemographics {
+  heightCm?: number;
+  ageYears?: number;
+  isMale?: boolean;
+}
+
+export interface WeatherHydrationConditions {
+  apparentTempC?: number;
+  relativeHumidity?: number;
+}
+
+export interface SolarScheduleBounds {
+  sunriseHour?: number;
+  sunsetHour?: number;
+}
+
+export interface MultiStopLegInput {
+  id: string;
+  name: string;
+  distanceMiles: number;
+  ridingHours: number;
+  carryOverCalories?: number;
+  startMile?: number;
+  endMile?: number;
+  packedCalories?: number;
+  packedFluidsMl?: number;
+  packWeightKg?: number;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class ResupplyPhysicsService {
-  /**
-   * Active on-bike energy expenditure in kilocalories.
-   * Formula: (watts * seconds) / (grossMechanicalEfficiency * 4184)
-   */
   calculateActiveCalories(watts: number, ridingSeconds: number, efficiency = 0.24): number {
     const safeWatts = Math.max(0, watts);
     const safeSeconds = Math.max(0, ridingSeconds);
@@ -25,9 +52,6 @@ export class ResupplyPhysicsService {
     return Math.round((safeWatts * safeSeconds) / (safeEff * 4184));
   }
 
-  /**
-   * Hourly Basal Metabolic Rate (BMR) via clinical Mifflin-St Jeor Equation.
-   */
   calculateBmrHourly(weightKg: number, heightCm = 175, ageYears = 35, isMale = true): number {
     const safeKg = Math.max(30, weightKg || 75);
     const safeCm = Math.max(100, heightCm);
@@ -37,25 +61,25 @@ export class ResupplyPhysicsService {
     return dailyBmr / 24.0;
   }
 
-  /**
-   * Daily Basal Metabolic Rate in kcal/day.
-   */
   calculateBmrDaily(weightKg: number, heightCm = 175, ageYears = 35, isMale = true): number {
     return this.calculateBmrHourly(weightKg, heightCm, ageYears, isMale) * 24.0;
   }
 
-  /**
-   * Forward day schedule simulation modeling riding %, target sleep, prep/wake routine,
-   * nightfall sleep triggers (~21:00), and proportionate daytime rest/resupply stops.
-   */
   simulateDaySchedule(
     ridingHours: number,
     userConfig?: Partial<DayScheduleConfig>,
+    solar?: SolarScheduleBounds,
   ): DayScheduleSummary {
     const totalRidingHours = Math.max(0, ridingHours);
     const config: DayScheduleConfig = {
       ...DEFAULT_DAY_SCHEDULE_CONFIG,
       ...userConfig,
+      ...(solar?.sunriseHour !== undefined && Number.isFinite(solar.sunriseHour)
+        ? { departureHour: solar.sunriseHour }
+        : {}),
+      ...(solar?.sunsetHour !== undefined && Number.isFinite(solar.sunsetHour)
+        ? { nightfallHour: solar.sunsetHour }
+        : {}),
     };
 
     if (totalRidingHours <= 0.0001) {
@@ -149,8 +173,8 @@ export class ResupplyPhysicsService {
   }
 
   /**
-   * Multi-nutrient target calculation based on active work, inactive BMR,
-   * percentage-based safety buffer, and sports physiology ratios.
+   * Multi-nutrient target calculation with optional personalized BMR demographics,
+   * heat/humidity-adjusted hydration/sodium rates, and GI carb-oxidation guidance.
    */
   calculateNutrientTargets(
     _distanceMiles: number,
@@ -160,13 +184,20 @@ export class ResupplyPhysicsService {
     watts: number = 150,
     userAdjustmentCalories: number = 0,
     safetyBufferPercent: number = 0,
+    demographics?: RiderDemographics,
+    weather?: WeatherHydrationConditions,
   ): NutrientTargets {
     const safeRidingHours = Math.max(0, ridingHours);
     const ridingSeconds = safeRidingHours * 3600;
 
     const activeCalories = this.calculateActiveCalories(watts, ridingSeconds, 0.24);
 
-    const bmrHourly = this.calculateBmrHourly(riderWeightKg, 175, 35, true);
+    const bmrHourly = this.calculateBmrHourly(
+      riderWeightKg,
+      demographics?.heightCm ?? 175,
+      demographics?.ageYears ?? 35,
+      demographics?.isMale ?? true,
+    );
     const sleepCalories = schedule.sleepHours * bmrHourly * 1.0;
     const awakeOffBikeHours = schedule.daytimeOffBikeHours + schedule.prepWakeHours;
     const awakeOffBikeCalories = awakeOffBikeHours * bmrHourly * 1.25;
@@ -188,10 +219,53 @@ export class ResupplyPhysicsService {
     const proteinTargetGrams = Math.round((totalCaloriesTarget * 0.15) / 4.0);
     const fatTargetGrams = Math.round((totalCaloriesTarget * 0.3) / 9.0);
 
-    const fluidsTargetMl = Math.round(safeRidingHours * 650 + awakeOffBikeHours * 125);
-    const sodiumTargetMg = Math.round(safeRidingHours * 600 + awakeOffBikeHours * 95);
+    // Weather-scaled sweat/hydration (650..1350 mL/h) & sodium (600..1200 mg/h)
+    let fluidRateMlPerHour = 650;
+    let sodiumRateMgPerHour = 600;
+    let weatherAdjusted = false;
+
+    if (
+      weather &&
+      (typeof weather.apparentTempC === 'number' || typeof weather.relativeHumidity === 'number')
+    ) {
+      weatherAdjusted = true;
+      const appTemp =
+        typeof weather.apparentTempC === 'number' && Number.isFinite(weather.apparentTempC)
+          ? weather.apparentTempC
+          : 20;
+      const humidity =
+        typeof weather.relativeHumidity === 'number' && Number.isFinite(weather.relativeHumidity)
+          ? Math.max(0, Math.min(100, weather.relativeHumidity))
+          : 40;
+      const tempFactor = Math.max(0, Math.min(1, (appTemp - 20) / 18));
+      const humFactor = Math.max(0, (humidity - 50) / 50) * 0.2;
+      const heatScale = Math.min(1, tempFactor + humFactor);
+      fluidRateMlPerHour = Math.round(650 + heatScale * (1350 - 650));
+      sodiumRateMgPerHour = Math.round(600 + heatScale * (1200 - 600));
+    }
+
+    const fluidsTargetMl = Math.round(
+      safeRidingHours * fluidRateMlPerHour + awakeOffBikeHours * 125,
+    );
+    const sodiumTargetMg = Math.round(
+      safeRidingHours * sodiumRateMgPerHour + awakeOffBikeHours * 95,
+    );
     const potassiumTargetMg = Math.round(safeRidingHours * 200 + awakeOffBikeHours * 130);
     const magnesiumTargetMg = Math.round(safeRidingHours * 40 + awakeOffBikeHours * 15);
+
+    // GI carbohydrate oxidation rate target (g/hr)
+    const carbsPerHourGrams =
+      safeRidingHours > 0.05
+        ? Math.round((carbsTargetGrams / safeRidingHours) * 10) / 10
+        : 0;
+    const giOxidationStatus: 'low' | 'optimal' | 'high' | 'excess' =
+      carbsPerHourGrams < 45
+        ? 'low'
+        : carbsPerHourGrams <= 90
+          ? 'optimal'
+          : carbsPerHourGrams <= 110
+            ? 'high'
+            : 'excess';
 
     return {
       baseCalories,
@@ -206,13 +280,99 @@ export class ResupplyPhysicsService {
       potassiumTargetMg,
       magnesiumTargetMg,
       fluidsTargetMl,
+      carbsPerHourGrams,
+      giOxidationStatus,
+      fluidRateMlPerHour,
+      sodiumRateMgPerHour,
+      weatherAdjusted,
     };
   }
 
   /**
-   * Computes nutritional fulfillment percentages across all core dimensions.
-   * Intentional contract: target === 0 yields 100%.
+   * Simulates a chained multi-stop resupply itinerary carrying over surplus calories
+   * between sequential legs.
    */
+  simulateMultiStopItinerary(
+    legs: MultiStopLegInput[],
+    baseConfig?: Partial<DayScheduleConfig>,
+    riderWeightKg = 75,
+    watts = 150,
+    demographics?: RiderDemographics,
+    weather?: WeatherHydrationConditions,
+  ): MultiStopItinerarySummary {
+    const plannedLegs: ResupplyLegPlan[] = [];
+    let runningStartMile = 0;
+    let carryoverIn = 0;
+    let totalDistanceMiles = 0;
+    let totalRidingHours = 0;
+    let totalTargetCalories = 0;
+    let totalPackedCalories = 0;
+    let peakPackWeightKg = 0;
+
+    for (const leg of legs) {
+      const distMiles = Math.max(0, leg.distanceMiles);
+      const rideHrs = Math.max(0, leg.ridingHours);
+      const startMile = leg.startMile ?? runningStartMile;
+      const endMile = leg.endMile ?? startMile + distMiles;
+      runningStartMile = endMile;
+
+      const schedule = this.simulateDaySchedule(rideHrs, baseConfig);
+      const incomingCarryover = leg.carryOverCalories ?? carryoverIn;
+      const targets = this.calculateNutrientTargets(
+        distMiles,
+        rideHrs,
+        schedule,
+        riderWeightKg,
+        watts,
+        -Math.max(0, incomingCarryover),
+        0,
+        demographics,
+        weather,
+      );
+
+      const packedCalories = leg.packedCalories ?? targets.totalCaloriesTarget;
+      const carryoverOut = Math.max(0, packedCalories - targets.totalCaloriesTarget);
+      carryoverIn = carryoverOut;
+
+      const packWeightKg =
+        leg.packWeightKg ?? Math.round(((packedCalories / 4200) * 1.0) * 100) / 100;
+
+      plannedLegs.push({
+        id: leg.id,
+        label: leg.name,
+        startMile,
+        endMile,
+        distanceKm: Math.round(distMiles * KM_PER_MILE * 10) / 10,
+        distanceMiles: Math.round(distMiles * 10) / 10,
+        estimatedRidingHours: Math.round(rideHrs * 10) / 10,
+        targetCalories: targets.totalCaloriesTarget,
+        packedCalories,
+        carryoverCaloriesOut: Math.round(carryoverOut),
+        targetFluidsMl: targets.fluidsTargetMl,
+        packedFluidsMl: leg.packedFluidsMl ?? targets.fluidsTargetMl,
+        packWeightKg,
+      });
+
+      totalDistanceMiles += distMiles;
+      totalRidingHours += rideHrs;
+      totalTargetCalories += targets.totalCaloriesTarget;
+      totalPackedCalories += packedCalories;
+      if (packWeightKg > peakPackWeightKg) {
+        peakPackWeightKg = packWeightKg;
+      }
+    }
+
+    return {
+      legs: plannedLegs,
+      totalDistanceKm: Math.round(totalDistanceMiles * KM_PER_MILE * 10) / 10,
+      totalDistanceMiles: Math.round(totalDistanceMiles * 10) / 10,
+      totalRidingHours: Math.round(totalRidingHours * 10) / 10,
+      totalTargetCalories,
+      totalPackedCalories,
+      peakPackWeightKg,
+    };
+  }
+
   calculateFulfillment(current: NutrientProfile, targets: NutrientTargets): NutrientFulfillment {
     const calcMetric = (val: number, tgt: number): NutrientMetricFulfillment => {
       const safeVal = Math.max(0, val || 0);
@@ -235,9 +395,6 @@ export class ResupplyPhysicsService {
     };
   }
 
-  /**
-   * Formats elapsed hours into human-readable duration (e.g. "4h 30m", "1h 00m", "2d 2h").
-   */
   formatDuration(hours: number): string {
     return formatDurationHours(hours);
   }

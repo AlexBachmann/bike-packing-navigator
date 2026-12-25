@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { WeightUnit } from '../../data/models/settings.model';
+import { RiderSex, WeightUnit } from '../../data/models/settings.model';
 import { LBS_PER_KG } from '../../data/math/units';
 
 @Component({
@@ -121,6 +121,53 @@ import { LBS_PER_KG } from '../../data/math/units';
           </div>
           <p class="text-[10px] text-slate-500 mt-1">Total volume of bottles + bladder / hydration packs (1 L = 1 kg / 2.2 lbs).</p>
         </div>
+
+        <!-- 4. BMR Demographics (Optional for Resupply Nutrition) -->
+        <div class="pt-3 border-t border-slate-800/80 space-y-2">
+          <div class="text-[11px] font-semibold text-slate-300">BMR Nutrition Demographics <span class="text-[10px] font-normal text-slate-500">(optional)</span></div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="rider-height-input" class="block text-[10px] text-slate-400 mb-1">Height (cm)</label>
+              <input
+                id="rider-height-input"
+                type="number"
+                [min]="100"
+                [max]="240"
+                step="1"
+                [ngModel]="riderHeightCm()"
+                (ngModelChange)="onRiderHeightChange($event)"
+                placeholder="175"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition"
+              />
+            </div>
+            <div>
+              <label for="rider-age-input" class="block text-[10px] text-slate-400 mb-1">Age (yrs)</label>
+              <input
+                id="rider-age-input"
+                type="number"
+                [min]="14"
+                [max]="110"
+                step="1"
+                [ngModel]="riderAgeYears()"
+                (ngModelChange)="onRiderAgeChange($event)"
+                placeholder="35"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition"
+              />
+            </div>
+            <div>
+              <label for="rider-sex-select" class="block text-[10px] text-slate-400 mb-1">Sex</label>
+              <select
+                id="rider-sex-select"
+                [ngModel]="riderSex()"
+                (ngModelChange)="onRiderSexChange($event)"
+                class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-emerald-500 transition cursor-pointer"
+              >
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Total Rig Weight Summary Bar -->
@@ -152,6 +199,9 @@ export class SettingsRiderRigComponent {
   readonly bikeWeight = input<number | null>(null);
   readonly gearWeight = input<number | null>(null);
   readonly waterCapacityLiters = input<number | null>(null);
+  readonly riderHeightCm = input<number | null>(null);
+  readonly riderAgeYears = input<number | null>(null);
+  readonly riderSex = input<RiderSex>('male');
   readonly weightUnit = input<WeightUnit>('kg');
   readonly waterWeightInUnit = input<number>(0);
   readonly totalBaseWeight = input<number | null>(null);
@@ -162,6 +212,9 @@ export class SettingsRiderRigComponent {
   readonly bikeWeightChange = output<number | null>();
   readonly gearWeightChange = output<number | null>();
   readonly waterCapacityChange = output<number | null>();
+  readonly riderHeightChange = output<number | null>();
+  readonly riderAgeChange = output<number | null>();
+  readonly riderSexChange = output<RiderSex>();
 
   readonly riderBounds = computed(() =>
     this.weightUnit() === 'lbs'
@@ -208,6 +261,28 @@ export class SettingsRiderRigComponent {
       this.waterCapacityChange.emit(null);
     } else {
       this.waterCapacityChange.emit(value);
+    }
+  }
+
+  onRiderHeightChange(value: number | null | undefined): void {
+    if (value === null || value === undefined || isNaN(value) || value <= 0) {
+      this.riderHeightChange.emit(null);
+    } else {
+      this.riderHeightChange.emit(value);
+    }
+  }
+
+  onRiderAgeChange(value: number | null | undefined): void {
+    if (value === null || value === undefined || isNaN(value) || value <= 0) {
+      this.riderAgeChange.emit(null);
+    } else {
+      this.riderAgeChange.emit(Math.round(value));
+    }
+  }
+
+  onRiderSexChange(sex: RiderSex): void {
+    if (sex === 'male' || sex === 'female') {
+      this.riderSexChange.emit(sex);
     }
   }
 }

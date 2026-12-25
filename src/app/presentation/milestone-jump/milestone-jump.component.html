@@ -15,7 +15,22 @@
             } @else {
               KM {{ formatMilestoneKm(m.mile) }}
             }
+            @if (m.distance_to_next_km && m.distance_to_next_km > 0) {
+              <span class="text-slate-400"> · {{ formatNextDistance(m.distance_to_next_km) }}</span>
+            }
           </div>
+          @if (m.description) {
+            <div class="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-snug">{{ m.description }}</div>
+          }
+          @if (m.services && m.services.length > 0) {
+            <div class="flex flex-wrap gap-1 mt-1.5">
+              @for (svc of m.services; track svc) {
+                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900/80 border border-slate-700/70 text-slate-300">
+                  {{ svc }}
+                </span>
+              }
+            </div>
+          }
         </button>
       }
     </div>

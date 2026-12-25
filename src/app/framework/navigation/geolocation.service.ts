@@ -11,11 +11,15 @@ import {
 import { calculateBearing, haversineMeters } from '../../data/math/geo-math';
 import { GpsState, ProjectionResult } from '../../data/models/waypoint.model';
 import { GeolocationAdapterService } from '../../system/sensors/geolocation-adapter.service';
+import { EtaPhysicsService } from '../physics/eta-physics.service';
 import { RouteDataService } from '../route/route-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { DeadReckoningService } from './dead-reckoning.service';
+import { RideRecordingService } from './ride-recording.service';
 
 export const GPS_RIDE_FREQUENCY_SECONDS = 1;
+export const GPS_BATTERY_SAVER_STOPPED_SECONDS = 8;
+export const GPS_BATTERY_SAVER_MOVING_THRESHOLD_KPH = 3.0;
 export const GPS_DEFAULT_FREQUENCY_SECONDS = 30;
 
 @Injectable({
@@ -26,6 +30,8 @@ export class GeolocationService implements OnDestroy {
   private readonly routeService = inject(RouteDataService, { optional: true });
   private readonly deadReckoning = inject(DeadReckoningService, { optional: true });
   private readonly settings = inject(SettingsService, { optional: true });
+  private readonly rideRecording = inject(RideRecordingService, { optional: true });
+  private readonly etaPhysics = inject(EtaPhysicsService, { optional: true });
 
   private gpsIntervalId: ReturnType<typeof setInterval> | null = null;
   private activeIntervalMs: number | null = null;
@@ -55,6 +61,9 @@ export class GeolocationService implements OnDestroy {
   constructor() {
     effect(() => {
       this.settings?.activeTab();
+      if (typeof this.settings?.batterySaverGps === 'function') {
+        this.settings.batterySaverGps();
+      }
       if (this.isTracking()) {
         this.ensureGpsInterval();
       }
@@ -66,10 +75,6 @@ export class GeolocationService implements OnDestroy {
     this.mileUpdateListeners.clear();
   }
 
-  /**
-   * Registers a callback invoked whenever an on-route GPS fix snaps the rider's position.
-   * Supports multiple concurrent listeners. Returns an unsubscribe function.
-   */
   onLocationUpdate(callback: (mile: number) => void): () => void {
     this.mileUpdateListeners.add(callback);
     return () => {
@@ -141,19 +146,29 @@ export class GeolocationService implements OnDestroy {
     if (this.customFrequencySeconds !== null) {
       return this.customFrequencySeconds;
     }
-    return this.settings?.activeTab() === 'ride'
-      ? GPS_RIDE_FREQUENCY_SECONDS
-      : GPS_DEFAULT_FREQUENCY_SECONDS;
+    const isRide = this.settings?.activeTab() === 'ride';
+    if (!isRide) {
+      return GPS_DEFAULT_FREQUENCY_SECONDS;
+    }
+    const batterySaver =
+      typeof this.settings?.batterySaverGps === 'function'
+        ? this.settings.batterySaverGps()
+        : false;
+    if (batterySaver) {
+      const speed = this.gpsState().speedKph;
+      const isMoving =
+        typeof speed === 'number' &&
+        Number.isFinite(speed) &&
+        speed >= GPS_BATTERY_SAVER_MOVING_THRESHOLD_KPH;
+      return isMoving ? GPS_RIDE_FREQUENCY_SECONDS : GPS_BATTERY_SAVER_STOPPED_SECONDS;
+    }
+    return GPS_RIDE_FREQUENCY_SECONDS;
   }
 
   getGpsFrequencySeconds(): number {
     return this.getFrequencySeconds();
   }
 
-  /**
-   * Requests a one-shot current location via Promise.
-   * Works even when continuous tracking is not currently enabled.
-   */
   async requestCurrentPosition(): Promise<GeolocationPosition> {
     if (!this.geoAdapter.isSupported()) {
       const errorMsg = 'Geolocation is not supported by your browser.';
@@ -261,7 +276,6 @@ export class GeolocationService implements OnDestroy {
     const prevHeading = currentGps.heading ?? null;
     const prevTime = currentGps.lastUpdated ? currentGps.lastUpdated.getTime() : null;
 
-    // 1. Prefer valid hardware Doppler speed; fall back to haversine when null/NaN/negative
     let speedKph: number | null = null;
     const dopplerSpeedMs = pos.coords.speed;
     if (
@@ -280,7 +294,6 @@ export class GeolocationService implements OnDestroy {
       speedKph = 0;
     }
 
-    // 2. Calculate Heading
     const rawHeading =
       typeof pos.coords.heading === 'number' && Number.isFinite(pos.coords.heading)
         ? pos.coords.heading
@@ -299,10 +312,8 @@ export class GeolocationService implements OnDestroy {
       heading = rawHeading ?? prevHeading;
     }
 
-    // 3. Project onto Route
     const projection = this.routeService?.projectOntoRoute(lat, lon) ?? null;
 
-    // 4. Update State
     this.gpsState.set({
       enabled: currentGps.enabled,
       loading: false,
@@ -318,7 +329,6 @@ export class GeolocationService implements OnDestroy {
       heading,
     });
 
-    // 5. Feed Dead Reckoning only while continuous tracking is enabled
     if (currentGps.enabled) {
       this.deadReckoning?.updateGpsFix(
         {
@@ -332,9 +342,36 @@ export class GeolocationService implements OnDestroy {
         },
         speedKph,
       );
+
+      // Re-evaluate adaptive battery-saver polling interval when moving state flips
+      this.ensureGpsInterval();
+
+      // Record live GPS breadcrumb when RideRecordingService is active
+      if (this.rideRecording?.isRecording()) {
+        const routeId =
+          typeof this.routeService?.activeRouteId === 'function'
+            ? this.routeService.activeRouteId()
+            : this.rideRecording.activeRouteId();
+        if (routeId) {
+          this.rideRecording
+            .recordPoint(routeId, lat, lon, pos.coords.altitude ?? 0, nowTime)
+            .catch(() => {});
+        }
+      }
+
+      // Gentle moving pace-calibration EMA when riding on-route in power mode
+      if (
+        projection &&
+        !projection.isOffRoute &&
+        speedKph !== null &&
+        speedKph >= 4.0 &&
+        typeof this.settings?.paceMode === 'function' &&
+        this.settings.paceMode() === 'power'
+      ) {
+        this.updatePaceCalibration(projection.projectedRouteMile, speedKph);
+      }
     }
 
-    // 6. Notify On-Route Mile Update Listeners
     if (projection && !projection.isOffRoute) {
       this.notifyMileUpdate(projection.projectedRouteMile);
     }
@@ -399,6 +436,35 @@ export class GeolocationService implements OnDestroy {
       return;
     }
     this.startGpsInterval();
+  }
+
+  private updatePaceCalibration(routeMile: number, actualSpeedKph: number): void {
+    if (
+      !this.etaPhysics ||
+      !this.settings ||
+      typeof this.settings.paceCalibrationFactor !== 'function' ||
+      typeof this.settings.setPaceCalibrationFactor !== 'function'
+    ) {
+      return;
+    }
+
+    const segSeconds = this.etaPhysics.calculateEtaSeconds(routeMile, routeMile + 0.1);
+    if (!Number.isFinite(segSeconds) || segSeconds <= 1) {
+      return;
+    }
+    const predictedSpeedKph = (0.1609344 / segSeconds) * 3600;
+    if (!Number.isFinite(predictedSpeedKph) || predictedSpeedKph < 2.0) {
+      return;
+    }
+
+    const sampleRatio = Math.max(0.6, Math.min(1.5, actualSpeedKph / predictedSpeedKph));
+    const currentFactor = this.settings.paceCalibrationFactor();
+    const alpha = 0.08;
+    const nextFactor = Math.max(
+      0.6,
+      Math.min(1.5, Math.round((currentFactor * (1 - alpha) + sampleRatio * alpha) * 1000) / 1000),
+    );
+    this.settings.setPaceCalibrationFactor(nextFactor);
   }
 
   private notifyMileUpdate(mile: number): void {

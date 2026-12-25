@@ -34,6 +34,13 @@ export class MilestoneJumpComponent {
     return (mile * KM_PER_MILE).toFixed(0);
   }
 
+  formatNextDistance(km: number): string {
+    if (this.unit() === 'miles') {
+      return `${(km / KM_PER_MILE).toFixed(1)} mi to next`;
+    }
+    return `${km.toFixed(1)} km to next`;
+  }
+
   onMilestoneClick(mile: number): void {
     this.jumpToMilestone.emit(mile);
   }

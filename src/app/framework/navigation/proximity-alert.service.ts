@@ -24,10 +24,6 @@ export const PROXIMITY_DISTANCE_CHUNKS = [
 
 export type ProximityDistanceChunk = (typeof PROXIMITY_DISTANCE_CHUNKS)[number];
 
-/**
- * Quantizes proximity countdown distance to [1k, 750m, 500m, 250m, 100m, 50m, 25m, here].
- * In imperial mode, chunking uses yards: [1k yd, 750 yd, 500 yd, 250 yd, 100 yd, 50 yd, 25 yd, here].
- */
 export function chunkProximityDistance(distanceMeters: number, unit: 'miles' | 'km'): string {
   if (unit === 'miles') {
     const y = distanceMeters * 1.09361;
@@ -73,6 +69,7 @@ export interface ProximityAlert {
   displayText: string;
   icon: string;
   badgeClass: string;
+  waterSafetyBadge?: string;
 }
 
 export function normalizeCategory(cat: string): string {
@@ -90,6 +87,18 @@ export function normalizeCategory(cat: string): string {
   }
   if (lower === 'bike shop') return 'bike_shop';
   return lower.replace(/\s+/g, '_');
+}
+
+function getWaterSafetyBadge(place: Place, normCat: string): string | undefined {
+  if (normCat !== 'water') return undefined;
+  const rel = (place.reliability || '').toLowerCase().trim();
+  if (rel === 'seasonal') {
+    return 'Seasonal';
+  }
+  if (place.treatment_required === true || rel === 'treatment_required') {
+    return 'Filter/Boil';
+  }
+  return undefined;
 }
 
 export function findNextLookahead(
@@ -243,6 +252,7 @@ export function computeProximityAlerts(
     const nextResult = findNextLookahead(item.place, riderMile, places);
     const displayText = formatAlertText(item.place, item.distanceMeters, nextResult, unit);
     const badge = getCategoryBadge(item.place.category);
+    const waterSafetyBadge = getWaterSafetyBadge(item.place, item.normCat);
 
     return {
       id: item.place.id,
@@ -258,6 +268,7 @@ export function computeProximityAlerts(
       displayText,
       icon: badge.icon,
       badgeClass: badge.badgeClass,
+      ...(waterSafetyBadge ? { waterSafetyBadge } : {}),
     };
   });
 }

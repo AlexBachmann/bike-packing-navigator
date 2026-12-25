@@ -15,12 +15,18 @@ export class AudioToneAdapter implements OnDestroy {
 
   /**
    * Plays a sine tone with an exponential attack/decay envelope to avoid clicks.
-   * Gracefully handles suspended AudioContext, autoplay restrictions, and SSR/JSDOM.
+   * `volume` scales peak gain between 0 and 1 (default 1.0 -> 0.25 peak amplitude).
    */
   async playTone(
     frequency = AudioToneAdapter.DEFAULT_FREQUENCY_HZ,
-    duration = AudioToneAdapter.DEFAULT_DURATION_SECONDS
+    duration = AudioToneAdapter.DEFAULT_DURATION_SECONDS,
+    volume = 1.0
   ): Promise<void> {
+    const safeVolume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 1.0;
+    if (safeVolume <= 0) {
+      return;
+    }
+
     const ctx = this.getOrCreateAudioContext();
     if (!ctx) {
       return;
@@ -43,9 +49,10 @@ export class AudioToneAdapter implements OnDestroy {
 
       const attack = 0.02;
       const decay = Math.max(0.02, duration - attack);
+      const peakGain = Math.max(0.0002, 0.25 * safeVolume);
 
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.25, now + attack);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + attack);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + attack + decay);
 
       osc.connect(gain);
@@ -68,6 +75,17 @@ export class AudioToneAdapter implements OnDestroy {
   }
 
   /**
+   * Alias for `playTone` matching higher-level callers.
+   */
+  async generateTone(
+    frequency = AudioToneAdapter.DEFAULT_FREQUENCY_HZ,
+    duration = AudioToneAdapter.DEFAULT_DURATION_SECONDS,
+    volume = 1.0
+  ): Promise<void> {
+    return this.playTone(frequency, duration, volume);
+  }
+
+  /**
    * Testing hook: injects a mock AudioContext or clears the current instance.
    */
   setAudioContextForTesting(ctx: AudioContext | null): void {
@@ -79,7 +97,7 @@ export class AudioToneAdapter implements OnDestroy {
       return null;
     }
     if (!this.audioCtx || this.audioCtx.state === 'closed') {
-      const AudioCtxClass = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtxClass = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtxClass) {
         return null;
       }

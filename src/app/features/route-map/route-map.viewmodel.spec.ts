@@ -50,4 +50,38 @@ describe('RouteMapViewModel', () => {
     const recheck = await vm.checkRouteCacheAndApplyRenderer(false);
     expect(recheck.shouldReloadStyle).toBe(false);
   });
+
+  it('persists activePoiFilter, toggles corridor/color mode, and exports active route GPX', () => {
+    const settings = TestBed.inject(SettingsService);
+    const routeData = TestBed.inject(RouteDataService);
+    settings.setPersistedMapPoiFilter('water');
+
+    const vm = TestBed.inject(RouteMapViewModel);
+    expect(vm.activePoiFilter()).toBe('water');
+
+    vm.setPoiFilter('grocery');
+    expect(settings.persistedMapPoiFilter()).toBe('grocery');
+
+    expect(vm.showCorridor()).toBe(false);
+    vm.toggleCorridor();
+    expect(vm.showCorridor()).toBe(true);
+
+    expect(vm.routeColorMode()).toBe('standard');
+    expect(vm.cycleRouteColorMode()).toBe('surface');
+    expect(vm.cycleRouteColorMode()).toBe('grade');
+    expect(vm.cycleRouteColorMode()).toBe('standard');
+
+    routeData.activeRouteId.set('ct');
+    routeData.trackPoints.set([
+      [40.0, -105.0, 1600, 0, 0],
+      [40.01, -105.01, 1650, 1.4, 0.87]
+    ]);
+    const dlSpy = vi.spyOn(vm.fileIo, 'downloadTextFile').mockReturnValue(true);
+    expect(vm.exportActiveRouteGpx()).toBe(true);
+    expect(dlSpy).toHaveBeenCalledWith(
+      'ct.gpx',
+      expect.stringContaining('<gpx'),
+      'application/gpx+xml'
+    );
+  });
 });

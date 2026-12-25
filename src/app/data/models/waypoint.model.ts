@@ -1,3 +1,7 @@
+import { PlaceOpenStatus } from '../math/opening-hours';
+
+export type { PlaceOpenStatus, PlaceOpenStatusKind } from '../math/opening-hours';
+
 export type PlaceCategory =
   | 'town'
   | 'grocery'
@@ -52,6 +56,21 @@ export interface WaypointViewModel extends Place {
   distanceAheadMiles: number;
   estimatedHours: number;
   estimatedTimeFormatted: string;
+  openStatus?: PlaceOpenStatus;
+  waterSafetyLabel?: string;
+  isWaterTreatmentRequired?: boolean;
+  isWaterSeasonal?: boolean;
+}
+
+export interface BailoutTownInfo {
+  place: Place;
+  routeDeltaKm: number;
+  routeDeltaMiles: number;
+  direction: 'ahead' | 'behind' | 'at';
+  offRouteKm: number;
+  offRouteMiles: number;
+  estimatedDetourKm: number;
+  estimatedDetourMiles: number;
 }
 
 export interface ProjectionResult {
@@ -131,6 +150,10 @@ export function getCategoryBadge(category: string): { icon: string; label: strin
 export interface Milestone {
   name: string;
   mile: number;
+  services?: string[];
+  description?: string;
+  distance_to_next_km?: number;
+  type?: string;
 }
 
 export const MAJOR_MILESTONES: Milestone[] = [

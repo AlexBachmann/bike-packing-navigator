@@ -70,6 +70,8 @@ export class App implements OnInit {
   readonly availableCategories = this.vm.availableCategories;
   readonly selectedCategories = this.vm.selectedCategories;
   readonly majorMilestones = this.vm.majorMilestones;
+  readonly nearestBailoutTown = this.vm.nearestBailoutTown;
+  readonly showMilestonesDrawer = this.vm.showMilestonesDrawer;
   readonly waypointsAhead = this.vm.waypointsAhead;
   readonly nextTown = this.vm.nextTown;
   readonly nextBikeShop = this.vm.nextBikeShop;

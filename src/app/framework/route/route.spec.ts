@@ -6,10 +6,12 @@ import { RouteManifestService } from './route-manifest.service';
 import { RouteLoaderService } from './route-loader.service';
 import { RouteProjectionService } from './route-projection.service';
 import { WaypointQueryService } from './waypoint-query.service';
+import { RouteDataService } from './route-data.service';
 import { NetworkStatusService } from '../../system/network/network-status.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
+import { PmtilesMetadataService } from '../../system/pmtiles/pmtiles-metadata.service';
 import { SettingsService } from '../settings/settings.service';
-import { RouteSummary } from '../../data/models/route.model';
+import { RouteSummary, RouteDataPackage } from '../../data/models/route.model';
 
 const MOCK_ROUTE: RouteSummary = {
   id: 'ct',
@@ -135,5 +137,152 @@ describe('framework route services', () => {
 
     expect(loader.turns().length).toBe(1);
     expect(patchSpy).toHaveBeenCalledWith('ct', expect.any(Function));
+  });
+
+  it('registers PMTiles sizes during loadManifest() and supports custom route CRUD', async () => {
+    const manifest = TestBed.inject(RouteManifestService);
+    const pmtilesMeta = TestBed.inject(PmtilesMetadataService);
+    const offlineDb = TestBed.inject(OfflineRouteDbService);
+    const network = TestBed.inject(NetworkStatusService);
+    const loader = TestBed.inject(RouteLoaderService);
+    const sizeSpy = vi.spyOn(pmtilesMeta, 'registerRouteSizes');
+
+    const routeWithSize: RouteSummary = { ...MOCK_ROUTE, pmtilesSizeBytes: 12345678 };
+    const manifestPromise = firstValueFrom(manifest.loadManifest());
+    httpTesting.expectOne('/data/routes.json').flush({ routes: [routeWithSize] });
+    await manifestPromise;
+
+    expect(sizeSpy).toHaveBeenCalledWith([routeWithSize]);
+    expect(pmtilesMeta.getEstimatedSizeBytes('ct')).toBe(12345678);
+
+    const customSummary: RouteSummary = {
+      ...MOCK_ROUTE,
+      id: 'custom-loop',
+      name: 'My Custom Loop',
+      shortName: 'MCL',
+      isCustom: true
+    };
+    const customPkg: RouteDataPackage = {
+      routeId: 'custom-loop',
+      track: {
+        total_km: 10,
+        total_miles: 6.21,
+        points: [
+          [40, -105, 1000, 0, 0],
+          [40.05, -105, 1200, 5, 3.1],
+          [40.1, -105, 900, 10, 6.21]
+        ]
+      },
+      places: [],
+      surfaces: [[0, 10, 'track', 'gravel', 'grade2']],
+      climbs: [],
+      passes: [],
+      milestones: [],
+      corridorGeoJson: { type: 'FeatureCollection', features: [] },
+      cachedAt: Date.now()
+    };
+
+    const saveSpy = vi.spyOn(offlineDb, 'saveRoutePackage').mockResolvedValue();
+    const getSpy = vi.spyOn(offlineDb, 'getRoutePackage').mockResolvedValue(customPkg);
+    const removeSpy = vi.spyOn(offlineDb, 'removeRoutePackage').mockResolvedValue();
+
+    await manifest.registerCustomRoute(customSummary, customPkg);
+    expect(saveSpy).toHaveBeenCalled();
+    expect(manifest.availableRoutes().some((r) => r.id === 'custom-loop' && r.isCustom)).toBe(true);
+
+    // Offline selection works for custom route
+    network.setOnline(false);
+    const selectRes = await manifest.selectRoute('custom-loop', false);
+    expect(selectRes.ok).toBe(true);
+
+    // Loader reads custom route from offline DB and computes elevation stats
+    loader.loadRoute('custom-loop');
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(getSpy).toHaveBeenCalledWith('custom-loop');
+    expect(loader.elevationLossMeters()).toBe(300);
+    expect(loader.lowestElevationMeters()).toBe(900);
+    expect(loader.corridorGeoJson()).toEqual({ type: 'FeatureCollection', features: [] });
+
+    await manifest.deleteCustomRoute('custom-loop');
+    expect(removeSpy).toHaveBeenCalledWith('custom-loop');
+    expect(manifest.availableRoutes().some((r) => r.id === 'custom-loop')).toBe(false);
+    expect(manifest.activeRouteId()).toBeNull();
+  });
+
+  it('annotates openStatus, water safety badges, and finds nearest bailout town ahead or behind', () => {
+    const loader = TestBed.inject(RouteLoaderService);
+    const settings = TestBed.inject(SettingsService);
+    const query = TestBed.inject(WaypointQueryService);
+    const routeData = TestBed.inject(RouteDataService);
+
+    settings.setPaceMode('speed');
+    loader.places.set([
+      {
+        id: 't-behind',
+        name: 'Leadville',
+        category: 'town',
+        type: 'town',
+        is_in_town: true,
+        location: { lat: 39.25, lon: -106.29 },
+        distance_to_trail_km: 0.5,
+        route_km: 150,
+        route_mile: 95
+      },
+      {
+        id: 'w-treat',
+        name: 'Alpine Creek',
+        category: 'water',
+        type: 'stream',
+        is_in_town: false,
+        location: { lat: 39.3, lon: -106.3 },
+        distance_to_trail_km: 0,
+        route_km: 165,
+        route_mile: 102,
+        treatment_required: true,
+        reliability: 'seasonal'
+      },
+      {
+        id: 'g-closed',
+        name: 'Ghost Store',
+        category: 'grocery',
+        type: 'grocery',
+        is_in_town: true,
+        location: { lat: 39.35, lon: -106.35 },
+        distance_to_trail_km: 0.1,
+        route_km: 170,
+        route_mile: 105,
+        business_status: 'CLOSED_TEMPORARILY'
+      },
+      {
+        id: 't-ahead',
+        name: 'Buena Vista',
+        category: 'town',
+        type: 'town',
+        is_in_town: true,
+        location: { lat: 38.84, lon: -106.13 },
+        distance_to_trail_km: 0,
+        route_km: 200,
+        route_mile: 120
+      }
+    ]);
+
+    const wps = query.calculateWaypointsAhead(100, 10);
+    const creek = wps.find((w) => w.id === 'w-treat')!;
+    expect(creek.isWaterTreatmentRequired).toBe(true);
+    expect(creek.isWaterSeasonal).toBe(true);
+    expect(creek.waterSafetyLabel).toBe('Seasonal · Filter/Boil');
+
+    const store = wps.find((w) => w.id === 'g-closed')!;
+    expect(store.openStatus?.status).toBe('closed_temporarily');
+
+    const bailoutBehind = routeData.findNearestBailoutTown(100);
+    expect(bailoutBehind?.place.id).toBe('t-behind');
+    expect(bailoutBehind?.direction).toBe('behind');
+    expect(bailoutBehind?.routeDeltaMiles).toBeCloseTo(5, 4);
+
+    const bailoutAhead = routeData.findNearestBailoutTown(115);
+    expect(bailoutAhead?.place.id).toBe('t-ahead');
+    expect(bailoutAhead?.direction).toBe('ahead');
   });
 });

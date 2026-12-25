@@ -15,14 +15,33 @@
       </div>
     </div>
 
-    <button
-      type="button"
-      (click)="onClose()"
-      class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 active:scale-95 transition cursor-pointer"
-      aria-label="Close route selector dialog"
-    >
-      ✕
-    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <input
+        #gpxFileInput
+        type="file"
+        accept=".gpx"
+        data-testid="import-gpx-input"
+        class="hidden"
+        (change)="onGpxFileSelected($event)"
+      />
+      <button
+        type="button"
+        data-testid="import-gpx-btn"
+        (click)="triggerImportGpx()"
+        [disabled]="vm.isImportingGpx()"
+        class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 text-[11px] font-mono font-semibold transition cursor-pointer active:scale-95 disabled:opacity-50"
+      >
+        + Import GPX
+      </button>
+      <button
+        type="button"
+        (click)="onClose()"
+        class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 active:scale-95 transition cursor-pointer"
+        aria-label="Close route selector dialog"
+      >
+        ✕
+      </button>
+    </div>
   </div>
 
   <!-- Real-Time Search Form -->
@@ -112,6 +131,14 @@
                       ✓ ACTIVE
                     </span>
                   }
+                  @if (route.isCustom) {
+                    <span
+                      data-testid="custom-route-badge"
+                      class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0"
+                    >
+                      Custom GPX
+                    </span>
+                  }
                 </div>
                 <p class="text-[11px] text-slate-400 font-mono truncate mt-0.5">
                   {{ route.startLocation }} → {{ route.endLocation }}
@@ -176,7 +203,22 @@
             class="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3"
             (click)="$event.stopPropagation()"
           >
-            @if (vm.isDownloading(route.id)) {
+            @if (route.isCustom) {
+              <div class="flex items-center justify-between w-full text-[10px] font-mono">
+                <span class="text-sky-300 flex items-center gap-1.5">
+                  <span>✓</span> Stored offline (Custom GPX)
+                </span>
+                <button
+                  type="button"
+                  data-testid="delete-custom-route-btn"
+                  (click)="onDeleteCustomRoute($event, route.id)"
+                  class="px-2 py-0.5 text-[10px] font-mono rounded bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/40 transition cursor-pointer active:scale-95"
+                  aria-label="Delete custom route"
+                >
+                  Delete
+                </button>
+              </div>
+            } @else if (vm.isDownloading(route.id)) {
               <div class="flex-1 space-y-1">
                 <div class="flex items-center justify-between text-[10px] font-mono text-sky-300">
                   <span class="flex items-center gap-1.5">

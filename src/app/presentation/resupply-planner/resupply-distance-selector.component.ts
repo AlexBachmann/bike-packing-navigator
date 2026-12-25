@@ -101,11 +101,26 @@ import {
                 "
               >
                 <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5 mb-0.5">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
                     <span class="text-sm leading-none" aria-hidden="true">{{
                       stop.badgeIcon
                     }}</span>
                     <span class="font-bold text-xs truncate">{{ stop.name }}</span>
+                    @if (stop.isClosedTemporarily) {
+                      <span
+                        class="px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600/70 text-[8.5px] font-mono font-bold uppercase shrink-0"
+                        data-testid="stop-closed-temp-badge"
+                      >
+                        CLOSED_TEMPORARILY
+                      </span>
+                    } @else if (stop.isClosedAtEta) {
+                      <span
+                        class="px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-600/70 text-[8.5px] font-mono font-bold shrink-0"
+                        data-testid="stop-closed-eta-badge"
+                      >
+                        Closed at ETA
+                      </span>
+                    }
                   </div>
                   <div class="text-[11px] text-slate-400 flex items-center gap-2">
                     @if (stop.town) {

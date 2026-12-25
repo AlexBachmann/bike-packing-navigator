@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
+import { ClimbCardComponent } from './climb-card.component';
 import { ElevationProfileChartComponent } from './elevation-profile-chart.component';
 import { ElevationProfileComponent } from './elevation-profile.component';
 
@@ -50,5 +51,81 @@ describe('Presentation ElevationProfileComponent & Chart', () => {
 
     marker.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     expect(jumpSpy).toHaveBeenCalledWith(10);
+  });
+
+  it('should render surface strip, Clear Zoom pill, and ClimbCard metadata/buttons', () => {
+    TestBed.configureTestingModule({ imports: [ElevationProfileChartComponent, ClimbCardComponent] });
+    const chartFix = TestBed.createComponent(ElevationProfileChartComponent);
+    chartFix.componentRef.setInput('surfaceSegments', [
+      { x: 46, width: 200, color: '#64748b', label: 'Paved' },
+      { x: 246, width: 300, color: '#f59e0b', label: 'Gravel' },
+    ]);
+    chartFix.componentRef.setInput('customWindowLabel', 'Pass X');
+    chartFix.detectChanges();
+
+    expect(chartFix.nativeElement.querySelector('[data-testid="surface-color-strip"]')).toBeTruthy();
+    expect(chartFix.nativeElement.querySelector('[data-testid="surface-legend"]')).toBeTruthy();
+    const clearSpy = vi.fn();
+    chartFix.componentInstance.clearCustomWindow.subscribe(clearSpy);
+    (chartFix.nativeElement.querySelector('[data-testid="clear-zoom-btn"]') as HTMLButtonElement).click();
+    expect(clearSpy).toHaveBeenCalledTimes(1);
+
+    const cardFix = TestBed.createComponent(ClimbCardComponent);
+    cardFix.componentRef.setInput('climb', {
+      id: 'c1',
+      name: 'Boreas Pass',
+      state: 'CO',
+      startMile: 1,
+      endMile: 5,
+      startKm: 1.6,
+      endKm: 8,
+      lengthMiles: 4,
+      lengthKm: 6.4,
+      startElevationMeters: 2800,
+      summitElevationMeters: 3500,
+      startElevationFeet: 9186,
+      summitElevationFeet: 11482,
+      elevationGainMeters: 700,
+      elevationGainFeet: 2296,
+      avgGradePercent: 6.5,
+      maxGradePercent: 9.0,
+      isIconic: true,
+      category: 'HC',
+      fiets_score: 7.2,
+      surface_summary: '100% gravel',
+      status: 'upcoming',
+      distanceToStartMiles: 1,
+      distanceToStartKm: 1.6,
+      distanceToSummitMiles: 5,
+      distanceToSummitKm: 8,
+      distanceAgoMiles: 0,
+      distanceAgoKm: 0,
+      climbRemainingMeters: 700,
+      climbRemainingFeet: 2296,
+      climbCompletedPercent: 0,
+      estimatedSeconds: 1800,
+      estimatedTimeFormatted: '30m',
+      hikeBikeDistanceKm: 0,
+      hikeBikeDistanceMiles: 0,
+      hikeBikeDistanceMeters: 0,
+      hikeBikeSeconds: 0,
+      hikeBikeTimeFormatted: '0m',
+      summitClockTimeFormatted: '2:15 PM',
+    });
+    cardFix.detectChanges();
+
+    expect(cardFix.nativeElement.querySelector('[data-testid="climb-category-badge"]')?.textContent).toContain('HC');
+    expect(cardFix.nativeElement.querySelector('[data-testid="climb-fiets-badge"]')?.textContent).toContain('7.2');
+    expect(cardFix.nativeElement.querySelector('[data-testid="climb-surface-summary"]')?.textContent).toContain('100% gravel');
+    expect(cardFix.nativeElement.querySelector('[data-testid="summit-eta-clock"]')?.textContent).toContain('2:15 PM');
+
+    const zoomSpy = vi.fn();
+    const zwoSpy = vi.fn();
+    cardFix.componentInstance.zoomClimb.subscribe(zoomSpy);
+    cardFix.componentInstance.exportZwo.subscribe(zwoSpy);
+    (cardFix.nativeElement.querySelector('[data-testid="zoom-climb-btn"]') as HTMLButtonElement).click();
+    (cardFix.nativeElement.querySelector('[data-testid="export-zwo-erg-btn"]') as HTMLButtonElement).click();
+    expect(zoomSpy).toHaveBeenCalledTimes(1);
+    expect(zwoSpy).toHaveBeenCalledWith(expect.objectContaining({ mode: 'erg' }));
   });
 });

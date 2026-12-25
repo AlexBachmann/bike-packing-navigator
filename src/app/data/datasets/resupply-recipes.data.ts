@@ -8,6 +8,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['dairy_free', 'nut_free'],
+    weightGrams: 165,
     nutrients: {
       calories: 350,
       carbs: 28,
@@ -29,6 +31,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 240,
     nutrients: {
       calories: 490,
       carbs: 42,
@@ -51,6 +55,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'snack',
     isCustom: false,
+    dietaryTags: ['vegan', 'gluten_free', 'nut_free', 'dairy_free'],
+    weightGrams: 50,
     nutrients: {
       calories: 270,
       carbs: 26,
@@ -70,6 +76,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 190,
     nutrients: {
       calories: 520,
       carbs: 52,
@@ -89,6 +97,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 220,
     nutrients: {
       calories: 440,
       carbs: 46,
@@ -108,6 +118,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'quick_bite',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 120,
     nutrients: {
       calories: 310,
       carbs: 33,
@@ -127,6 +139,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 245,
     nutrients: {
       calories: 620,
       carbs: 48,
@@ -146,6 +160,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'quick_bite',
     isCustom: false,
+    dietaryTags: ['vegan', 'gluten_free', 'nut_free', 'dairy_free'],
+    weightGrams: 155,
     nutrients: {
       calories: 490,
       carbs: 66,
@@ -165,6 +181,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'snack',
     isCustom: false,
+    dietaryTags: ['vegan', 'gluten_free', 'dairy_free'],
+    weightGrams: 100,
     nutrients: {
       calories: 610,
       carbs: 21,
@@ -184,6 +202,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'snack',
     isCustom: false,
+    dietaryTags: ['gluten_free', 'nut_free', 'dairy_free'],
+    weightGrams: 150,
     nutrients: {
       calories: 515,
       carbs: 116,
@@ -203,6 +223,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'snack',
     isCustom: false,
+    dietaryTags: ['gluten_free'],
+    weightGrams: 53,
     nutrients: {
       calories: 250,
       carbs: 33,
@@ -222,6 +244,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'drink',
     isCustom: false,
+    dietaryTags: ['vegan', 'gluten_free', 'nut_free', 'dairy_free'],
+    weightGrams: 615,
     nutrients: {
       calories: 140,
       carbs: 36,
@@ -241,6 +265,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'drink',
     isCustom: false,
+    dietaryTags: ['vegan', 'gluten_free', 'nut_free', 'dairy_free'],
+    weightGrams: 515,
     nutrients: {
       calories: 0,
       carbs: 0,
@@ -260,6 +286,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'quick_bite',
     isCustom: false,
+    dietaryTags: ['dairy_free'],
+    weightGrams: 115,
     nutrients: {
       calories: 460,
       carbs: 60,
@@ -281,6 +309,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'meal',
     isCustom: false,
+    dietaryTags: ['dairy_free'],
+    weightGrams: 210,
     nutrients: {
       calories: 660,
       carbs: 61,
@@ -303,6 +333,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'quick_bite',
     isCustom: false,
+    dietaryTags: ['nut_free'],
+    weightGrams: 150,
     nutrients: {
       calories: 380,
       carbs: 32,
@@ -322,6 +354,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'snack',
     isCustom: false,
+    dietaryTags: ['vegan', 'nut_free', 'dairy_free'],
+    weightGrams: 185,
     nutrients: {
       calories: 840,
       carbs: 90,
@@ -341,6 +375,8 @@ export const DEFAULT_RESUPPLY_RECIPES: readonly Recipe[] = [
     servings: 1,
     category: 'drink',
     isCustom: false,
+    dietaryTags: ['gluten_free', 'nut_free'],
+    weightGrams: 530,
     nutrients: {
       calories: 380,
       carbs: 58,

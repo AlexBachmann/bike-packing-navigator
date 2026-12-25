@@ -1,0 +1,874 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Pie Town",
+    "slug": "pie-town",
+    "routeKm": 3809.0,
+    "lat": 34.2987,
+    "lon": -108.13334,
+    "poiCount": 12,
+    "categoryCounts": {
+      "water": 1,
+      "campground": 4,
+      "lodging": 3,
+      "services": 2,
+      "dining": 2
+    },
+    "townTax": {
+      "placeName": "Pie Town",
+      "routeKm": 3809.0,
+      "stopRatePct": 75.6,
+      "dwellMinutesP25": 40,
+      "dwellMinutesP50": 63,
+      "dwellMinutesP75": 100,
+      "overnightTrapByArrivalHour": [
+        0.812,
+        0.615,
+        0.875,
+        0.833,
+        0.333,
+        0.143,
+        0.0,
+        0.04,
+        0.0,
+        0.0,
+        0.02,
+        0.033,
+        0.016,
+        0.049,
+        0.122,
+        0.153,
+        0.299,
+        0.349,
+        0.493,
+        0.553,
+        0.7,
+        0.875,
+        0.674,
+        1.0
+      ]
+    }
+  },
+  "track": [
+    [
+      34.34802,
+      -108.14116,
+      2296.3,
+      3803.08
+    ],
+    [
+      34.34738,
+      -108.14182,
+      2298.7,
+      3803.17
+    ],
+    [
+      34.34586,
+      -108.14245,
+      2301.5,
+      3803.36
+    ],
+    [
+      34.34499,
+      -108.14243,
+      2301.9,
+      3803.46
+    ],
+    [
+      34.34411,
+      -108.1424,
+      2302.4,
+      3803.56
+    ],
+    [
+      34.34324,
+      -108.14237,
+      2302.9,
+      3803.65
+    ],
+    [
+      34.34149,
+      -108.14232,
+      2303.8,
+      3803.85
+    ],
+    [
+      34.34062,
+      -108.1423,
+      2304.3,
+      3803.95
+    ],
+    [
+      34.33974,
+      -108.14227,
+      2304.8,
+      3804.04
+    ],
+    [
+      34.33799,
+      -108.14222,
+      2305.7,
+      3804.24
+    ],
+    [
+      34.33712,
+      -108.14219,
+      2306.2,
+      3804.33
+    ],
+    [
+      34.33624,
+      -108.14217,
+      2306.6,
+      3804.43
+    ],
+    [
+      34.33537,
+      -108.14214,
+      2307.1,
+      3804.53
+    ],
+    [
+      34.33362,
+      -108.14209,
+      2308.0,
+      3804.72
+    ],
+    [
+      34.33275,
+      -108.14207,
+      2308.5,
+      3804.82
+    ],
+    [
+      34.33187,
+      -108.14204,
+      2309.0,
+      3804.92
+    ],
+    [
+      34.33013,
+      -108.14199,
+      2309.9,
+      3805.11
+    ],
+    [
+      34.32925,
+      -108.14196,
+      2310.4,
+      3805.21
+    ],
+    [
+      34.32838,
+      -108.14194,
+      2310.8,
+      3805.31
+    ],
+    [
+      34.3275,
+      -108.14191,
+      2311.3,
+      3805.4
+    ],
+    [
+      34.32576,
+      -108.14186,
+      2312.2,
+      3805.6
+    ],
+    [
+      34.32488,
+      -108.14183,
+      2312.7,
+      3805.7
+    ],
+    [
+      34.32401,
+      -108.14181,
+      2313.2,
+      3805.79
+    ],
+    [
+      34.32226,
+      -108.14176,
+      2314.1,
+      3805.99
+    ],
+    [
+      34.32138,
+      -108.14173,
+      2314.6,
+      3806.09
+    ],
+    [
+      34.32051,
+      -108.1417,
+      2315.1,
+      3806.18
+    ],
+    [
+      34.31963,
+      -108.14168,
+      2315.5,
+      3806.28
+    ],
+    [
+      34.31794,
+      -108.14188,
+      2320.3,
+      3806.47
+    ],
+    [
+      34.31712,
+      -108.1421,
+      2324.7,
+      3806.56
+    ],
+    [
+      34.3163,
+      -108.14233,
+      2329.0,
+      3806.66
+    ],
+    [
+      34.31566,
+      -108.14231,
+      2329.7,
+      3806.73
+    ],
+    [
+      34.31437,
+      -108.14229,
+      2331.0,
+      3806.87
+    ],
+    [
+      34.31353,
+      -108.14201,
+      2331.5,
+      3806.97
+    ],
+    [
+      34.31269,
+      -108.14172,
+      2331.9,
+      3807.07
+    ],
+    [
+      34.31101,
+      -108.14115,
+      2332.8,
+      3807.26
+    ],
+    [
+      34.31018,
+      -108.14086,
+      2333.3,
+      3807.36
+    ],
+    [
+      34.30934,
+      -108.14058,
+      2333.8,
+      3807.45
+    ],
+    [
+      34.3085,
+      -108.14029,
+      2334.2,
+      3807.55
+    ],
+    [
+      34.30683,
+      -108.13972,
+      2335.2,
+      3807.74
+    ],
+    [
+      34.30599,
+      -108.13943,
+      2335.6,
+      3807.84
+    ],
+    [
+      34.30515,
+      -108.13915,
+      2336.1,
+      3807.94
+    ],
+    [
+      34.30348,
+      -108.13857,
+      2337.0,
+      3808.13
+    ],
+    [
+      34.30259,
+      -108.13855,
+      2341.5,
+      3808.23
+    ],
+    [
+      34.3017,
+      -108.13852,
+      2346.0,
+      3808.33
+    ],
+    [
+      34.30081,
+      -108.13849,
+      2350.5,
+      3808.43
+    ],
+    [
+      34.29903,
+      -108.13844,
+      2359.5,
+      3808.62
+    ],
+    [
+      34.29814,
+      -108.13841,
+      2364.0,
+      3808.72
+    ],
+    [
+      34.29755,
+      -108.1378,
+      2362.7,
+      3808.81
+    ],
+    [
+      34.29637,
+      -108.13657,
+      2360.0,
+      3808.98
+    ],
+    [
+      34.29556,
+      -108.13616,
+      2358.1,
+      3809.08
+    ],
+    [
+      34.29474,
+      -108.13575,
+      2356.3,
+      3809.18
+    ],
+    [
+      34.29392,
+      -108.13534,
+      2354.4,
+      3809.28
+    ],
+    [
+      34.29229,
+      -108.13451,
+      2350.7,
+      3809.47
+    ],
+    [
+      34.29147,
+      -108.1341,
+      2348.9,
+      3809.57
+    ],
+    [
+      34.29065,
+      -108.13369,
+      2347.0,
+      3809.67
+    ],
+    [
+      34.28928,
+      -108.13329,
+      2344.3,
+      3809.83
+    ],
+    [
+      34.28859,
+      -108.13308,
+      2343.0,
+      3809.91
+    ],
+    [
+      34.28778,
+      -108.13316,
+      2340.7,
+      3810.0
+    ],
+    [
+      34.28696,
+      -108.13323,
+      2338.3,
+      3810.09
+    ],
+    [
+      34.28533,
+      -108.13352,
+      2335.8,
+      3810.27
+    ],
+    [
+      34.28452,
+      -108.13374,
+      2335.6,
+      3810.36
+    ],
+    [
+      34.28371,
+      -108.13395,
+      2335.3,
+      3810.46
+    ],
+    [
+      34.28209,
+      -108.13438,
+      2334.9,
+      3810.64
+    ],
+    [
+      34.28128,
+      -108.13459,
+      2334.7,
+      3810.73
+    ],
+    [
+      34.28047,
+      -108.1348,
+      2334.4,
+      3810.83
+    ],
+    [
+      34.27966,
+      -108.13501,
+      2334.2,
+      3810.92
+    ],
+    [
+      34.27812,
+      -108.13521,
+      2333.0,
+      3811.09
+    ],
+    [
+      34.27739,
+      -108.13519,
+      2332.0,
+      3811.17
+    ],
+    [
+      34.27662,
+      -108.1348,
+      2330.0,
+      3811.27
+    ],
+    [
+      34.27509,
+      -108.13401,
+      2326.0,
+      3811.45
+    ],
+    [
+      34.27432,
+      -108.13362,
+      2324.0,
+      3811.54
+    ],
+    [
+      34.27356,
+      -108.13322,
+      2322.0,
+      3811.64
+    ],
+    [
+      34.27279,
+      -108.13283,
+      2320.0,
+      3811.73
+    ],
+    [
+      34.27106,
+      -108.13303,
+      2321.7,
+      3811.92
+    ],
+    [
+      34.27019,
+      -108.13314,
+      2322.5,
+      3812.02
+    ],
+    [
+      34.26932,
+      -108.13324,
+      2323.3,
+      3812.12
+    ],
+    [
+      34.26846,
+      -108.13335,
+      2324.2,
+      3812.21
+    ],
+    [
+      34.26672,
+      -108.13355,
+      2325.8,
+      3812.41
+    ],
+    [
+      34.26585,
+      -108.13366,
+      2326.7,
+      3812.5
+    ],
+    [
+      34.26499,
+      -108.13376,
+      2327.5,
+      3812.6
+    ],
+    [
+      34.26325,
+      -108.13397,
+      2329.2,
+      3812.8
+    ],
+    [
+      34.26239,
+      -108.13407,
+      2330.0,
+      3812.89
+    ],
+    [
+      34.26157,
+      -108.13429,
+      2328.7,
+      3812.98
+    ],
+    [
+      34.26076,
+      -108.1345,
+      2327.3,
+      3813.08
+    ],
+    [
+      34.25913,
+      -108.13494,
+      2324.7,
+      3813.26
+    ],
+    [
+      34.25832,
+      -108.13515,
+      2323.3,
+      3813.35
+    ],
+    [
+      34.25751,
+      -108.13537,
+      2322.0,
+      3813.45
+    ],
+    [
+      34.25597,
+      -108.13547,
+      2324.0,
+      3813.62
+    ],
+    [
+      34.2552,
+      -108.13553,
+      2325.0,
+      3813.7
+    ],
+    [
+      34.25442,
+      -108.13558,
+      2326.0,
+      3813.79
+    ],
+    [
+      34.25365,
+      -108.13563,
+      2327.0,
+      3813.88
+    ],
+    [
+      34.25212,
+      -108.13523,
+      2331.0,
+      3814.05
+    ],
+    [
+      34.25135,
+      -108.13503,
+      2333.0,
+      3814.14
+    ],
+    [
+      34.25058,
+      -108.13482,
+      2335.0,
+      3814.23
+    ],
+    [
+      34.24904,
+      -108.13442,
+      2339.0,
+      3814.4
+    ],
+    [
+      34.24827,
+      -108.13422,
+      2341.0,
+      3814.49
+    ],
+    [
+      34.24746,
+      -108.1341,
+      2339.3,
+      3814.58
+    ],
+    [
+      34.24665,
+      -108.13398,
+      2337.7,
+      3814.67
+    ],
+    [
+      34.24503,
+      -108.13373,
+      2334.3,
+      3814.85
+    ],
+    [
+      34.24422,
+      -108.13361,
+      2332.7,
+      3814.94
+    ]
+  ],
+  "places": [
+    {
+      "id": "td_pie_town_toaster",
+      "name": "Pie Town Toaster House Water Spigot",
+      "group": "water",
+      "rawCategory": "water",
+      "type": "drinking_water",
+      "lat": 34.29909,
+      "lon": -108.13862,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 3808.6,
+      "address": "19 S Pie Town Rd, Pie Town, Catron County, NM",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.299090,-108.138620"
+    },
+    {
+      "id": "ChIJd2-da-GzJocRPjqUOXJsRiU",
+      "name": "The Toaster House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hostel",
+      "lat": 34.299202,
+      "lon": -108.138796,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 3808.7,
+      "address": "Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.299202,-108.138796"
+    },
+    {
+      "id": "ChIJXTOvAuGzJocRMlVWP_BzezM",
+      "name": "Pie Town RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 34.30055,
+      "lon": -108.1392,
+      "distanceToTrailKm": 0.28,
+      "routeKm": 3808.7,
+      "address": "US Hwy 60 & CR 603, P.O. Box 574, Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.300550,-108.139200"
+    },
+    {
+      "id": "ChIJ2WbQEeazJocReIf8DmfSy24",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 34.298388,
+      "lon": -108.134784,
+      "distanceToTrailKm": 0.28,
+      "routeKm": 3809.0,
+      "address": "33 Apricot Ave, Pie Town, NM 87827, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM",
+        "Tuesday: 8:00 AM – 12:00 PM",
+        "Wednesday: 8:00 AM – 12:00 PM",
+        "Thursday: 8:00 AM – 12:00 PM",
+        "Friday: 8:00 AM – 12:00 PM",
+        "Saturday: 7:30 – 9:30 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.298388,-108.134784"
+    },
+    {
+      "id": "ChIJQZczJuSzJocR0bdy86hZurs",
+      "name": "Pie Town Post Office",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 34.297713,
+      "lon": -108.133724,
+      "distanceToTrailKm": 0.3,
+      "routeKm": 3809.0,
+      "address": "29 Apricot Ave, Pie Town, NM 87827, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM",
+        "Tuesday: 8:00 AM – 12:00 PM",
+        "Wednesday: 8:00 AM – 12:00 PM",
+        "Thursday: 8:00 AM – 12:00 PM",
+        "Friday: 8:00 AM – 12:00 PM",
+        "Saturday: 7:30 – 9:30 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.297713,-108.133724"
+    },
+    {
+      "id": "ChIJbaJRryqzJocRAZUKc3GN8hk",
+      "name": "Lester Jackson Campground",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 34.298542,
+      "lon": -108.132001,
+      "distanceToTrailKm": 0.48,
+      "routeKm": 3809.0,
+      "address": "Festival Ln, Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.298542,-108.132001"
+    },
+    {
+      "id": "ChIJO8XAIaqzJocRzknB9Z_2m_A",
+      "name": "Pietown Free Camping",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 34.297905,
+      "lon": -108.131682,
+      "distanceToTrailKm": 0.48,
+      "routeKm": 3809.0,
+      "address": "Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.297905,-108.131682"
+    },
+    {
+      "id": "ChIJuUR247qzJocRCSy8SJoRZNY",
+      "name": "Jackson Park",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 34.298683,
+      "lon": -108.131931,
+      "distanceToTrailKm": 0.5,
+      "routeKm": 3809.0,
+      "address": "US-60, Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.298683,-108.131931"
+    },
+    {
+      "id": "ChIJabOkgjWzJocRUHJoqxcSLek",
+      "name": "The Gatherin Place II",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 34.299968,
+      "lon": -108.132838,
+      "distanceToTrailKm": 0.53,
+      "routeKm": 3809.0,
+      "address": "5603 US-60, Pie Town, NM 87827, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 4:00 PM",
+        "Tuesday: 8:00 AM – 4:00 PM",
+        "Wednesday: 8:00 AM – 4:00 PM",
+        "Thursday: 8:00 AM – 4:00 PM",
+        "Friday: 8:00 AM – 4:00 PM",
+        "Saturday: 8:00 AM – 4:00 PM",
+        "Sunday: 8:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.299968,-108.132838"
+    },
+    {
+      "id": "ChIJCbhahSOzJocRFZeyjxwHEHA",
+      "name": "Jackson Park Campground oregond",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 34.297362,
+      "lon": -108.130086,
+      "distanceToTrailKm": 0.61,
+      "routeKm": 3809.0,
+      "address": "16 Festival Ln, Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.297362,-108.130086"
+    },
+    {
+      "id": "ChIJxxPR7BKxJocRoJbr9SMBdtI",
+      "name": "Pie Town Pie Co.",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "bakery",
+      "lat": 34.299204,
+      "lon": -108.130413,
+      "distanceToTrailKm": 0.65,
+      "routeKm": 3809.0,
+      "address": "5613 US-60, Pie Town, NM 87827, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 4:00 PM",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 12:00 – 4:00 PM",
+        "Friday: 11:00 AM – 4:00 PM",
+        "Saturday: 11:00 AM – 4:00 PM",
+        "Sunday: 12:00 – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.299204,-108.130413"
+    },
+    {
+      "id": "ChIJf56KDQCzJocRt7mfLhcaka0",
+      "name": "The bunkhouse",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hostel",
+      "lat": 34.297766,
+      "lon": -108.125951,
+      "distanceToTrailKm": 0.99,
+      "routeKm": 3809.0,
+      "address": "5669 US-60, Pie Town, NM 87827, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=34.297766,-108.125951"
+    }
+  ],
+  "prevTown": {
+    "slug": "grants",
+    "name": "Grants",
+    "routeKm": 3694.4
+  },
+  "nextTown": {
+    "slug": "gila-national-forest",
+    "name": "Gila National Forest",
+    "routeKm": 4048.4
+  }
+}

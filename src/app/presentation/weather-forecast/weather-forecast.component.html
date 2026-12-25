@@ -71,22 +71,48 @@
       </div>
     </div>
 
-    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-400">
-      <span
-        class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/80 whitespace-nowrap shrink-0"
-      >
-        Next 24 Hours
-      </span>
-      <span class="flex items-center gap-1.5 whitespace-nowrap">
-        <span class="text-slate-600" aria-hidden="true">•</span>
-        <span><span class="hidden sm:inline">Powered by </span>Open-Meteo</span>
-      </span>
-      <span class="flex items-center gap-1.5 whitespace-nowrap">
-        <span class="text-slate-600" aria-hidden="true">•</span>
-        <span title="Cache interval is 30 minutes to preserve fair use">
-          Updated {{ vm.lastUpdatedFormatted() }}
+    <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span
+          class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/80 whitespace-nowrap shrink-0"
+        >
+          {{ vm.forecastRange() === '7d' ? '7-Day Outlook' : 'Next 24 Hours' }}
         </span>
-      </span>
+        <span class="flex items-center gap-1.5 whitespace-nowrap">
+          <span class="text-slate-600" aria-hidden="true">•</span>
+          <span><span class="hidden sm:inline">Powered by </span>Open-Meteo</span>
+        </span>
+        <span class="flex items-center gap-1.5 whitespace-nowrap">
+          <span class="text-slate-600" aria-hidden="true">•</span>
+          <span title="Cache interval is 30 minutes to preserve fair use">
+            Updated {{ vm.lastUpdatedFormatted() }}
+          </span>
+        </span>
+      </div>
+
+      <div
+        class="inline-flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 font-mono text-[10px] shrink-0"
+        role="group"
+        aria-label="Forecast range"
+        data-testid="forecast-range-toggle"
+      >
+        <button
+          type="button"
+          (click)="vm.setForecastRange('24h')"
+          class="px-2 py-0.5 rounded-md font-bold transition cursor-pointer"
+          [class]="vm.forecastRange() === '24h' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'"
+        >
+          24h
+        </button>
+        <button
+          type="button"
+          (click)="vm.setForecastRange('7d')"
+          class="px-2 py-0.5 rounded-md font-bold transition cursor-pointer"
+          [class]="vm.forecastRange() === '7d' ? 'bg-cyan-500 text-slate-950' : 'text-slate-400 hover:text-white'"
+        >
+          7-Day
+        </button>
+      </div>
     </div>
   </div>
 
@@ -153,13 +179,17 @@
       [class]="
         outlook.alertKind === 'thunderstorm'
           ? 'bg-rose-950/40 border-rose-500/70 text-rose-100 shadow-xl shadow-rose-950/40'
-          : outlook.alertKind === 'mud'
-            ? 'bg-amber-950/40 border-amber-500/70 text-amber-100 shadow-xl shadow-amber-950/40'
-            : outlook.alertKind === 'headwind'
-              ? 'bg-orange-950/40 border-orange-500/70 text-orange-100 shadow-xl shadow-orange-950/40'
-              : outlook.alertKind === 'tailwind'
-                ? 'bg-emerald-950/40 border-emerald-500/70 text-emerald-100 shadow-xl shadow-emerald-950/40'
-                : 'bg-slate-950/70 border-slate-800 text-slate-200'
+          : outlook.alertKind === 'freezing'
+            ? 'bg-sky-950/50 border-sky-400/70 text-sky-100 shadow-xl shadow-sky-950/40'
+            : outlook.alertKind === 'mud'
+              ? 'bg-amber-950/40 border-amber-500/70 text-amber-100 shadow-xl shadow-amber-950/40'
+              : outlook.alertKind === 'wind_gusts' || outlook.alertKind === 'headwind'
+                ? 'bg-orange-950/40 border-orange-500/70 text-orange-100 shadow-xl shadow-orange-950/40'
+                : outlook.alertKind === 'heat_uv'
+                  ? 'bg-red-950/40 border-red-500/70 text-red-100 shadow-xl shadow-red-950/40'
+                  : outlook.alertKind === 'tailwind'
+                    ? 'bg-emerald-950/40 border-emerald-500/70 text-emerald-100 shadow-xl shadow-emerald-950/40'
+                    : 'bg-slate-950/70 border-slate-800 text-slate-200'
       "
     >
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -420,6 +450,109 @@
         </div>
       </div>
 
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-mono" data-testid="expanded-weather-metrics">
+        @if (active.current.windGustsKmh !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300">
+            💨 Gusts: <strong class="text-white">{{ vm.formatSpeed(active.current.windGustsKmh) }}</strong>
+          </span>
+        }
+        @if (active.current.apparentTempC !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300">
+            🌡️ Feels: <strong class="text-white">{{ vm.isMiles() ? Math.round((active.current.apparentTempC * 9) / 5 + 32) + '°F' : Math.round(active.current.apparentTempC) + '°C' }}</strong>
+          </span>
+        }
+        @if (active.current.relativeHumidity !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300">
+            💧 RH: <strong class="text-cyan-300">{{ Math.round(active.current.relativeHumidity) }}%</strong>
+          </span>
+        }
+        @if (active.current.precipProbability !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300">
+            ☔ Prob: <strong class="text-cyan-300">{{ Math.round(active.current.precipProbability) }}%</strong>
+          </span>
+        }
+        @if (active.current.soilMoisture !== undefined) {
+          <span
+            class="px-2 py-1 rounded-lg border"
+            [class]="active.current.soilMoisture >= 0.35 ? 'bg-amber-950/60 border-amber-500/60 text-amber-200' : 'bg-slate-950/80 border-slate-800 text-slate-300'"
+          >
+            🚜 Soil: <strong>{{ Math.round(active.current.soilMoisture * 100) }}%</strong>
+            @if (active.current.soilMoisture >= 0.35) {
+              <span> (Clay mud risk)</span>
+            }
+          </span>
+        }
+        @if (active.current.freezingLevelM !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-sky-300">
+            ❄️ Freeze: <strong class="text-white">{{ Math.round(active.current.freezingLevelM) }} m</strong>
+          </span>
+        }
+        @if (active.current.snowfallCm !== undefined && active.current.snowfallCm > 0) {
+          <span class="px-2 py-1 rounded-lg bg-sky-950/60 border border-sky-500/60 text-sky-200">
+            🌨️ Snow: <strong>{{ active.current.snowfallCm.toFixed(1) }} cm/h</strong>
+          </span>
+        }
+        @if (active.current.uvIndex !== undefined) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-amber-300">
+            ☀️ UV: <strong class="text-white">{{ active.current.uvIndex.toFixed(1) }}</strong>
+          </span>
+        }
+        @if (vm.activeDailySun(); as sun) {
+          <span class="px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800 text-amber-200" data-testid="daily-sun-times">
+            🌅 {{ vm.formatHourTime(sun.sunrise) }} • 🌇 {{ vm.formatHourTime(sun.sunset) }}
+          </span>
+        }
+      </div>
+
+      @if (vm.hasLapseRateNote()) {
+        <p class="mt-2 text-[10px] font-mono text-slate-500" data-testid="lapse-rate-note">
+          ⛰️ Elevation lapse-rate adjusted for {{ active.elevationM.toLocaleString() }} m terrain (~6.5 °C / 1,000 m).
+        </p>
+      }
+
+      @if (vm.forecastRange() === '7d') {
+        <div class="mt-4" data-testid="forecast-7d-view">
+          <div class="text-[11px] font-mono uppercase text-slate-400 tracking-wider mb-2">
+            7-Day Daily Summary
+          </div>
+          @if (vm.dailySummaries7d().length === 0) {
+            <div class="text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-xl p-4 text-center">
+              Extended 7-day forecast unavailable in this cache. Tap Refresh online to update.
+            </div>
+          } @else {
+            <div class="space-y-1.5">
+              @for (day of vm.dailySummaries7d(); track day.date) {
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono">
+                  <div class="flex items-center gap-2 min-w-[140px]">
+                    <span class="text-lg" aria-hidden="true">{{ day.icon }}</span>
+                    <div>
+                      <div class="font-bold text-white">{{ day.label }}</div>
+                      <div class="text-[10px] text-slate-400">{{ day.description }}</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-3 text-[11px]">
+                    <span class="text-cyan-300 font-bold">
+                      {{ vm.isMiles() ? day.minTempF + '°/' + day.maxTempF + '°F' : day.minTempC + '°/' + day.maxTempC + '°C' }}
+                    </span>
+                    <span class="text-slate-300">
+                      💧 {{ vm.isMiles() ? day.totalPrecipInches + 'in' : day.totalPrecipMm + 'mm' }}
+                    </span>
+                    <span class="text-slate-300">
+                      💨 {{ vm.isMiles() ? day.maxWindMph + 'mph' : day.maxWindKmh + 'km/h' }}
+                      @if (day.maxGustKmh !== undefined) {
+                        <span class="text-amber-300"> (g{{ vm.isMiles() ? day.maxGustMph : day.maxGustKmh }})</span>
+                      }
+                    </span>
+                    @if (day.sunrise && day.sunset) {
+                      <span class="text-amber-200/80 text-[10px]">🌅{{ day.sunrise }} 🌇{{ day.sunset }}</span>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      } @else {
       <div class="mt-4">
         <div
           class="text-[11px] font-mono uppercase text-slate-400 tracking-wider mb-2 flex items-center justify-between"
@@ -478,6 +611,7 @@
           </div>
         </div>
       </div>
+      }
     }
   }
 </div>

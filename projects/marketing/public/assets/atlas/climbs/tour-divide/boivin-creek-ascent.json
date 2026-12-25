@@ -1,0 +1,247 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-15",
+    "slug": "boivin-creek-ascent",
+    "name": "Boivin Creek Ascent",
+    "category": "Cat 4",
+    "startKm": 186.78,
+    "endKm": 187.31,
+    "lengthKm": 0.53,
+    "elevationGainM": 49,
+    "avgGradePct": 9.3,
+    "maxGradePct": 13.9,
+    "startEleM": 1415,
+    "summitEleM": 1464,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Elkford District",
+    "trailName": "Boivin Creek FSR",
+    "landmark": "Boivin Creek Basin",
+    "state": "",
+    "notes": "Punchy forest doubletrack climb on the northern outskirts of Elkford. Rocky and loose in steep pitches with tight switchbacks winding through dense spruce.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 186.38,
+      "ele": 1420.9,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 186.48,
+      "ele": 1419.3,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 186.58,
+      "ele": 1417.8,
+      "gradePct": -1.5,
+      "hab": false
+    },
+    {
+      "km": 186.68,
+      "ele": 1416.2,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 186.78,
+      "ele": 1414.6,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 186.88,
+      "ele": 1413.0,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 186.96,
+      "ele": 1425.0,
+      "gradePct": 14.0,
+      "hab": false
+    },
+    {
+      "km": 187.05,
+      "ele": 1437.0,
+      "gradePct": 13.8,
+      "hab": false
+    },
+    {
+      "km": 187.13,
+      "ele": 1449.0,
+      "gradePct": 14.0,
+      "hab": false
+    },
+    {
+      "km": 187.22,
+      "ele": 1461.0,
+      "gradePct": 13.8,
+      "hab": false
+    },
+    {
+      "km": 187.31,
+      "ele": 1473.0,
+      "gradePct": 13.8,
+      "hab": false
+    },
+    {
+      "km": 187.37,
+      "ele": 1458.0,
+      "gradePct": -22.7,
+      "hab": false
+    },
+    {
+      "km": 187.44,
+      "ele": 1443.0,
+      "gradePct": -22.7,
+      "hab": false
+    },
+    {
+      "km": 187.53,
+      "ele": 1438.4,
+      "gradePct": -4.9,
+      "hab": false
+    },
+    {
+      "km": 187.63,
+      "ele": 1433.9,
+      "gradePct": -4.8,
+      "hab": false
+    },
+    {
+      "km": 187.72,
+      "ele": 1429.3,
+      "gradePct": -4.9,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      49.98774,
+      -115.13189,
+      1420.9,
+      186.38
+    ],
+    [
+      49.9869,
+      -115.13239,
+      1419.3,
+      186.48
+    ],
+    [
+      49.98607,
+      -115.13289,
+      1417.8,
+      186.58
+    ],
+    [
+      49.98523,
+      -115.13339,
+      1416.2,
+      186.68
+    ],
+    [
+      49.9844,
+      -115.13389,
+      1414.6,
+      186.78
+    ],
+    [
+      49.98356,
+      -115.1344,
+      1413.0,
+      186.88
+    ],
+    [
+      49.98288,
+      -115.13496,
+      1425.0,
+      186.96
+    ],
+    [
+      49.98219,
+      -115.13553,
+      1437.0,
+      187.05
+    ],
+    [
+      49.9815,
+      -115.13609,
+      1449.0,
+      187.13
+    ],
+    [
+      49.98081,
+      -115.13666,
+      1461.0,
+      187.22
+    ],
+    [
+      49.98012,
+      -115.13722,
+      1473.0,
+      187.31
+    ],
+    [
+      49.97972,
+      -115.13791,
+      1458.0,
+      187.37
+    ],
+    [
+      49.97931,
+      -115.13859,
+      1443.0,
+      187.44
+    ],
+    [
+      49.97852,
+      -115.13902,
+      1438.4,
+      187.53
+    ],
+    [
+      49.97772,
+      -115.13945,
+      1433.9,
+      187.63
+    ],
+    [
+      49.97692,
+      -115.13989,
+      1429.3,
+      187.72
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "greenhills-range-saddle",
+    "name": "Greenhills Range Saddle",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "elk-valley-south-bench",
+    "name": "Elk Valley South Bench",
+    "category": "Cat 4"
+  }
+}

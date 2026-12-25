@@ -1,0 +1,271 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-17",
+    "slug": "elk-valley-south-bench-2",
+    "name": "Elk Valley South Bench",
+    "category": "Cat 4",
+    "startKm": 205.78,
+    "endKm": 206.41,
+    "lengthKm": 0.63,
+    "elevationGainM": 43,
+    "avgGradePct": 6.8,
+    "maxGradePct": 9.6,
+    "startEleM": 1196,
+    "summitEleM": 1240,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Elk Valley",
+    "trailName": "Lower Elk Valley Road",
+    "landmark": "Mount Hosmer",
+    "state": "",
+    "notes": "Flowing gravel bench road high above the Elk River. Rolling terrain through regenerating lodgepole pine forests with sweeping views toward the dramatic cliffs of Mount Hosmer.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 205.29,
+      "ele": 1218.6,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 205.39,
+      "ele": 1213.4,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 205.49,
+      "ele": 1208.2,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 205.59,
+      "ele": 1203.0,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 205.68,
+      "ele": 1199.7,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 205.78,
+      "ele": 1196.3,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 205.88,
+      "ele": 1193.0,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 205.96,
+      "ele": 1201.5,
+      "gradePct": 9.6,
+      "hab": false
+    },
+    {
+      "km": 206.05,
+      "ele": 1210.0,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 206.14,
+      "ele": 1218.5,
+      "gradePct": 9.6,
+      "hab": false
+    },
+    {
+      "km": 206.23,
+      "ele": 1227.0,
+      "gradePct": 9.6,
+      "hab": false
+    },
+    {
+      "km": 206.32,
+      "ele": 1235.5,
+      "gradePct": 9.6,
+      "hab": false
+    },
+    {
+      "km": 206.41,
+      "ele": 1244.0,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 206.5,
+      "ele": 1239.5,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 206.59,
+      "ele": 1235.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 206.68,
+      "ele": 1230.5,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 206.77,
+      "ele": 1226.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 206.86,
+      "ele": 1221.5,
+      "gradePct": -5.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      49.82617,
+      -115.14397,
+      1218.6,
+      205.29
+    ],
+    [
+      49.8254,
+      -115.14329,
+      1213.4,
+      205.39
+    ],
+    [
+      49.82462,
+      -115.1426,
+      1208.2,
+      205.49
+    ],
+    [
+      49.82385,
+      -115.14191,
+      1203.0,
+      205.59
+    ],
+    [
+      49.823,
+      -115.14164,
+      1199.7,
+      205.68
+    ],
+    [
+      49.82215,
+      -115.14136,
+      1196.3,
+      205.78
+    ],
+    [
+      49.8213,
+      -115.14109,
+      1193.0,
+      205.88
+    ],
+    [
+      49.8205,
+      -115.14103,
+      1201.5,
+      205.96
+    ],
+    [
+      49.8197,
+      -115.14096,
+      1210.0,
+      206.05
+    ],
+    [
+      49.81889,
+      -115.1409,
+      1218.5,
+      206.14
+    ],
+    [
+      49.81809,
+      -115.14084,
+      1227.0,
+      206.23
+    ],
+    [
+      49.81729,
+      -115.14077,
+      1235.5,
+      206.32
+    ],
+    [
+      49.81649,
+      -115.14071,
+      1244.0,
+      206.41
+    ],
+    [
+      49.81571,
+      -115.14101,
+      1239.5,
+      206.5
+    ],
+    [
+      49.81494,
+      -115.14131,
+      1235.0,
+      206.59
+    ],
+    [
+      49.81416,
+      -115.14161,
+      1230.5,
+      206.68
+    ],
+    [
+      49.81338,
+      -115.14191,
+      1226.0,
+      206.77
+    ],
+    [
+      49.81261,
+      -115.14222,
+      1221.5,
+      206.86
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "elk-valley-south-bench",
+    "name": "Elk Valley South Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "sparwood-ridge-overlook",
+    "name": "Sparwood Ridge Overlook",
+    "category": "Cat 3"
+  }
+}

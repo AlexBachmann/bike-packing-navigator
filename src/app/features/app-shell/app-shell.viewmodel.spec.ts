@@ -71,4 +71,31 @@ describe('AppShellViewModel', () => {
     vm.toggleCategory('water');
     expect(vibSpy).toHaveBeenCalledWith(50);
   });
+
+  it('persists selected categories and toggles milestones drawer', () => {
+    const vm = TestBed.inject(AppShellViewModel);
+    vm.selectOnlyCategory('water');
+    expect(vm.settings.persistedCategories()).toEqual(['water']);
+
+    vm.selectAllCategories();
+    expect(vm.settings.persistedCategories()?.length).toBe(vm.availableCategories.length);
+
+    expect(vm.showMilestonesDrawer()).toBe(false);
+    vm.toggleMilestonesDrawer();
+    expect(vm.showMilestonesDrawer()).toBe(true);
+  });
+
+  it('imports a valid custom GPX file and registers it with RouteManifestService', async () => {
+    const vm = TestBed.inject(AppShellViewModel);
+    const regSpy = vi.spyOn(vm.manifestService, 'registerCustomRoute').mockResolvedValue(undefined);
+    const selectSpy = vi.spyOn(vm, 'selectRoute').mockResolvedValue(true);
+
+    const gpx = `<?xml version="1.0"?><gpx version="1.1"><trk><name>Test Loop</name><trkseg><trkpt lat="40.0" lon="-105.0"><ele>1600</ele></trkpt><trkpt lat="40.01" lon="-105.01"><ele>1680</ele></trkpt></trkseg></trk></gpx>`;
+    const file = new File([gpx], 'test-loop.gpx', { type: 'application/gpx+xml' });
+
+    const id = await vm.importCustomGpxFile(file);
+    expect(id).toMatch(/^custom-test-loop-/);
+    expect(regSpy).toHaveBeenCalled();
+    expect(selectSpy).toHaveBeenCalledWith(id);
+  });
 });

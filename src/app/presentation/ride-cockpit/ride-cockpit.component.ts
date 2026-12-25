@@ -29,6 +29,7 @@ export const MAX_3D_PITCH = 60;
 export const MAX_CAMERA_ROTATION_SPEED_DEG_PER_SEC = 45;
 export const RIDER_VERTICAL_ANCHOR_RATIO = 0.72;
 export const LOWER_THIRD_TOP_PADDING = 264;
+export const AUTO_RECENTER_DELAY_MS = 12_000;
 
 @Component({
   selector: 'app-ride-cockpit',
@@ -65,6 +66,7 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
   readonly autoFollow = signal<boolean>(true);
 
   private readonly mapController = new MapLibreInstanceController();
+  private autoRecenterTimer: ReturnType<typeof setTimeout> | null = null;
   private lastKnownHeading = 0;
   private currentCameraBearing: number | null = null;
   private lastCameraTimestamp = 0;
@@ -115,6 +117,16 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
     });
 
     effect(() => {
+      const breadcrumbs = this.vm.recordedPoints();
+      if (!this.mapController.getMap()) return;
+      untracked(() => {
+        this.mapController.runWhenStyleLoaded(() => {
+          this.mapController.setBreadcrumbTrail(breadcrumbs);
+        });
+      });
+    });
+
+    effect(() => {
       this.vm.settings.mapStyle();
       const routeId = this.vm.activeRouteId();
       const isCached = this.vm.isVectorCached();
@@ -148,6 +160,7 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.destroyed = true;
+    this.clearAutoRecenterTimer();
     this.mapController.destroy();
     this.currentCameraBearing = null;
     this.lastCameraTimestamp = 0;
@@ -166,9 +179,32 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
   }
 
   recenterCamera(): void {
+    this.clearAutoRecenterTimer();
     this.autoFollow.set(true);
     const pos = this.vm.effectivePosition();
     this.easeCameraToPosition(pos.lat, pos.lon, pos.heading, pos.speedKph);
+  }
+
+  onMapDragStart(): void {
+    this.autoFollow.set(false);
+    this.scheduleAutoRecenter();
+  }
+
+  private scheduleAutoRecenter(): void {
+    this.clearAutoRecenterTimer();
+    this.autoRecenterTimer = setTimeout(() => {
+      this.autoRecenterTimer = null;
+      if (!this.destroyed) {
+        this.recenterCamera();
+      }
+    }, AUTO_RECENTER_DELAY_MS);
+  }
+
+  private clearAutoRecenterTimer(): void {
+    if (this.autoRecenterTimer !== null) {
+      clearTimeout(this.autoRecenterTimer);
+      this.autoRecenterTimer = null;
+    }
   }
 
   setPitch(pitch: number): void {
@@ -229,7 +265,7 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
       attributionControl: false,
       showNavigationControl: false,
       padding: this.getCameraPadding(),
-      onDragStart: () => this.autoFollow.set(false),
+      onDragStart: () => this.onMapDragStart(),
       onPopupJumpMile: (mile) => {
         this.selectMile.emit(mile);
         this.vm.gpsSimulator.seek(mile);
@@ -263,6 +299,7 @@ export class RideCockpitComponent implements AfterViewInit, OnDestroy {
     }
 
     this.mapController.updatePoiMarkers(this.vm.routeService.places(), 'all', this.vm.unit());
+    this.mapController.setBreadcrumbTrail(this.vm.recordedPoints());
   }
 
   private easeCameraToPosition(

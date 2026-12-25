@@ -6,6 +6,7 @@ import {
   MILES_PER_KM,
   formatDurationSeconds,
 } from '../../data/math/units';
+import { generateClimbZwoXml } from '../../data/math/zwift-zwo';
 import {
   Climb,
   ClimbFilterMode,
@@ -19,14 +20,43 @@ import {
 } from '../../data/models/elevation.model';
 import { DistanceUnit } from '../../data/models/settings.model';
 import { ClimbWeatherForecast } from '../../data/models/weather.model';
+import { ToastService } from '../../framework/notifications/toast.service';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { SettingsService } from '../../framework/settings/settings.service';
 import { WeatherService } from '../../framework/weather/weather.service';
+import { FileIoService } from '../../system/hardware/file-io.service';
 
 export interface ElevationGradientStop {
   offset: string;
   color: string;
+}
+
+export interface SurfaceStripSegment {
+  x: number;
+  width: number;
+  color: string;
+  label: string;
+}
+
+function surfaceToColorAndLabel(roadClass: string, surface: string, tracktype: string): { color: string; label: string } {
+  const s = (surface || '').toLowerCase();
+  const rc = (roadClass || '').toLowerCase();
+  const tt = (tracktype || '').toLowerCase();
+
+  if (['asphalt', 'paved', 'concrete'].includes(s) || ['primary', 'secondary', 'tertiary'].includes(rc)) {
+    return { color: '#64748b', label: 'Paved' };
+  }
+  if (['fine_gravel', 'compacted', 'gravel'].includes(s) || tt === 'grade1' || tt === 'grade2') {
+    return { color: '#f59e0b', label: 'Gravel' };
+  }
+  if (['path', 'footway', 'cycleway', 'singletrack'].includes(rc) || s === 'trail') {
+    return { color: '#10b981', label: 'Singletrack' };
+  }
+  if (['dirt', 'earth', 'ground', 'clay', 'mud', 'unpaved'].includes(s) || tt === 'grade3' || tt === 'grade4' || tt === 'grade5') {
+    return { color: '#b45309', label: 'Dirt/Track' };
+  }
+  return { color: '#334155', label: 'Mixed' };
 }
 
 @Injectable()
@@ -35,6 +65,8 @@ export class ElevationProfileViewModel {
   private readonly etaPhysics = inject(EtaPhysicsService);
   private readonly routeService = inject(RouteDataService);
   readonly weatherService = inject(WeatherService);
+  private readonly fileIo = inject(FileIoService, { optional: true });
+  private readonly toast = inject(ToastService, { optional: true });
 
   // Inputs mirrored as writable signals so the presentation component binds cleanly
   readonly currentMile = signal<number>(0);
@@ -46,6 +78,7 @@ export class ElevationProfileViewModel {
 
   // UI & interaction state
   readonly zoomMode = signal<ProfileWindowMode>('next50');
+  readonly customWindow = signal<{ start: number; end: number; label?: string } | null>(null);
   readonly climbFilter = signal<ClimbFilterMode>('upcoming');
   readonly scrubData = signal<ElevationScrubData | null>(null);
   readonly scrubX = signal<number | null>(null);
@@ -61,7 +94,7 @@ export class ElevationProfileViewModel {
   readonly padLeft = 46;
   readonly padRight = 16;
   readonly padTop = 24;
-  readonly padBottom = 28;
+  readonly padBottom = 32;
 
   readonly isPowerMode = computed(() => this.settings.paceMode() === 'power');
 
@@ -78,6 +111,11 @@ export class ElevationProfileViewModel {
   });
 
   readonly activeWindow = computed(() => {
+    const custom = this.customWindow();
+    if (custom) {
+      return { start: custom.start, end: custom.end };
+    }
+
     const curr = this.currentMile();
     const mode = this.zoomMode();
     const totalMiles = this.routeService.totalDistanceMiles;
@@ -98,6 +136,50 @@ export class ElevationProfileViewModel {
     const start = Math.max(0, curr - bufferDist);
     const end = Math.min(totalMiles, start + windowDist);
     return { start, end };
+  });
+
+  /**
+   * Mapped surface strip segments aligned horizontally with the SVG chart window.
+   */
+  readonly surfaceStripSegments = computed<SurfaceStripSegment[]>(() => {
+    const intervals =
+      typeof this.etaPhysics.surfaceIntervals === 'function'
+        ? this.etaPhysics.surfaceIntervals()
+        : [];
+    if (!intervals || intervals.length === 0) return [];
+
+    const { start, end } = this.activeWindow();
+    const startKm = start * KM_PER_MILE;
+    const endKm = end * KM_PER_MILE;
+    const spanKm = endKm - startKm;
+    if (spanKm <= 0.01) return [];
+
+    const drawWidth = this.svgWidth - this.padLeft - this.padRight;
+    const raw: SurfaceStripSegment[] = [];
+
+    for (const [segStartKm, segEndKm, roadClass, surface, tracktype] of intervals) {
+      if (segEndKm <= startKm || segStartKm >= endKm) continue;
+      const clippedStart = Math.max(startKm, segStartKm);
+      const clippedEnd = Math.min(endKm, segEndKm);
+      const x = this.padLeft + ((clippedStart - startKm) / spanKm) * drawWidth;
+      const width = ((clippedEnd - clippedStart) / spanKm) * drawWidth;
+      if (width <= 0.2) continue;
+
+      const { color, label } = surfaceToColorAndLabel(roadClass, surface, tracktype);
+      const prev = raw[raw.length - 1];
+      if (prev && prev.color === color && Math.abs(prev.x + prev.width - x) < 1.5) {
+        prev.width = Math.round((prev.width + width) * 10) / 10;
+      } else {
+        raw.push({
+          x: Math.round(x * 10) / 10,
+          width: Math.round(width * 10) / 10,
+          color,
+          label,
+        });
+      }
+    }
+
+    return raw;
   });
 
   /**
@@ -270,7 +352,6 @@ export class ElevationProfileViewModel {
         continue;
       }
       if (prev.offset === stop.offset) {
-        // Replace with latest stop at the same rounded percentage
         deduped[deduped.length - 1] = stop;
         continue;
       }
@@ -386,6 +467,7 @@ export class ElevationProfileViewModel {
     const currKm = curr * KM_PER_MILE;
     const riderEleM = this.currentRiderEle().meters;
     const trackPts = this.routeService.trackPoints();
+    const nowMs = Date.now();
 
     return this.dynamicClimbs().map((climb) => {
       let status: 'passed' | 'climbing' | 'upcoming';
@@ -428,6 +510,18 @@ export class ElevationProfileViewModel {
           ? this.etaPhysics.getClimbPhysicsStats(curr, climb.endMile)
           : this.etaPhysics.getClimbPhysicsStats(climb.startMile, climb.endMile);
 
+      let summitClockTimeFormatted: string | undefined;
+      if (status !== 'passed') {
+        const etaToSummitSec =
+          typeof this.etaPhysics.calculateEtaSeconds === 'function'
+            ? this.etaPhysics.calculateEtaSeconds(curr, climb.endMile)
+            : stats.estimatedSeconds;
+        summitClockTimeFormatted = new Date(nowMs + Math.max(0, etaToSummitSec) * 1000).toLocaleTimeString(
+          [],
+          { hour: 'numeric', minute: '2-digit' },
+        );
+      }
+
       const climbWeather =
         typeof this.weatherService.getClimbForecast === 'function'
           ? this.weatherService.getClimbForecast(climb.id)
@@ -461,6 +555,7 @@ export class ElevationProfileViewModel {
         hikeBikeTimeFormatted: this.formatDuration(stats.hikeBikeSeconds),
         climbWeather,
         miniProfile,
+        summitClockTimeFormatted,
       };
     });
   });
@@ -508,8 +603,60 @@ export class ElevationProfileViewModel {
   }
 
   setZoom(mode: ProfileWindowMode): void {
+    this.customWindow.set(null);
     this.zoomMode.set(mode);
     this.clearScrub(true);
+  }
+
+  zoomToClimb(climb: Climb): void {
+    const padMiles = Math.max(0.25, (climb.endMile - climb.startMile) * 0.12);
+    const totalMiles = this.routeService.totalDistanceMiles || climb.endMile + padMiles;
+    this.customWindow.set({
+      start: Math.max(0, Math.round((climb.startMile - padMiles) * 10) / 10),
+      end: Math.min(totalMiles, Math.round((climb.endMile + padMiles) * 10) / 10),
+      label: climb.name,
+    });
+    this.clearScrub(true);
+  }
+
+  clearCustomWindow(): void {
+    this.customWindow.set(null);
+    this.clearScrub(true);
+  }
+
+  exportClimbZwift(climb: Climb, mode: 'erg' | 'freeride' = 'erg'): string {
+    const trackPts = this.routeService.trackPoints();
+    const intervals =
+      typeof this.etaPhysics.surfaceIntervals === 'function'
+        ? this.etaPhysics.surfaceIntervals()
+        : [];
+    const routeName =
+      typeof this.routeService.activeRouteId === 'function'
+        ? this.routeService.activeRouteId() || 'Bikepack'
+        : 'Bikepack';
+    const totalMassKg =
+      typeof this.settings.totalSystemMassKg === 'function'
+        ? this.settings.totalSystemMassKg()
+        : 89;
+
+    const xml = generateClimbZwoXml(climb, trackPts, intervals, {
+      ftpWatts: this.settings.riderPowerWatts() || 200,
+      totalMassKg,
+      routeName,
+      mode,
+    });
+
+    const slug = climb.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'climb';
+    const filename = `${slug}-${mode}.zwo`;
+
+    const ok = this.fileIo?.downloadTextFile(filename, xml, 'application/xml') ?? false;
+    if (ok) {
+      this.toast?.showSuccess(`Exported ${filename}`);
+    }
+    return xml;
   }
 
   buildMiniProfile(

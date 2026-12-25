@@ -1,0 +1,2755 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-29",
+    "slug": "grave-creek-lower-canyon-2",
+    "name": "Grave Creek Lower Canyon",
+    "category": "Cat 3",
+    "startKm": 461.91,
+    "endKm": 479.89,
+    "lengthKm": 17.98,
+    "elevationGainM": 608,
+    "avgGradePct": 3.4,
+    "maxGradePct": 14.4,
+    "startEleM": 994,
+    "summitEleM": 1602,
+    "isIconic": false,
+    "surfaceSummary": "Compacted Hardpack (grade2)",
+    "parkName": "Kootenai National Forest",
+    "trailName": "Grave Creek Rd (NF-114)",
+    "landmark": "Grave Creek Canyon",
+    "state": "",
+    "notes": "Gentle forested climb following Grave Creek into the Whitefish Range. Paved road turning to well-maintained gravel under towering Western larch and Douglas fir.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 43.4,
+      "maxHabProbFast": 14.8,
+      "habFloorKmh": 4.5,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 461.42,
+      "ele": 1011.0,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 461.62,
+      "ele": 1004.3,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 461.81,
+      "ele": 997.7,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 461.91,
+      "ele": 994.3,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 462.09,
+      "ele": 998.5,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 462.27,
+      "ele": 1007.4,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 462.45,
+      "ele": 1010.1,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 462.55,
+      "ele": 1011.5,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 462.73,
+      "ele": 1014.2,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 462.91,
+      "ele": 1017.0,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 463.09,
+      "ele": 1017.9,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 463.27,
+      "ele": 1018.7,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 463.36,
+      "ele": 1019.1,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 463.53,
+      "ele": 1020.0,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 463.7,
+      "ele": 1024.0,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 463.88,
+      "ele": 1028.0,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 463.96,
+      "ele": 1030.0,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 464.14,
+      "ele": 1034.2,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 464.34,
+      "ele": 1038.8,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 464.53,
+      "ele": 1043.2,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 464.62,
+      "ele": 1045.5,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 464.81,
+      "ele": 1050.0,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 464.98,
+      "ele": 1054.4,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 465.14,
+      "ele": 1058.8,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 465.31,
+      "ele": 1064.9,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 465.41,
+      "ele": 1068.7,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 465.6,
+      "ele": 1076.4,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 465.8,
+      "ele": 1084.1,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 465.99,
+      "ele": 1089.5,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 466.09,
+      "ele": 1091.0,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 466.27,
+      "ele": 1093.7,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 466.45,
+      "ele": 1096.3,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 466.63,
+      "ele": 1099.0,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 466.76,
+      "ele": 1099.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 466.83,
+      "ele": 1099.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 466.98,
+      "ele": 1094.0,
+      "gradePct": -3.3,
+      "hab": false
+    },
+    {
+      "km": 467.15,
+      "ele": 1106.7,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 467.33,
+      "ele": 1113.3,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 467.42,
+      "ele": 1113.7,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 467.57,
+      "ele": 1113.5,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 467.73,
+      "ele": 1115.7,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 467.92,
+      "ele": 1121.2,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 468.01,
+      "ele": 1123.9,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 468.2,
+      "ele": 1129.4,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 468.39,
+      "ele": 1134.8,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 468.58,
+      "ele": 1140.3,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 468.74,
+      "ele": 1147.7,
+      "gradePct": 4.5,
+      "hab": false
+    },
+    {
+      "km": 468.81,
+      "ele": 1152.3,
+      "gradePct": 6.5,
+      "hab": false
+    },
+    {
+      "km": 468.98,
+      "ele": 1161.1,
+      "gradePct": 5.3,
+      "hab": false
+    },
+    {
+      "km": 469.18,
+      "ele": 1169.3,
+      "gradePct": 4.2,
+      "hab": false
+    },
+    {
+      "km": 469.37,
+      "ele": 1177.6,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 469.47,
+      "ele": 1181.7,
+      "gradePct": 4.2,
+      "hab": false
+    },
+    {
+      "km": 469.66,
+      "ele": 1189.9,
+      "gradePct": 4.2,
+      "hab": false
+    },
+    {
+      "km": 469.83,
+      "ele": 1198.0,
+      "gradePct": 4.6,
+      "hab": false
+    },
+    {
+      "km": 469.99,
+      "ele": 1206.0,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 470.14,
+      "ele": 1207.0,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 470.23,
+      "ele": 1208.9,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 470.41,
+      "ele": 1212.6,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 470.59,
+      "ele": 1216.4,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 470.77,
+      "ele": 1220.1,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 470.86,
+      "ele": 1222.0,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 471.04,
+      "ele": 1218.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 471.22,
+      "ele": 1219.3,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 471.4,
+      "ele": 1226.0,
+      "gradePct": 3.8,
+      "hab": false
+    },
+    {
+      "km": 471.48,
+      "ele": 1229.3,
+      "gradePct": 3.8,
+      "hab": false
+    },
+    {
+      "km": 471.66,
+      "ele": 1236.0,
+      "gradePct": 3.8,
+      "hab": false
+    },
+    {
+      "km": 471.8,
+      "ele": 1236.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 471.95,
+      "ele": 1243.0,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 472.14,
+      "ele": 1242.0,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 472.23,
+      "ele": 1246.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 472.42,
+      "ele": 1254.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 472.58,
+      "ele": 1260.7,
+      "gradePct": 4.1,
+      "hab": false
+    },
+    {
+      "km": 472.72,
+      "ele": 1266.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 472.81,
+      "ele": 1268.7,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 472.97,
+      "ele": 1274.0,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 473.16,
+      "ele": 1278.7,
+      "gradePct": 2.5,
+      "hab": false
+    },
+    {
+      "km": 473.35,
+      "ele": 1283.3,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 473.54,
+      "ele": 1288.0,
+      "gradePct": 2.5,
+      "hab": false
+    },
+    {
+      "km": 473.62,
+      "ele": 1289.0,
+      "gradePct": 1.3,
+      "hab": false
+    },
+    {
+      "km": 473.8,
+      "ele": 1297.0,
+      "gradePct": 4.6,
+      "hab": false
+    },
+    {
+      "km": 473.99,
+      "ele": 1302.3,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 474.18,
+      "ele": 1299.0,
+      "gradePct": -1.7,
+      "hab": false
+    },
+    {
+      "km": 474.26,
+      "ele": 1302.3,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 474.44,
+      "ele": 1308.9,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 474.62,
+      "ele": 1315.4,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 474.8,
+      "ele": 1322.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 474.89,
+      "ele": 1324.6,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 475.07,
+      "ele": 1329.7,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 475.24,
+      "ele": 1334.8,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 475.42,
+      "ele": 1339.9,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 475.6,
+      "ele": 1345.0,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 475.7,
+      "ele": 1349.8,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 475.9,
+      "ele": 1359.2,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 476.1,
+      "ele": 1368.8,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 476.3,
+      "ele": 1378.2,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 476.4,
+      "ele": 1383.0,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 476.59,
+      "ele": 1394.7,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 476.78,
+      "ele": 1406.4,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 476.97,
+      "ele": 1418.1,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 477.17,
+      "ele": 1429.8,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 477.26,
+      "ele": 1435.6,
+      "gradePct": 6.0,
+      "hab": false
+    },
+    {
+      "km": 477.45,
+      "ele": 1447.3,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 477.65,
+      "ele": 1459.0,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 477.83,
+      "ele": 1469.3,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 477.93,
+      "ele": 1474.5,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 478.11,
+      "ele": 1484.8,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 478.29,
+      "ele": 1491.3,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 478.47,
+      "ele": 1494.0,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 478.55,
+      "ele": 1495.3,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 478.73,
+      "ele": 1498.0,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 478.88,
+      "ele": 1520.0,
+      "gradePct": 14.4,
+      "hab": false
+    },
+    {
+      "km": 479.07,
+      "ele": 1542.4,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 479.26,
+      "ele": 1564.8,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 479.36,
+      "ele": 1576.0,
+      "gradePct": 11.8,
+      "hab": false
+    },
+    {
+      "km": 479.51,
+      "ele": 1589.0,
+      "gradePct": 8.2,
+      "hab": false
+    },
+    {
+      "km": 479.7,
+      "ele": 1595.4,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 479.89,
+      "ele": 1601.8,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 479.98,
+      "ele": 1605.0,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 480.15,
+      "ele": 1588.5,
+      "gradePct": -9.8,
+      "hab": false
+    },
+    {
+      "km": 480.32,
+      "ele": 1572.0,
+      "gradePct": -9.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      48.82625,
+      -114.85839,
+      1011.0,
+      461.42
+    ],
+    [
+      48.82657,
+      -114.85578,
+      1004.3,
+      461.62
+    ],
+    [
+      48.82673,
+      -114.85448,
+      1001.0,
+      461.71
+    ],
+    [
+      48.82705,
+      -114.85188,
+      994.3,
+      461.91
+    ],
+    [
+      48.82722,
+      -114.85057,
+      991.0,
+      462.01
+    ],
+    [
+      48.82816,
+      -114.84874,
+      1006.0,
+      462.18
+    ],
+    [
+      48.82886,
+      -114.84805,
+      1007.4,
+      462.27
+    ],
+    [
+      48.83024,
+      -114.84666,
+      1010.1,
+      462.45
+    ],
+    [
+      48.83093,
+      -114.84597,
+      1011.5,
+      462.55
+    ],
+    [
+      48.83232,
+      -114.84458,
+      1014.2,
+      462.73
+    ],
+    [
+      48.83301,
+      -114.84389,
+      1015.6,
+      462.82
+    ],
+    [
+      48.8344,
+      -114.84262,
+      1017.4,
+      463.0
+    ],
+    [
+      48.8351,
+      -114.84204,
+      1017.9,
+      463.09
+    ],
+    [
+      48.83649,
+      -114.84089,
+      1018.7,
+      463.27
+    ],
+    [
+      48.83719,
+      -114.84032,
+      1019.1,
+      463.36
+    ],
+    [
+      48.83858,
+      -114.83916,
+      1020.0,
+      463.53
+    ],
+    [
+      48.83933,
+      -114.83887,
+      1022.0,
+      463.62
+    ],
+    [
+      48.84083,
+      -114.83829,
+      1026.0,
+      463.79
+    ],
+    [
+      48.84158,
+      -114.838,
+      1028.0,
+      463.88
+    ],
+    [
+      48.84308,
+      -114.83742,
+      1032.0,
+      464.05
+    ],
+    [
+      48.84389,
+      -114.83695,
+      1034.2,
+      464.14
+    ],
+    [
+      48.8455,
+      -114.83603,
+      1038.8,
+      464.34
+    ],
+    [
+      48.84631,
+      -114.83557,
+      1041.0,
+      464.43
+    ],
+    [
+      48.84792,
+      -114.83464,
+      1045.5,
+      464.62
+    ],
+    [
+      48.84872,
+      -114.83418,
+      1047.8,
+      464.72
+    ],
+    [
+      48.8501,
+      -114.83303,
+      1052.2,
+      464.89
+    ],
+    [
+      48.85066,
+      -114.83234,
+      1054.4,
+      464.98
+    ],
+    [
+      48.8518,
+      -114.83097,
+      1058.8,
+      465.14
+    ],
+    [
+      48.85315,
+      -114.8297,
+      1064.9,
+      465.31
+    ],
+    [
+      48.85392,
+      -114.82911,
+      1068.7,
+      465.41
+    ],
+    [
+      48.85548,
+      -114.82794,
+      1076.4,
+      465.6
+    ],
+    [
+      48.85625,
+      -114.82735,
+      1080.3,
+      465.7
+    ],
+    [
+      48.85781,
+      -114.82618,
+      1088.0,
+      465.89
+    ],
+    [
+      48.85845,
+      -114.82527,
+      1089.5,
+      465.99
+    ],
+    [
+      48.85979,
+      -114.82375,
+      1092.3,
+      466.18
+    ],
+    [
+      48.86049,
+      -114.82313,
+      1093.7,
+      466.27
+    ],
+    [
+      48.8619,
+      -114.8219,
+      1096.3,
+      466.45
+    ],
+    [
+      48.86261,
+      -114.82128,
+      1097.7,
+      466.54
+    ],
+    [
+      48.86374,
+      -114.82003,
+      1099.0,
+      466.7
+    ],
+    [
+      48.86418,
+      -114.8194,
+      1099.0,
+      466.76
+    ],
+    [
+      48.86492,
+      -114.81783,
+      1096.5,
+      466.91
+    ],
+    [
+      48.86524,
+      -114.8169,
+      1094.0,
+      466.98
+    ],
+    [
+      48.8664,
+      -114.81548,
+      1106.7,
+      467.15
+    ],
+    [
+      48.86698,
+      -114.81476,
+      1113.0,
+      467.23
+    ],
+    [
+      48.86797,
+      -114.81265,
+      1113.7,
+      467.42
+    ],
+    [
+      48.86846,
+      -114.8116,
+      1114.0,
+      467.52
+    ],
+    [
+      48.86886,
+      -114.81014,
+      1113.0,
+      467.63
+    ],
+    [
+      48.86967,
+      -114.80975,
+      1115.7,
+      467.73
+    ],
+    [
+      48.87129,
+      -114.80897,
+      1121.2,
+      467.92
+    ],
+    [
+      48.8721,
+      -114.80858,
+      1123.9,
+      468.01
+    ],
+    [
+      48.87373,
+      -114.8078,
+      1129.4,
+      468.2
+    ],
+    [
+      48.87454,
+      -114.80741,
+      1132.1,
+      468.29
+    ],
+    [
+      48.87616,
+      -114.80663,
+      1137.5,
+      468.48
+    ],
+    [
+      48.87697,
+      -114.80624,
+      1140.3,
+      468.58
+    ],
+    [
+      48.87841,
+      -114.80589,
+      1147.7,
+      468.74
+    ],
+    [
+      48.87905,
+      -114.80593,
+      1152.3,
+      468.81
+    ],
+    [
+      48.88049,
+      -114.80546,
+      1161.1,
+      468.98
+    ],
+    [
+      48.8821,
+      -114.80446,
+      1169.3,
+      469.18
+    ],
+    [
+      48.88291,
+      -114.80395,
+      1173.4,
+      469.27
+    ],
+    [
+      48.88452,
+      -114.80294,
+      1181.7,
+      469.47
+    ],
+    [
+      48.88532,
+      -114.80244,
+      1185.8,
+      469.56
+    ],
+    [
+      48.88694,
+      -114.80143,
+      1194.0,
+      469.76
+    ],
+    [
+      48.88764,
+      -114.80138,
+      1198.0,
+      469.83
+    ],
+    [
+      48.88904,
+      -114.80129,
+      1206.0,
+      469.99
+    ],
+    [
+      48.88966,
+      -114.80096,
+      1206.5,
+      470.06
+    ],
+    [
+      48.89059,
+      -114.79949,
+      1208.9,
+      470.23
+    ],
+    [
+      48.89091,
+      -114.79835,
+      1210.8,
+      470.32
+    ],
+    [
+      48.89155,
+      -114.79609,
+      1214.5,
+      470.5
+    ],
+    [
+      48.89187,
+      -114.79496,
+      1216.4,
+      470.59
+    ],
+    [
+      48.8925,
+      -114.79269,
+      1220.1,
+      470.77
+    ],
+    [
+      48.89282,
+      -114.79156,
+      1222.0,
+      470.86
+    ],
+    [
+      48.8931,
+      -114.78907,
+      1218.0,
+      471.04
+    ],
+    [
+      48.89323,
+      -114.78783,
+      1216.0,
+      471.13
+    ],
+    [
+      48.89372,
+      -114.78555,
+      1222.7,
+      471.31
+    ],
+    [
+      48.89397,
+      -114.78441,
+      1226.0,
+      471.4
+    ],
+    [
+      48.89446,
+      -114.78214,
+      1232.7,
+      471.57
+    ],
+    [
+      48.8947,
+      -114.781,
+      1236.0,
+      471.66
+    ],
+    [
+      48.89473,
+      -114.77912,
+      1236.0,
+      471.8
+    ],
+    [
+      48.89474,
+      -114.77818,
+      1236.0,
+      471.87
+    ],
+    [
+      48.89531,
+      -114.77614,
+      1242.5,
+      472.04
+    ],
+    [
+      48.89533,
+      -114.77482,
+      1242.0,
+      472.14
+    ],
+    [
+      48.897,
+      -114.77477,
+      1250.0,
+      472.33
+    ],
+    [
+      48.89784,
+      -114.77475,
+      1254.0,
+      472.42
+    ],
+    [
+      48.89928,
+      -114.775,
+      1260.7,
+      472.58
+    ],
+    [
+      48.9005,
+      -114.77553,
+      1266.0,
+      472.72
+    ],
+    [
+      48.90125,
+      -114.77548,
+      1268.7,
+      472.81
+    ],
+    [
+      48.90275,
+      -114.77536,
+      1274.0,
+      472.97
+    ],
+    [
+      48.90353,
+      -114.77484,
+      1276.3,
+      473.07
+    ],
+    [
+      48.90509,
+      -114.77379,
+      1281.0,
+      473.26
+    ],
+    [
+      48.90587,
+      -114.77326,
+      1283.3,
+      473.35
+    ],
+    [
+      48.90743,
+      -114.77221,
+      1288.0,
+      473.54
+    ],
+    [
+      48.90796,
+      -114.77149,
+      1289.0,
+      473.62
+    ],
+    [
+      48.90933,
+      -114.77056,
+      1297.0,
+      473.8
+    ],
+    [
+      48.91016,
+      -114.77034,
+      1304.0,
+      473.89
+    ],
+    [
+      48.9112,
+      -114.76826,
+      1300.7,
+      474.08
+    ],
+    [
+      48.91172,
+      -114.76722,
+      1299.0,
+      474.18
+    ],
+    [
+      48.91316,
+      -114.76617,
+      1305.6,
+      474.35
+    ],
+    [
+      48.91388,
+      -114.76565,
+      1308.9,
+      474.44
+    ],
+    [
+      48.91533,
+      -114.7646,
+      1315.4,
+      474.62
+    ],
+    [
+      48.91605,
+      -114.76407,
+      1318.7,
+      474.71
+    ],
+    [
+      48.91744,
+      -114.76287,
+      1324.6,
+      474.89
+    ],
+    [
+      48.9181,
+      -114.76219,
+      1327.1,
+      474.98
+    ],
+    [
+      48.91943,
+      -114.76084,
+      1332.2,
+      475.15
+    ],
+    [
+      48.9201,
+      -114.76017,
+      1334.8,
+      475.24
+    ],
+    [
+      48.92143,
+      -114.75881,
+      1339.9,
+      475.42
+    ],
+    [
+      48.92209,
+      -114.75814,
+      1342.4,
+      475.51
+    ],
+    [
+      48.92356,
+      -114.75684,
+      1349.8,
+      475.7
+    ],
+    [
+      48.92435,
+      -114.75621,
+      1354.5,
+      475.8
+    ],
+    [
+      48.92595,
+      -114.75496,
+      1364.0,
+      476.0
+    ],
+    [
+      48.92674,
+      -114.75434,
+      1368.8,
+      476.1
+    ],
+    [
+      48.92834,
+      -114.75309,
+      1378.2,
+      476.3
+    ],
+    [
+      48.92913,
+      -114.75247,
+      1383.0,
+      476.4
+    ],
+    [
+      48.92882,
+      -114.74988,
+      1394.7,
+      476.59
+    ],
+    [
+      48.92851,
+      -114.74729,
+      1406.4,
+      476.78
+    ],
+    [
+      48.92835,
+      -114.74599,
+      1412.2,
+      476.88
+    ],
+    [
+      48.92804,
+      -114.7434,
+      1423.9,
+      477.07
+    ],
+    [
+      48.92788,
+      -114.74211,
+      1429.8,
+      477.17
+    ],
+    [
+      48.92757,
+      -114.73952,
+      1441.5,
+      477.36
+    ],
+    [
+      48.92741,
+      -114.73823,
+      1447.3,
+      477.45
+    ],
+    [
+      48.9271,
+      -114.73564,
+      1459.0,
+      477.65
+    ],
+    [
+      48.92681,
+      -114.73445,
+      1464.2,
+      477.74
+    ],
+    [
+      48.92623,
+      -114.73206,
+      1474.5,
+      477.93
+    ],
+    [
+      48.92594,
+      -114.73087,
+      1479.7,
+      478.02
+    ],
+    [
+      48.92536,
+      -114.72849,
+      1490.0,
+      478.2
+    ],
+    [
+      48.92494,
+      -114.72747,
+      1491.3,
+      478.29
+    ],
+    [
+      48.92411,
+      -114.72544,
+      1494.0,
+      478.47
+    ],
+    [
+      48.92369,
+      -114.72442,
+      1495.3,
+      478.55
+    ],
+    [
+      48.92286,
+      -114.72238,
+      1498.0,
+      478.73
+    ],
+    [
+      48.92266,
+      -114.72138,
+      1509.0,
+      478.81
+    ],
+    [
+      48.92262,
+      -114.7191,
+      1531.2,
+      478.98
+    ],
+    [
+      48.92277,
+      -114.71783,
+      1542.4,
+      479.07
+    ],
+    [
+      48.92307,
+      -114.71528,
+      1564.8,
+      479.26
+    ],
+    [
+      48.92321,
+      -114.714,
+      1576.0,
+      479.36
+    ],
+    [
+      48.92395,
+      -114.71213,
+      1589.0,
+      479.51
+    ],
+    [
+      48.92412,
+      -114.71088,
+      1592.2,
+      479.61
+    ],
+    [
+      48.92445,
+      -114.70839,
+      1598.6,
+      479.79
+    ],
+    [
+      48.92462,
+      -114.70714,
+      1601.8,
+      479.89
+    ],
+    [
+      48.92471,
+      -114.70475,
+      1596.8,
+      480.06
+    ],
+    [
+      48.92463,
+      -114.7036,
+      1588.5,
+      480.15
+    ],
+    [
+      48.92448,
+      -114.7013,
+      1572.0,
+      480.32
+    ]
+  ],
+  "empirical": {
+    "validAttempts": 800,
+    "durationSecP10": 5169,
+    "durationSecP50": 7012,
+    "durationSecP90": 10736,
+    "singlespeedP50Sec": 6522,
+    "midClimbStopPct": 9.5,
+    "arrivalHourHistogram": [
+      3,
+      1,
+      4,
+      2,
+      12,
+      22,
+      49,
+      68,
+      86,
+      70,
+      76,
+      44,
+      31,
+      37,
+      53,
+      42,
+      42,
+      45,
+      37,
+      31,
+      26,
+      10,
+      5,
+      4
+    ],
+    "leaderboard": [
+      {
+        "rank": 1,
+        "name": "Peter Sandstrom",
+        "slug": "Peter_Sandstrom",
+        "year": 2025,
+        "category": "Independent Time Trial Men Southbound",
+        "durationSec": 3514,
+        "avgSpeedKmh": 18.42,
+        "vamMetersPerHour": 622,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 2,
+        "name": "Svein Tuft",
+        "slug": "Svein_Tuft",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 3989,
+        "avgSpeedKmh": 16.23,
+        "vamMetersPerHour": 548,
+        "uncertaintySec": 299
+      },
+      {
+        "rank": 3,
+        "name": "Pete Dawkins",
+        "slug": "Pete_Dawkins",
+        "year": 2024,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 4002,
+        "avgSpeedKmh": 16.17,
+        "vamMetersPerHour": 546,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 4,
+        "name": "Samuel Bailey",
+        "slug": "Samuel_Bailey",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4007,
+        "avgSpeedKmh": 16.15,
+        "vamMetersPerHour": 546,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 5,
+        "name": "Ted King",
+        "slug": "Ted_King",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4091,
+        "avgSpeedKmh": 15.82,
+        "vamMetersPerHour": 535,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 6,
+        "name": "Justinas Leveika",
+        "slug": "Justinas_Leveika",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4114,
+        "avgSpeedKmh": 15.73,
+        "vamMetersPerHour": 532,
+        "uncertaintySec": 576
+      },
+      {
+        "rank": 7,
+        "name": "Robin Gemperle",
+        "slug": "Robin_Gemperle",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4168,
+        "avgSpeedKmh": 15.53,
+        "vamMetersPerHour": 525,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 8,
+        "name": "Angus Young",
+        "slug": "Angus_Young",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4254,
+        "avgSpeedKmh": 15.21,
+        "vamMetersPerHour": 514,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 9,
+        "name": "Colin Hart",
+        "slug": "Colin_Hart",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4260,
+        "avgSpeedKmh": 15.19,
+        "vamMetersPerHour": 513,
+        "uncertaintySec": 240
+      },
+      {
+        "rank": 10,
+        "name": "Kire Nilhon",
+        "slug": "Kire_Nilhon",
+        "year": 2021,
+        "category": "Open",
+        "durationSec": 4302,
+        "avgSpeedKmh": 15.04,
+        "vamMetersPerHour": 508,
+        "uncertaintySec": 308
+      },
+      {
+        "rank": 11,
+        "name": "Corey Wallis",
+        "slug": "Corey_Wallis",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4336,
+        "avgSpeedKmh": 14.93,
+        "vamMetersPerHour": 504,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 12,
+        "name": "Connor O Leary",
+        "slug": "Connor_O_Leary",
+        "year": 2016,
+        "category": "Open",
+        "durationSec": 4336,
+        "avgSpeedKmh": 14.93,
+        "vamMetersPerHour": 504,
+        "uncertaintySec": 598
+      },
+      {
+        "rank": 13,
+        "name": "Lukasz Ugarenko",
+        "slug": "Lukasz_Ugarenko",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4351,
+        "avgSpeedKmh": 14.88,
+        "vamMetersPerHour": 503,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 14,
+        "name": "Laurens Ten Dam",
+        "slug": "Laurens_Ten_Dam",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4367,
+        "avgSpeedKmh": 14.82,
+        "vamMetersPerHour": 501,
+        "uncertaintySec": 895
+      },
+      {
+        "rank": 15,
+        "name": "Austin Killips Reload",
+        "slug": "Austin_Killips_Reload",
+        "year": 2024,
+        "category": "Independent Time Trial Women Southbound",
+        "durationSec": 4375,
+        "avgSpeedKmh": 14.79,
+        "vamMetersPerHour": 500,
+        "uncertaintySec": 566
+      },
+      {
+        "rank": 16,
+        "name": "Alex Mccormack",
+        "slug": "Alex_Mccormack",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4421,
+        "avgSpeedKmh": 14.64,
+        "vamMetersPerHour": 495,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 17,
+        "name": "Xavier Chiriboga  The Farmer",
+        "slug": "Xavier_Chiriboga__The_Farmer",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4439,
+        "avgSpeedKmh": 14.58,
+        "vamMetersPerHour": 493,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 18,
+        "name": "Maarten Vanhaverbeke",
+        "slug": "Maarten_Vanhaverbeke",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4470,
+        "avgSpeedKmh": 14.48,
+        "vamMetersPerHour": 489,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 19,
+        "name": "Brian Elander",
+        "slug": "Brian_Elander",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4473,
+        "avgSpeedKmh": 14.47,
+        "vamMetersPerHour": 489,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 20,
+        "name": "Peter Abraham",
+        "slug": "Peter_Abraham",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4497,
+        "avgSpeedKmh": 14.39,
+        "vamMetersPerHour": 486,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 21,
+        "name": "Jens Van Roost",
+        "slug": "Jens_Van_Roost",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 4550,
+        "avgSpeedKmh": 14.23,
+        "vamMetersPerHour": 481,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 22,
+        "name": "Jens Van Roost",
+        "slug": "Jens_Van_Roost",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4558,
+        "avgSpeedKmh": 14.2,
+        "vamMetersPerHour": 480,
+        "uncertaintySec": 883
+      },
+      {
+        "rank": 23,
+        "name": "Austin Killips",
+        "slug": "Austin_Killips",
+        "year": 2024,
+        "category": "Independent Time Trial Women Southbound",
+        "durationSec": 4578,
+        "avgSpeedKmh": 14.14,
+        "vamMetersPerHour": 478,
+        "uncertaintySec": 598
+      },
+      {
+        "rank": 24,
+        "name": "Brook Smith",
+        "slug": "Brook_Smith",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4607,
+        "avgSpeedKmh": 14.05,
+        "vamMetersPerHour": 475,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 25,
+        "name": "Peter Kraft Jr",
+        "slug": "Peter_Kraft_Jr",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4631,
+        "avgSpeedKmh": 13.97,
+        "vamMetersPerHour": 472,
+        "uncertaintySec": 300
+      },
+      {
+        "rank": 26,
+        "name": "Yossi Baruch",
+        "slug": "Yossi_Baruch",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4641,
+        "avgSpeedKmh": 13.94,
+        "vamMetersPerHour": 471,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 27,
+        "name": "Tero Niemel  ",
+        "slug": "Tero_Niemel__",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4650,
+        "avgSpeedKmh": 13.92,
+        "vamMetersPerHour": 470,
+        "uncertaintySec": 360
+      },
+      {
+        "rank": 28,
+        "name": "Everett Werner",
+        "slug": "Everett_Werner",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4668,
+        "avgSpeedKmh": 13.86,
+        "vamMetersPerHour": 468,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 29,
+        "name": "Jacob Henson",
+        "slug": "Jacob_Henson",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4675,
+        "avgSpeedKmh": 13.84,
+        "vamMetersPerHour": 468,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 30,
+        "name": "Benjamin Hoehn",
+        "slug": "Benjamin_Hoehn",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4675,
+        "avgSpeedKmh": 13.84,
+        "vamMetersPerHour": 468,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 31,
+        "name": "Jason Kiefer",
+        "slug": "Jason_Kiefer",
+        "year": 2019,
+        "category": "Open",
+        "durationSec": 4679,
+        "avgSpeedKmh": 13.83,
+        "vamMetersPerHour": 467,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 32,
+        "name": "Rudiger Volkmar",
+        "slug": "Rudiger_Volkmar",
+        "year": 2016,
+        "category": "Open",
+        "durationSec": 4680,
+        "avgSpeedKmh": 13.83,
+        "vamMetersPerHour": 467,
+        "uncertaintySec": 446
+      },
+      {
+        "rank": 33,
+        "name": "Arthur Kopatsy",
+        "slug": "Arthur_Kopatsy",
+        "year": 2016,
+        "category": "Open",
+        "durationSec": 4681,
+        "avgSpeedKmh": 13.83,
+        "vamMetersPerHour": 467,
+        "uncertaintySec": 710
+      },
+      {
+        "rank": 34,
+        "name": "Dries Van Der Kleij",
+        "slug": "Dries_Van_Der_Kleij",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4713,
+        "avgSpeedKmh": 13.73,
+        "vamMetersPerHour": 464,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 35,
+        "name": "Randall Riecker",
+        "slug": "Randall_Riecker",
+        "year": 2019,
+        "category": "Open",
+        "durationSec": 4733,
+        "avgSpeedKmh": 13.67,
+        "vamMetersPerHour": 462,
+        "uncertaintySec": 899
+      },
+      {
+        "rank": 36,
+        "name": "Mike Martin",
+        "slug": "Mike_Martin",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4740,
+        "avgSpeedKmh": 13.65,
+        "vamMetersPerHour": 461,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 37,
+        "name": "Robrecht Paesen",
+        "slug": "Robrecht_Paesen",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4754,
+        "avgSpeedKmh": 13.61,
+        "vamMetersPerHour": 460,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 38,
+        "name": "Mikko Kainu",
+        "slug": "Mikko_Kainu",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4764,
+        "avgSpeedKmh": 13.58,
+        "vamMetersPerHour": 459,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 39,
+        "name": "Lieven Schroyen",
+        "slug": "Lieven_Schroyen",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4770,
+        "avgSpeedKmh": 13.57,
+        "vamMetersPerHour": 459,
+        "uncertaintySec": 599
+      },
+      {
+        "rank": 40,
+        "name": "Xavier Chiriboga  the Farmer  ",
+        "slug": "Xavier_Chiriboga__the_Farmer__",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4775,
+        "avgSpeedKmh": 13.55,
+        "vamMetersPerHour": 458,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 41,
+        "name": "Richard Kurz",
+        "slug": "Richard_Kurz",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4776,
+        "avgSpeedKmh": 13.55,
+        "vamMetersPerHour": 458,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 42,
+        "name": "Liam Glen",
+        "slug": "Liam_Glen",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4802,
+        "avgSpeedKmh": 13.48,
+        "vamMetersPerHour": 455,
+        "uncertaintySec": 442
+      },
+      {
+        "rank": 43,
+        "name": "William Ng",
+        "slug": "William_Ng",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4839,
+        "avgSpeedKmh": 13.37,
+        "vamMetersPerHour": 452,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 44,
+        "name": "Mike Walwro",
+        "slug": "Mike_Walwro",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4844,
+        "avgSpeedKmh": 13.36,
+        "vamMetersPerHour": 452,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 45,
+        "name": "Kyle Ellis",
+        "slug": "Kyle_Ellis",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4845,
+        "avgSpeedKmh": 13.36,
+        "vamMetersPerHour": 451,
+        "uncertaintySec": 622
+      },
+      {
+        "rank": 46,
+        "name": "Sean Huzieff",
+        "slug": "Sean_Huzieff",
+        "year": 2021,
+        "category": "Open",
+        "durationSec": 4848,
+        "avgSpeedKmh": 13.35,
+        "vamMetersPerHour": 451,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 47,
+        "name": "Steven Le Hyaric",
+        "slug": "Steven_Le_Hyaric",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4851,
+        "avgSpeedKmh": 13.34,
+        "vamMetersPerHour": 451,
+        "uncertaintySec": 638
+      },
+      {
+        "rank": 48,
+        "name": "Nathan Salle",
+        "slug": "Nathan_Salle",
+        "year": 2021,
+        "category": "Open",
+        "durationSec": 4855,
+        "avgSpeedKmh": 13.33,
+        "vamMetersPerHour": 450,
+        "uncertaintySec": 1215
+      },
+      {
+        "rank": 49,
+        "name": "Nathan Salle",
+        "slug": "Nathan_Salle",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 4863,
+        "avgSpeedKmh": 13.31,
+        "vamMetersPerHour": 450,
+        "uncertaintySec": 682
+      },
+      {
+        "rank": 50,
+        "name": "Ezra Ward packard",
+        "slug": "Ezra_Ward_packard",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 4872,
+        "avgSpeedKmh": 13.28,
+        "vamMetersPerHour": 449,
+        "uncertaintySec": 912
+      },
+      {
+        "rank": 51,
+        "name": "Andrew Onermaa",
+        "slug": "Andrew_Onermaa",
+        "year": 2025,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 4890,
+        "avgSpeedKmh": 13.24,
+        "vamMetersPerHour": 447,
+        "uncertaintySec": 667
+      },
+      {
+        "rank": 52,
+        "name": "Alex Howes",
+        "slug": "Alex_Howes",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 4895,
+        "avgSpeedKmh": 13.22,
+        "vamMetersPerHour": 447,
+        "uncertaintySec": 1058
+      },
+      {
+        "rank": 53,
+        "name": "Jacob Loos",
+        "slug": "Jacob_Loos",
+        "year": 2023,
+        "category": "Grand Depart Men Touring Singlespeed Southbound Rookie",
+        "durationSec": 4896,
+        "avgSpeedKmh": 13.22,
+        "vamMetersPerHour": 447,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 54,
+        "name": "Scott Petrie",
+        "slug": "Scott_Petrie",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 4903,
+        "avgSpeedKmh": 13.2,
+        "vamMetersPerHour": 446,
+        "uncertaintySec": 596
+      },
+      {
+        "rank": 55,
+        "name": "Geoffrey Wong",
+        "slug": "Geoffrey_Wong",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 4931,
+        "avgSpeedKmh": 13.12,
+        "vamMetersPerHour": 443,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 56,
+        "name": "Daniel Baumann",
+        "slug": "Daniel_Baumann",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4951,
+        "avgSpeedKmh": 13.07,
+        "vamMetersPerHour": 442,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 57,
+        "name": "Nick Odberg",
+        "slug": "Nick_Odberg",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4952,
+        "avgSpeedKmh": 13.07,
+        "vamMetersPerHour": 442,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 58,
+        "name": "Sebastian Stoll",
+        "slug": "Sebastian_Stoll",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4966,
+        "avgSpeedKmh": 13.03,
+        "vamMetersPerHour": 440,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 59,
+        "name": "Cyrus Desmarais",
+        "slug": "Cyrus_Desmarais",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4974,
+        "avgSpeedKmh": 13.01,
+        "vamMetersPerHour": 440,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 60,
+        "name": "Meaghan Hackinen",
+        "slug": "Meaghan_Hackinen",
+        "year": 2026,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 4978,
+        "avgSpeedKmh": 13.0,
+        "vamMetersPerHour": 439,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 61,
+        "name": "Marc Pantscharowitsch",
+        "slug": "Marc_Pantscharowitsch",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4980,
+        "avgSpeedKmh": 13.0,
+        "vamMetersPerHour": 439,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 62,
+        "name": "Mike Schlichtman",
+        "slug": "Mike_Schlichtman",
+        "year": 2016,
+        "category": "Open",
+        "durationSec": 4987,
+        "avgSpeedKmh": 12.98,
+        "vamMetersPerHour": 439,
+        "uncertaintySec": 1228
+      },
+      {
+        "rank": 63,
+        "name": "Nate Ginzton",
+        "slug": "Nate_Ginzton",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4989,
+        "avgSpeedKmh": 12.97,
+        "vamMetersPerHour": 438,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 64,
+        "name": "Manu Cattrysse",
+        "slug": "Manu_Cattrysse",
+        "year": 2022,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 4998,
+        "avgSpeedKmh": 12.95,
+        "vamMetersPerHour": 438,
+        "uncertaintySec": 614
+      },
+      {
+        "rank": 65,
+        "name": "Kevin Nemethy",
+        "slug": "Kevin_Nemethy",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 5017,
+        "avgSpeedKmh": 12.9,
+        "vamMetersPerHour": 436,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 66,
+        "name": "Guillaume Tessier Tremblay",
+        "slug": "Guillaume_Tessier_Tremblay",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5019,
+        "avgSpeedKmh": 12.89,
+        "vamMetersPerHour": 436,
+        "uncertaintySec": 896
+      },
+      {
+        "rank": 67,
+        "name": "Geoff Dick",
+        "slug": "Geoff_Dick",
+        "year": 2025,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 5026,
+        "avgSpeedKmh": 12.88,
+        "vamMetersPerHour": 435,
+        "uncertaintySec": 587
+      },
+      {
+        "rank": 68,
+        "name": "Max Riese",
+        "slug": "Max_Riese",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5038,
+        "avgSpeedKmh": 12.85,
+        "vamMetersPerHour": 434,
+        "uncertaintySec": 744
+      },
+      {
+        "rank": 69,
+        "name": "Yossi Baruch",
+        "slug": "Yossi_Baruch",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5038,
+        "avgSpeedKmh": 12.84,
+        "vamMetersPerHour": 434,
+        "uncertaintySec": 735
+      },
+      {
+        "rank": 70,
+        "name": "Scot Benton",
+        "slug": "Scot_Benton",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5061,
+        "avgSpeedKmh": 12.79,
+        "vamMetersPerHour": 432,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 71,
+        "name": "Ethan Stewart",
+        "slug": "Ethan_Stewart",
+        "year": 2024,
+        "category": "Grand Depart Men Alternator Southbound",
+        "durationSec": 5074,
+        "avgSpeedKmh": 12.76,
+        "vamMetersPerHour": 431,
+        "uncertaintySec": 759
+      },
+      {
+        "rank": 72,
+        "name": "Edward Pickup",
+        "slug": "Edward_Pickup",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5080,
+        "avgSpeedKmh": 12.74,
+        "vamMetersPerHour": 431,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 73,
+        "name": "Jacob Henson",
+        "slug": "Jacob_Henson",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5107,
+        "avgSpeedKmh": 12.67,
+        "vamMetersPerHour": 428,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 74,
+        "name": "Hanoch Redlich",
+        "slug": "Hanoch_Redlich",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 5107,
+        "avgSpeedKmh": 12.67,
+        "vamMetersPerHour": 428,
+        "uncertaintySec": 1215
+      },
+      {
+        "rank": 75,
+        "name": "Meaghan Hackinen",
+        "slug": "Meaghan_Hackinen",
+        "year": 2024,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 5113,
+        "avgSpeedKmh": 12.66,
+        "vamMetersPerHour": 428,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 76,
+        "name": "Lael Wilcox",
+        "slug": "Lael_Wilcox",
+        "year": 2025,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 5136,
+        "avgSpeedKmh": 12.6,
+        "vamMetersPerHour": 426,
+        "uncertaintySec": 296
+      },
+      {
+        "rank": 77,
+        "name": "Fynn Thompson",
+        "slug": "Fynn_Thompson",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5152,
+        "avgSpeedKmh": 12.56,
+        "vamMetersPerHour": 424,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 78,
+        "name": "Felix Laberge",
+        "slug": "Felix_Laberge",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 5159,
+        "avgSpeedKmh": 12.54,
+        "vamMetersPerHour": 424,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 79,
+        "name": "Ana Jager",
+        "slug": "Ana_Jager",
+        "year": 2024,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 5160,
+        "avgSpeedKmh": 12.54,
+        "vamMetersPerHour": 424,
+        "uncertaintySec": 1208
+      },
+      {
+        "rank": 80,
+        "name": "Richard Dunnett",
+        "slug": "Richard_Dunnett",
+        "year": 2018,
+        "category": "Open",
+        "durationSec": 5169,
+        "avgSpeedKmh": 12.52,
+        "vamMetersPerHour": 423,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 81,
+        "name": "Justinas Leveika",
+        "slug": "Justinas_Leveika",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 5169,
+        "avgSpeedKmh": 12.52,
+        "vamMetersPerHour": 423,
+        "uncertaintySec": 652
+      },
+      {
+        "rank": 82,
+        "name": "Mikko Kainu",
+        "slug": "Mikko_Kainu",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5173,
+        "avgSpeedKmh": 12.51,
+        "vamMetersPerHour": 423,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 83,
+        "name": "Daniel Perotti",
+        "slug": "Daniel_Perotti",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5179,
+        "avgSpeedKmh": 12.5,
+        "vamMetersPerHour": 422,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 84,
+        "name": "Les Brown",
+        "slug": "Les_Brown",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5194,
+        "avgSpeedKmh": 12.46,
+        "vamMetersPerHour": 421,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 85,
+        "name": "Jason Marley",
+        "slug": "Jason_Marley",
+        "year": 2021,
+        "category": "Open",
+        "durationSec": 5217,
+        "avgSpeedKmh": 12.4,
+        "vamMetersPerHour": 419,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 86,
+        "name": "Doug Latto",
+        "slug": "Doug_Latto",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5223,
+        "avgSpeedKmh": 12.39,
+        "vamMetersPerHour": 419,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 87,
+        "name": "Mike Chapman",
+        "slug": "Mike_Chapman",
+        "year": 2021,
+        "category": "Open",
+        "durationSec": 5238,
+        "avgSpeedKmh": 12.36,
+        "vamMetersPerHour": 418,
+        "uncertaintySec": 582
+      },
+      {
+        "rank": 88,
+        "name": "Michael Tuomi",
+        "slug": "Michael_Tuomi",
+        "year": 2017,
+        "category": "Open",
+        "durationSec": 5240,
+        "avgSpeedKmh": 12.35,
+        "vamMetersPerHour": 417,
+        "uncertaintySec": 602
+      },
+      {
+        "rank": 89,
+        "name": "Jake Cullen",
+        "slug": "Jake_Cullen",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5243,
+        "avgSpeedKmh": 12.34,
+        "vamMetersPerHour": 417,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 90,
+        "name": "Arthur Kopatsy",
+        "slug": "Arthur_Kopatsy",
+        "year": 2017,
+        "category": "Open",
+        "durationSec": 5259,
+        "avgSpeedKmh": 12.31,
+        "vamMetersPerHour": 416,
+        "uncertaintySec": 1322
+      },
+      {
+        "rank": 91,
+        "name": "Francisco Sevilla",
+        "slug": "Francisco_Sevilla",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 5263,
+        "avgSpeedKmh": 12.3,
+        "vamMetersPerHour": 416,
+        "uncertaintySec": 1193
+      },
+      {
+        "rank": 92,
+        "name": "Bailey Newbrey",
+        "slug": "Bailey_Newbrey",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 5266,
+        "avgSpeedKmh": 12.29,
+        "vamMetersPerHour": 415,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 93,
+        "name": "Jackson Long",
+        "slug": "Jackson_Long",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5286,
+        "avgSpeedKmh": 12.24,
+        "vamMetersPerHour": 414,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 94,
+        "name": "Taylor Mihelic",
+        "slug": "Taylor_Mihelic",
+        "year": 2025,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 5293,
+        "avgSpeedKmh": 12.23,
+        "vamMetersPerHour": 413,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 95,
+        "name": "Abe Kaufman",
+        "slug": "Abe_Kaufman",
+        "year": 2022,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5300,
+        "avgSpeedKmh": 12.21,
+        "vamMetersPerHour": 413,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 96,
+        "name": "Dylan Taylor",
+        "slug": "Dylan_Taylor",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5304,
+        "avgSpeedKmh": 12.2,
+        "vamMetersPerHour": 412,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 97,
+        "name": "Neil Degorce",
+        "slug": "Neil_Degorce",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5306,
+        "avgSpeedKmh": 12.2,
+        "vamMetersPerHour": 412,
+        "uncertaintySec": 750
+      },
+      {
+        "rank": 98,
+        "name": "Josh Hill",
+        "slug": "Josh_Hill",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 5312,
+        "avgSpeedKmh": 12.18,
+        "vamMetersPerHour": 412,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 99,
+        "name": "Shaun Madley",
+        "slug": "Shaun_Madley",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 5321,
+        "avgSpeedKmh": 12.16,
+        "vamMetersPerHour": 411,
+        "uncertaintySec": 304
+      },
+      {
+        "rank": 100,
+        "name": "Peter Kraft Jr",
+        "slug": "Peter_Kraft_Jr",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 5337,
+        "avgSpeedKmh": 12.13,
+        "vamMetersPerHour": 410,
+        "uncertaintySec": 596
+      }
+    ],
+    "sampleRiders": 1511,
+    "yearsCovered": [
+      2016,
+      2026
+    ]
+  },
+  "prevClimb": {
+    "slug": "grave-creek-lower-canyon",
+    "name": "Grave Creek Lower Canyon",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "red-meadow-pass",
+    "name": "Red Meadow Pass",
+    "category": "Cat 4"
+  }
+}

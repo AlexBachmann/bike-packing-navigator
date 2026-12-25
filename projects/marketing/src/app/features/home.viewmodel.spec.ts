@@ -49,10 +49,21 @@ describe('HomeViewModel', () => {
     vm.applySeo();
     expect(seoService.setMeta).toHaveBeenCalledWith(
       expect.objectContaining({
-        title: 'The Autonomous Backcountry Copilot',
+        title: 'The Autonomous Backcountry Copilot & Route Atlas',
         urlPath: '',
         keywords: SITE_CONFIG.homeKeywords,
       }),
     );
+  });
+
+  it('should wrap hero slider navigation across all 4 slides', () => {
+    expect(vm.heroSlides.length).toBe(4);
+    expect(vm.activeHeroIndex()).toBe(0);
+    vm.prevHeroSlide();
+    expect(vm.activeHeroIndex()).toBe(3);
+    vm.nextHeroSlide();
+    expect(vm.activeHeroIndex()).toBe(0);
+    vm.selectHeroSlide(2);
+    expect(vm.activeHeroSlide().id).toBe('eta-physics');
   });
 });

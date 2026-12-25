@@ -1,0 +1,259 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-35",
+    "slug": "condon-creek-crossing",
+    "name": "Condon Creek Crossing",
+    "category": "Uncategorized",
+    "startKm": 694.13,
+    "endKm": 694.69,
+    "lengthKm": 0.56,
+    "elevationGainM": 30,
+    "avgGradePct": 5.3,
+    "maxGradePct": 6.3,
+    "startEleM": 975,
+    "summitEleM": 1005,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Swan River State Forest",
+    "trailName": "Swan River Rd",
+    "landmark": "Mission Mountains",
+    "state": "",
+    "notes": "Short punchy rise climbing out of the Condon Creek drainage. Spectacular vistas across open hay meadows toward the snow-capped Mission Mountains Wilderness.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 3.0,
+      "maxHabProbFast": 0.4,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 693.67,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 693.76,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 693.85,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 693.95,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 694.04,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 694.13,
+      "ele": 973.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 694.23,
+      "ele": 978.8,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 694.32,
+      "ele": 984.7,
+      "gradePct": 6.3,
+      "hab": false
+    },
+    {
+      "km": 694.41,
+      "ele": 990.5,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 694.51,
+      "ele": 996.3,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 694.6,
+      "ele": 1002.2,
+      "gradePct": 6.3,
+      "hab": false
+    },
+    {
+      "km": 694.69,
+      "ele": 1008.0,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 694.79,
+      "ele": 1003.5,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 694.88,
+      "ele": 999.0,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 694.97,
+      "ele": 997.5,
+      "gradePct": -1.7,
+      "hab": false
+    },
+    {
+      "km": 695.06,
+      "ele": 996.0,
+      "gradePct": -1.7,
+      "hab": false
+    },
+    {
+      "km": 695.14,
+      "ele": 993.5,
+      "gradePct": -3.0,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      47.80534,
+      -113.8548,
+      973.0,
+      693.67
+    ],
+    [
+      47.80461,
+      -113.8546,
+      973.0,
+      693.76
+    ],
+    [
+      47.80379,
+      -113.85495,
+      973.0,
+      693.85
+    ],
+    [
+      47.80297,
+      -113.8553,
+      973.0,
+      693.95
+    ],
+    [
+      47.80215,
+      -113.85565,
+      973.0,
+      694.04
+    ],
+    [
+      47.80133,
+      -113.856,
+      973.0,
+      694.13
+    ],
+    [
+      47.80058,
+      -113.85656,
+      978.8,
+      694.23
+    ],
+    [
+      47.79983,
+      -113.85711,
+      984.7,
+      694.32
+    ],
+    [
+      47.79908,
+      -113.85766,
+      990.5,
+      694.41
+    ],
+    [
+      47.79832,
+      -113.85821,
+      996.3,
+      694.51
+    ],
+    [
+      47.79757,
+      -113.85876,
+      1002.2,
+      694.6
+    ],
+    [
+      47.79682,
+      -113.85931,
+      1008.0,
+      694.69
+    ],
+    [
+      47.79597,
+      -113.85935,
+      1003.5,
+      694.79
+    ],
+    [
+      47.79512,
+      -113.85938,
+      999.0,
+      694.88
+    ],
+    [
+      47.79449,
+      -113.85868,
+      997.5,
+      694.97
+    ],
+    [
+      47.79387,
+      -113.85798,
+      996.0,
+      695.06
+    ],
+    [
+      47.79323,
+      -113.85855,
+      993.5,
+      695.14
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "swan-river-valley-bench",
+    "name": "Swan River Valley Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "condon-creek-crossing-2",
+    "name": "Condon Creek Crossing",
+    "category": "Cat 4"
+  }
+}

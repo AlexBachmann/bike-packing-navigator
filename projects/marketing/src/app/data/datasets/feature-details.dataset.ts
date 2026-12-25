@@ -7,12 +7,13 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     slug: 'eta-modeling',
     pillarNumber: 1,
     title: 'Physics-Based Dynamic ETA Modeling',
-    tagline: 'Predicting real-world mountain velocity with loaded bike physics and fatigue modeling.',
+    tagline:
+      'Predicting real-world mountain velocity with wind vectors, barometric air density, wet-mud Crr, and multi-day fatigue drift.',
     headerHook: 'Ditch Naive Average Speeds. Navigate with Real-World Cycling Physics.',
     badge: 'Loaded Cycling Physics & Fatigue Engine',
     badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-950/40',
     summary:
-      'Traditional GPS cycling units assume flat asphalt and constant speeds, projecting 20 km/h on mountain passes where loaded bikepacking rigs drop to 4 km/h. Bikepack Navigator computes duration over 50-meter microsegments using true grade physics, rolling resistance coefficients for chunky gravel and sand, loaded gear mass, and hike-a-bike transitions.',
+      'Traditional GPS cycling units assume flat asphalt and constant speeds, projecting 20 km/h on mountain passes where loaded bikepacking rigs drop to 4 km/h. Bikepack Navigator solves travel speed using 500m-smoothed grades, wind vector drag, barometric air density ρ(h), wet-mud rolling resistance, dynamic food/water mass depletion, heat derating, and multi-day fatigue drift.',
     hasVideo: true,
     videoWebm: 'assets/videos/cockpit-loop.webm',
     videoMp4: 'assets/videos/cockpit-loop.mp4',
@@ -28,14 +29,14 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
         formula:
           'True Speed: Solves loaded bike physics against gravity, rolling drag, and wind resistance',
         notes:
-          'Calculates realistic speed for a 40–50 lb loaded bikepacking rig climbing mountain grades. Accounts for high-altitude thin air, drivetrain efficiency, and gear drag.',
+          'Calculates realistic speed for your custom rider, bike, gear, and depleting water/food mass climbing mountain grades. Integrates headwind/tailwind vectors, barometric air density ρ(h), drivetrain efficiency, and heat derating.',
       },
       {
         name: 'Trail Surface Rolling Drag',
         formula:
-          'Surface Penalty: Loose gravel adds 60% drag; peanut-butter mud adds 500% over pavement',
+          'Surface Penalty: Loose gravel, deep sand, and rain-saturated clay apply wet-mud Crr multipliers',
         notes:
-          'Asphalt, hardpack fire roads, chunky railway ballast, deep sand, and sticky mud each apply real-world speed penalties derived from OpenStreetMap trail classifications.',
+          'Asphalt, hardpack fire roads, chunky gravel, deep sand, and wet clay each apply calibrated rolling resistance penalties derived from OpenStreetMap surface tags and soil-moisture alerts.',
       },
       {
         name: 'Hike-a-Bike Fatigue Transition',
@@ -53,8 +54,8 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     ],
     architectureSections: [
       {
-        title: '50-Meter Microsegmentation',
-        body: 'Routes are decomposed into discrete 50-meter trail slices. Each segment evaluates exact grade from satellite elevation contours, ground surface roughness from OpenStreetMap, and localized trajectory wind vectors.',
+        title: '500m Smoothed Gradients & Dynamic Mass',
+        body: 'Elevation grades are smoothed over a 500-meter window to suppress noisy DEM spikes before evaluating hike-a-bike transitions, wind drag, barometric air density ρ(h), and dynamic consumable mass depletion between resupply towns.',
       },
       {
         title: 'Pacing & Anaerobic Fatigue Limiting',
@@ -66,9 +67,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       },
     ],
     keyCapabilities: [
-      'Accurate time-in-saddle forecasts accounting for 40kg loaded rig weight',
-      'Automatic transition to hike-a-bike on brutal grades > 14%',
-      'Store closing deadlines: know if you will make town before grocery stores shut at 7 PM',
+      'Accurate time-in-saddle forecasts accounting for custom rider, gear, and depleting water/food mass',
+      'Wind vector drag, barometric air density ρ(h), wet-mud Crr, heat derating, and multi-day fatigue drift',
+      'Store closing deadlines checked against parsed opening_hours and CLOSED_TEMPORARILY alerts',
       'Side-by-side contrast revealing catastrophic 3-hour errors in naive flat-average computers',
     ],
     technicalHighlights: [
@@ -85,12 +86,13 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     slug: 'weather-hazards',
     pillarNumber: 2,
     title: 'Predictive Trail Weather & Hazard Intelligence',
-    tagline: 'Forecasting weather along your forward trajectory, not where you stand today.',
+    tagline:
+      '7-day trajectory weather with elevation lapse-rate correction, soil-moisture mud alerts, and offline NOAA solar times.',
     headerHook: 'Know the Weather Tomorrow at the Summit, Not Just Today in Town.',
-    badge: 'Forward-Trajectory Storm & Wind Intelligence',
+    badge: '7-Day Trajectory Weather & Solar Ephemeris',
     badgeColor: 'border-cyan-500/30 text-cyan-400 bg-cyan-950/40',
     summary:
-      'Standard weather apps display conditions right now where you are standing. Bikepack Navigator projects future atmospheric conditions along your exact forward trail trajectory when you will actually be there, decomposing headwind resistance, alerting to impassable bentonite mud, and tracking afternoon pass lightning windows.',
+      'Standard weather apps display current valley conditions. Bikepack Navigator pulls 7-day Open-Meteo forecasts (wind gusts, apparent temp, humidity, precipitation probability, soil moisture, freezing level, snowfall, UV index) with environmental lapse-rate correction to true summit elevation, paired with offline NOAA solar sunrise/sunset calculations.',
     hasVideo: true,
     videoWebm: 'assets/videos/elevation-loop.webm',
     videoMp4: 'assets/videos/elevation-loop.mp4',
@@ -147,9 +149,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       'Summit lightning storm warnings and nighttime valley temperature bivvy guidance',
     ],
     technicalHighlights: [
-      'Directional track azimuth resolution for accurate headwind and crosswind calculations',
-      '48-hour hourly weather curves cached locally for offline trail access',
-      'Severe convective thunderstorm classification and storm window countdowns',
+      '7-day hourly weather curves cached locally for offline trail access',
+      'Wind gusts, apparent temp, humidity, precip probability, soil moisture, freezing level, snowfall & UV index',
+      'Environmental elevation lapse-rate correction plus offline NOAA sunrise/sunset ephemeris',
     ],
     prevSlug: 'eta-modeling',
     prevTitle: '1. Physics ETA Modeling',
@@ -160,12 +162,13 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     slug: 'resupply-nutrition',
     pillarNumber: 3,
     title: 'Resupply & Nutrition Intelligence',
-    tagline: 'Power-based calorie burn modeling and backcountry carrying optimization.',
+    tagline:
+      'Personalized BMR, weather-scaled hydration/sodium, GI carb-oxidation gauges, and multi-stop resupply itineraries.',
     headerHook: 'Survive the Gaps. Eliminate Bonking with Precision Metabolic Resupply.',
-    badge: 'Power-Based Nutrition & 5-Minute Grocery Lists',
+    badge: 'Personalized Nutrition & Multi-Stop Itineraries',
     badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-950/40',
     summary:
-      'Endurance bikepackers burning 5,000–8,000 kcal/day face catastrophic failure if they bonk in remote passes or haul unnecessary deadweight. Bikepack Navigator models real metabolic work directly from mechanical pedaling power and elevation climbing, organizing groceries by supermarket department for lightning-fast resupply.',
+      'Endurance bikepackers burning 5,000–8,000 kcal/day risk bonking in remote passes or hauling needless weight. Bikepack Navigator calculates personalized BMR (height, age, sex, body weight only), heat-scaled fluid/sodium rates, GI carb-oxidation (g/hr) guidance, dietary-tagged recipes, multi-stop town itineraries, and aisle-grouped shopping lists.',
     hasVideo: false,
     desktopImg: 'assets/images/screenshot-resupply-desktop.webp',
     mobileImg: 'assets/images/screenshot-resupply-mobile.webp',
@@ -206,8 +209,8 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
         body: 'Simulates transit days to the next resupply town based on active riding hours, camp setup, and sleep blocks. Rides continuing past 21:00 automatically schedule bivvy rest breaks.',
       },
       {
-        title: '18 Field-Tested Backcountry Recipes',
-        body: 'Built-in catalog of lightweight, calorie-dense trail meals including Trail Pad Thai (ramen + tuna + peanut butter, 660 kcal), Avocado Burritos, and Chocolate Milk recovery.',
+        title: '18 Dietary-Tagged Backcountry Recipes',
+        body: 'Built-in catalog of 18 lightweight, calorie-dense trail meals tagged for vegan, gluten-free, nut-free, and dairy-free diets—including Trail Pad Thai, Avocado Sandwiches, Breakfast Burritos, and Chocolate Milk recovery.',
       },
       {
         title: '5-Minute Town Resupply Engine',
@@ -215,9 +218,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       },
     ],
     keyCapabilities: [
-      'Accurate daily caloric targets based on elevation climbing and loaded rig weight',
-      'Aisle-grouped supermarket shopping list for exhausted brain navigation in under 5 minutes',
-      'Consumable weight tracking to avoid hauling redundant food over high mountain passes',
+      'Personalized BMR demographics (height, age, sex, body weight) with heat-scaled hydration & sodium',
+      'GI carb-oxidation gauge (g/hr), dietary filter tags, and multi-stop resupply itinerary chaining',
+      'opening_hours ETA checks & CLOSED_TEMPORARILY warnings plus cross-device JSON backup/restore',
       'Field-tested recipe catalog with carbohydrate, protein, and sodium replenishment',
     ],
     technicalHighlights: [
@@ -291,9 +294,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       },
     ],
     keyCapabilities: [
-      '4-tier water classification with explicit treatment steps for each source',
-      'Dry stretch alarms triggered whenever upcoming water gap exceeds 30 kilometers',
-      'Cockpit proximity countdowns (1000m down to 50m) for instant awareness while riding',
+      '4-tier water safety badges displaying treatment_required, reliability, and seasonal source status',
+      'opening_hours ETA checks, CLOSED_TEMPORARILY alerts, and nearest bailout/escape town distance',
+      'Audio turn & proximity chimes with mute/volume controls plus glanceable cockpit countdowns',
       'Tour Divide authentic water points: Smith-Dorrien Creek, Kananaskis River, and Elk River',
     ],
     technicalHighlights: [
@@ -371,9 +374,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       },
     ],
     keyCapabilities: [
-      'Interactive elevation profile scrubbing with cursor tracking and mile markers',
-      'Daylight pass summit arrival calculations to avoid afternoon alpine lightning storms',
-      'Slope gradient color bands (<4% green, 4-8% yellow, 8-12% orange, >12% crimson)',
+      'Interactive elevation profile scrubbing with cursor tracking, FIETS scores, and mile markers',
+      'Client-side Zwift .zwo climb workout export (ERG & FreeRide modes) for targeted pass training',
+      'Slope gradient color bands (<4% green, 4-8% yellow, 8-12% orange, >12% crimson) with 500m smoothing',
       'Hike-a-bike speed and energy modeling on grades steeper than 14%',
     ],
     technicalHighlights: [
@@ -450,9 +453,9 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
       },
     ],
     keyCapabilities: [
-      '100% offline vector cartography with elevation contours and trail markings',
-      'Off-course vibration and sound alarms for wrong logging road forks in pitch darkness',
-      '60fps dead-reckoning keeping cockpit navigation fluid during deep canyon GPS blackouts',
+      '100% offline vector cartography stored in IndexedDB with night HUD mode (auto/on/off)',
+      'Live breadcrumb GPS recording, one-tap GPX export, and client-side custom GPX route import',
+      'Audio turn & proximity chimes, off-course alerts, and 60fps canyon dead-reckoning',
       'One-click package download: full 4,300 km route saved in seconds taking minimal storage',
     ],
     technicalHighlights: [
@@ -469,18 +472,18 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     slug: 'open-source',
     pillarNumber: 7,
     title: 'Open-Source Philosophy & Community Trust',
-    tagline: '100% Free, MIT Licensed, with Zero Telemetry and Complete Offline Privacy.',
+    tagline: '100% Free, MIT Licensed, No Accounts, and Opt-Out Privacy-Preserving Analytics.',
     headerHook: 'Built for Athletes, Not Venture Capital. 100% Free and Private.',
-    badge: '100% Free MIT · Zero Telemetry',
+    badge: '100% Free MIT · Privacy-First',
     badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-950/40',
     summary:
-      'All calculations, route data, maps, and nutrition plans execute strictly on your device. No accounts, no passwords, no subscription paywalls, and zero tracking pixels. Your location, routes, and physiological metrics belong entirely to you.',
+      'All calculations, route data, offline maps, custom GPX imports, and nutrition plans execute strictly on your device. No accounts, no passwords, and no subscription paywalls. Optional broad-area usage analytics never include exact GPS coordinates and can be disabled in one tap inside Settings.',
     hasVideo: false,
     desktopImg: 'assets/images/og-preview.jpg',
     mobileImg: 'assets/images/og-preview.jpg',
     imgAlt: 'Open-Source Philosophy and Data Sovereignty',
     keywords:
-      'open source bikepacking app, MIT license navigation, zero telemetry GPS, offline privacy, free Tour Divide app',
+      'open source bikepacking app, MIT license navigation, privacy first GPS, opt-out analytics, offline privacy, free Tour Divide app',
     diagramType: 'privacy-sovereignty',
     equations: [
       {
@@ -491,10 +494,11 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
           'No $80/year recurring charges, no locked GPX exports, and no locked regional map packs. Owned and maintained by endurance cyclists for the community.',
       },
       {
-        name: 'Zero-Telemetry Client Sovereignty',
-        formula: 'Absolute Privacy: 0 Servers | 0 User Accounts | 0 Tracking Pixels | 0 Telemetry Logs',
+        name: 'Privacy-First Client Architecture & Opt-Out Analytics',
+        formula:
+          'Privacy Controls: 0 Accounts | No Exact GPS Uploaded | 1-Tap Opt-Out Analytics in Settings',
         notes:
-          'Your GPS coordinates, heart rate metrics, and private route plans never leave your device. Complete sovereignty 40 miles past cell service or at home.',
+          'Your exact GPS coordinates, recorded GPX breadcrumbs, and private route plans stay on your device. Optional privacy-preserving broad-area analytics help improve route quality and can be turned off with a single toggle.',
       },
       {
         name: 'True Offline-First Independence',
@@ -516,8 +520,8 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
         body: 'No email harvesting, no credit cards, no login gates. Launch the app and immediately navigate. You will never encounter a paywall mid-expedition on the trail.',
       },
       {
-        title: 'Absolute Location & Route Privacy',
-        body: 'The app never records or uploads your GPS track logs to the cloud. All GPX files, offline map packages, and custom recipes live strictly on your device.',
+        title: 'Local Storage & Opt-Out Analytics',
+        body: 'All GPX files, offline map packages, breadcrumbs, and custom recipes live strictly in your device IndexedDB/localStorage. Optional broad-area analytics omit exact GPS coordinates and can be disabled (clearing queued events) in one tap.',
       },
       {
         title: 'Community Route Contributions',
@@ -526,8 +530,8 @@ export const FEATURE_DETAILS: Readonly<Record<string, FeaturePillarDetail>> = {
     ],
     keyCapabilities: [
       '100% Free under the permissive MIT license with zero subscription fees',
-      'Zero telemetry: no accounts, passwords, or personal location tracking',
-      'Direct GPX route export and import on your device with zero cloud lock-in',
+      'No accounts or passwords; opt-out broad-area analytics never upload exact GPS coordinates',
+      'Direct GPX import/export, Zwift .zwo export, and cross-device JSON backup/restore',
       'Community-driven platform welcoming verified water sources and route additions',
     ],
     technicalHighlights: [

@@ -1,0 +1,84 @@
+{
+  "route": {
+    "routeSlug": "silk-road-mountain-race",
+    "routeId": "silk-road-mountain-race-2026",
+    "name": "Silk Road Mountain Race",
+    "shortName": "SRMR",
+    "badge": "SRMR",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/silk-road-mountain-race.gpx"
+  },
+  "town": {
+    "name": "Talas",
+    "slug": "talas",
+    "routeKm": 0.0,
+    "lat": 42.52111,
+    "lon": 72.25016,
+    "poiCount": 0,
+    "categoryCounts": {},
+    "townTax": null
+  },
+  "track": [
+    [
+      42.52111,
+      72.25016,
+      1241.8,
+      0.0
+    ],
+    [
+      42.52025,
+      72.24992,
+      1241.7,
+      0.1
+    ],
+    [
+      42.52013,
+      72.25001,
+      1241.9,
+      0.11
+    ],
+    [
+      42.52005,
+      72.25039,
+      1242.9,
+      0.14
+    ],
+    [
+      42.51312,
+      72.24877,
+      1251.6,
+      0.93
+    ],
+    [
+      42.51277,
+      72.24814,
+      1251.8,
+      0.99
+    ],
+    [
+      42.51213,
+      72.2481,
+      1253.0,
+      1.06
+    ],
+    [
+      42.51146,
+      72.24826,
+      1254.5,
+      1.14
+    ],
+    [
+      42.47181,
+      72.24819,
+      1330.3,
+      5.55
+    ]
+  ],
+  "places": [],
+  "prevTown": null,
+  "nextTown": {
+    "slug": "toktogul",
+    "name": "Toktogul",
+    "routeKm": 136.2
+  }
+}

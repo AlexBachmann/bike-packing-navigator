@@ -213,9 +213,10 @@ def generate_corridor_polygon(
 
     # Attempt high-fidelity shapely + pyproj buffering
     try:
+        import numpy as np
         from pyproj import Transformer
+        import shapely
         from shapely.geometry import LineString, mapping
-        from shapely.ops import transform
 
         # Centroid coordinates
         centroid_lat = sum(p[0] for p in pts) / len(pts)
@@ -226,15 +227,18 @@ def generate_corridor_polygon(
             f"+proj=tmerc +lat_0={centroid_lat:.6f} +lon_0={centroid_lon:.6f} "
             f"+k=1 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
         )
-        to_local = Transformer.from_crs("EPSG:4326", proj_str, always_xy=True).transform
-        to_wgs84 = Transformer.from_crs(proj_str, "EPSG:4326", always_xy=True).transform
+        to_local_t = Transformer.from_crs("EPSG:4326", proj_str, always_xy=True)
+        to_wgs84_t = Transformer.from_crs(proj_str, "EPSG:4326", always_xy=True)
 
         # Convert (lat, lon) -> (lon, lat) for pyproj (x, y)
         lon_lats = [(p[1], p[0]) for p in pts]
         line_wgs84 = LineString(lon_lats)
 
-        # Transform to local meters
-        line_local = transform(to_local, line_wgs84)
+        # Transform to local meters (Shapely 2.x vectorized transform)
+        line_local = shapely.transform(
+            line_wgs84,
+            lambda xy: np.column_stack(to_local_t.transform(xy[:, 0], xy[:, 1])),
+        )
 
         # Simplify input line if long
         if line_local.length > simplify_m * 2.0 and simplify_m > 0:
@@ -248,7 +252,10 @@ def generate_corridor_polygon(
             buffered_local = buffered_local.simplify(simplify_m / 2.0, preserve_topology=True)
 
         # Reproject back to WGS84
-        buffered_wgs84 = transform(to_wgs84, buffered_local)
+        buffered_wgs84 = shapely.transform(
+            buffered_local,
+            lambda xy: np.column_stack(to_wgs84_t.transform(xy[:, 0], xy[:, 1])),
+        )
         geom_dict = mapping(buffered_wgs84)
 
         return {

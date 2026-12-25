@@ -1,0 +1,942 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Yampa",
+    "slug": "yampa",
+    "routeKm": 2508.5,
+    "lat": 40.15079,
+    "lon": -106.90687,
+    "poiCount": 14,
+    "categoryCounts": {
+      "grocery": 4,
+      "lodging": 5,
+      "dining": 3,
+      "services": 1,
+      "campground": 1
+    },
+    "townTax": {
+      "placeName": "Yampa",
+      "routeKm": 2508.5,
+      "stopRatePct": 1.3,
+      "dwellMinutesP25": 39,
+      "dwellMinutesP50": 83,
+      "dwellMinutesP75": 116,
+      "overnightTrapByArrivalHour": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.125,
+        0.667,
+        0.75,
+        0.0
+      ]
+    }
+  },
+  "track": [
+    [
+      40.27611,
+      -106.83971,
+      2208.0,
+      2502.58
+    ],
+    [
+      40.27555,
+      -106.83912,
+      2211.0,
+      2502.66
+    ],
+    [
+      40.27378,
+      -106.83882,
+      2206.3,
+      2502.86
+    ],
+    [
+      40.27289,
+      -106.83867,
+      2204.0,
+      2502.95
+    ],
+    [
+      40.2734,
+      -106.8397,
+      2204.0,
+      2503.07
+    ],
+    [
+      40.2739,
+      -106.84016,
+      2205.0,
+      2503.14
+    ],
+    [
+      40.27428,
+      -106.84101,
+      2203.5,
+      2503.22
+    ],
+    [
+      40.27525,
+      -106.84214,
+      2204.0,
+      2503.38
+    ],
+    [
+      40.27463,
+      -106.84228,
+      2204.0,
+      2503.45
+    ],
+    [
+      40.27349,
+      -106.84197,
+      2205.0,
+      2503.59
+    ],
+    [
+      40.27394,
+      -106.84249,
+      2205.5,
+      2503.65
+    ],
+    [
+      40.27439,
+      -106.84301,
+      2206.0,
+      2503.72
+    ],
+    [
+      40.27574,
+      -106.84361,
+      2208.0,
+      2503.88
+    ],
+    [
+      40.27489,
+      -106.84362,
+      2210.5,
+      2503.97
+    ],
+    [
+      40.27318,
+      -106.84364,
+      2215.6,
+      2504.16
+    ],
+    [
+      40.27232,
+      -106.84365,
+      2218.2,
+      2504.26
+    ],
+    [
+      40.27146,
+      -106.84366,
+      2220.7,
+      2504.35
+    ],
+    [
+      40.26975,
+      -106.84368,
+      2225.8,
+      2504.54
+    ],
+    [
+      40.2689,
+      -106.84369,
+      2228.3,
+      2504.64
+    ],
+    [
+      40.26804,
+      -106.8437,
+      2230.8,
+      2504.74
+    ],
+    [
+      40.26633,
+      -106.84373,
+      2235.9,
+      2504.93
+    ],
+    [
+      40.26547,
+      -106.84374,
+      2238.5,
+      2505.02
+    ],
+    [
+      40.26382,
+      -106.84357,
+      2240.2,
+      2505.21
+    ],
+    [
+      40.26302,
+      -106.84338,
+      2239.5,
+      2505.3
+    ],
+    [
+      40.26221,
+      -106.8432,
+      2238.8,
+      2505.39
+    ],
+    [
+      40.2613,
+      -106.84211,
+      2236.0,
+      2505.56
+    ],
+    [
+      40.2607,
+      -106.84142,
+      2241.8,
+      2505.64
+    ],
+    [
+      40.2595,
+      -106.84004,
+      2253.2,
+      2505.82
+    ],
+    [
+      40.2589,
+      -106.83935,
+      2259.0,
+      2505.91
+    ],
+    [
+      40.25819,
+      -106.83881,
+      2259.7,
+      2506.0
+    ],
+    [
+      40.25677,
+      -106.83774,
+      2261.0,
+      2506.18
+    ],
+    [
+      40.25627,
+      -106.83685,
+      2264.0,
+      2506.28
+    ],
+    [
+      40.25565,
+      -106.83513,
+      2268.7,
+      2506.44
+    ],
+    [
+      40.25554,
+      -106.8343,
+      2270.3,
+      2506.51
+    ],
+    [
+      40.25543,
+      -106.83348,
+      2272.0,
+      2506.59
+    ],
+    [
+      40.25403,
+      -106.83341,
+      2278.0,
+      2506.75
+    ],
+    [
+      40.25339,
+      -106.83374,
+      2278.0,
+      2506.83
+    ],
+    [
+      40.25212,
+      -106.83441,
+      2278.0,
+      2506.98
+    ],
+    [
+      40.2514,
+      -106.83396,
+      2280.0,
+      2507.07
+    ],
+    [
+      40.25068,
+      -106.83351,
+      2282.0,
+      2507.16
+    ],
+    [
+      40.24924,
+      -106.83262,
+      2286.0,
+      2507.34
+    ],
+    [
+      40.24852,
+      -106.83218,
+      2288.0,
+      2507.42
+    ],
+    [
+      40.24708,
+      -106.83128,
+      2292.0,
+      2507.6
+    ],
+    [
+      40.24657,
+      -106.83045,
+      2296.2,
+      2507.69
+    ],
+    [
+      40.24606,
+      -106.82961,
+      2300.3,
+      2507.78
+    ],
+    [
+      40.24503,
+      -106.82794,
+      2308.7,
+      2507.97
+    ],
+    [
+      40.24452,
+      -106.8271,
+      2312.8,
+      2508.06
+    ],
+    [
+      40.24321,
+      -106.8264,
+      2321.0,
+      2508.24
+    ],
+    [
+      40.2424,
+      -106.82654,
+      2325.0,
+      2508.33
+    ],
+    [
+      40.24189,
+      -106.82601,
+      2324.3,
+      2508.4
+    ],
+    [
+      40.24085,
+      -106.82495,
+      2323.0,
+      2508.55
+    ],
+    [
+      40.24084,
+      -106.82392,
+      2324.0,
+      2508.63
+    ],
+    [
+      40.24083,
+      -106.82288,
+      2325.0,
+      2508.72
+    ],
+    [
+      40.24016,
+      -106.82109,
+      2330.2,
+      2508.89
+    ],
+    [
+      40.23983,
+      -106.82019,
+      2332.8,
+      2508.98
+    ],
+    [
+      40.23916,
+      -106.81839,
+      2338.0,
+      2509.15
+    ],
+    [
+      40.23931,
+      -106.81748,
+      2341.0,
+      2509.22
+    ],
+    [
+      40.23946,
+      -106.81658,
+      2344.0,
+      2509.3
+    ],
+    [
+      40.23975,
+      -106.81476,
+      2350.0,
+      2509.46
+    ],
+    [
+      40.23958,
+      -106.81394,
+      2353.0,
+      2509.53
+    ],
+    [
+      40.23923,
+      -106.8123,
+      2359.0,
+      2509.68
+    ],
+    [
+      40.23867,
+      -106.81173,
+      2361.5,
+      2509.76
+    ],
+    [
+      40.23812,
+      -106.81115,
+      2364.0,
+      2509.84
+    ],
+    [
+      40.237,
+      -106.81,
+      2369.0,
+      2509.99
+    ],
+    [
+      40.23667,
+      -106.80907,
+      2375.7,
+      2510.08
+    ],
+    [
+      40.236,
+      -106.8072,
+      2389.0,
+      2510.26
+    ],
+    [
+      40.23519,
+      -106.80686,
+      2396.0,
+      2510.35
+    ],
+    [
+      40.23438,
+      -106.80652,
+      2403.0,
+      2510.44
+    ],
+    [
+      40.23332,
+      -106.80669,
+      2412.0,
+      2510.56
+    ],
+    [
+      40.23277,
+      -106.80629,
+      2418.0,
+      2510.63
+    ],
+    [
+      40.23166,
+      -106.80584,
+      2422.0,
+      2510.76
+    ],
+    [
+      40.23111,
+      -106.8058,
+      2420.0,
+      2510.83
+    ],
+    [
+      40.23049,
+      -106.80496,
+      2422.1,
+      2510.93
+    ],
+    [
+      40.22925,
+      -106.80326,
+      2426.3,
+      2511.13
+    ],
+    [
+      40.22863,
+      -106.80242,
+      2428.4,
+      2511.23
+    ],
+    [
+      40.22738,
+      -106.80072,
+      2432.5,
+      2511.43
+    ],
+    [
+      40.22676,
+      -106.79988,
+      2434.6,
+      2511.53
+    ],
+    [
+      40.22614,
+      -106.79903,
+      2436.7,
+      2511.62
+    ],
+    [
+      40.2249,
+      -106.79734,
+      2440.9,
+      2511.82
+    ],
+    [
+      40.22428,
+      -106.79649,
+      2443.0,
+      2511.92
+    ],
+    [
+      40.22371,
+      -106.79456,
+      2438.3,
+      2512.1
+    ],
+    [
+      40.22342,
+      -106.79359,
+      2436.0,
+      2512.19
+    ],
+    [
+      40.22383,
+      -106.7926,
+      2433.5,
+      2512.28
+    ],
+    [
+      40.22466,
+      -106.79062,
+      2428.5,
+      2512.47
+    ],
+    [
+      40.22507,
+      -106.78962,
+      2426.0,
+      2512.57
+    ],
+    [
+      40.22524,
+      -106.7887,
+      2426.0,
+      2512.65
+    ],
+    [
+      40.22557,
+      -106.78686,
+      2426.0,
+      2512.81
+    ],
+    [
+      40.22548,
+      -106.78587,
+      2425.8,
+      2512.9
+    ],
+    [
+      40.22529,
+      -106.78388,
+      2425.2,
+      2513.07
+    ],
+    [
+      40.2252,
+      -106.78289,
+      2425.0,
+      2513.15
+    ],
+    [
+      40.2247,
+      -106.78199,
+      2425.0,
+      2513.25
+    ],
+    [
+      40.22351,
+      -106.78063,
+      2425.6,
+      2513.43
+    ],
+    [
+      40.22283,
+      -106.78018,
+      2426.2,
+      2513.51
+    ],
+    [
+      40.22145,
+      -106.77928,
+      2427.4,
+      2513.68
+    ],
+    [
+      40.22076,
+      -106.77883,
+      2428.0,
+      2513.77
+    ],
+    [
+      40.2203,
+      -106.77784,
+      2429.5,
+      2513.87
+    ],
+    [
+      40.21917,
+      -106.77608,
+      2432.2,
+      2514.06
+    ],
+    [
+      40.21852,
+      -106.7753,
+      2433.5,
+      2514.16
+    ],
+    [
+      40.2172,
+      -106.77376,
+      2436.0,
+      2514.36
+    ],
+    [
+      40.2165,
+      -106.77398,
+      2436.0,
+      2514.44
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJ1xdbzX0YQocRjVGRt9B5uSE",
+      "name": "House - 3 BR - 2 BA - Sleeps 10",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.151916,
+      "lon": -106.905571,
+      "distanceToTrailKm": 12.03,
+      "routeKm": 2508.5,
+      "address": "Yampa, CO 80483, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.151916,-106.905571"
+    },
+    {
+      "id": "ChIJY59czX0YQocRPEhEixQvRO0",
+      "name": "House - 3 BR - 2 BA - Sleeps 10\\n",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.151909,
+      "lon": -106.905571,
+      "distanceToTrailKm": 12.03,
+      "routeKm": 2508.5,
+      "address": "Yampa, CO 80483, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.151909,-106.905571"
+    },
+    {
+      "id": "ChIJ0Wqwen0YQocRqCdQ5luSdHY",
+      "name": "Sinclair Gas Station",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.15055,
+      "lon": -106.902999,
+      "distanceToTrailKm": 12.03,
+      "routeKm": 2508.5,
+      "address": "16065 CO-131, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 9:00 PM",
+        "Tuesday: 6:00 AM – 9:00 PM",
+        "Wednesday: 6:00 AM – 9:00 PM",
+        "Thursday: 6:00 AM – 9:00 PM",
+        "Friday: 6:00 AM – 9:00 PM",
+        "Saturday: 6:00 AM – 9:00 PM",
+        "Sunday: 6:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150550,-106.902999"
+    },
+    {
+      "id": "ChIJYbGopoMZQocRtDnaD6HHJTk",
+      "name": "Hi Market",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 40.15053,
+      "lon": -106.903182,
+      "distanceToTrailKm": 12.04,
+      "routeKm": 2508.5,
+      "address": "16065 CO-131, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 10:00 PM",
+        "Tuesday: 6:00 AM – 10:00 PM",
+        "Wednesday: 6:00 AM – 10:00 PM",
+        "Thursday: 6:00 AM – 10:00 PM",
+        "Friday: 6:00 AM – 10:00 PM",
+        "Saturday: 6:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150530,-106.903182"
+    },
+    {
+      "id": "ChIJx5AhOSu2Q4cRIme44ximozU",
+      "name": "Indian Run Campground",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 40.152484,
+      "lon": -106.908658,
+      "distanceToTrailKm": 12.13,
+      "routeKm": 2508.5,
+      "address": "Yampa, CO 80483, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.152484,-106.908658"
+    },
+    {
+      "id": "ChIJZw17JnwYQocRPtOgm4sCNOM",
+      "name": "Van Camp Cabins",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.150765,
+      "lon": -106.905627,
+      "distanceToTrailKm": 12.14,
+      "routeKm": 2508.5,
+      "address": "303 Rich Ave, Yampa, CO 80483, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150765,-106.905627"
+    },
+    {
+      "id": "ChIJtYQjDRcZQocRZTD7gQM8BrI",
+      "name": "Wheeler Creek Leatherworks",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.150938,
+      "lon": -106.905987,
+      "distanceToTrailKm": 12.14,
+      "routeKm": 2508.5,
+      "address": "103 Rich Ave, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 5:00 PM",
+        "Tuesday: 9:00 AM – 5:00 PM",
+        "Wednesday: 9:00 AM – 5:00 PM",
+        "Thursday: 9:00 AM – 5:00 PM",
+        "Friday: 9:00 AM – 5:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150938,-106.905987"
+    },
+    {
+      "id": "ChIJJaKwcn4YQocRy9yF94V31jY",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 40.150372,
+      "lon": -106.907795,
+      "distanceToTrailKm": 12.28,
+      "routeKm": 2508.5,
+      "address": "161 Moffat Ave, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 1:00 – 5:00 PM",
+        "Tuesday: 1:00 – 5:00 PM",
+        "Wednesday: 1:00 – 5:00 PM",
+        "Thursday: 1:00 – 5:00 PM",
+        "Friday: 1:00 – 5:00 PM",
+        "Saturday: 8:30 – 10:30 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150372,-106.907795"
+    },
+    {
+      "id": "ChIJj1pAR34YQocRYHSKaaWyDnA",
+      "name": "Penny's Diner",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 40.150118,
+      "lon": -106.907987,
+      "distanceToTrailKm": 12.31,
+      "routeKm": 2508.5,
+      "address": "98 Moffat Ave, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150118,-106.907987"
+    },
+    {
+      "id": "ChIJN1DoSH4YQocRFTGWHyN1kVI",
+      "name": "Tranquil Yampa Getaway",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.150482,
+      "lon": -106.908691,
+      "distanceToTrailKm": 12.31,
+      "routeKm": 2508.5,
+      "address": "Yampa, CO 80483, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150482,-106.908691"
+    },
+    {
+      "id": "ChIJBXUmTH4YQocRpoIidS6oBcA",
+      "name": "Montgomery's General Merchandise",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.150633,
+      "lon": -106.909121,
+      "distanceToTrailKm": 12.32,
+      "routeKm": 2508.5,
+      "address": "24 Main St, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 6:00 PM",
+        "Tuesday: 8:00 AM – 6:00 PM",
+        "Wednesday: 8:00 AM – 6:00 PM",
+        "Thursday: 8:00 AM – 6:00 PM",
+        "Friday: 8:00 AM – 6:00 PM",
+        "Saturday: 8:00 AM – 6:00 PM",
+        "Sunday: 9:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150633,-106.909121"
+    },
+    {
+      "id": "ChIJSzYLeBkZQocRcbPoqw7y77g",
+      "name": "The Flat Tops Cafe",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 40.150182,
+      "lon": -106.90837,
+      "distanceToTrailKm": 12.32,
+      "routeKm": 2508.5,
+      "address": "70 Moffat Ave A, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 3:00 PM",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 7:00 AM – 3:00 PM",
+        "Friday: 7:00 AM – 3:00 PM",
+        "Saturday: 7:00 AM – 3:00 PM",
+        "Sunday: 7:00 AM – 3:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150182,-106.908370"
+    },
+    {
+      "id": "ChIJGXDXN34YQocRQ-4E_U8a_LE",
+      "name": "Antlers Cafe and Bar",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 40.150229,
+      "lon": -106.908697,
+      "distanceToTrailKm": 12.33,
+      "routeKm": 2508.5,
+      "address": "40 Moffat Ave, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: 4:00 – 9:00 PM",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 4:00 – 9:00 PM",
+        "Friday: 4:00 – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 9:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.150229,-106.908697"
+    },
+    {
+      "id": "ChIJVVUlPX4YQocRYLfYy_4snNg",
+      "name": "Travelodge by Wyndham Yampa",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 40.149921,
+      "lon": -106.907959,
+      "distanceToTrailKm": 12.33,
+      "routeKm": 2508.5,
+      "address": "98 Moffat Ave, Yampa, CO 80483, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.149921,-106.907959"
+    }
+  ],
+  "prevTown": {
+    "slug": "oak-creek",
+    "name": "Oak Creek",
+    "routeKm": 2503.9
+  },
+  "nextTown": {
+    "slug": "radium",
+    "name": "Radium",
+    "routeKm": 2555.9
+  }
+}

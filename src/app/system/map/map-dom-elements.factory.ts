@@ -1,4 +1,5 @@
 import { Place, isSelfServiceWaschsalon } from '../../data/models/waypoint.model';
+import { PlaceOpenStatus } from '../../data/math/opening-hours';
 import { FEET_PER_METER, KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
 
 export interface PoiIconConfig {
@@ -156,7 +157,12 @@ export function filterPlaces(places: Place[], filterCategory: string): Place[] {
  * Every dynamic field from `place` and `iconConfig` is escaped, and external URLs are
  * restricted to `http://` or `https://`.
  */
-export function createPoiPopupHtml(place: Place, iconConfig: PoiIconConfig, unit: 'miles' | 'km'): string {
+export function createPoiPopupHtml(
+  place: Place,
+  iconConfig: PoiIconConfig,
+  unit: 'miles' | 'km',
+  openStatus?: PlaceOpenStatus
+): string {
   const isMiles = unit === 'miles';
   const mileText = isMiles ? `Mile ${place.route_mile.toFixed(1)}` : `KM ${place.route_km.toFixed(1)}`;
   const offRouteText = place.distance_to_trail_km > 0.1
@@ -177,7 +183,36 @@ export function createPoiPopupHtml(place: Place, iconConfig: PoiIconConfig, unit
   const safeName = escapeHtml(place.name);
   const safeTown = place.town ? escapeHtml(place.town) : '';
   const safeState = place.province_state ? escapeHtml(place.province_state) : '';
+  const safeAddress = place.address ? escapeHtml(place.address) : '';
   const safeDescription = escapeHtml(place.description || iconConfig.description);
+
+  const bizStatus = (place.business_status || '').toUpperCase();
+  let statusBadgeHtml = '';
+  if (openStatus && openStatus.status !== 'unknown') {
+    const color =
+      openStatus.status === 'open'
+        ? '#34d399'
+        : openStatus.status === 'closing_soon'
+          ? '#fbbf24'
+          : '#fb7185';
+    statusBadgeHtml = `<div style="font-size: 10px; font-weight: 700; color: ${color}; margin-top: 3px;">${escapeHtml(openStatus.label)}</div>`;
+  } else if (bizStatus === 'CLOSED_TEMPORARILY') {
+    statusBadgeHtml = `<div style="font-size: 10px; font-weight: 700; color: #fb7185; margin-top: 3px;">Temporarily Closed</div>`;
+  } else if (bizStatus === 'CLOSED_PERMANENTLY') {
+    statusBadgeHtml = `<div style="font-size: 10px; font-weight: 700; color: #fb7185; margin-top: 3px;">Permanently Closed</div>`;
+  }
+
+  let waterMetaHtml = '';
+  if (place.category === 'water') {
+    const badges: string[] = [];
+    if (place.source_type) badges.push(escapeHtml(place.source_type));
+    if (place.reliability) badges.push(escapeHtml(place.reliability.replace(/_/g, ' ')));
+    if (place.treatment_required === true) badges.push('Filter/boil required');
+    else if (place.treatment_required === false) badges.push('Potable / treated');
+    if (badges.length > 0) {
+      waterMetaHtml = `<div style="font-size: 10px; color: #22d3ee; margin-top: 3px; font-weight: 600;">${badges.join(' • ')}</div>`;
+    }
+  }
 
   return `
     <div style="font-family: ui-monospace, SFMono-Regular, monospace; min-width: 180px; padding: 4px;">
@@ -186,6 +221,9 @@ export function createPoiPopupHtml(place: Place, iconConfig: PoiIconConfig, unit
       </div>
       <div style="font-size: 13px; font-weight: 700; color: #ffffff; margin-top: 2px; line-height: 1.25;">${safeName}</div>
       ${safeTown ? `<div style="font-size: 11px; color: #cbd5e1; margin-top: 1px;">in ${safeTown}${safeState ? ', ' + safeState : ''}</div>` : ''}
+      ${safeAddress ? `<div style="font-size: 10px; color: #94a3b8; margin-top: 2px;">${safeAddress}</div>` : ''}
+      ${statusBadgeHtml}
+      ${waterMetaHtml}
       <div style="font-size: 10px; color: #94a3b8; margin-top: 4px; line-height: 1.25;">
         ${safeDescription}
       </div>

@@ -1,0 +1,271 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-59",
+    "slug": "jerry-creek-approach",
+    "name": "Jerry Creek Approach",
+    "category": "Cat 4",
+    "startKm": 1171.54,
+    "endKm": 1172.05,
+    "lengthKm": 0.51,
+    "elevationGainM": 28,
+    "avgGradePct": 5.4,
+    "maxGradePct": 12.0,
+    "startEleM": 2133,
+    "summitEleM": 2161,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Beaverhead-Deerlodge National Forest",
+    "trailName": "Jerry Creek FSR",
+    "landmark": "Big Hole River Valley",
+    "state": "",
+    "notes": "Rolling gravel riser climbing out of the Big Hole River bottomlands. Surrounded by arid sage hills and distant snowy peaks.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 3.4,
+      "maxHabProbFast": 3.1,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 1171.11,
+      "ele": 2138.7,
+      "gradePct": -1.9,
+      "hab": false
+    },
+    {
+      "km": 1171.19,
+      "ele": 2137.1,
+      "gradePct": -1.9,
+      "hab": false
+    },
+    {
+      "km": 1171.28,
+      "ele": 2135.6,
+      "gradePct": -1.7,
+      "hab": false
+    },
+    {
+      "km": 1171.36,
+      "ele": 2134.0,
+      "gradePct": -1.9,
+      "hab": false
+    },
+    {
+      "km": 1171.45,
+      "ele": 2133.0,
+      "gradePct": -1.1,
+      "hab": false
+    },
+    {
+      "km": 1171.54,
+      "ele": 2132.0,
+      "gradePct": -1.1,
+      "hab": false
+    },
+    {
+      "km": 1171.61,
+      "ele": 2134.3,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 1171.67,
+      "ele": 2136.7,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 1171.74,
+      "ele": 2139.0,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 1171.81,
+      "ele": 2147.3,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 1171.88,
+      "ele": 2155.7,
+      "gradePct": 12.0,
+      "hab": false
+    },
+    {
+      "km": 1171.95,
+      "ele": 2164.0,
+      "gradePct": 12.0,
+      "hab": false
+    },
+    {
+      "km": 1172.05,
+      "ele": 2160.8,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 1172.14,
+      "ele": 2157.5,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 1172.23,
+      "ele": 2154.2,
+      "gradePct": -3.5,
+      "hab": false
+    },
+    {
+      "km": 1172.33,
+      "ele": 2151.0,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 1172.4,
+      "ele": 2147.3,
+      "gradePct": -4.9,
+      "hab": false
+    },
+    {
+      "km": 1172.48,
+      "ele": 2143.7,
+      "gradePct": -4.7,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      45.81437,
+      -112.5943,
+      2138.7,
+      1171.11
+    ],
+    [
+      45.81514,
+      -112.59425,
+      2137.1,
+      1171.19
+    ],
+    [
+      45.81591,
+      -112.59421,
+      2135.6,
+      1171.28
+    ],
+    [
+      45.81668,
+      -112.59416,
+      2134.0,
+      1171.36
+    ],
+    [
+      45.81735,
+      -112.59474,
+      2133.0,
+      1171.45
+    ],
+    [
+      45.81802,
+      -112.59531,
+      2132.0,
+      1171.54
+    ],
+    [
+      45.81823,
+      -112.59615,
+      2134.3,
+      1171.61
+    ],
+    [
+      45.81844,
+      -112.59699,
+      2136.7,
+      1171.67
+    ],
+    [
+      45.81865,
+      -112.59784,
+      2139.0,
+      1171.74
+    ],
+    [
+      45.81912,
+      -112.59843,
+      2147.3,
+      1171.81
+    ],
+    [
+      45.81959,
+      -112.59902,
+      2155.7,
+      1171.88
+    ],
+    [
+      45.82007,
+      -112.59962,
+      2164.0,
+      1171.95
+    ],
+    [
+      45.82051,
+      -112.60065,
+      2160.8,
+      1172.05
+    ],
+    [
+      45.82095,
+      -112.60167,
+      2157.5,
+      1172.14
+    ],
+    [
+      45.82139,
+      -112.6027,
+      2154.2,
+      1172.23
+    ],
+    [
+      45.82183,
+      -112.60372,
+      2151.0,
+      1172.33
+    ],
+    [
+      45.82148,
+      -112.60456,
+      2147.3,
+      1172.4
+    ],
+    [
+      45.82113,
+      -112.60539,
+      2143.7,
+      1172.48
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "divide-creek-bench-3",
+    "name": "Divide Creek Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "fleecer-mountain-lower-ramp",
+    "name": "Fleecer Mountain Lower Ramp",
+    "category": "Cat 3"
+  }
+}

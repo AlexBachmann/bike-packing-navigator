@@ -68,4 +68,34 @@ export class SettingsTabComponent implements OnInit {
       this.vm.cancelClearConfirm();
     }
   }
+
+  onAudioVolumeInput(event: Event): void {
+    const raw = (event.target as HTMLInputElement | null)?.value;
+    const num = Number(raw);
+    if (Number.isFinite(num)) {
+      this.vm.settings.setAudioVolume(num / 100);
+    }
+  }
+
+  async onBackupFileSelected(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement | null;
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    try {
+      await this.vm.importBackupJsonFile(file);
+    } finally {
+      if (inputEl) inputEl.value = '';
+    }
+  }
+
+  async onGpxFileSelected(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement | null;
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    try {
+      await this.vm.importCustomGpxFile(file);
+    } finally {
+      if (inputEl) inputEl.value = '';
+    }
+  }
 }

@@ -160,4 +160,44 @@ describe('MapLibreInstanceController', () => {
     window.dispatchEvent(new CustomEvent('bpn-jump-mile', { detail: 42 }));
     expect(onJump).not.toHaveBeenCalled();
   });
+
+  it('supports corridor polygon, surface/grade color modes, and breadcrumb trail layers', () => {
+    const controller = new MapLibreInstanceController();
+    const container = document.createElement('div');
+    controller.init({
+      container,
+      style: { version: 8, sources: {}, layers: [] },
+      center: [-105, 40],
+      zoom: 10
+    });
+
+    const map = createdMaps[0];
+    const pts: [number, number, number, number, number][] = [
+      [40.0, -105.0, 1500, 0, 0],
+      [40.01, -105.0, 1600, 1, 0.62],
+      [40.02, -105.0, 1580, 2, 1.24]
+    ];
+    controller.drawRouteLayers(pts, undefined, false);
+
+    controller.setCorridorGeoJson({ type: 'FeatureCollection', features: [] }, true);
+    expect(map.layers.has('corridor-fill')).toBe(true);
+    expect(map.layers.has('corridor-outline')).toBe(true);
+
+    controller.setRouteColorMode('surface', pts, undefined, [[0, 1, 'primary', 'asphalt', 'grade1'], [1, 2, 'track', 'dirt', 'grade4']]);
+    expect(map.layers.has('route-colored-line')).toBe(true);
+
+    controller.setRouteColorMode('grade', pts);
+    expect(map.layers.has('route-colored-line')).toBe(true);
+
+    controller.setRouteColorMode('standard', pts);
+    expect(map.layers.has('route-colored-line')).toBe(false);
+
+    controller.setBreadcrumbTrail([
+      { lat: 40.0, lon: -105.0, timestamp: 1 },
+      { lat: 40.01, lon: -105.01, timestamp: 2 }
+    ]);
+    expect(map.layers.has('breadcrumb-trail-line')).toBe(true);
+
+    controller.destroy();
+  });
 });

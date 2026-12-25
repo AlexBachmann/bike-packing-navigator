@@ -59,13 +59,13 @@ describe('HomeComponent', () => {
 
   it('should render only the active showcase tab panel and update aria attributes', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('[role="tabpanel"]').length).toBe(1);
+    expect(compiled.querySelectorAll('#showcase [role="tabpanel"]').length).toBe(1);
     expect(compiled.querySelector('#showcase-panel-cockpit')).toBeTruthy();
 
     component.vm.selectShowcaseTab(2);
     fixture.detectChanges();
     expect(component.vm.activeShowcaseIndex()).toBe(2);
-    expect(compiled.querySelectorAll('[role="tabpanel"]').length).toBe(1);
+    expect(compiled.querySelectorAll('#showcase [role="tabpanel"]').length).toBe(1);
     expect(compiled.querySelector('#showcase-panel-resupply')).toBeTruthy();
     expect(
       compiled.querySelector('#showcase-tab-resupply')?.getAttribute('aria-selected'),
@@ -75,6 +75,16 @@ describe('HomeComponent', () => {
     component.vm.setShowcaseDevice('mobile');
     fixture.detectChanges();
     expect(component.vm.showcaseDevice()).toBe('mobile');
+  });
+
+  it('should render the 4-slide hero feature slider and switch slides', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(component.vm.heroSlides.length).toBe(4);
+    expect(compiled.querySelector('#hero-panel-navigation')).toBeTruthy();
+    component.vm.selectHeroSlide(1);
+    fixture.detectChanges();
+    expect(compiled.querySelector('#hero-panel-waypoints')).toBeTruthy();
+    expect(compiled.querySelector('#hero-tab-waypoints')?.getAttribute('aria-selected')).toBe('true');
   });
 
   it('should render all 7 feature pillars with athlete survival advantages', () => {
@@ -111,5 +121,16 @@ describe('HomeComponent', () => {
     expect(compiled.textContent).toContain('RideWithGPS');
     expect(compiled.textContent).toContain('Garmin Edge');
     expect(component.vm.comparisonRows.length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('should align privacy and capability copy without stale zero-telemetry claims', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const text = compiled.textContent ?? '';
+    expect(text.toLowerCase()).not.toContain('zero telemetry');
+    expect(text.toLowerCase()).not.toContain('zero tracking');
+    expect(text).toContain('Opt-Out Broad Analytics');
+    expect(text).toContain('7-day Open-Meteo');
+    expect(text).toContain('Zwift .zwo');
+    expect(text).toContain('opening_hours');
   });
 });

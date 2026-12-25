@@ -22,4 +22,28 @@ describe('MilestoneJumpComponent', () => {
     btn.click();
     expect(jumpSpy).toHaveBeenCalledWith(100);
   });
+
+  it('displays milestone services, description, and distance_to_next_km', async () => {
+    await TestBed.configureTestingModule({
+      imports: [MilestoneJumpComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(MilestoneJumpComponent);
+    fixture.componentRef.setInput('unit', 'km');
+    fixture.componentRef.setInput('milestones', [{
+      name: 'Ovando, MT',
+      mile: 530.2,
+      description: 'Historic ranching town with cyclist bunkhouse.',
+      services: ['Water', 'Grocery', 'Lodging'],
+      distance_to_next_km: 48.5
+    }]);
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('48.5 km to next');
+    expect(text).toContain('Historic ranching town with cyclist bunkhouse.');
+    expect(text).toContain('Grocery');
+    expect(text).toContain('Lodging');
+  });
 });

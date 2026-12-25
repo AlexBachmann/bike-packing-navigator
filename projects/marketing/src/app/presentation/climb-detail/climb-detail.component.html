@@ -1,0 +1,380 @@
+<div class="topo-grid-bg min-h-[60vh]">
+  @if (vm.loading()) {
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 text-center font-mono text-sm text-slate-400">
+      Loading climb profile &amp; leaderboard…
+    </div>
+  } @else if (vm.notFound() || !vm.data()) {
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 text-center space-y-4">
+      <h1 class="text-3xl font-extrabold text-white">Climb Not Found</h1>
+      <a
+        routerLink="/routes/tour-divide"
+        class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 min-h-[44px]"
+      >
+        ← Explore Tour Divide
+      </a>
+    </div>
+  } @else {
+    @let d = vm.data()!;
+    @let c = d.climb;
+    @let r = d.route;
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-7">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+        <a routerLink="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/routes', r.routeSlug]" class="hover:text-emerald-400 transition-colors">{{ r.shortName }}</a>
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/routes', r.routeSlug]" fragment="climbs" class="hover:text-emerald-400 transition-colors">Climbs</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-200 truncate max-w-[180px] sm:max-w-none">{{ c.name }}</span>
+      </nav>
+
+      <!-- Climb Hero -->
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/75 backdrop-blur-xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-lg border px-2.5 py-1 text-xs font-mono font-bold" [class]="categoryBadgeClass(c.category)">
+                {{ c.category }}
+              </span>
+              @if (c.hab.hasHikeABike) {
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-[11px] font-mono font-semibold text-rose-300">
+                  {{ c.hab.maxHabProbAll }}% UPPER HIKE-A-BIKE
+                </span>
+              }
+              @if (c.isIconic) {
+                <span class="inline-flex items-center rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1 text-[11px] font-mono text-amber-300">
+                  Iconic Pass
+                </span>
+              }
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              {{ c.name }}
+            </h1>
+            <p class="text-xs sm:text-sm font-mono text-slate-300">
+              {{ r.name }} • KM {{ c.startKm.toFixed(1) }} → KM {{ c.endKm.toFixed(1) }} • {{ c.lengthKm.toFixed(1) }} km
+              @if (c.surfaceSummary) {
+                • {{ c.surfaceSummary }}
+              }
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a
+              [routerLink]="['/routes', r.routeSlug]"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-2.5 text-xs font-mono font-semibold text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300 min-h-[44px]"
+            >
+              ← Route Atlas
+            </a>
+            <a
+              [href]="r.gpxUrl"
+              [attr.download]="r.routeSlug + '.gpx'"
+              class="inline-flex items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-mono font-bold text-slate-950 hover:bg-emerald-400 min-h-[44px]"
+            >
+              ↓ Route GPX
+            </a>
+          </div>
+        </div>
+
+        <!-- 6-KPI Telemetry Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Elevation Gain</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-emerald-400">+{{ c.elevationGainM | number }} m</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Elevation</div>
+            <div class="mt-1 text-base sm:text-lg font-mono font-bold text-white">{{ c.startEleM | number }} → {{ c.summitEleM | number }} m</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Avg / Max Grade</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-amber-300">{{ c.avgGradePct }}% / {{ c.maxGradePct }}%</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Attempts</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-cyan-400">
+              {{ d.empirical ? (d.empirical.validAttempts | number) : '—' }}
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">Median Time</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-white">
+              {{ d.empirical ? formatHm(d.empirical.durationSecP50) : '—' }}
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase text-slate-400">SS Median</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-slate-200">
+              {{ d.empirical ? formatHm(d.empirical.singlespeedP50Sec) : '—' }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile & Topo Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-mono uppercase tracking-wider text-slate-200 font-semibold">
+              Climb Elevation Profile
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400">Touch or hover to inspect</span>
+          </div>
+          <app-climb-profile-chart
+            [points]="d.profile"
+            [heightPx]="220"
+            [habFloorKmh]="c.hab.habFloorKmh"
+            [chartId]="'climb-' + c.slug"
+            [ariaLabel]="c.name + ' elevation profile'"
+          />
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-mono uppercase tracking-wider text-slate-200 font-semibold">
+              Climb Location Map
+            </h2>
+            <span class="text-[11px] font-mono text-emerald-400">START → SUMMIT</span>
+          </div>
+          <app-atlas-map
+            [track]="d.track"
+            [markers]="vm.mapMarkers()"
+            [heightPx]="240"
+            [highlightStartKm]="c.hab.habStartKm"
+            [badge]="c.lengthKm.toFixed(1) + ' km'"
+            [ariaLabel]="c.name + ' topographic map'"
+          />
+        </div>
+      </div>
+
+      <!-- Field Intel Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Mid-Climb Stop Rate</div>
+          <div class="text-2xl font-mono font-bold text-white">
+            {{ d.empirical ? d.empirical.midClimbStopPct + '%' : '—' }}
+          </div>
+          <div class="text-xs text-slate-400">Riders pausing between base &amp; summit</div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Fast-Rider Walk Rate</div>
+          <div class="text-2xl font-mono font-bold" [class]="c.hab.maxHabProbFast >= 45 ? 'text-rose-400' : 'text-emerald-400'">
+            {{ c.hab.maxHabProbFast }}%
+          </div>
+          <div class="text-xs text-slate-400">
+            @if (c.hab.habFloorKmh) {
+              Empirical floor: {{ c.hab.habFloorKmh.toFixed(2) }} km/h
+            } @else {
+              Top-25% hike-a-bike probability
+            }
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Peak Arrival Hour</div>
+            <div class="text-sm font-mono font-bold text-cyan-400">
+              {{ vm.peakArrivalHour()?.label ?? '—' }}
+            </div>
+          </div>
+          @if (d.empirical && d.empirical.arrivalHourHistogram.length > 0) {
+            <div class="flex items-end gap-[2px] h-10" aria-label="24-hour rider arrival distribution">
+              @for (val of d.empirical.arrivalHourHistogram; track $index) {
+                <div
+                  class="flex-1 rounded-t-sm transition-colors"
+                  [style.height.%]="barHeightPct(val)"
+                  [class]="vm.peakArrivalHour()?.hour === $index ? 'bg-cyan-400' : 'bg-slate-700/80'"
+                  [title]="$index + ':00 — ' + val + ' arrivals'"
+                ></div>
+              }
+            </div>
+          } @else {
+            <div class="text-xs text-slate-500">No empirical arrival histogram</div>
+          }
+        </div>
+
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-1">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Route Context</div>
+          <div class="text-sm font-semibold text-white">{{ c.parkName || c.trailName || c.landmark || r.name }}</div>
+          <div class="text-xs text-slate-400 line-clamp-2">{{ c.notes || c.surfaceSummary || 'Categorized mountain ascent.' }}</div>
+        </div>
+      </div>
+
+      <!-- Paginated All-Time Leaderboard -->
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/75 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-400">
+              @if (d.empirical?.yearsCovered; as yc) {
+                All-Time Empirical Times ({{ yc[0] }}–{{ yc[1] }})
+              } @else {
+                Empirical Leaderboard
+              }
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Rider Leaderboard
+            </h2>
+          </div>
+
+          @if (d.empirical && d.empirical.leaderboard.length > 0) {
+            <input
+              type="search"
+              [value]="vm.searchQuery()"
+              (input)="vm.setSearch($any($event.target).value)"
+              placeholder="Search rider..."
+              aria-label="Search riders"
+              class="w-full md:w-64 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+            />
+          }
+        </div>
+
+        @if (!d.empirical || d.empirical.leaderboard.length === 0) {
+          <div class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/60 p-8 text-center space-y-2">
+            <div class="font-mono text-sm text-slate-300 font-semibold">
+              No empirical rider tracking archive available for {{ r.name }} yet.
+            </div>
+            <p class="text-xs text-slate-400 max-w-lg mx-auto">
+              All-time climb leaderboards are currently compiled from 1,906 archived Tour Divide tracks (2016–2026).
+              Browse the <a routerLink="/routes/tour-divide/climbs/crossing-creek-pass-koko-claims" class="text-emerald-400 hover:underline">Koko Claims leaderboard</a> for an example.
+            </p>
+          </div>
+        } @else {
+          <!-- Filter pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              (click)="vm.setCategory('all')"
+              class="min-h-[38px] px-3 rounded-full text-xs font-mono cursor-pointer transition-colors"
+              [class]="vm.selectedCategory() === 'all' ? 'bg-emerald-500 text-slate-950 font-bold' : 'border border-slate-700 bg-slate-950/70 text-slate-300 hover:border-emerald-500/40'"
+            >
+              All Categories
+            </button>
+            <button
+              type="button"
+              (click)="vm.setCategory('singlespeed')"
+              class="min-h-[38px] px-3 rounded-full text-xs font-mono cursor-pointer transition-colors"
+              [class]="vm.selectedCategory() === 'singlespeed' ? 'bg-emerald-500 text-slate-950 font-bold' : 'border border-slate-700 bg-slate-950/70 text-slate-300 hover:border-emerald-500/40'"
+            >
+              Singlespeed
+            </button>
+            <button
+              type="button"
+              (click)="vm.setCategory('women')"
+              class="min-h-[38px] px-3 rounded-full text-xs font-mono cursor-pointer transition-colors"
+              [class]="vm.selectedCategory() === 'women' ? 'bg-emerald-500 text-slate-950 font-bold' : 'border border-slate-700 bg-slate-950/70 text-slate-300 hover:border-emerald-500/40'"
+            >
+              Women
+            </button>
+
+            <select
+              aria-label="Filter by year"
+              [value]="vm.selectedYear()"
+              (change)="vm.setYear($any($event.target).value === 'all' ? 'all' : +$any($event.target).value)"
+              class="min-h-[38px] rounded-full border border-slate-700 bg-slate-950 px-3 text-xs font-mono text-slate-200 focus:border-emerald-500 focus:outline-none"
+            >
+              <option value="all">All Years</option>
+              @for (yr of vm.availableYears(); track yr) {
+                <option [value]="yr">{{ yr }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- Desktop table -->
+          <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-800">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 bg-slate-950/90 text-[11px] font-mono uppercase text-slate-400">
+                  <th class="py-3 px-4 w-16">Rank</th>
+                  <th class="py-3 px-4">Rider</th>
+                  <th class="py-3 px-3">Year</th>
+                  <th class="py-3 px-3">Category</th>
+                  <th class="py-3 px-3 text-right">Time</th>
+                  <th class="py-3 px-3 text-right">Speed</th>
+                  <th class="py-3 px-4 text-right">VAM</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70 text-sm">
+                @for (row of vm.paginatedLeaderboard(); track row.rank + '-' + row.slug + '-' + row.year) {
+                  <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3 px-4">
+                      <span class="inline-flex h-7 w-9 items-center justify-center rounded-md border text-xs font-mono font-bold" [class]="rankBadgeClass(row.rank)">
+                        #{{ row.rank }}
+                      </span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-white">{{ row.name }}</td>
+                    <td class="py-3 px-3 font-mono text-xs text-slate-300">{{ row.year }}</td>
+                    <td class="py-3 px-3 text-xs text-slate-400">{{ row.category || 'Open' }}</td>
+                    <td class="py-3 px-3 text-right font-mono text-sm font-bold text-emerald-400">{{ formatDuration(row.durationSec) }}</td>
+                    <td class="py-3 px-3 text-right font-mono text-xs text-slate-200">{{ row.avgSpeedKmh.toFixed(2) }} km/h</td>
+                    <td class="py-3 px-4 text-right font-mono text-xs text-cyan-400">{{ row.vamMetersPerHour }} m/h</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile leaderboard cards -->
+          <div class="grid grid-cols-1 gap-2.5 md:hidden">
+            @for (row of vm.paginatedLeaderboard(); track row.rank + '-' + row.slug + '-' + row.year) {
+              <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="inline-flex shrink-0 h-8 w-10 items-center justify-center rounded-lg border text-xs font-mono font-bold" [class]="rankBadgeClass(row.rank)">
+                    #{{ row.rank }}
+                  </span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-white text-sm truncate">{{ row.name }}</div>
+                    <div class="text-[11px] font-mono text-slate-400 truncate">{{ row.year }} • {{ row.category || 'Open' }}</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-mono text-sm font-bold text-emerald-400">{{ formatDuration(row.durationSec) }}</div>
+                  <div class="text-[10px] font-mono text-cyan-400">{{ row.avgSpeedKmh.toFixed(1) }} km/h • {{ row.vamMetersPerHour }}</div>
+                </div>
+              </div>
+            }
+          </div>
+
+          @if (vm.filteredLeaderboard().length === 0) {
+            <div class="py-6 text-center text-xs font-mono text-slate-400">
+              No riders match the current filter criteria.
+            </div>
+          }
+
+          <app-pagination
+            [currentPage]="vm.currentPage()"
+            [totalItems]="vm.filteredLeaderboard().length"
+            [pageSize]="vm.pageSize"
+            ariaLabel="Climb leaderboard pagination"
+            (pageChange)="vm.currentPage.set($event)"
+          />
+        }
+      </section>
+
+      <!-- Prev / Next Climb Navigation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        @if (d.prevClimb; as prev) {
+          <a
+            [routerLink]="['/routes', r.routeSlug, 'climbs', prev.slug]"
+            class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 hover:border-emerald-500/50 transition-colors"
+          >
+            <div class="text-[10px] font-mono uppercase text-slate-400">← Previous Climb</div>
+            <div class="mt-1 font-bold text-white text-sm">{{ prev.name }} <span class="text-xs font-mono text-slate-400">({{ prev.category }})</span></div>
+          </a>
+        } @else {
+          <div></div>
+        }
+        @if (d.nextClimb; as next) {
+          <a
+            [routerLink]="['/routes', r.routeSlug, 'climbs', next.slug]"
+            class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 hover:border-emerald-500/50 transition-colors text-right"
+          >
+            <div class="text-[10px] font-mono uppercase text-slate-400">Next Climb →</div>
+            <div class="mt-1 font-bold text-white text-sm">{{ next.name }} <span class="text-xs font-mono text-slate-400">({{ next.category }})</span></div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+</div>

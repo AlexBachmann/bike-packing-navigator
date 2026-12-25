@@ -89,4 +89,92 @@ describe('Framework Resupply Domain', () => {
     ]);
     expect(aggregated[0].id).toBe('__');
   });
+
+  it('should support personalized BMR demographics, weather-scaled hydration/sodium, GI carbs status, and solar schedule bounds', () => {
+    const physics = TestBed.inject(ResupplyPhysicsService);
+    const solarSchedule = physics.simulateDaySchedule(
+      10,
+      undefined,
+      { sunriseHour: 6.0, sunsetHour: 20.0 },
+    );
+    expect(solarSchedule.ridingHours).toBe(10);
+
+    const maleTargets = physics.calculateNutrientTargets(
+      100,
+      10,
+      solarSchedule,
+      75,
+      150,
+      0,
+      0,
+      { heightCm: 185, ageYears: 28, isMale: true },
+    );
+    const femaleTargets = physics.calculateNutrientTargets(
+      100,
+      10,
+      solarSchedule,
+      75,
+      150,
+      0,
+      0,
+      { heightCm: 162, ageYears: 45, isMale: false },
+    );
+    expect(maleTargets.baseCalories).toBeGreaterThan(femaleTargets.baseCalories);
+    expect(maleTargets.weatherAdjusted).toBe(false);
+    expect(maleTargets.fluidRateMlPerHour).toBe(650);
+    expect(maleTargets.sodiumRateMgPerHour).toBe(600);
+    expect(maleTargets.carbsPerHourGrams).toBeGreaterThan(0);
+    expect(['low', 'optimal', 'high', 'excess']).toContain(maleTargets.giOxidationStatus);
+
+    const hotTargets = physics.calculateNutrientTargets(
+      100,
+      10,
+      solarSchedule,
+      75,
+      150,
+      0,
+      0,
+      undefined,
+      { apparentTempC: 38, relativeHumidity: 80 },
+    );
+    expect(hotTargets.weatherAdjusted).toBe(true);
+    expect(hotTargets.fluidRateMlPerHour).toBe(1350);
+    expect(hotTargets.sodiumRateMgPerHour).toBe(1200);
+    expect(hotTargets.fluidsTargetMl).toBeGreaterThan(maleTargets.fluidsTargetMl);
+    expect(hotTargets.sodiumTargetMg).toBeGreaterThan(maleTargets.sodiumTargetMg);
+  });
+
+  it('should simulate multi-stop itineraries carrying over surplus calories', () => {
+    const physics = TestBed.inject(ResupplyPhysicsService);
+    const itinerary = physics.simulateMultiStopItinerary([
+      { id: 'leg-1', name: 'Banff -> Fernie', distanceMiles: 120, ridingHours: 11, packedCalories: 8000 },
+      { id: 'leg-2', name: 'Fernie -> Whitefish', distanceMiles: 90, ridingHours: 8 },
+    ]);
+
+    expect(itinerary.legs.length).toBe(2);
+    expect(itinerary.legs[0].carryoverCaloriesOut).toBeGreaterThan(0);
+    expect(itinerary.totalDistanceMiles).toBe(210);
+    expect(itinerary.totalRidingHours).toBe(19);
+    expect(itinerary.peakPackWeightKg).toBeGreaterThan(0);
+  });
+
+  it('should convert oz/lb/fl oz to metric g/ml in formatPlainText while keeping imperial default unchanged', () => {
+    const listService = TestBed.inject(ResupplyShoppingListService);
+    const groups = listService.groupByDepartment([
+      { id: 'oats__oz', name: 'Oats', totalQuantity: 10, unit: 'oz', department: 'Canned/Protein' },
+      { id: 'rice__lb', name: 'Rice', totalQuantity: 1, unit: 'lb', department: 'Canned/Protein' },
+      { id: 'mix__fl oz', name: 'Drink Mix', totalQuantity: 20, unit: 'fl oz', department: 'Beverages' },
+    ]);
+
+    const imperial = listService.formatPlainText(groups);
+    expect(imperial).toContain('TOUR DIVIDE RESUPPLY SHOPPING LIST');
+    expect(imperial).toContain('10 oz Oats');
+    expect(imperial).toContain('1 lb Rice');
+    expect(imperial).toContain('20 fl oz Drink Mix');
+
+    const metric = listService.formatPlainText(groups, 'metric');
+    expect(metric).toContain('283 g Oats');
+    expect(metric).toContain('454 g Rice');
+    expect(metric).toContain('591 ml Drink Mix');
+  });
 });

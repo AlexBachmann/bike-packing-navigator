@@ -1,0 +1,2241 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Butte",
+    "slug": "butte",
+    "routeKm": 1132.4,
+    "lat": 45.99616,
+    "lon": -112.5236,
+    "poiCount": 77,
+    "categoryCounts": {
+      "grocery": 23,
+      "lodging": 18,
+      "dining": 17,
+      "bike_shop": 2,
+      "campground": 3,
+      "services": 14
+    },
+    "townTax": {
+      "placeName": "Butte",
+      "routeKm": 1132.4,
+      "stopRatePct": 78.6,
+      "dwellMinutesP25": 30,
+      "dwellMinutesP50": 45,
+      "dwellMinutesP75": 70,
+      "overnightTrapByArrivalHour": [
+        0.821,
+        0.739,
+        0.773,
+        0.438,
+        0.286,
+        0.111,
+        0.042,
+        0.125,
+        0.024,
+        0.031,
+        0.01,
+        0.048,
+        0.198,
+        0.232,
+        0.115,
+        0.245,
+        0.307,
+        0.385,
+        0.443,
+        0.641,
+        0.686,
+        0.67,
+        0.674,
+        0.701
+      ]
+    }
+  },
+  "track": [
+    [
+      46.02362,
+      -112.55613,
+      1843.0,
+      1126.44
+    ],
+    [
+      46.02213,
+      -112.55709,
+      1857.0,
+      1126.62
+    ],
+    [
+      46.02112,
+      -112.55754,
+      1856.0,
+      1126.74
+    ],
+    [
+      46.02013,
+      -112.55762,
+      1873.0,
+      1126.85
+    ],
+    [
+      46.01938,
+      -112.5576,
+      1871.0,
+      1126.93
+    ],
+    [
+      46.01846,
+      -112.55819,
+      1865.0,
+      1127.05
+    ],
+    [
+      46.01824,
+      -112.55855,
+      1860.0,
+      1127.08
+    ],
+    [
+      46.01796,
+      -112.55873,
+      1852.0,
+      1127.12
+    ],
+    [
+      46.018,
+      -112.55836,
+      1849.0,
+      1127.15
+    ],
+    [
+      46.01799,
+      -112.55812,
+      1847.0,
+      1127.18
+    ],
+    [
+      46.01778,
+      -112.55863,
+      1842.0,
+      1127.22
+    ],
+    [
+      46.01772,
+      -112.55866,
+      1840.0,
+      1127.25
+    ],
+    [
+      46.0177,
+      -112.55788,
+      1836.0,
+      1127.31
+    ],
+    [
+      46.01749,
+      -112.55818,
+      1829.0,
+      1127.35
+    ],
+    [
+      46.01731,
+      -112.55865,
+      1829.0,
+      1127.39
+    ],
+    [
+      46.01722,
+      -112.55912,
+      1824.0,
+      1127.43
+    ],
+    [
+      46.01713,
+      -112.55846,
+      1823.0,
+      1127.48
+    ],
+    [
+      46.017,
+      -112.55818,
+      1817.0,
+      1127.52
+    ],
+    [
+      46.01685,
+      -112.55857,
+      1818.0,
+      1127.55
+    ],
+    [
+      46.01667,
+      -112.55854,
+      1818.0,
+      1127.58
+    ],
+    [
+      46.01647,
+      -112.55856,
+      1818.0,
+      1127.6
+    ],
+    [
+      46.01618,
+      -112.5588,
+      1807.0,
+      1127.64
+    ],
+    [
+      46.01585,
+      -112.55864,
+      1797.0,
+      1127.68
+    ],
+    [
+      46.01554,
+      -112.55843,
+      1789.0,
+      1127.72
+    ],
+    [
+      46.01537,
+      -112.55838,
+      1786.0,
+      1127.74
+    ],
+    [
+      46.0152,
+      -112.55832,
+      1783.0,
+      1127.76
+    ],
+    [
+      46.01476,
+      -112.55839,
+      1776.0,
+      1127.81
+    ],
+    [
+      46.01389,
+      -112.55726,
+      1767.0,
+      1127.99
+    ],
+    [
+      46.01384,
+      -112.55475,
+      1749.0,
+      1128.19
+    ],
+    [
+      46.01299,
+      -112.55477,
+      1753.0,
+      1128.28
+    ],
+    [
+      46.01206,
+      -112.55486,
+      1755.0,
+      1128.38
+    ],
+    [
+      46.0112,
+      -112.55539,
+      1744.0,
+      1128.49
+    ],
+    [
+      46.01026,
+      -112.55615,
+      1737.0,
+      1128.61
+    ],
+    [
+      46.01,
+      -112.55544,
+      1731.0,
+      1128.73
+    ],
+    [
+      46.00998,
+      -112.55136,
+      1719.5,
+      1129.05
+    ],
+    [
+      46.00906,
+      -112.54945,
+      1715.0,
+      1129.29
+    ],
+    [
+      46.00693,
+      -112.54893,
+      1700.0,
+      1129.57
+    ],
+    [
+      46.0059,
+      -112.54818,
+      1709.0,
+      1129.7
+    ],
+    [
+      46.00557,
+      -112.54767,
+      1710.0,
+      1129.76
+    ],
+    [
+      46.00507,
+      -112.54698,
+      1710.0,
+      1129.84
+    ],
+    [
+      46.0046,
+      -112.54622,
+      1706.0,
+      1129.91
+    ],
+    [
+      46.00369,
+      -112.54516,
+      1694.0,
+      1130.07
+    ],
+    [
+      46.00372,
+      -112.54229,
+      1690.0,
+      1130.29
+    ],
+    [
+      46.00376,
+      -112.53948,
+      1689.0,
+      1130.51
+    ],
+    [
+      46.00293,
+      -112.53919,
+      1685.0,
+      1130.62
+    ],
+    [
+      45.99949,
+      -112.53918,
+      1671.5,
+      1131.0
+    ],
+    [
+      45.99674,
+      -112.53916,
+      1663.0,
+      1131.31
+    ],
+    [
+      45.99512,
+      -112.5389,
+      1665.0,
+      1131.5
+    ],
+    [
+      45.99525,
+      -112.53776,
+      1662.0,
+      1131.59
+    ],
+    [
+      45.99489,
+      -112.53702,
+      1663.0,
+      1131.66
+    ],
+    [
+      45.99503,
+      -112.53647,
+      1664.0,
+      1131.71
+    ],
+    [
+      45.99491,
+      -112.53609,
+      1664.0,
+      1131.75
+    ],
+    [
+      45.99471,
+      -112.53555,
+      1664.0,
+      1131.8
+    ],
+    [
+      45.99429,
+      -112.5346,
+      1664.0,
+      1131.89
+    ],
+    [
+      45.99377,
+      -112.53349,
+      1664.0,
+      1131.99
+    ],
+    [
+      45.99344,
+      -112.53263,
+      1664.0,
+      1132.07
+    ],
+    [
+      45.99286,
+      -112.53135,
+      1664.0,
+      1132.19
+    ],
+    [
+      45.99238,
+      -112.52993,
+      1664.0,
+      1132.31
+    ],
+    [
+      45.99229,
+      -112.52879,
+      1663.0,
+      1132.4
+    ],
+    [
+      45.99188,
+      -112.52849,
+      1663.0,
+      1132.45
+    ],
+    [
+      45.99138,
+      -112.5275,
+      1663.0,
+      1132.55
+    ],
+    [
+      45.99044,
+      -112.5251,
+      1663.0,
+      1132.76
+    ],
+    [
+      45.9901,
+      -112.52426,
+      1663.0,
+      1132.84
+    ],
+    [
+      45.98982,
+      -112.52345,
+      1663.0,
+      1132.91
+    ],
+    [
+      45.98943,
+      -112.52228,
+      1663.0,
+      1133.01
+    ],
+    [
+      45.98889,
+      -112.52092,
+      1663.0,
+      1133.13
+    ],
+    [
+      45.9883,
+      -112.51977,
+      1664.0,
+      1133.24
+    ],
+    [
+      45.98793,
+      -112.51866,
+      1664.0,
+      1133.34
+    ],
+    [
+      45.98759,
+      -112.51791,
+      1664.0,
+      1133.41
+    ],
+    [
+      45.98722,
+      -112.51719,
+      1664.0,
+      1133.48
+    ],
+    [
+      45.98693,
+      -112.5161,
+      1665.0,
+      1133.57
+    ],
+    [
+      45.98676,
+      -112.515,
+      1665.0,
+      1133.66
+    ],
+    [
+      45.98645,
+      -112.51375,
+      1665.0,
+      1133.76
+    ],
+    [
+      45.98622,
+      -112.5131,
+      1665.0,
+      1133.82
+    ],
+    [
+      45.98597,
+      -112.5122,
+      1665.0,
+      1133.89
+    ],
+    [
+      45.98555,
+      -112.51099,
+      1665.0,
+      1134.0
+    ],
+    [
+      45.98531,
+      -112.5099,
+      1665.0,
+      1134.09
+    ],
+    [
+      45.98516,
+      -112.50866,
+      1665.0,
+      1134.18
+    ],
+    [
+      45.98517,
+      -112.50719,
+      1665.0,
+      1134.3
+    ],
+    [
+      45.985,
+      -112.50614,
+      1665.0,
+      1134.38
+    ],
+    [
+      45.98458,
+      -112.50574,
+      1665.0,
+      1134.44
+    ],
+    [
+      45.98392,
+      -112.50569,
+      1665.0,
+      1134.51
+    ],
+    [
+      45.98362,
+      -112.50555,
+      1665.0,
+      1134.55
+    ],
+    [
+      45.98324,
+      -112.50539,
+      1665.0,
+      1134.59
+    ],
+    [
+      45.98257,
+      -112.50476,
+      1665.0,
+      1134.68
+    ],
+    [
+      45.98251,
+      -112.50438,
+      1666.0,
+      1134.72
+    ],
+    [
+      45.98275,
+      -112.50392,
+      1666.0,
+      1134.76
+    ],
+    [
+      45.98279,
+      -112.50294,
+      1668.0,
+      1134.84
+    ],
+    [
+      45.98243,
+      -112.50219,
+      1669.0,
+      1134.91
+    ],
+    [
+      45.98227,
+      -112.50101,
+      1671.0,
+      1135.01
+    ],
+    [
+      45.98233,
+      -112.49926,
+      1673.0,
+      1135.15
+    ],
+    [
+      45.98235,
+      -112.49522,
+      1676.0,
+      1135.46
+    ],
+    [
+      45.98236,
+      -112.49242,
+      1679.0,
+      1135.68
+    ],
+    [
+      45.98236,
+      -112.48798,
+      1680.0,
+      1136.02
+    ],
+    [
+      45.9828,
+      -112.48729,
+      1684.0,
+      1136.11
+    ],
+    [
+      45.98125,
+      -112.48704,
+      1684.0,
+      1136.32
+    ],
+    [
+      45.97736,
+      -112.48483,
+      1685.6,
+      1136.8
+    ],
+    [
+      45.97298,
+      -112.48082,
+      1688.9,
+      1137.38
+    ],
+    [
+      45.96906,
+      -112.47798,
+      1690.9,
+      1137.87
+    ],
+    [
+      45.96495,
+      -112.47546,
+      1692.4,
+      1138.36
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJw9JJ8V4JW1MRSl8zNBhQgJ8",
+      "name": "Butte Lodge Motel I-90/I-15 (Former Ramada Butte, MT)",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.985345,
+      "lon": -112.506018,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 1134.4,
+      "address": "2100 Cornell Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.985345,-112.506018"
+    },
+    {
+      "id": "ChIJBUdLvOkJW1MRVx9a7z4h_Xc",
+      "name": "Studio 6 Suites Butte, MT - I-90 / I-15",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.985345,
+      "lon": -112.506018,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 1134.4,
+      "address": "2100 Cornell Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.985345,-112.506018"
+    },
+    {
+      "id": "ChIJOeJ8iJQJW1MROyVYI_T6xK0",
+      "name": "T&B Powersports",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.00408,
+      "lon": -112.542155,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 1130.3,
+      "address": "415 W Iron St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 6:00 PM",
+        "Tuesday: 8:30 AM – 6:00 PM",
+        "Wednesday: 8:30 AM – 6:00 PM",
+        "Thursday: 8:30 AM – 6:00 PM",
+        "Friday: 8:30 AM – 6:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.004080,-112.542155"
+    },
+    {
+      "id": "ChIJe4FmFTcIW1MRCBRy5Z0rSbk",
+      "name": "Budget Motel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 46.00146,
+      "lon": -112.538582,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 1130.8,
+      "address": "920 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.001460,-112.538582"
+    },
+    {
+      "id": "ChIJuRLNK3AIW1MRNXWncWRuo-Q",
+      "name": "Walgreens",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.985743,
+      "lon": -112.508556,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 1134.2,
+      "address": "2611 Harrison Ave Walgreens, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 10:00 PM",
+        "Tuesday: 7:00 AM – 10:00 PM",
+        "Wednesday: 7:00 AM – 10:00 PM",
+        "Thursday: 7:00 AM – 10:00 PM",
+        "Friday: 7:00 AM – 10:00 PM",
+        "Saturday: 7:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.985743,-112.508556"
+    },
+    {
+      "id": "ChIJg9u02m8IW1MRfN5YDgUm5M0",
+      "name": "Holiday Inn Express & Suites Butte by IHG",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.986094,
+      "lon": -112.509863,
+      "distanceToTrailKm": 0.08,
+      "routeKm": 1134.1,
+      "address": "2609 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.986094,-112.509863"
+    },
+    {
+      "id": "ChIJmeycHXIIW1MR69BLZUUtAO0",
+      "name": "Garner Hotel Butte Southeast by IHG",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.98468,
+      "lon": -112.511629,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 1134.0,
+      "address": "2777 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.984680,-112.511629"
+    },
+    {
+      "id": "ChIJ4_LsHHoIW1MRiCV_lj3iRYc",
+      "name": "La Quinta Inn & Suites by Wyndham Butte",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.983752,
+      "lon": -112.502676,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 1134.8,
+      "address": "1 Holiday Park Dr, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983752,-112.502676"
+    },
+    {
+      "id": "ChIJY0dTVOMJW1MRTWOBjPUCr1M",
+      "name": "Wingate by Wyndham Butte City Center I-15/I-90",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.986109,
+      "lon": -112.507262,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 1134.3,
+      "address": "2107 Cornell Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.986109,-112.507262"
+    },
+    {
+      "id": "ChIJi_sukLUHW1MR00U9EmiOpKc",
+      "name": "Copper Canyon Harley Davidson",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.962425,
+      "lon": -112.475474,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 1138.6,
+      "address": "34 Olympic Way, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: 10:00 AM – 6:00 PM",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 5:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.962425,-112.475474"
+    },
+    {
+      "id": "ChIJ56NarnUKW1MRs_SpcMxx6GQ",
+      "name": "Pet Friendly Montana Mountain Get Away",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 46.05872,
+      "lon": -112.608101,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 1119.5,
+      "address": "Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.058720,-112.608101"
+    },
+    {
+      "id": "ChIJlWk17XYIW1MRE6sGEv1UGXI",
+      "name": "Best Western Plus Butte Plaza Inn",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.981651,
+      "lon": -112.506039,
+      "distanceToTrailKm": 0.14,
+      "routeKm": 1134.7,
+      "address": "2900 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.981651,-112.506039"
+    },
+    {
+      "id": "ChIJl-vNLnAIW1MRqt2bhtrbtLM",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.983927,
+      "lon": -112.509263,
+      "distanceToTrailKm": 0.14,
+      "routeKm": 1134.1,
+      "address": "2711 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983927,-112.509263"
+    },
+    {
+      "id": "ChIJp36MgzkIW1MR_xaX7SEXd0Q",
+      "name": "Safeway",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.99774,
+      "lon": -112.537256,
+      "distanceToTrailKm": 0.15,
+      "routeKm": 1131.2,
+      "address": "310 Front St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 11:00 PM",
+        "Tuesday: 6:00 AM – 11:00 PM",
+        "Wednesday: 6:00 AM – 11:00 PM",
+        "Thursday: 6:00 AM – 11:00 PM",
+        "Friday: 6:00 AM – 11:00 PM",
+        "Saturday: 6:00 AM – 11:00 PM",
+        "Sunday: 6:00 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.997740,-112.537256"
+    },
+    {
+      "id": "ChIJl-vNLnAIW1MRxOkt7H-4-Qo",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.983657,
+      "lon": -112.50913,
+      "distanceToTrailKm": 0.17,
+      "routeKm": 1134.2,
+      "address": "2711 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983657,-112.509130"
+    },
+    {
+      "id": "ChIJCRfWmm4IW1MRzf_WpJ3MAzY",
+      "name": "Petunia Factory",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.988186,
+      "lon": -112.513877,
+      "distanceToTrailKm": 0.17,
+      "routeKm": 1133.7,
+      "address": "1729 Yale Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.988186,-112.513877"
+    },
+    {
+      "id": "ChIJGVlj528IW1MRJtTSOhB3vQ8",
+      "name": "Conoco",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.986721,
+      "lon": -112.507909,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 1134.3,
+      "address": "2610 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.986721,-112.507909"
+    },
+    {
+      "id": "ChIJMRVGkHoIW1MRhloXFqF4LZo",
+      "name": "Fairfield by Marriott Inn & Suites Butte",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.985394,
+      "lon": -112.50368,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 1134.4,
+      "address": "2340 Cornell Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.985394,-112.503680"
+    },
+    {
+      "id": "ChIJlWk17XYIW1MRJ_LSlD0rfU4",
+      "name": "Perkins Restaurant & Bakery",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "bakery",
+      "lat": 45.981885,
+      "lon": -112.506972,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 1134.7,
+      "address": "2900 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 10:00 PM",
+        "Tuesday: 6:00 AM – 10:00 PM",
+        "Wednesday: 6:00 AM – 10:00 PM",
+        "Thursday: 6:00 AM – 10:00 PM",
+        "Friday: 6:00 AM – 10:00 PM",
+        "Saturday: 6:00 AM – 10:00 PM",
+        "Sunday: 6:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.981885,-112.506972"
+    },
+    {
+      "id": "ChIJcTRX528IW1MRsvFgi4CeDZ8",
+      "name": "Thriftway Super Stops",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.98675,
+      "lon": -112.507778,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 1134.3,
+      "address": "2610 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.986750,-112.507778"
+    },
+    {
+      "id": "ChIJn29hBz8IW1MRrMCnrZenq3Q",
+      "name": "Butte KOA Journey",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 45.994722,
+      "lon": -112.530736,
+      "distanceToTrailKm": 0.2,
+      "routeKm": 1132.1,
+      "address": "1601 Kaw Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 9:00 PM",
+        "Tuesday: 9:00 AM – 9:00 PM",
+        "Wednesday: 9:00 AM – 9:00 PM",
+        "Thursday: 9:00 AM – 9:00 PM",
+        "Friday: 9:00 AM – 9:00 PM",
+        "Saturday: 9:00 AM – 9:00 PM",
+        "Sunday: 9:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.994722,-112.530736"
+    },
+    {
+      "id": "ChIJa-ULo2YKW1MR2ng5ECnpuAQ",
+      "name": "Hail Columbia Ranch Reception",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.071717,
+      "lon": -112.598498,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 1117.4,
+      "address": "103 Hail Columbia Gulch Rd, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.071717,-112.598498"
+    },
+    {
+      "id": "ChIJwzMq728IW1MRV1U6PYtbN68",
+      "name": "Hanging Five Restaurant",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 45.98703,
+      "lon": -112.507057,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 1134.3,
+      "address": "2110 Harvard Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 10:00 PM",
+        "Tuesday: 6:00 AM – 10:00 PM",
+        "Wednesday: 6:00 AM – 10:00 PM",
+        "Thursday: 6:00 AM – 10:00 PM",
+        "Friday: 6:00 AM – 10:00 PM",
+        "Saturday: 6:00 AM – 10:00 PM",
+        "Sunday: 6:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.987030,-112.507057"
+    },
+    {
+      "id": "ChIJnSwYfk4JW1MRFnYTxGTTe8Q",
+      "name": "Shebrews Coffee",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 45.993289,
+      "lon": -112.539615,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 1131.5,
+      "address": "1759 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 7:00 PM",
+        "Tuesday: 5:00 AM – 7:00 PM",
+        "Wednesday: 5:00 AM – 7:00 PM",
+        "Thursday: 5:00 AM – 7:00 PM",
+        "Friday: 5:00 AM – 7:00 PM",
+        "Saturday: 6:00 AM – 7:00 PM",
+        "Sunday: 7:00 AM – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.993289,-112.539615"
+    },
+    {
+      "id": "ChIJ902dcnEIW1MREKShC6b7SIs",
+      "name": "Cenex Zip Trip",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.983099,
+      "lon": -112.508441,
+      "distanceToTrailKm": 0.23,
+      "routeKm": 1134.5,
+      "address": "2801 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 11:00 PM",
+        "Tuesday: 6:00 AM – 11:00 PM",
+        "Wednesday: 6:00 AM – 11:00 PM",
+        "Thursday: 6:00 AM – 11:00 PM",
+        "Friday: 6:00 AM – 11:00 PM",
+        "Saturday: 6:00 AM – 11:00 PM",
+        "Sunday: 6:00 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983099,-112.508441"
+    },
+    {
+      "id": "ChIJ902dcnEIW1MRlz9QVnSlNCw",
+      "name": "Rd's Travel Stop",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.983107,
+      "lon": -112.508655,
+      "distanceToTrailKm": 0.24,
+      "routeKm": 1134.5,
+      "address": "2801 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: 5:00 AM – 12:00 AM",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983107,-112.508655"
+    },
+    {
+      "id": "ChIJxxF_828IW1MRY9sXaj0fyHM",
+      "name": "Safeway",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.98758,
+      "lon": -112.506396,
+      "distanceToTrailKm": 0.27,
+      "routeKm": 1134.3,
+      "address": "2500 Massachusetts Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 11:00 PM",
+        "Tuesday: 6:00 AM – 11:00 PM",
+        "Wednesday: 6:00 AM – 11:00 PM",
+        "Thursday: 6:00 AM – 11:00 PM",
+        "Friday: 6:00 AM – 11:00 PM",
+        "Saturday: 6:00 AM – 11:00 PM",
+        "Sunday: 6:00 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.987580,-112.506396"
+    },
+    {
+      "id": "ChIJ7e4p9W8IW1MRLazfFGrb_W8",
+      "name": "Safeway Pharmacy",
+      "group": "services",
+      "rawCategory": "pharmacy",
+      "type": "pharmacy",
+      "lat": 45.987599,
+      "lon": -112.506382,
+      "distanceToTrailKm": 0.27,
+      "routeKm": 1134.3,
+      "address": "2500 Massachusetts Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 7:00 PM",
+        "Tuesday: 8:00 AM – 7:00 PM",
+        "Wednesday: 8:00 AM – 7:00 PM",
+        "Thursday: 8:00 AM – 7:00 PM",
+        "Friday: 8:00 AM – 7:00 PM",
+        "Saturday: 10:00 AM – 5:00 PM",
+        "Sunday: 10:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.987599,-112.506382"
+    },
+    {
+      "id": "ChIJfW1sRHEIW1MRDJ1Hhw3k-og",
+      "name": "Super 8 by Wyndham Butte MT",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.982011,
+      "lon": -112.508819,
+      "distanceToTrailKm": 0.3,
+      "routeKm": 1134.6,
+      "address": "2929 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.982011,-112.508819"
+    },
+    {
+      "id": "ChIJlU5mDzkIW1MRUJanhtk25aQ",
+      "name": "Front Street Market & Catering",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 45.997819,
+      "lon": -112.535028,
+      "distanceToTrailKm": 0.32,
+      "routeKm": 1131.7,
+      "address": "8 Front St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 4:00 PM",
+        "Tuesday: 9:00 AM – 4:00 PM",
+        "Wednesday: 9:00 AM – 4:00 PM",
+        "Thursday: 9:00 AM – 4:00 PM",
+        "Friday: 9:00 AM – 4:00 PM",
+        "Saturday: 9:00 AM – 4:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.997819,-112.535028"
+    },
+    {
+      "id": "ChIJZ1D8T8kJW1MRjgmtNvUSgoA",
+      "name": "Hodgens Ryan Mansion",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 46.013348,
+      "lon": -112.549768,
+      "distanceToTrailKm": 0.37,
+      "routeKm": 1129.2,
+      "address": "105 N Excelsior Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.013348,-112.549768"
+    },
+    {
+      "id": "ChIJO4OprHYIW1MRW_ZqOwf84Ac",
+      "name": "McDonald's",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 45.980741,
+      "lon": -112.50875,
+      "distanceToTrailKm": 0.37,
+      "routeKm": 1134.7,
+      "address": "3001 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.980741,-112.508750"
+    },
+    {
+      "id": "ChIJSdZrPD0IW1MRkqtKYJ1KXEY",
+      "name": "Conoco",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.991717,
+      "lon": -112.538685,
+      "distanceToTrailKm": 0.38,
+      "routeKm": 1131.7,
+      "address": "1900 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.991717,-112.538685"
+    },
+    {
+      "id": "ChIJX4d_njUIW1MRzgZrXBBONiY",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 46.007293,
+      "lon": -112.539626,
+      "distanceToTrailKm": 0.39,
+      "routeKm": 1130.5,
+      "address": "531 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.007293,-112.539626"
+    },
+    {
+      "id": "ChIJ7XlvnTUIW1MRB080VgxM834",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.007302,
+      "lon": -112.539659,
+      "distanceToTrailKm": 0.39,
+      "routeKm": 1130.5,
+      "address": "531 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.007302,-112.539659"
+    },
+    {
+      "id": "ChIJU73WOMoJW1MR1v8tFVFaJGE",
+      "name": "Hummingbird Café",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 46.012547,
+      "lon": -112.544871,
+      "distanceToTrailKm": 0.46,
+      "routeKm": 1129.2,
+      "address": "605 W Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 2:00 PM",
+        "Tuesday: 8:00 AM – 2:00 PM",
+        "Wednesday: 8:00 AM – 2:00 PM",
+        "Thursday: 8:00 AM – 2:00 PM",
+        "Friday: 8:00 AM – 2:00 PM",
+        "Saturday: 8:00 AM – 2:00 PM",
+        "Sunday: 8:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012547,-112.544871"
+    },
+    {
+      "id": "ChIJuUmTAAAJW1MR_aylEbI15Y4",
+      "name": "Starbucks",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 45.990007,
+      "lon": -112.510513,
+      "distanceToTrailKm": 0.46,
+      "routeKm": 1133.8,
+      "address": "2307 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 8:00 PM",
+        "Tuesday: 5:00 AM – 8:00 PM",
+        "Wednesday: 5:00 AM – 8:00 PM",
+        "Thursday: 5:00 AM – 8:00 PM",
+        "Friday: 5:00 AM – 8:00 PM",
+        "Saturday: 5:00 AM – 8:00 PM",
+        "Sunday: 5:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.990007,-112.510513"
+    },
+    {
+      "id": "ChIJWzWqAyIJW1MR4nh6vvpCmUI",
+      "name": "Excelsior Meats",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.015977,
+      "lon": -112.549202,
+      "distanceToTrailKm": 0.49,
+      "routeKm": 1128.2,
+      "address": "422 N Excelsior Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 6:00 PM",
+        "Tuesday: 10:00 AM – 6:00 PM",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 6:00 PM",
+        "Sunday: 10:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.015977,-112.549202"
+    },
+    {
+      "id": "ChIJaTORUz0IW1MRjv1XLektYM4",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.990176,
+      "lon": -112.538681,
+      "distanceToTrailKm": 0.54,
+      "routeKm": 1131.7,
+      "address": "2324 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 12:00 AM",
+        "Tuesday: 5:00 AM – 12:00 AM",
+        "Wednesday: 5:00 AM – 12:00 AM",
+        "Thursday: 5:00 AM – 12:00 AM",
+        "Friday: 5:00 AM – 12:00 AM",
+        "Saturday: 5:00 AM – 12:00 AM",
+        "Sunday: 5:00 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.990176,-112.538681"
+    },
+    {
+      "id": "ChIJq3NGVD0IW1MRu-3TkV388MY",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.990142,
+      "lon": -112.538846,
+      "distanceToTrailKm": 0.55,
+      "routeKm": 1131.7,
+      "address": "2324 S Montana St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 12:00 AM",
+        "Tuesday: 6:00 AM – 12:00 AM",
+        "Wednesday: 6:00 AM – 12:00 AM",
+        "Thursday: 6:00 AM – 12:00 AM",
+        "Friday: 6:00 AM – 12:00 AM",
+        "Saturday: 6:00 AM – 12:00 AM",
+        "Sunday: 6:00 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.990142,-112.538846"
+    },
+    {
+      "id": "ChIJ27t-u3UIW1MRXbDUO8Vrm4I",
+      "name": "Wendy's",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 45.977816,
+      "lon": -112.508543,
+      "distanceToTrailKm": 0.6,
+      "routeKm": 1134.7,
+      "address": "3221 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:30 AM – 12:00 AM",
+        "Tuesday: 6:30 AM – 1:00 AM",
+        "Wednesday: 6:30 AM – 1:00 AM",
+        "Thursday: 6:30 AM – 1:00 AM",
+        "Friday: 6:30 AM – 1:00 AM",
+        "Saturday: 6:30 AM – 1:00 AM",
+        "Sunday: 6:30 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.977816,-112.508543"
+    },
+    {
+      "id": "ChIJofPAlscJW1MRPJ_oUvzEYMM",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.019412,
+      "lon": -112.549671,
+      "distanceToTrailKm": 0.61,
+      "routeKm": 1126.9,
+      "address": "901 N Excelsior Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 12:00 AM",
+        "Tuesday: 6:00 AM – 12:00 AM",
+        "Wednesday: 6:00 AM – 12:00 AM",
+        "Thursday: 6:00 AM – 12:00 AM",
+        "Friday: 6:00 AM – 12:00 AM",
+        "Saturday: 6:00 AM – 12:00 AM",
+        "Sunday: 6:00 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.019412,-112.549671"
+    },
+    {
+      "id": "ChIJK2YKCBIIW1MR_9x4WvUE_0k",
+      "name": "Western Meat & Sausage Block",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.982904,
+      "lon": -112.523677,
+      "distanceToTrailKm": 0.67,
+      "routeKm": 1133.3,
+      "address": "820 Dewey Blvd, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 6:00 PM",
+        "Tuesday: 9:00 AM – 6:00 PM",
+        "Wednesday: 9:00 AM – 6:00 PM",
+        "Thursday: 9:00 AM – 6:00 PM",
+        "Friday: 9:00 AM – 6:00 PM",
+        "Saturday: 9:00 AM – 6:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.982904,-112.523677"
+    },
+    {
+      "id": "ChIJgf4-pS4IW1MRJngEptxfIEc",
+      "name": "Hamblin Heights Mobile Village",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 46.00114,
+      "lon": -112.553778,
+      "distanceToTrailKm": 0.68,
+      "routeKm": 1129.8,
+      "address": "101 Parnell Lode, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 5:00 PM",
+        "Tuesday: 9:00 AM – 5:00 PM",
+        "Wednesday: 9:00 AM – 5:00 PM",
+        "Thursday: 9:00 AM – 5:00 PM",
+        "Friday: 9:00 AM – 5:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.001140,-112.553778"
+    },
+    {
+      "id": "ChIJv_bCiREIW1MR3tLGHKzKG2g",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 45.983806,
+      "lon": -112.52622,
+      "distanceToTrailKm": 0.69,
+      "routeKm": 1133.2,
+      "address": "701 Dewey Blvd, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 5:30 PM",
+        "Tuesday: 8:30 AM – 5:30 PM",
+        "Wednesday: 8:30 AM – 5:30 PM",
+        "Thursday: 8:30 AM – 5:30 PM",
+        "Friday: 8:30 AM – 5:30 PM",
+        "Saturday: 9:00 AM – 1:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.983806,-112.526220"
+    },
+    {
+      "id": "ChIJnc5nP4YIW1MRVwP4RMWNB5Y",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.989835,
+      "lon": -112.48768,
+      "distanceToTrailKm": 0.77,
+      "routeKm": 1136.1,
+      "address": "2305 Continental Dr, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.989835,-112.487680"
+    },
+    {
+      "id": "ChIJ81Tckt0HW1MRd9bJjYS_-VU",
+      "name": "MacKenzie River Pizza, Grill & Pub",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 45.975633,
+      "lon": -112.506578,
+      "distanceToTrailKm": 0.78,
+      "routeKm": 1134.7,
+      "address": "3450 Monroe Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.975633,-112.506578"
+    },
+    {
+      "id": "ChIJN72NHIYIW1MRmlKTF93h174",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.990164,
+      "lon": -112.487827,
+      "distanceToTrailKm": 0.8,
+      "routeKm": 1136.1,
+      "address": "2305 Continental Dr, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.990164,-112.487827"
+    },
+    {
+      "id": "ChIJ8wy-N0kIW1MR8ZtIAIHEztQ",
+      "name": "Casagranda's Steakhouse",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.005797,
+      "lon": -112.529194,
+      "distanceToTrailKm": 0.81,
+      "routeKm": 1130.5,
+      "address": "801 Utah Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 5:00 – 9:30 PM",
+        "Tuesday: 5:00 – 9:30 PM",
+        "Wednesday: 5:00 – 9:30 PM",
+        "Thursday: 5:00 – 10:00 PM",
+        "Friday: 5:00 – 10:00 PM",
+        "Saturday: 5:00 – 10:00 PM",
+        "Sunday: 5:00 – 9:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.005797,-112.529194"
+    },
+    {
+      "id": "ChIJEQECkN8HW1MRpxbJZ94B2DQ",
+      "name": "Hampton Inn Butte",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 45.975524,
+      "lon": -112.508795,
+      "distanceToTrailKm": 0.84,
+      "routeKm": 1134.7,
+      "address": "3499 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.975524,-112.508795"
+    },
+    {
+      "id": "ChIJJfNL6bQJW1MRGNPBnr_m7G0",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 46.011422,
+      "lon": -112.537612,
+      "distanceToTrailKm": 0.86,
+      "routeKm": 1130.5,
+      "address": "60 W Galena St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:30 AM – 1:00 PM, 2:00 – 4:30 PM",
+        "Tuesday: 9:30 AM – 1:00 PM, 2:00 – 4:30 PM",
+        "Wednesday: 9:30 AM – 1:00 PM, 2:00 – 4:30 PM",
+        "Thursday: 9:30 AM – 1:00 PM, 2:00 – 4:30 PM",
+        "Friday: 9:30 AM – 1:00 PM, 2:00 – 4:30 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.011422,-112.537612"
+    },
+    {
+      "id": "ChIJJRYdq7UJW1MRDj3avgiCWVg",
+      "name": "Bad Beaver Bikes",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bicycle_store",
+      "lat": 46.012541,
+      "lon": -112.53889,
+      "distanceToTrailKm": 0.87,
+      "routeKm": 1129.2,
+      "address": "138 W Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 11:00 AM – 5:00 PM",
+        "Thursday: 11:00 AM – 5:00 PM",
+        "Friday: 11:00 AM – 5:00 PM",
+        "Saturday: 11:00 AM – 4:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012541,-112.538890"
+    },
+    {
+      "id": "ChIJudHs1LUJW1MR8A1ezqCVPHk",
+      "name": "Copper King Mansion",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 46.014501,
+      "lon": -112.540285,
+      "distanceToTrailKm": 0.87,
+      "routeKm": 1129.2,
+      "address": "219 W Granite St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 4:00 PM",
+        "Tuesday: 10:00 AM – 4:00 PM",
+        "Wednesday: 10:00 AM – 4:00 PM",
+        "Thursday: 10:00 AM – 4:00 PM",
+        "Friday: 10:00 AM – 4:00 PM",
+        "Saturday: 10:00 AM – 4:00 PM",
+        "Sunday: 10:00 AM – 4:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.014501,-112.540285"
+    },
+    {
+      "id": "ChIJKbN6KJ8JW1MRUHEtmOJow4g",
+      "name": "The Derailed Bike Shop",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bicycle_store",
+      "lat": 46.013276,
+      "lon": -112.538794,
+      "distanceToTrailKm": 0.9,
+      "routeKm": 1129.2,
+      "address": "120 W Broadway St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 5:30 PM",
+        "Tuesday: 11:00 AM – 5:30 PM",
+        "Wednesday: 11:00 AM – 5:30 PM",
+        "Thursday: 11:00 AM – 5:30 PM",
+        "Friday: 11:00 AM – 4:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.013276,-112.538794"
+    },
+    {
+      "id": "ChIJxTNTzUIJW1MR20mbfb4ekQA",
+      "name": "The Copper Plate",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.011842,
+      "lon": -112.537169,
+      "distanceToTrailKm": 0.91,
+      "routeKm": 1130.5,
+      "address": "22 W Galena St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 7:00 AM – 2:00 PM",
+        "Thursday: 7:00 AM – 2:00 PM",
+        "Friday: 7:00 AM – 2:00 PM",
+        "Saturday: 7:00 AM – 2:00 PM",
+        "Sunday: 7:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.011842,-112.537169"
+    },
+    {
+      "id": "ChIJzRVQkGgIW1MRQC1Sy_Sj6f0",
+      "name": "Redline Sports",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.995832,
+      "lon": -112.514414,
+      "distanceToTrailKm": 0.92,
+      "routeKm": 1133.1,
+      "address": "1839 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 6:00 PM",
+        "Tuesday: 9:00 AM – 6:00 PM",
+        "Wednesday: 9:00 AM – 6:00 PM",
+        "Thursday: 9:00 AM – 6:00 PM",
+        "Friday: 9:00 AM – 6:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.995832,-112.514414"
+    },
+    {
+      "id": "ChIJdQwXVrQJW1MRom5m5Ldu8jo",
+      "name": "Terminal Food Center Inc.",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.012468,
+      "lon": -112.538139,
+      "distanceToTrailKm": 0.92,
+      "routeKm": 1129.2,
+      "address": "100 W Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 5:00 PM",
+        "Tuesday: 9:00 AM – 5:00 PM",
+        "Wednesday: 9:00 AM – 5:00 PM",
+        "Thursday: 9:00 AM – 5:00 PM",
+        "Friday: 9:00 AM – 5:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012468,-112.538139"
+    },
+    {
+      "id": "ChIJQSsoNGMJW1MRj3iL0bH-EJ4",
+      "name": "Homestake Pub",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.002619,
+      "lon": -112.527073,
+      "distanceToTrailKm": 0.94,
+      "routeKm": 1130.6,
+      "address": "1107 Utah Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 10:00 PM",
+        "Tuesday: 11:00 AM – 10:00 PM",
+        "Wednesday: 11:00 AM – 10:00 PM",
+        "Thursday: 11:00 AM – 10:00 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 10:00 AM – 3:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.002619,-112.527073"
+    },
+    {
+      "id": "ChIJ05kGX7QJW1MRm-803R87nB8",
+      "name": "The Miner's Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 46.012909,
+      "lon": -112.537326,
+      "distanceToTrailKm": 0.99,
+      "routeKm": 1129.2,
+      "address": "55 W Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012909,-112.537326"
+    },
+    {
+      "id": "ChIJy_E3JpMJW1MRFRYPoeoAeXY",
+      "name": "Dancing Rainbow Natural Grocery",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.012394,
+      "lon": -112.534324,
+      "distanceToTrailKm": 1.03,
+      "routeKm": 1130.5,
+      "address": "39 E Galena St Suite A, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 9:30 AM – 5:30 PM",
+        "Tuesday: 1:30 – 5:30 PM",
+        "Wednesday: 9:30 AM – 5:30 PM",
+        "Thursday: 9:30 AM – 5:30 PM",
+        "Friday: 9:30 AM – 5:30 PM",
+        "Saturday: 9:30 AM – 3:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012394,-112.534324"
+    },
+    {
+      "id": "ChIJqZt6hrQJW1MRNgs5YNxrHXc",
+      "name": "Metals Sports Bar and Grill",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.012707,
+      "lon": -112.53591,
+      "distanceToTrailKm": 1.03,
+      "routeKm": 1130.5,
+      "address": "8 W Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 8:30 PM",
+        "Tuesday: 11:00 AM – 8:30 PM",
+        "Wednesday: 11:00 AM – 8:30 PM",
+        "Thursday: 11:00 AM – 8:30 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 11:00 AM – 4:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012707,-112.535910"
+    },
+    {
+      "id": "ChIJaUWK0WYIW1MRj4zfv4AKYWE",
+      "name": "Clean-N-Dry Laundry Services",
+      "group": "services",
+      "rawCategory": "laundromat",
+      "type": "laundromat",
+      "lat": 45.994253,
+      "lon": -112.503132,
+      "distanceToTrailKm": 1.05,
+      "routeKm": 1134.3,
+      "address": "2341 Cobban St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 7:30 AM – 10:00 PM",
+        "Tuesday: 7:30 AM – 10:00 PM",
+        "Wednesday: 7:30 AM – 10:00 PM",
+        "Thursday: 7:30 AM – 10:00 PM",
+        "Friday: 7:30 AM – 10:00 PM",
+        "Saturday: 7:30 AM – 10:00 PM",
+        "Sunday: 7:30 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.994253,-112.503132"
+    },
+    {
+      "id": "ChIJywqfcUUIW1MR1SLTnOSSCns",
+      "name": "CVS",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.000903,
+      "lon": -112.522417,
+      "distanceToTrailKm": 1.08,
+      "routeKm": 1132.4,
+      "address": "1275 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 8:00 PM",
+        "Tuesday: 8:00 AM – 8:00 PM",
+        "Wednesday: 8:00 AM – 8:00 PM",
+        "Thursday: 8:00 AM – 8:00 PM",
+        "Friday: 8:00 AM – 8:00 PM",
+        "Saturday: 8:00 AM – 7:00 PM",
+        "Sunday: 9:00 AM – 7:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.000903,-112.522417"
+    },
+    {
+      "id": "ChIJ2QiDfbQJW1MR6BvIey_pysM",
+      "name": "M&M Bar and Cafe",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.013154,
+      "lon": -112.535981,
+      "distanceToTrailKm": 1.08,
+      "routeKm": 1130.5,
+      "address": "17 N Main St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 10:00 PM",
+        "Tuesday: 8:00 AM – 10:00 PM",
+        "Wednesday: 8:00 AM – 10:00 PM",
+        "Thursday: 8:00 AM – 10:00 PM",
+        "Friday: 8:00 AM – 10:00 PM",
+        "Saturday: 8:00 AM – 10:00 PM",
+        "Sunday: 8:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.013154,-112.535981"
+    },
+    {
+      "id": "ChIJCWOT8kUIW1MRyK_zQCiLCxo",
+      "name": "Front Street Laundromat",
+      "group": "services",
+      "rawCategory": "laundromat",
+      "type": "laundromat",
+      "lat": 46.002415,
+      "lon": -112.5244,
+      "distanceToTrailKm": 1.14,
+      "routeKm": 1130.7,
+      "address": "1000 Front St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 12:00 AM",
+        "Tuesday: 6:00 AM – 12:00 AM",
+        "Wednesday: 6:00 AM – 12:00 AM",
+        "Thursday: 6:00 AM – 12:00 AM",
+        "Friday: 6:00 AM – 12:00 AM",
+        "Saturday: 6:00 AM – 12:00 AM",
+        "Sunday: 6:00 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.002415,-112.524400"
+    },
+    {
+      "id": "ChIJ705Mc84JW1MReiuuRWndRcE",
+      "name": "Shawn O'Donnell's American Grill and Irish Pub",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.014263,
+      "lon": -112.536017,
+      "distanceToTrailKm": 1.14,
+      "routeKm": 1129.2,
+      "address": "125 N Main St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 10:00 PM",
+        "Tuesday: 11:00 AM – 10:00 PM",
+        "Wednesday: 11:00 AM – 10:00 PM",
+        "Thursday: 11:00 AM – 10:00 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 11:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.014263,-112.536017"
+    },
+    {
+      "id": "ChIJ6-X4HbMJW1MRerEXZF8-rds",
+      "name": "Sparky's Garage Butte",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 46.012809,
+      "lon": -112.53132,
+      "distanceToTrailKm": 1.18,
+      "routeKm": 1130.5,
+      "address": "222 E Park St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:30 PM",
+        "Saturday: 11:00 AM – 9:30 PM",
+        "Sunday: 11:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012809,-112.531320"
+    },
+    {
+      "id": "ChIJH2JnprMJW1MRmrfj1doW3fE",
+      "name": "Finlen Hotel and Motor Inn",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 46.013736,
+      "lon": -112.53335,
+      "distanceToTrailKm": 1.2,
+      "routeKm": 1130.5,
+      "address": "100 E Broadway St, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.013736,-112.533350"
+    },
+    {
+      "id": "ChIJBX-bw0QIW1MRJSJmsCm1EnY",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 46.000768,
+      "lon": -112.518775,
+      "distanceToTrailKm": 1.22,
+      "routeKm": 1132.4,
+      "address": "1370 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.000768,-112.518775"
+    },
+    {
+      "id": "ChIJNQdXw0QIW1MRA6_TnGwOHkY",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 46.00062,
+      "lon": -112.518332,
+      "distanceToTrailKm": 1.23,
+      "routeKm": 1132.4,
+      "address": "1370 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.000620,-112.518332"
+    },
+    {
+      "id": "ChIJX11Z990HW1MR5Ejcxtf_w7Q",
+      "name": "The Montana Club Restaurant",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 45.971368,
+      "lon": -112.507369,
+      "distanceToTrailKm": 1.25,
+      "routeKm": 1134.7,
+      "address": "3540 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.971368,-112.507369"
+    },
+    {
+      "id": "ChIJA4jyLbIJW1MRZVKmXm6g32c",
+      "name": "Motel 6 Butte, MT - Historic City Center",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 46.015358,
+      "lon": -112.533109,
+      "distanceToTrailKm": 1.38,
+      "routeKm": 1130.5,
+      "address": "220 N Wyoming St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.015358,-112.533109"
+    },
+    {
+      "id": "ChIJpedEYecHW1MRvW8pLQX8cRM",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 45.969871,
+      "lon": -112.507408,
+      "distanceToTrailKm": 1.42,
+      "routeKm": 1134.7,
+      "address": "3700 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.969871,-112.507408"
+    },
+    {
+      "id": "ChIJ15Niq1IIW1MRo786FgzKfDs",
+      "name": "Butte Brewing & Pizza Company",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 46.012631,
+      "lon": -112.525683,
+      "distanceToTrailKm": 1.44,
+      "routeKm": 1130.5,
+      "address": "465 E Galena St, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 12:00 – 8:00 PM",
+        "Tuesday: 12:00 – 8:00 PM",
+        "Wednesday: 12:00 – 8:00 PM",
+        "Thursday: 12:00 – 8:00 PM",
+        "Friday: 12:00 – 8:00 PM",
+        "Saturday: 12:00 – 8:00 PM",
+        "Sunday: 12:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=46.012631,-112.525683"
+    },
+    {
+      "id": "ChIJ4U3dYucHW1MRrxLPRr097J0",
+      "name": "Town Pump",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.969508,
+      "lon": -112.50734,
+      "distanceToTrailKm": 1.46,
+      "routeKm": 1134.7,
+      "address": "3700 Harrison Ave #1, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.969508,-112.507340"
+    },
+    {
+      "id": "ChIJZzfrTX-xW1MRqQghFpltuiI",
+      "name": "FLEECER STATION",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 45.967211,
+      "lon": -112.513704,
+      "distanceToTrailKm": 1.84,
+      "routeKm": 1134.7,
+      "address": "1820 Meadowlark Ln, Butte, MT 59701, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.967211,-112.513704"
+    },
+    {
+      "id": "ChIJ_flagegHW1MRKkWssPO1PW0",
+      "name": "Walmart Supercenter",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.963712,
+      "lon": -112.510527,
+      "distanceToTrailKm": 2.14,
+      "routeKm": 1134.7,
+      "address": "3901 Harrison Ave, Butte, MT 59701, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 11:00 PM",
+        "Tuesday: 6:00 AM – 11:00 PM",
+        "Wednesday: 6:00 AM – 11:00 PM",
+        "Thursday: 6:00 AM – 11:00 PM",
+        "Friday: 6:00 AM – 11:00 PM",
+        "Saturday: 6:00 AM – 11:00 PM",
+        "Sunday: 6:00 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.963712,-112.510527"
+    }
+  ],
+  "prevTown": {
+    "slug": "basin",
+    "name": "Basin",
+    "routeKm": 1074.9
+  },
+  "nextTown": {
+    "slug": "wise-river",
+    "name": "Wise River",
+    "routeKm": 1217.1
+  }
+}

@@ -24,7 +24,7 @@ from engine.utils.units import meters_to_feet
 GRAVITY = 9.80665
 DEFAULT_FTP_WATTS = 250.0
 DEFAULT_WEIGHT_KG = 90.0
-DEFAULT_CDA = 0.42
+DEFAULT_CDA = 0.48  # Aligned with frontend CyclingPhysicsEngine.CDA
 DRIVETRAIN_EFF = 0.96
 SLICE_STEP_KM = 0.1  # 100 m resampling
 SMOOTH_WINDOW_SLICES = 5  # 500 m centered moving average
@@ -113,17 +113,64 @@ def _truncate_message(text: str, max_len: int = 135) -> str:
     return f"{clipped}..."
 
 
+def _resolve_route_metadata(route_dir: Path) -> Tuple[str, str]:
+    """
+    Resolve (route_title, badge_prefix) dynamically from routes.json when available,
+    falling back to humanized route directory name.
+    """
+    slug = route_dir.name
+    manifest_candidates = [
+        route_dir.parents[1] / "routes.json" if len(route_dir.parents) >= 2 else None,
+        Path(__file__).resolve().parents[1] / "public" / "data" / "routes.json",
+    ]
+    for candidate in manifest_candidates:
+        if candidate is not None and candidate.exists():
+            try:
+                manifest = read_json(candidate, default={})
+                for r in manifest.get("routes", []):
+                    if r.get("id") == slug:
+                        title = normalize_ascii(str(r.get("name") or slug))
+                        badge = normalize_ascii(str(r.get("badge") or r.get("shortName") or slug[:4].upper()))
+                        if slug == "tour-divide-2025" and badge == "TD2":
+                            badge = "TD25"
+                        return title, badge
+            except Exception:
+                pass
+    human = normalize_ascii(slug.replace("-", " ").replace("_", " ").title())
+    if slug == "tour-divide-2025":
+        return human, "TD25"
+    initials = "".join(w[0].upper() for w in human.split() if w)[:4] or "RT"
+    return human, initials
+
+
 def select_big_passes(
     passes: Sequence[Dict[str, Any]],
     all_passes: bool = False,
+    climbs_by_id: Optional[Dict[str, Dict[str, Any]]] = None,
+    fallback_limit: int = 10,
 ) -> List[Dict[str, Any]]:
-    """Select major passes (iconic OR difficult/extreme) sorted north-to-south."""
+    """
+    Select major passes (iconic OR difficult/extreme) sorted along route order.
+    If no passes qualify (common on uncurated routes), falls back to the top
+    passes ranked by linked climb FIETS/gain or pass elevation.
+    """
     selected = []
     for p in passes:
         is_iconic = bool(p.get("is_iconic", False))
         difficulty = str(p.get("difficulty", "")).lower()
         if all_passes or is_iconic or difficulty in ("difficult", "extreme"):
             selected.append(p)
+
+    if not selected and passes:
+        def _rank_key(item: Dict[str, Any]) -> Tuple[float, float]:
+            cid = item.get("climb_id") or item.get("climbId")
+            climb = climbs_by_id.get(cid) if (climbs_by_id and cid) else None
+            score = float(climb.get("fiets_score") or climb.get("elevationGainMeters") or climb.get("elevation_gain_m") or 0.0) if climb else 0.0
+            ele = float(item.get("elevation_m", item.get("elevationMeters", 0.0)) or 0.0)
+            return (score, ele)
+
+        selected = sorted(passes, key=_rank_key, reverse=True)[:fallback_limit]
+
     selected.sort(key=lambda item: float(item.get("route_km", item.get("km", 0.0))))
     return selected
 
@@ -294,9 +341,12 @@ def _surface_crr_and_label(
     start_km: float,
     end_km: float,
 ) -> Tuple[float, str]:
-    """Determine dominant surface Crr and human-readable label for [start_km, end_km]."""
+    """
+    Determine dominant surface Crr and human-readable label for [start_km, end_km].
+    Aligned with frontend canonical TerrainProfileService Crr scale.
+    """
     if not surfaces:
-        return 0.0100, "Unpaved Gravel"
+        return 0.0140, "Unpaved Gravel"
 
     mid_km = 0.5 * (start_km + end_km)
     idx = bisect.bisect_right(surf_starts, mid_km) - 1
@@ -322,16 +372,16 @@ def _surface_crr_and_label(
     tracktype = str(best_entry[4] or "").lower()
 
     if surface in ("paved", "asphalt", "concrete", "chipseal"):
-        return 0.0045, "Paved"
+        return 0.0055, "Paved"
     if tracktype == "grade1" or surface in ("compacted", "fine_gravel"):
-        return 0.0075, "Compacted Hardpack (grade1)"
+        return 0.0100, "Compacted Hardpack (grade1)"
     if tracktype == "grade2" or surface in ("gravel", "unpaved"):
-        return 0.0100, "Unpaved Gravel (grade2)"
+        return 0.0140, "Unpaved Gravel (grade2)"
     if tracktype == "grade3" or surface in ("dirt", "ground", "earth"):
-        return 0.0140, "Rough Dirt (grade3)"
+        return 0.0220, "Rough Dirt (grade3)"
     if tracktype in ("grade4", "grade5") or surface in ("sand", "rock", "mud") or highway == "path":
-        return 0.0180, f"Rough Backcountry ({tracktype or surface or 'path'})"
-    return 0.0100, "Unpaved Gravel"
+        return 0.0380, f"Rough Backcountry ({tracktype or surface or 'path'})"
+    return 0.0140, "Unpaved Gravel"
 
 
 def _power_ftp_from_effective_grade(g_eff: float) -> float:
@@ -657,8 +707,11 @@ def _build_zwo_xml(
     warmup_textevents: Sequence[Tuple[int, str]],
     segments: Sequence[WorkoutSegment],
     cooldown_textevents: Sequence[Tuple[int, str]],
+    mode: str = "erg",
 ) -> str:
-    """Serialize workout blocks into formatted Zwift .zwo XML."""
+    """Serialize workout blocks into formatted Zwift .zwo XML ('erg' or 'freeride')."""
+    if mode not in ("erg", "freeride"):
+        raise ValueError(f"Unsupported Zwift workout mode '{mode}'. Expected 'erg' or 'freeride'.")
     root = ET.Element("workout_file")
 
     author_el = ET.SubElement(root, "author")
@@ -699,20 +752,42 @@ def _build_zwo_xml(
             {"timeoffset": str(offset), "message": _truncate_message(msg)},
         )
 
-    # 2. Climb SteadyState blocks
+    # 2. Climb blocks (ERG SteadyState or FreeRide grade-guided)
     for seg in segments:
-        ss_el = ET.SubElement(
-            workout_el,
-            "SteadyState",
-            {
-                "Duration": str(seg.duration_s),
-                "Power": f"{seg.power_ftp:.2f}",
-                "Cadence": str(seg.cadence),
-            },
-        )
+        if mode == "freeride":
+            block_el = ET.SubElement(
+                workout_el,
+                "FreeRide",
+                {
+                    "Duration": str(seg.duration_s),
+                    "FlatRoad": "0",
+                },
+            )
+            if not seg.textevents:
+                ET.SubElement(
+                    block_el,
+                    "textevent",
+                    {
+                        "timeoffset": "0",
+                        "message": _truncate_message(
+                            f"Grade {seg.grade * 100:.1f}% | {seg.surface_label} | "
+                            f"Target ~{int(round(seg.power_ftp * 100))}% FTP @ {seg.cadence} rpm"
+                        ),
+                    },
+                )
+        else:
+            block_el = ET.SubElement(
+                workout_el,
+                "SteadyState",
+                {
+                    "Duration": str(seg.duration_s),
+                    "Power": f"{seg.power_ftp:.2f}",
+                    "Cadence": str(seg.cadence),
+                },
+            )
         for offset, msg in seg.textevents:
             ET.SubElement(
-                ss_el,
+                block_el,
                 "textevent",
                 {"timeoffset": str(offset), "message": _truncate_message(msg)},
             )
@@ -747,7 +822,9 @@ def generate_route_zwift_workouts(
     ftp_watts: float = DEFAULT_FTP_WATTS,
     weight_kg: float = DEFAULT_WEIGHT_KG,
     all_passes: bool = False,
-    route_prefix: str = "TD25",
+    route_prefix: Optional[str] = None,
+    route_title: Optional[str] = None,
+    mode: str = "erg",
 ) -> List[GeneratedWorkoutSummary]:
     """
     Generate Zwift .zwo files for all selected passes of a route dataset.
@@ -759,11 +836,17 @@ def generate_route_zwift_workouts(
         ftp_watts: Reference FTP for estimating realistic block durations (default: 250 W).
         weight_kg: Total rider + loaded bike weight in kg (default: 90 kg).
         all_passes: Include all passes in passes.json instead of just major ones.
-        route_prefix: Prefix used in Zwift workout display names (default: TD25).
+        route_prefix: Prefix used in Zwift workout display names (auto-derived if omitted).
+        route_title: Route display title for description/tags (auto-derived if omitted).
+        mode: Workout block mode: 'erg' (SteadyState %FTP) or 'freeride' (FreeRide).
 
     Returns:
         List of GeneratedWorkoutSummary records in route order.
     """
+    resolved_title, resolved_prefix = _resolve_route_metadata(route_dir)
+    effective_title = normalize_ascii(route_title) if route_title else resolved_title
+    effective_prefix = normalize_ascii(route_prefix) if route_prefix else resolved_prefix
+
     track_data = read_json(route_dir / "route-track.json")
     points = track_data.get("points", [])
     if not points:
@@ -778,10 +861,10 @@ def generate_route_zwift_workouts(
     passes: List[Dict[str, Any]] = read_json(route_dir / "passes.json", default=[])
     climbs: List[Dict[str, Any]] = read_json(route_dir / "climbs.json", default=[])
 
-    climbs_sorted = sorted(climbs, key=lambda c: float(c["start_km"]))
+    climbs_sorted = sorted(climbs, key=lambda c: float(c.get("start_km", c.get("startKm", 0.0))))
     climbs_by_id = {c["id"]: c for c in climbs_sorted}
 
-    selected_passes = select_big_passes(passes, all_passes=all_passes)
+    selected_passes = select_big_passes(passes, all_passes=all_passes, climbs_by_id=climbs_by_id)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     summaries: List[GeneratedWorkoutSummary] = []
@@ -860,15 +943,17 @@ def generate_route_zwift_workouts(
         ]
 
         state_suffix = f" ({state})" if state else ""
-        workout_name = f"{route_prefix} {idx:02d} - {pass_name}{state_suffix}"
+        workout_name = f"{effective_prefix} {idx:02d} - {pass_name}{state_suffix}"
         description = (
-            f"Tour Divide 2025: {pass_name}{state_suffix}{context_str}. "
+            f"{effective_title}: {pass_name}{state_suffix}{context_str}. "
             f"Includes {actual_warmup_km:.1f} km approach warmup (km {warmup_start_km:.1f}-{climb_start_km:.1f}) "
             f"followed by {climb_km:.1f} km climb (+{int(round(elev_gain_m))} m to {int(round(summit_ele_m))} m) "
             f"on {dominant_surface}. {pass_notes}"
         )
 
-        tags = ["Tour Divide", "Bikepacking", "Climbing"]
+        tags = [effective_title, "Bikepacking", "Climbing"]
+        if mode == "freeride":
+            tags.append("FreeRide")
         if state:
             tags.append(state)
 
@@ -880,6 +965,7 @@ def generate_route_zwift_workouts(
             warmup_textevents=warmup_events,
             segments=segments,
             cooldown_textevents=cooldown_events,
+            mode=mode,
         )
 
         filename = f"{idx:02d}_{pass_id}.zwo"

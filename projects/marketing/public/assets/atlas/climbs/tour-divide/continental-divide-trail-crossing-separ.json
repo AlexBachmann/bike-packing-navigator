@@ -1,0 +1,271 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-161",
+    "slug": "continental-divide-trail-crossing-separ",
+    "name": "Continental Divide Trail Crossing (Separ)",
+    "category": "Cat 4",
+    "startKm": 4143.58,
+    "endKm": 4144.09,
+    "lengthKm": 0.52,
+    "elevationGainM": 28,
+    "avgGradePct": 5.4,
+    "maxGradePct": 6.8,
+    "startEleM": 1794,
+    "summitEleM": 1822,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "BLM Las Cruces District",
+    "trailName": "Separ Road / I-10",
+    "landmark": "Lordsburg Playa",
+    "state": "",
+    "notes": "Short gravel rise crossing the Continental Divide near Interstate 10 at Separ. Flat desert scrub with intense heat and desert mirages.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 3.5,
+      "maxHabProbFast": 2.6,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 4143.1,
+      "ele": 1800.0,
+      "gradePct": -6.6,
+      "hab": false
+    },
+    {
+      "km": 4143.16,
+      "ele": 1795.5,
+      "gradePct": -6.6,
+      "hab": false
+    },
+    {
+      "km": 4143.23,
+      "ele": 1791.0,
+      "gradePct": -6.6,
+      "hab": false
+    },
+    {
+      "km": 4143.31,
+      "ele": 1791.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 4143.4,
+      "ele": 1791.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 4143.48,
+      "ele": 1791.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 4143.58,
+      "ele": 1794.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 4143.68,
+      "ele": 1797.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 4143.76,
+      "ele": 1803.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 4143.85,
+      "ele": 1809.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 4143.94,
+      "ele": 1815.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 4144.03,
+      "ele": 1821.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 4144.09,
+      "ele": 1823.0,
+      "gradePct": 3.1,
+      "hab": false
+    },
+    {
+      "km": 4144.19,
+      "ele": 1821.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 4144.28,
+      "ele": 1819.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 4144.37,
+      "ele": 1817.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 4144.46,
+      "ele": 1815.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 4144.55,
+      "ele": 1813.0,
+      "gradePct": -2.2,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      32.50359,
+      -108.38024,
+      1800.0,
+      4143.1
+    ],
+    [
+      32.50306,
+      -108.38061,
+      1795.5,
+      4143.16
+    ],
+    [
+      32.50253,
+      -108.38098,
+      1791.0,
+      4143.23
+    ],
+    [
+      32.50179,
+      -108.38103,
+      1791.0,
+      4143.31
+    ],
+    [
+      32.50105,
+      -108.38108,
+      1791.0,
+      4143.4
+    ],
+    [
+      32.50031,
+      -108.38114,
+      1791.0,
+      4143.48
+    ],
+    [
+      32.49972,
+      -108.38192,
+      1794.0,
+      4143.58
+    ],
+    [
+      32.49912,
+      -108.38271,
+      1797.0,
+      4143.68
+    ],
+    [
+      32.49845,
+      -108.38322,
+      1803.0,
+      4143.76
+    ],
+    [
+      32.49779,
+      -108.38372,
+      1809.0,
+      4143.85
+    ],
+    [
+      32.49712,
+      -108.38423,
+      1815.0,
+      4143.94
+    ],
+    [
+      32.49646,
+      -108.38474,
+      1821.0,
+      4144.03
+    ],
+    [
+      32.49587,
+      -108.38469,
+      1823.0,
+      4144.09
+    ],
+    [
+      32.49523,
+      -108.38407,
+      1821.0,
+      4144.19
+    ],
+    [
+      32.49458,
+      -108.38346,
+      1819.0,
+      4144.28
+    ],
+    [
+      32.49394,
+      -108.38284,
+      1817.0,
+      4144.37
+    ],
+    [
+      32.49329,
+      -108.38223,
+      1815.0,
+      4144.46
+    ],
+    [
+      32.49265,
+      -108.38161,
+      1813.0,
+      4144.55
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "silver-city-south-ridge",
+    "name": "Silver City South Ridge",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "big-hatchet-mountains-saddle",
+    "name": "Big Hatchet Mountains Saddle",
+    "category": "Cat 4"
+  }
+}

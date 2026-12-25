@@ -1,47 +1,89 @@
 import { Injectable, inject } from '@angular/core';
 import { RouteSectionMeta } from '../../data/models/pmtiles.model';
+import { RouteSummary } from '../../data/models/route.model';
 import { resolveBaseHref } from '../http/base-href.interceptor';
 import { PmtilesDbService } from './pmtiles-db.service';
+
+const EXACT_FALLBACK_SIZES_BYTES: Readonly<Record<string, number>> = {
+  'tour-divide-2025': 34937503 + 23569078 + 33990953 + 20664386,
+  'hellenic-mountain-race-2026': 92930365,
+  'silk-road-mountain-race-2026': 35374190,
+  'atlas-mountain-race-2026': 30456132,
+  'colorado-trail': 36177171,
+  'highland-trail-550': 36208507,
+  'arizona-trail-300': 20555757
+};
 
 @Injectable({
   providedIn: 'root'
 })
 export class PmtilesMetadataService {
   private readonly dbService = inject(PmtilesDbService);
+  private readonly manifestSizes = new Map<string, number>();
+  private readonly manifestSections = new Map<string, RouteSectionMeta[]>();
+
+  /**
+   * Registers exact archive byte sizes and section lists parsed from the route manifest.
+   */
+  registerRouteSizes(routes: readonly RouteSummary[]): void {
+    for (const r of routes || []) {
+      if (!r || !r.id) continue;
+      if (typeof r.pmtilesSizeBytes === 'number' && r.pmtilesSizeBytes > 0) {
+        this.manifestSizes.set(r.id, r.pmtilesSizeBytes);
+      }
+      if (Array.isArray(r.pmtilesSections) && r.pmtilesSections.length > 0) {
+        const metas: RouteSectionMeta[] = r.pmtilesSections.map((sec) => ({
+          sectionId: sec.sectionId,
+          name: sec.name,
+          filename: sec.filename,
+          estimatedSizeBytes: sec.sizeBytes,
+          url: resolveBaseHref(`/data/routes/${r.id}/${sec.filename}`)
+        }));
+        this.manifestSections.set(r.id, metas);
+      }
+    }
+  }
 
   hasSections(routeId: string): boolean {
+    const dynamic = this.manifestSections.get(routeId);
+    if (dynamic && dynamic.length > 1) return true;
     return routeId === 'tour-divide-2025';
   }
 
   getRouteSections(routeId: string): RouteSectionMeta[] {
+    const dynamic = this.manifestSections.get(routeId);
+    if (dynamic && dynamic.length > 0) {
+      return dynamic;
+    }
+
     if (routeId === 'tour-divide-2025') {
       return [
         {
           sectionId: '1',
           name: 'Section 1: Canada & Montana',
           filename: 'section-1.pmtiles',
-          estimatedSizeBytes: 28 * 1024 * 1024,
+          estimatedSizeBytes: 34937503,
           url: resolveBaseHref('/data/routes/tour-divide-2025/section-1.pmtiles')
         },
         {
           sectionId: '2',
           name: 'Section 2: Wyoming',
           filename: 'section-2.pmtiles',
-          estimatedSizeBytes: 22 * 1024 * 1024,
+          estimatedSizeBytes: 23569078,
           url: resolveBaseHref('/data/routes/tour-divide-2025/section-2.pmtiles')
         },
         {
           sectionId: '3',
           name: 'Section 3: Colorado',
           filename: 'section-3.pmtiles',
-          estimatedSizeBytes: 35 * 1024 * 1024,
+          estimatedSizeBytes: 33990953,
           url: resolveBaseHref('/data/routes/tour-divide-2025/section-3.pmtiles')
         },
         {
           sectionId: '4',
           name: 'Section 4: New Mexico',
           filename: 'section-4.pmtiles',
-          estimatedSizeBytes: 25 * 1024 * 1024,
+          estimatedSizeBytes: 20664386,
           url: resolveBaseHref('/data/routes/tour-divide-2025/section-4.pmtiles')
         }
       ];
@@ -59,23 +101,11 @@ export class PmtilesMetadataService {
   }
 
   getEstimatedSizeBytes(routeId: string): number {
-    switch (routeId) {
-      case 'tour-divide-2025':
-        return 110 * 1024 * 1024;
-      case 'silk-road-mountain-race-2026':
-        return 65 * 1024 * 1024;
-      case 'atlas-mountain-race-2026':
-        return 45 * 1024 * 1024;
-      case 'hellenic-mountain-race-2026':
-        return 35 * 1024 * 1024;
-      case 'highland-trail-550':
-        return 30 * 1024 * 1024;
-      case 'colorado-trail':
-        return 25 * 1024 * 1024;
-      case 'arizona-trail-300':
-      default:
-        return 15 * 1024 * 1024;
+    const dynamic = this.manifestSizes.get(routeId);
+    if (dynamic !== undefined && dynamic > 0) {
+      return dynamic;
     }
+    return EXACT_FALLBACK_SIZES_BYTES[routeId] ?? 20555757;
   }
 
   getEstimatedSize(routeId: string): string {

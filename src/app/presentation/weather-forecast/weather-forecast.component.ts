@@ -12,6 +12,7 @@ import { WeatherForecastViewModel } from '../../features/weather/weather-forecas
 export class WeatherForecastComponent {
   readonly vm = inject(WeatherForecastViewModel);
   readonly close = output<void>();
+  protected readonly Math = Math;
 
   onClose(): void {
     this.close.emit();

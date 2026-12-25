@@ -1,0 +1,802 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "town": {
+    "name": "Strathcarron",
+    "slug": "strathcarron",
+    "routeKm": 655.8,
+    "lat": 57.43025,
+    "lon": -5.4237,
+    "poiCount": 36,
+    "categoryCounts": {
+      "lodging": 28,
+      "campground": 2,
+      "grocery": 4,
+      "dining": 2
+    },
+    "townTax": null
+  },
+  "track": [
+    [
+      57.45367,
+      -5.3863,
+      56.7,
+      649.84
+    ],
+    [
+      57.45148,
+      -5.39406,
+      46.1,
+      650.36
+    ],
+    [
+      57.45076,
+      -5.3985,
+      40.2,
+      650.64
+    ],
+    [
+      57.4499,
+      -5.40273,
+      33.3,
+      650.91
+    ],
+    [
+      57.44984,
+      -5.40441,
+      29.5,
+      651.01
+    ],
+    [
+      57.44999,
+      -5.40558,
+      27.3,
+      651.08
+    ],
+    [
+      57.45005,
+      -5.40549,
+      27.6,
+      651.09
+    ],
+    [
+      57.45008,
+      -5.40671,
+      26.8,
+      651.16
+    ],
+    [
+      57.44875,
+      -5.40903,
+      28.1,
+      651.37
+    ],
+    [
+      57.44719,
+      -5.41318,
+      30.4,
+      651.67
+    ],
+    [
+      57.44659,
+      -5.4171,
+      33.2,
+      651.91
+    ],
+    [
+      57.44507,
+      -5.42126,
+      29.2,
+      652.21
+    ],
+    [
+      57.44142,
+      -5.42766,
+      24.6,
+      652.77
+    ],
+    [
+      57.43653,
+      -5.43862,
+      11.1,
+      653.62
+    ],
+    [
+      57.43611,
+      -5.4393,
+      10.7,
+      653.68
+    ],
+    [
+      57.43153,
+      -5.44669,
+      5.3,
+      654.36
+    ],
+    [
+      57.4269,
+      -5.43742,
+      6.8,
+      655.12
+    ],
+    [
+      57.42365,
+      -5.43332,
+      8.8,
+      655.55
+    ],
+    [
+      57.42259,
+      -5.42991,
+      9.9,
+      655.79
+    ],
+    [
+      57.42231,
+      -5.429,
+      9.5,
+      655.85
+    ],
+    [
+      57.42131,
+      -5.42874,
+      9.5,
+      655.96
+    ],
+    [
+      57.4202,
+      -5.43015,
+      9.0,
+      656.11
+    ],
+    [
+      57.41681,
+      -5.43195,
+      7.5,
+      656.51
+    ],
+    [
+      57.41582,
+      -5.43317,
+      5.0,
+      656.64
+    ],
+    [
+      57.41323,
+      -5.43993,
+      5.4,
+      657.13
+    ],
+    [
+      57.41146,
+      -5.44263,
+      8.1,
+      657.39
+    ],
+    [
+      57.40985,
+      -5.44381,
+      8.2,
+      657.58
+    ],
+    [
+      57.40981,
+      -5.44384,
+      8.1,
+      657.59
+    ],
+    [
+      57.40868,
+      -5.44467,
+      8.2,
+      657.72
+    ],
+    [
+      57.40707,
+      -5.44755,
+      10.9,
+      657.97
+    ],
+    [
+      57.40403,
+      -5.44756,
+      60.0,
+      658.31
+    ],
+    [
+      57.40202,
+      -5.44826,
+      80.7,
+      658.54
+    ],
+    [
+      57.3998,
+      -5.45391,
+      57.5,
+      658.96
+    ],
+    [
+      57.39794,
+      -5.45485,
+      38.8,
+      659.17
+    ],
+    [
+      57.39698,
+      -5.45593,
+      20.8,
+      659.29
+    ],
+    [
+      57.39409,
+      -5.45504,
+      5.9,
+      659.62
+    ],
+    [
+      57.39165,
+      -5.45575,
+      3.1,
+      659.89
+    ],
+    [
+      57.39118,
+      -5.45333,
+      6.6,
+      660.05
+    ],
+    [
+      57.39342,
+      -5.4488,
+      19.3,
+      660.42
+    ],
+    [
+      57.39166,
+      -5.4449,
+      15.3,
+      660.72
+    ],
+    [
+      57.39145,
+      -5.44233,
+      27.4,
+      660.88
+    ],
+    [
+      57.39046,
+      -5.43961,
+      33.9,
+      661.07
+    ],
+    [
+      57.38622,
+      -5.43188,
+      28.7,
+      661.74
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJYYHxucL0jkgRL-UmYZnI2-0",
+      "name": "Carron View",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.47335,
+      "lon": -5.34603,
+      "distanceToTrailKm": 0.01,
+      "routeKm": 646.5,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.473350,-5.346030"
+    },
+    {
+      "id": "ChIJPyZ7gWKMjkgR-36Ons-qxPA",
+      "name": "The Strathcarron Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.422625,
+      "lon": -5.429552,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 655.8,
+      "address": "Station Road, A890, Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.422625,-5.429552"
+    },
+    {
+      "id": "ChIJuUglRLeNjkgR__W5ZqzIwbE",
+      "name": "The Thistle Bar & Restaurant",
+      "group": "dining",
+      "rawCategory": "restaurant",
+      "type": "restaurant",
+      "lat": 57.422573,
+      "lon": -5.429554,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 655.8,
+      "address": "Station Road, A890, Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.422573,-5.429554"
+    },
+    {
+      "id": "ChIJ5b6t8kaMjkgRWdyS6Kgd9mM",
+      "name": "Carron restaurant",
+      "group": "dining",
+      "rawCategory": "restaurant",
+      "type": "restaurant",
+      "lat": 57.409841,
+      "lon": -5.44323,
+      "distanceToTrailKm": 0.03,
+      "routeKm": 657.6,
+      "address": "Cam-allt, Strathcarron IV54 8YX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.409841,-5.443230"
+    },
+    {
+      "id": "ChIJC91Pnj2NjkgRxwimiJHGhI8",
+      "name": "Camallt Na Mara Self Catering House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.406813,
+      "lon": -5.448092,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 658.0,
+      "address": "Camallt Na Mara, Strathcarron IV54 8YX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.406813,-5.448092"
+    },
+    {
+      "id": "ChIJVaOz8kaMjkgRsC9P40-IydY",
+      "name": "Carron Pottery",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 57.409484,
+      "lon": -5.443066,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 657.6,
+      "address": "Cam-Alt, Strathcarron IV54 8YX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.409484,-5.443066"
+    },
+    {
+      "id": "ChIJ3-JKjZKNjkgRra__ubVmi9g",
+      "name": "Strathcarron Station House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.422813,
+      "lon": -5.428678,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 655.9,
+      "address": "Station House, Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.422813,-5.428678"
+    },
+    {
+      "id": "ChIJG3YWJoiMjkgR0chVd0qkcPI",
+      "name": "The Coolins cottage with wood burner - Three-Bedroom House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.423119,
+      "lon": -5.42929,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 655.8,
+      "address": "Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.423119,-5.429290"
+    },
+    {
+      "id": "ChIJZVOqKIiMjkgRitJ_mrMXHX8",
+      "name": "An Teallach Cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.423084,
+      "lon": -5.428964,
+      "distanceToTrailKm": 0.08,
+      "routeKm": 655.8,
+      "address": "Railway Terrace, Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.423084,-5.428964"
+    },
+    {
+      "id": "ChIJXVBxJoiMjkgRKDqU0BKe9fY",
+      "name": "The Wee Coolins-holiday home with wood burner",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.423168,
+      "lon": -5.42922,
+      "distanceToTrailKm": 0.08,
+      "routeKm": 655.8,
+      "address": "Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.423168,-5.429220"
+    },
+    {
+      "id": "ChIJXVBxJoiMjkgR68zlokeOuwY",
+      "name": "The Wee Coolins-holiday home with wood burner - One-Bedroom House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.423168,
+      "lon": -5.42922,
+      "distanceToTrailKm": 0.08,
+      "routeKm": 655.8,
+      "address": "Strathcarron IV54 8YR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.423168,-5.429220"
+    },
+    {
+      "id": "ChIJ5b6t8kaMjkgRylK2Z4K2pt8",
+      "name": "Attadale Estate",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.394322,
+      "lon": -5.453245,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 659.6,
+      "address": "Attadale Estate, Strathcarron IV54 8YX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.394322,-5.453245"
+    },
+    {
+      "id": "ChIJibdv-eT0jkgRmVSMM5360mo",
+      "name": "Glencarron Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.477993,
+      "lon": -5.333064,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477993,-5.333064"
+    },
+    {
+      "id": "ChIJibdv-eT0jkgRGsGvL8tBggU",
+      "name": "Stag Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.477993,
+      "lon": -5.333064,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477993,-5.333064"
+    },
+    {
+      "id": "ChIJZf9T-eT0jkgR3jepxY5Bcnk",
+      "name": "3 bedroom accommodation in Coulags, Strathcarron",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.47789,
+      "lon": -5.333,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477890,-5.333000"
+    },
+    {
+      "id": "ChIJoZRV-eT0jkgR8NrTHyLb79Y",
+      "name": "Achnashellach Bothy - UK39592",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.477886,
+      "lon": -5.332974,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477886,-5.332974"
+    },
+    {
+      "id": "ChIJK-NT-eT0jkgRYYD5JCsYuGk",
+      "name": "Coulags Croft",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.47789,
+      "lon": -5.333004,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477890,-5.333004"
+    },
+    {
+      "id": "ChIJK-NT-eT0jkgRTSmBAKtQzC0",
+      "name": "Coulags Croft",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.47789,
+      "lon": -5.333004,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477890,-5.333004"
+    },
+    {
+      "id": "ChIJoZRV-eT0jkgRfJs1WH92j9w",
+      "name": "Garden Cottage - UK39828",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.477886,
+      "lon": -5.332974,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 645.6,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.477886,-5.332974"
+    },
+    {
+      "id": "ChIJL05lUPz0jkgRhmJ82JWMZ78",
+      "name": "Pet Friendly Spacious Pet Friendly 4-Bedroom Highland Cottage With Access to 12000 Acre Estate",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.482834,
+      "lon": -5.325708,
+      "distanceToTrailKm": 0.23,
+      "routeKm": 645.1,
+      "address": "Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.482834,-5.325708"
+    },
+    {
+      "id": "ChIJka2js62NjkgRJSF67cEbdLI",
+      "name": "Attadale Holiday Cottages",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.387271,
+      "lon": -5.435712,
+      "distanceToTrailKm": 0.26,
+      "routeKm": 661.7,
+      "address": "Strathan, Attadale, Strathcarron IV54 8YX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.387271,-5.435712"
+    },
+    {
+      "id": "ChIJXWle6TP1jkgRx8rTfGsnqB8",
+      "name": "Achnashellach Campsite",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 57.484201,
+      "lon": -5.320411,
+      "distanceToTrailKm": 0.58,
+      "routeKm": 645.1,
+      "address": "lair, croft, Achnashellach, Strathcarron IV54 8YU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.484201,-5.320411"
+    },
+    {
+      "id": "ChIJH0nBFoiMjkgRu2TbS6yEaBY",
+      "name": "Woodend B&B",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.427098,
+      "lon": -5.455497,
+      "distanceToTrailKm": 0.72,
+      "routeKm": 654.4,
+      "address": "Lochcarron, Wester Ross, Strathcarron IV54 8YS, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.427098,-5.455497"
+    },
+    {
+      "id": "ChIJBc51x4SOjkgRNY8wOy-ut3k",
+      "name": "Lochcarron Weavers Heritage Shop",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 57.426295,
+      "lon": -5.456609,
+      "distanceToTrailKm": 0.83,
+      "routeKm": 654.4,
+      "address": "Smithy Hub Ribhuachan, Wester Ross, Strathcarron IV54 8YS, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.426295,-5.456609"
+    },
+    {
+      "id": "ChIJqe8-YgCNjkgRLj4B10HKfs8",
+      "name": "Avalon",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.434834,
+      "lon": -5.410867,
+      "distanceToTrailKm": 1.24,
+      "routeKm": 652.8,
+      "address": "CHMQ+WM, New Kelso, Strathcarron IV54 8YN, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.434834,-5.410867"
+    },
+    {
+      "id": "ChIJi9UjmBOMjkgRI4NNhP3qqDk",
+      "name": "Lochcarron Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.403526,
+      "lon": -5.480902,
+      "distanceToTrailKm": 1.66,
+      "routeKm": 659.3,
+      "address": "Main Street, Lochcarron, Strathcarron IV54 8YS, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.403526,-5.480902"
+    },
+    {
+      "id": "ChIJxw9JrSeMjkgROZ864JLP1SY",
+      "name": "Rockvilla Rooms - Lochcarron - NC500 Route",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.402324,
+      "lon": -5.484541,
+      "distanceToTrailKm": 1.81,
+      "routeKm": 659.3,
+      "address": "Main Street Lochcarron Wester Ross, Lochcarron, Strathcarron IV54 8YB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.402324,-5.484541"
+    },
+    {
+      "id": "ChIJm-LdvieMjkgRXRtAUZHKNbQ",
+      "name": "Castle Cottage B&B",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.401785,
+      "lon": -5.486376,
+      "distanceToTrailKm": 1.9,
+      "routeKm": 659.3,
+      "address": "Main Street, Lochcarron, Strathcarron IV54 8YB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.401785,-5.486376"
+    },
+    {
+      "id": "ChIJJ3IqkyeMjkgRe3XQfOC7Dng",
+      "name": "Glayva Cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.401725,
+      "lon": -5.486797,
+      "distanceToTrailKm": 1.92,
+      "routeKm": 659.3,
+      "address": "Lochcarron, Strathcarron IV54 8YB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.401725,-5.486797"
+    },
+    {
+      "id": "ChIJAekTYp2OjkgRvBM0MggLWA8",
+      "name": "The Wee Campsite",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 57.402485,
+      "lon": -5.486238,
+      "distanceToTrailKm": 1.92,
+      "routeKm": 659.3,
+      "address": "Croft Rd, Lochcarron, Strathcarron IV54 8YA, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.402485,-5.486238"
+    },
+    {
+      "id": "ChIJLWOnqhmNjkgRkXjuMAlyhYM",
+      "name": "Clisham B&B, Lochcarron",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.401246,
+      "lon": -5.488378,
+      "distanceToTrailKm": 2.0,
+      "routeKm": 659.3,
+      "address": "Lochcarron, Clisham IV54 8YB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.401246,-5.488378"
+    },
+    {
+      "id": "ChIJX0U34niPjkgRMNU_XSBZZxw",
+      "name": "Druim-Nan-Deur",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.40154,
+      "lon": -5.490585,
+      "distanceToTrailKm": 2.14,
+      "routeKm": 659.3,
+      "address": "Lochcarron, Strathcarron IV54 8YA, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.401540,-5.490585"
+    },
+    {
+      "id": "ChIJfSWXuoSOjkgRsoMafqYM8Yw",
+      "name": "Lochcarron Food Centre",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 57.4003,
+      "lon": -5.491451,
+      "distanceToTrailKm": 2.16,
+      "routeKm": 659.3,
+      "address": "Main street, Lochcarron, Strathcarron IV54 8YD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.400300,-5.491451"
+    },
+    {
+      "id": "ChIJZVI4uieMjkgREO4kMS2JCUE",
+      "name": "SPAR Lochcarron",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 57.400278,
+      "lon": -5.491399,
+      "distanceToTrailKm": 2.16,
+      "routeKm": 659.3,
+      "address": "Lochcarron Food Centre, Lochcarron, Maclean IV54 8YB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.400278,-5.491399"
+    },
+    {
+      "id": "ChIJd1yca52OjkgRdUyAAP6sQxc",
+      "name": "Loch Dubh Bed and Breakfast",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.401372,
+      "lon": -5.495298,
+      "distanceToTrailKm": 2.41,
+      "routeKm": 659.3,
+      "address": "Croft Road, Lochcarron IV54 8YA, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.401372,-5.495298"
+    },
+    {
+      "id": "ChIJS5OtBGSPjkgR4FBAkpNkBw4",
+      "name": "Elmbank Cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.430121,
+      "lon": -5.497372,
+      "distanceToTrailKm": 3.04,
+      "routeKm": 654.4,
+      "address": "Strathcarron IV54 8YS, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.430121,-5.497372"
+    }
+  ],
+  "prevTown": {
+    "slug": "kinlochewe",
+    "name": "Kinlochewe",
+    "routeKm": 624.6
+  },
+  "nextTown": {
+    "slug": "dornie",
+    "name": "Dornie",
+    "routeKm": 680.0
+  }
+}

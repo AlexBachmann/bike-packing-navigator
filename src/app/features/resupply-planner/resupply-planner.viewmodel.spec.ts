@@ -79,6 +79,8 @@ describe('ResupplyPlannerViewModel', () => {
       160,
       expect.any(Number),
       expect.any(Number),
+      undefined,
+      undefined,
     );
   });
 
@@ -115,5 +117,26 @@ describe('ResupplyPlannerViewModel', () => {
     vm.formName.set('   ');
     expect(vm.saveNewCustomRecipe()).toBe(false);
     expect(vm.formValidationError()).toBe('Please enter a recipe name');
+  });
+
+  it('should support dietary filters, metric unit system copy, itinerary builder, and pack-weight toggle', async () => {
+    vm.toggleDietaryFilter('vegan');
+    expect(vm.dietaryFilters()).toEqual(['vegan']);
+    vm.toggleDietaryFilter('vegan');
+    expect(vm.dietaryFilters()).toEqual([]);
+
+    vm.setIngredientUnitSystem('metric');
+    expect(vm.ingredientUnitSystem()).toBe('metric');
+
+    vm.addItineraryLeg();
+    expect(vm.itineraryLegs().length).toBe(2);
+    expect(vm.multiStopItinerary().legs.length).toBe(2);
+    const firstId = vm.itineraryLegs()[0].id;
+    vm.removeItineraryLeg(firstId);
+    expect(vm.itineraryLegs().length).toBe(1);
+
+    vm.setPackWeightFeedbackEnabled(true);
+    expect(vm.packWeightFeedbackEnabled()).toBe(true);
+    expect(vm.estimatedConsumableMassKg()).toBeGreaterThanOrEqual(0);
   });
 });

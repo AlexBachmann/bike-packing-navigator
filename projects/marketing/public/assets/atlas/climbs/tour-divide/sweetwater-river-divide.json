@@ -1,0 +1,295 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-82",
+    "slug": "sweetwater-river-divide",
+    "name": "Sweetwater River Divide",
+    "category": "Cat 4",
+    "startKm": 2104.92,
+    "endKm": 2105.62,
+    "lengthKm": 0.7,
+    "elevationGainM": 36,
+    "avgGradePct": 5.1,
+    "maxGradePct": 9.3,
+    "startEleM": 2209,
+    "summitEleM": 2245,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "BLM Rawlins District",
+    "trailName": "Sweetwater Station Road",
+    "landmark": "Great Divide Basin",
+    "state": "",
+    "notes": "Graded dirt road climb departing the flowing Sweetwater River into the endorheic Great Divide Basin. The last reliable natural surface water for 120 miles.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 4.2,
+      "maxHabProbFast": 2.9,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2104.46,
+      "ele": 2227.0,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 2104.52,
+      "ele": 2224.0,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 2104.59,
+      "ele": 2218.7,
+      "gradePct": -7.8,
+      "hab": false
+    },
+    {
+      "km": 2104.66,
+      "ele": 2213.3,
+      "gradePct": -7.8,
+      "hab": false
+    },
+    {
+      "km": 2104.73,
+      "ele": 2208.0,
+      "gradePct": -7.8,
+      "hab": false
+    },
+    {
+      "km": 2104.82,
+      "ele": 2208.7,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 2104.92,
+      "ele": 2209.3,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 2105.01,
+      "ele": 2210.0,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 2105.09,
+      "ele": 2213.0,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 2105.16,
+      "ele": 2216.0,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 2105.25,
+      "ele": 2224.2,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 2105.34,
+      "ele": 2232.5,
+      "gradePct": 9.3,
+      "hab": false
+    },
+    {
+      "km": 2105.43,
+      "ele": 2240.8,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 2105.52,
+      "ele": 2249.0,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 2105.62,
+      "ele": 2245.2,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2105.71,
+      "ele": 2241.5,
+      "gradePct": -3.9,
+      "hab": false
+    },
+    {
+      "km": 2105.81,
+      "ele": 2237.8,
+      "gradePct": -3.9,
+      "hab": false
+    },
+    {
+      "km": 2105.91,
+      "ele": 2234.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2106.0,
+      "ele": 2230.2,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2106.1,
+      "ele": 2226.5,
+      "gradePct": -3.9,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      42.39647,
+      -108.62819,
+      2227.0,
+      2104.46
+    ],
+    [
+      42.3961,
+      -108.62772,
+      2224.0,
+      2104.52
+    ],
+    [
+      42.39549,
+      -108.62763,
+      2218.7,
+      2104.59
+    ],
+    [
+      42.39487,
+      -108.62753,
+      2213.3,
+      2104.66
+    ],
+    [
+      42.39426,
+      -108.62744,
+      2208.0,
+      2104.73
+    ],
+    [
+      42.39345,
+      -108.62703,
+      2208.7,
+      2104.82
+    ],
+    [
+      42.39264,
+      -108.62661,
+      2209.3,
+      2104.92
+    ],
+    [
+      42.39183,
+      -108.6262,
+      2210.0,
+      2105.01
+    ],
+    [
+      42.3913,
+      -108.62564,
+      2213.0,
+      2105.09
+    ],
+    [
+      42.39077,
+      -108.62507,
+      2216.0,
+      2105.16
+    ],
+    [
+      42.38999,
+      -108.62482,
+      2224.2,
+      2105.25
+    ],
+    [
+      42.3892,
+      -108.62457,
+      2232.5,
+      2105.34
+    ],
+    [
+      42.38842,
+      -108.62433,
+      2240.8,
+      2105.43
+    ],
+    [
+      42.38764,
+      -108.62408,
+      2249.0,
+      2105.52
+    ],
+    [
+      42.38696,
+      -108.62337,
+      2245.2,
+      2105.62
+    ],
+    [
+      42.38627,
+      -108.62266,
+      2241.5,
+      2105.71
+    ],
+    [
+      42.38559,
+      -108.62195,
+      2237.8,
+      2105.81
+    ],
+    [
+      42.38491,
+      -108.62125,
+      2234.0,
+      2105.91
+    ],
+    [
+      42.38422,
+      -108.62054,
+      2230.2,
+      2106.0
+    ],
+    [
+      42.38354,
+      -108.61983,
+      2226.5,
+      2106.1
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "south-pass-city-ridge",
+    "name": "South Pass City Ridge",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "oregon-buttes-rise",
+    "name": "Oregon Buttes Rise",
+    "category": "Cat 4"
+  }
+}

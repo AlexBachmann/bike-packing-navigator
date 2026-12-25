@@ -1,5 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import { AnyTrackPointTuple } from '../../data/math/geo-math';
+import { SurfaceInterval } from '../../data/models/physics.model';
+import { BreadcrumbPoint, RouteColorMode } from '../../data/models/ride-cockpit.model';
 import { Place } from '../../data/models/waypoint.model';
 import { resolveBaseHref } from '../http/base-href.interceptor';
 import {
@@ -677,6 +679,267 @@ export class MapLibreInstanceController {
 
   fitBounds(bounds: [[number, number], [number, number]], padding = 30): void {
     this.map?.fitBounds(bounds, { padding });
+  }
+
+  /**
+   * Renders or toggles the offline corridor GeoJSON polygon beneath the route layers.
+   */
+  setCorridorGeoJson(geojson: unknown, visible: boolean): void {
+    const map = this.map;
+    if (!map || this.destroyed) return;
+
+    if (!geojson) {
+      try {
+        if (map.getLayer('corridor-fill')) map.removeLayer('corridor-fill');
+        if (map.getLayer('corridor-outline')) map.removeLayer('corridor-outline');
+        if (map.getSource('corridor-source')) map.removeSource('corridor-source');
+      } catch {
+        // Ignore if already removed
+      }
+      return;
+    }
+
+    const existing = map.getSource('corridor-source') as maplibregl.GeoJSONSource | undefined;
+    if (existing) {
+      existing.setData(geojson as any);
+    } else {
+      map.addSource('corridor-source', {
+        type: 'geojson',
+        data: geojson as any
+      });
+    }
+
+    const visibility = visible ? 'visible' : 'none';
+    const beforeLayerId = map.getLayer('raw-route-line')
+      ? 'raw-route-line'
+      : map.getLayer('route-glow')
+        ? 'route-glow'
+        : map.getLayer('route-main')
+          ? 'route-main'
+          : undefined;
+
+    if (!map.getLayer('corridor-fill')) {
+      map.addLayer(
+        {
+          id: 'corridor-fill',
+          type: 'fill',
+          source: 'corridor-source',
+          layout: { visibility },
+          paint: {
+            'fill-color': '#10b981',
+            'fill-opacity': 0.08
+          }
+        },
+        beforeLayerId
+      );
+    } else {
+      map.setLayoutProperty('corridor-fill', 'visibility', visibility);
+    }
+
+    if (!map.getLayer('corridor-outline')) {
+      map.addLayer(
+        {
+          id: 'corridor-outline',
+          type: 'line',
+          source: 'corridor-source',
+          layout: { visibility },
+          paint: {
+            'line-color': '#10b981',
+            'line-width': 1,
+            'line-opacity': 0.35,
+            'line-dasharray': [3, 3]
+          }
+        },
+        beforeLayerId
+      );
+    } else {
+      map.setLayoutProperty('corridor-outline', 'visibility', visibility);
+    }
+  }
+
+  /**
+   * Colors the route line by standard blue, terrain surface, or elevation grade.
+   */
+  setRouteColorMode(
+    mode: RouteColorMode,
+    rawPoints: readonly AnyTrackPointTuple[],
+    guidancePoints?: readonly AnyTrackPointTuple[],
+    surfaceIntervals: readonly SurfaceInterval[] = []
+  ): void {
+    const map = this.map;
+    if (!map || this.destroyed) return;
+
+    const clearColoredLayer = () => {
+      try {
+        if (map.getLayer('route-colored-line')) map.removeLayer('route-colored-line');
+        if (map.getSource('route-colored-source')) map.removeSource('route-colored-source');
+      } catch {
+        // Ignore if already removed
+      }
+    };
+
+    if (mode === 'standard') {
+      clearColoredLayer();
+      this.setLayerVisibility('route-main', true);
+      return;
+    }
+
+    const effective = guidancePoints && guidancePoints.length >= 2 ? guidancePoints : rawPoints;
+    if (!effective || effective.length < 2) {
+      clearColoredLayer();
+      return;
+    }
+
+    const features: {
+      type: 'Feature';
+      properties: { color: string };
+      geometry: { type: 'LineString'; coordinates: [number, number][] };
+    }[] = [];
+
+    let surfIdx = 0;
+    const getSurfaceColor = (km: number): string => {
+      while (surfIdx < surfaceIntervals.length - 1 && km > surfaceIntervals[surfIdx][1]) {
+        surfIdx++;
+      }
+      const surf = (surfaceIntervals[surfIdx]?.[3] || '').toLowerCase();
+      if (['asphalt', 'paved', 'concrete'].includes(surf)) return '#94a3b8';
+      if (['compacted', 'fine_gravel', 'gravel'].includes(surf)) return '#f59e0b';
+      if (['dirt', 'earth', 'ground', 'unpaved', 'rock', 'scree', 'sand'].includes(surf)) return '#f97316';
+      return '#38bdf8';
+    };
+
+    const getGradeColor = (gradePct: number): string => {
+      if (gradePct >= 12) return '#ef4444';
+      if (gradePct >= 8) return '#f97316';
+      if (gradePct >= 4) return '#eab308';
+      if (gradePct < -4) return '#06b6d4';
+      return '#10b981';
+    };
+
+    let currentColor = '';
+    let currentCoords: [number, number][] = [];
+
+    for (let i = 0; i < effective.length - 1; i++) {
+      const p1 = effective[i];
+      const p2 = effective[i + 1];
+      let color: string;
+      if (mode === 'surface') {
+        color = getSurfaceColor(p1[3]);
+      } else {
+        const distM = (p2[3] - p1[3]) * 1000;
+        const gradePct = distM >= 1 ? ((p2[2] - p1[2]) / distM) * 100 : 0;
+        color = getGradeColor(gradePct);
+      }
+
+      if (color !== currentColor) {
+        if (currentCoords.length >= 2) {
+          features.push({
+            type: 'Feature',
+            properties: { color: currentColor },
+            geometry: { type: 'LineString', coordinates: currentCoords }
+          });
+        }
+        currentColor = color;
+        currentCoords = [
+          [p1[1], p1[0]],
+          [p2[1], p2[0]]
+        ];
+      } else {
+        currentCoords.push([p2[1], p2[0]]);
+      }
+    }
+
+    if (currentCoords.length >= 2) {
+      features.push({
+        type: 'Feature',
+        properties: { color: currentColor },
+        geometry: { type: 'LineString', coordinates: currentCoords }
+      });
+    }
+
+    const fc = { type: 'FeatureCollection' as const, features };
+    const existing = map.getSource('route-colored-source') as maplibregl.GeoJSONSource | undefined;
+    if (existing) {
+      existing.setData(fc as any);
+    } else {
+      map.addSource('route-colored-source', {
+        type: 'geojson',
+        data: fc as any
+      });
+    }
+
+    if (!map.getLayer('route-colored-line')) {
+      map.addLayer({
+        id: 'route-colored-line',
+        type: 'line',
+        source: 'route-colored-source',
+        layout: {
+          'line-cap': 'round',
+          'line-join': 'round'
+        },
+        paint: {
+          'line-color': ['get', 'color'],
+          'line-width': 4.5,
+          'line-opacity': 0.95
+        }
+      });
+    }
+
+    this.setLayerVisibility('route-main', false);
+  }
+
+  /**
+   * Renders or clears the recorded live GPS breadcrumb trail.
+   */
+  setBreadcrumbTrail(points: readonly BreadcrumbPoint[]): void {
+    const map = this.map;
+    if (!map || this.destroyed) return;
+
+    if (!points || points.length < 2) {
+      try {
+        if (map.getLayer('breadcrumb-trail-line')) map.removeLayer('breadcrumb-trail-line');
+        if (map.getSource('breadcrumb-trail-source')) map.removeSource('breadcrumb-trail-source');
+      } catch {
+        // Ignore if already removed
+      }
+      return;
+    }
+
+    const geojson: LineStringFeature = {
+      type: 'Feature',
+      properties: {},
+      geometry: {
+        type: 'LineString',
+        coordinates: points.map((p) => [p.lon, p.lat])
+      }
+    };
+
+    const existing = map.getSource('breadcrumb-trail-source') as maplibregl.GeoJSONSource | undefined;
+    if (existing) {
+      existing.setData(geojson as any);
+    } else {
+      map.addSource('breadcrumb-trail-source', {
+        type: 'geojson',
+        data: geojson as any
+      });
+    }
+
+    if (!map.getLayer('breadcrumb-trail-line')) {
+      map.addLayer({
+        id: 'breadcrumb-trail-line',
+        type: 'line',
+        source: 'breadcrumb-trail-source',
+        layout: {
+          'line-cap': 'round',
+          'line-join': 'round'
+        },
+        paint: {
+          'line-color': '#f59e0b',
+          'line-width': 3,
+          'line-opacity': 0.9
+        }
+      });
+    }
   }
 
   destroy(): void {

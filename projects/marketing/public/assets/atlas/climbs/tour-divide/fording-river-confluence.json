@@ -1,0 +1,535 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-12",
+    "slug": "fording-river-confluence",
+    "name": "Fording River Confluence",
+    "category": "Cat 4",
+    "startKm": 153.98,
+    "endKm": 154.5,
+    "lengthKm": 0.52,
+    "elevationGainM": 37,
+    "avgGradePct": 7.1,
+    "maxGradePct": 9.3,
+    "startEleM": 1313,
+    "summitEleM": 1350,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Elk Valley",
+    "trailName": "Fording River Road",
+    "landmark": "Line Creek Ridge",
+    "state": "",
+    "notes": "Short gravel riser crossing the clear waters of the Fording River before turning up into the steep, remote Crossing Creek drainage towards Elkford.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 153.49,
+      "ele": 1324.4,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 153.59,
+      "ele": 1321.4,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 153.65,
+      "ele": 1319.8,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 153.71,
+      "ele": 1318.3,
+      "gradePct": -2.4,
+      "hab": false
+    },
+    {
+      "km": 153.77,
+      "ele": 1316.5,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 153.83,
+      "ele": 1314.7,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 153.84,
+      "ele": 1314.0,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 153.91,
+      "ele": 1313.5,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 153.98,
+      "ele": 1312.9,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 154.01,
+      "ele": 1313.6,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 154.06,
+      "ele": 1317.4,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 154.1,
+      "ele": 1320.3,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 154.14,
+      "ele": 1323.3,
+      "gradePct": 7.1,
+      "hab": false
+    },
+    {
+      "km": 154.19,
+      "ele": 1325.5,
+      "gradePct": 4.4,
+      "hab": false
+    },
+    {
+      "km": 154.23,
+      "ele": 1327.3,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 154.27,
+      "ele": 1329.9,
+      "gradePct": 6.5,
+      "hab": false
+    },
+    {
+      "km": 154.32,
+      "ele": 1333.2,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 154.35,
+      "ele": 1336.4,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 154.37,
+      "ele": 1337.3,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 154.38,
+      "ele": 1338.5,
+      "gradePct": 13.3,
+      "hab": false
+    },
+    {
+      "km": 154.4,
+      "ele": 1340.6,
+      "gradePct": 9.1,
+      "hab": false
+    },
+    {
+      "km": 154.41,
+      "ele": 1341.6,
+      "gradePct": 12.5,
+      "hab": false
+    },
+    {
+      "km": 154.44,
+      "ele": 1344.4,
+      "gradePct": 9.0,
+      "hab": false
+    },
+    {
+      "km": 154.45,
+      "ele": 1345.4,
+      "gradePct": 9.1,
+      "hab": false
+    },
+    {
+      "km": 154.48,
+      "ele": 1347.5,
+      "gradePct": 7.2,
+      "hab": false
+    },
+    {
+      "km": 154.48,
+      "ele": 1348.8,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 154.5,
+      "ele": 1349.7,
+      "gradePct": 6.0,
+      "hab": false
+    },
+    {
+      "km": 154.54,
+      "ele": 1351.7,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 154.6,
+      "ele": 1348.8,
+      "gradePct": -4.5,
+      "hab": false
+    },
+    {
+      "km": 154.62,
+      "ele": 1347.9,
+      "gradePct": -6.4,
+      "hab": false
+    },
+    {
+      "km": 154.67,
+      "ele": 1345.4,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 154.71,
+      "ele": 1342.1,
+      "gradePct": -8.7,
+      "hab": false
+    },
+    {
+      "km": 154.75,
+      "ele": 1339.1,
+      "gradePct": -7.7,
+      "hab": false
+    },
+    {
+      "km": 154.78,
+      "ele": 1335.4,
+      "gradePct": -10.9,
+      "hab": false
+    },
+    {
+      "km": 154.8,
+      "ele": 1331.6,
+      "gradePct": -15.2,
+      "hab": false
+    },
+    {
+      "km": 154.83,
+      "ele": 1328.5,
+      "gradePct": -11.5,
+      "hab": false
+    },
+    {
+      "km": 154.88,
+      "ele": 1325.1,
+      "gradePct": -6.3,
+      "hab": false
+    },
+    {
+      "km": 154.9,
+      "ele": 1324.8,
+      "gradePct": -2.5,
+      "hab": false
+    },
+    {
+      "km": 154.97,
+      "ele": 1321.7,
+      "gradePct": -4.1,
+      "hab": false
+    },
+    {
+      "km": 155.0,
+      "ele": 1320.6,
+      "gradePct": -4.4,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      50.1063,
+      -114.9411,
+      1324.4,
+      153.49
+    ],
+    [
+      50.10544,
+      -114.94095,
+      1321.4,
+      153.59
+    ],
+    [
+      50.10489,
+      -114.94099,
+      1319.8,
+      153.65
+    ],
+    [
+      50.10433,
+      -114.94104,
+      1318.3,
+      153.71
+    ],
+    [
+      50.10382,
+      -114.94114,
+      1316.5,
+      153.77
+    ],
+    [
+      50.10331,
+      -114.94125,
+      1314.7,
+      153.83
+    ],
+    [
+      50.10317,
+      -114.94128,
+      1314.0,
+      153.84
+    ],
+    [
+      50.10256,
+      -114.94143,
+      1313.5,
+      153.91
+    ],
+    [
+      50.10195,
+      -114.94158,
+      1312.9,
+      153.98
+    ],
+    [
+      50.10174,
+      -114.94168,
+      1313.6,
+      154.01
+    ],
+    [
+      50.1013,
+      -114.9419,
+      1317.4,
+      154.06
+    ],
+    [
+      50.10093,
+      -114.94206,
+      1320.3,
+      154.1
+    ],
+    [
+      50.10057,
+      -114.9422,
+      1323.3,
+      154.14
+    ],
+    [
+      50.10012,
+      -114.94232,
+      1325.5,
+      154.19
+    ],
+    [
+      50.09976,
+      -114.94249,
+      1327.3,
+      154.23
+    ],
+    [
+      50.09942,
+      -114.94264,
+      1329.9,
+      154.27
+    ],
+    [
+      50.09904,
+      -114.94277,
+      1333.2,
+      154.32
+    ],
+    [
+      50.09874,
+      -114.94287,
+      1336.4,
+      154.35
+    ],
+    [
+      50.09859,
+      -114.94286,
+      1337.3,
+      154.37
+    ],
+    [
+      50.09852,
+      -114.94287,
+      1338.5,
+      154.38
+    ],
+    [
+      50.09831,
+      -114.94287,
+      1340.6,
+      154.4
+    ],
+    [
+      50.09824,
+      -114.94291,
+      1341.6,
+      154.41
+    ],
+    [
+      50.09796,
+      -114.9429,
+      1344.4,
+      154.44
+    ],
+    [
+      50.09786,
+      -114.94289,
+      1345.4,
+      154.45
+    ],
+    [
+      50.0976,
+      -114.94292,
+      1347.5,
+      154.48
+    ],
+    [
+      50.09756,
+      -114.94293,
+      1348.8,
+      154.48
+    ],
+    [
+      50.09743,
+      -114.94294,
+      1349.7,
+      154.5
+    ],
+    [
+      50.09705,
+      -114.94297,
+      1351.7,
+      154.54
+    ],
+    [
+      50.09646,
+      -114.94292,
+      1348.8,
+      154.6
+    ],
+    [
+      50.09634,
+      -114.94288,
+      1347.9,
+      154.62
+    ],
+    [
+      50.09591,
+      -114.94275,
+      1345.4,
+      154.67
+    ],
+    [
+      50.09557,
+      -114.94265,
+      1342.1,
+      154.71
+    ],
+    [
+      50.09522,
+      -114.94257,
+      1339.1,
+      154.75
+    ],
+    [
+      50.09493,
+      -114.94247,
+      1335.4,
+      154.78
+    ],
+    [
+      50.0947,
+      -114.94237,
+      1331.6,
+      154.8
+    ],
+    [
+      50.09448,
+      -114.94225,
+      1328.5,
+      154.83
+    ],
+    [
+      50.09404,
+      -114.94194,
+      1325.1,
+      154.88
+    ],
+    [
+      50.09394,
+      -114.94186,
+      1324.8,
+      154.9
+    ],
+    [
+      50.09333,
+      -114.94141,
+      1321.7,
+      154.97
+    ],
+    [
+      50.09312,
+      -114.94131,
+      1320.6,
+      155.0
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "upper-elk-valley-bench",
+    "name": "Upper Elk Valley Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "crossing-creek-pass-koko-claims",
+    "name": "Crossing Creek Pass (Koko Claims)",
+    "category": "HC"
+  }
+}

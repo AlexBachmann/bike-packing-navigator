@@ -55,5 +55,11 @@ describe('SettingsTab presentation', () => {
       expect(sw.getAttribute('aria-label')).toBeTruthy();
     }
     expect(fixture.nativeElement.querySelector('app-pwa-install-modal')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#rider-height-input')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#rider-age-input')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#rider-sex-select')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('#audio-volume-slider')).not.toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Export Backup JSON');
+    expect(fixture.nativeElement.textContent).toContain('Import Custom GPX');
   });
 });

@@ -1,0 +1,332 @@
+<div class="topo-grid-bg min-h-[60vh]">
+  @if (vm.loading()) {
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 text-center font-mono text-sm text-slate-400">
+      Loading route atlas…
+    </div>
+  } @else if (vm.notFound() || !vm.route()) {
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 text-center space-y-4">
+      <h1 class="text-3xl font-extrabold text-white">Route Not Found</h1>
+      <p class="text-slate-400 text-sm">This route atlas could not be loaded.</p>
+      <a
+        routerLink="/"
+        fragment="routes"
+        class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 min-h-[44px]"
+      >
+        ← Back to Routes
+      </a>
+    </div>
+  } @else {
+    @let r = vm.route()!;
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-8">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+        <a routerLink="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <a routerLink="/" fragment="routes" class="hover:text-emerald-400 transition-colors">Routes</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-200">{{ r.shortName }}</span>
+      </nav>
+
+      <!-- Route Hero -->
+      <div class="rounded-3xl border border-slate-800 bg-slate-900/75 backdrop-blur-xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-lg bg-emerald-500 px-2.5 py-1 text-xs font-mono font-extrabold text-slate-950 tracking-wider">
+                {{ r.badge }}
+              </span>
+              @if (r.hasEmpirical && r.empiricalSummary; as emp) {
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/40 bg-cyan-950/50 px-3 py-1 text-[11px] font-mono text-cyan-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true"></span>
+                  EMPIRICAL: {{ emp.sampleRiders | number }} RIDERS ({{ emp.yearsCovered[0] }}–{{ emp.yearsCovered[1] }})
+                </span>
+              } @else {
+                <span class="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-[11px] font-mono text-slate-300">
+                  Curated GPX &amp; OSM Atlas
+                </span>
+              }
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              {{ r.name }}
+            </h1>
+            <p class="text-sm sm:text-base font-mono text-emerald-300">
+              {{ r.startLocation }} → {{ r.endLocation }}
+            </p>
+            <p class="text-sm text-slate-300 leading-relaxed">{{ r.description }}</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 lg:w-64">
+            <a
+              [href]="r.gpxUrl"
+              [attr.download]="r.routeSlug + '.gpx'"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-500/20 transition-all min-h-[46px]"
+            >
+              <span>↓ Download GPX ({{ vm.gpxSizeLabel() }})</span>
+            </a>
+            <a
+              [href]="vm.pwaUrl"
+              class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-emerald-500/50 hover:text-emerald-300 transition-all min-h-[46px]"
+            >
+              Launch in Navigator →
+            </a>
+          </div>
+        </div>
+
+        <!-- 6-KPI Telemetry Strip -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Distance</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-white">{{ r.distanceKm | number:'1.0-1' }} km</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Elevation Gain</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-emerald-400">+{{ r.elevationGainM | number }} m</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Climbs</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-white">{{ r.climbCount }}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Resupply Towns</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-cyan-400">{{ r.townCount }}</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">High Point</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-amber-300">{{ r.highestElevationM | number }} m</div>
+            @if (r.highestPoint) {
+              <div class="text-[10px] text-slate-400 truncate">{{ r.highestPoint }}</div>
+            }
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Mapped POIs</div>
+            <div class="mt-1 text-lg sm:text-xl font-mono font-bold text-white">{{ r.poiCount | number }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map & Elevation Profile Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-mono uppercase tracking-wider text-slate-200 font-semibold">
+              Corridor Map
+            </h2>
+            <span class="text-[11px] font-mono text-cyan-400">{{ r.track.length }} sampled track points</span>
+          </div>
+          <app-atlas-map
+            [track]="r.track"
+            [markers]="vm.mapMarkers()"
+            [heightPx]="300"
+            badge="18 km Corridor"
+            [ariaLabel]="r.name + ' topographic corridor map'"
+          />
+        </div>
+
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5 space-y-3 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-mono uppercase tracking-wider text-slate-200 font-semibold">
+              Elevation Profile
+            </h2>
+            <span class="text-[11px] font-mono text-slate-400">Hover to inspect</span>
+          </div>
+          <app-climb-profile-chart
+            [points]="r.profile"
+            [heightPx]="250"
+            [chartId]="'route-' + r.routeSlug"
+            [ariaLabel]="r.name + ' elevation profile'"
+          />
+        </div>
+      </div>
+
+      <!-- Climbs Directory -->
+      <section id="climbs" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">All Categorized Ascents</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Climbs ({{ vm.filteredClimbs().length }})
+            </h2>
+          </div>
+
+          <input
+            type="search"
+            [value]="vm.climbSearch()"
+            (input)="vm.climbSearch.set($any($event.target).value)"
+            placeholder="Search climbs..."
+            aria-label="Search climbs"
+            class="w-full md:w-72 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+          />
+        </div>
+
+        <!-- Category filter pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          @for (f of categoryFilters; track f.key) {
+            @let cnt = vm.climbCounts()[f.key] || 0;
+            @if (f.key === 'all' || cnt > 0) {
+              <button
+                type="button"
+                (click)="vm.climbCategory.set(f.key)"
+                class="shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer"
+                [class]="
+                  vm.climbCategory() === f.key
+                    ? 'bg-emerald-500 text-slate-950 font-bold'
+                    : 'border border-slate-700 bg-slate-950/70 text-slate-300 hover:border-emerald-500/50'
+                "
+              >
+                {{ f.label }} ({{ cnt }})
+              </button>
+            }
+          }
+        </div>
+
+        <!-- Desktop table -->
+        <div class="hidden md:block overflow-x-auto rounded-2xl border border-slate-800">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/90 text-[11px] font-mono uppercase text-slate-400">
+                <th class="py-3 px-4">Climb</th>
+                <th class="py-3 px-3">Cat</th>
+                <th class="py-3 px-3 text-right">Start KM</th>
+                <th class="py-3 px-3 text-right">Len</th>
+                <th class="py-3 px-3 text-right">Gain</th>
+                <th class="py-3 px-3 text-right">Avg / Max</th>
+                <th class="py-3 px-4 text-right">Record / Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/70 text-sm">
+              @for (c of vm.filteredClimbs(); track c.id) {
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                  <td class="py-3 px-4 font-medium text-white">
+                    <a
+                      [routerLink]="['/routes', r.routeSlug, 'climbs', c.slug]"
+                      class="hover:text-emerald-300 transition-colors"
+                    >
+                      {{ c.name }}
+                    </a>
+                    @if (c.hasHikeABike) {
+                      <span class="ml-2 inline-flex items-center rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[10px] font-mono text-rose-400">
+                        HIKE-A-BIKE {{ c.maxHabProbAll }}%
+                      </span>
+                    }
+                  </td>
+                  <td class="py-3 px-3">
+                    <span class="inline-flex rounded border px-2 py-0.5 text-[11px] font-mono font-semibold" [class]="categoryBadgeClass(c.category)">
+                      {{ c.category }}
+                    </span>
+                  </td>
+                  <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">{{ c.startKm.toFixed(1) }}</td>
+                  <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">{{ c.lengthKm.toFixed(1) }} km</td>
+                  <td class="py-3 px-3 text-right font-mono text-xs text-emerald-400">+{{ c.elevationGainM }} m</td>
+                  <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">{{ c.avgGradePct }}% / {{ c.maxGradePct }}%</td>
+                  <td class="py-3 px-4 text-right font-mono text-xs">
+                    <a
+                      [routerLink]="['/routes', r.routeSlug, 'climbs', c.slug]"
+                      class="text-cyan-400 hover:text-cyan-300 font-semibold whitespace-nowrap"
+                    >
+                      @if (c.recordSec && c.recordRider) {
+                        {{ formatDuration(c.recordSec) }} {{ c.recordRider }} →
+                      } @else {
+                        View Profile →
+                      }
+                    </a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile cards -->
+        <div class="grid grid-cols-1 gap-3 md:hidden">
+          @for (c of vm.filteredClimbs(); track c.id) {
+            <a
+              [routerLink]="['/routes', r.routeSlug, 'climbs', c.slug]"
+              class="block rounded-2xl border border-slate-800 bg-slate-950/80 p-4 hover:border-emerald-500/50 transition-colors space-y-2"
+            >
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex rounded border px-2 py-0.5 text-[10px] font-mono font-bold" [class]="categoryBadgeClass(c.category)">
+                  {{ c.category }}
+                </span>
+                @if (c.hasHikeABike) {
+                  <span class="inline-flex rounded border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[10px] font-mono text-rose-400">
+                    HIKE-A-BIKE {{ c.maxHabProbAll }}%
+                  </span>
+                }
+              </div>
+              <div class="font-bold text-white text-sm leading-snug">{{ c.name }}</div>
+              <div class="text-xs font-mono text-slate-400">
+                KM {{ c.startKm.toFixed(1) }} • +{{ c.elevationGainM }} m • {{ c.lengthKm.toFixed(1) }} km • {{ c.avgGradePct }}%
+              </div>
+              <div class="text-xs font-mono text-cyan-400 font-semibold">
+                @if (c.recordSec && c.recordRider) {
+                  Record: {{ formatDuration(c.recordSec) }} {{ c.recordRider }} →
+                } @else {
+                  View Climb Profile →
+                }
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+
+      <!-- Resupply Towns Directory -->
+      <section id="towns" class="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-cyan-400">Start → Finish Resupply Hubs</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Resupply Towns ({{ vm.filteredTowns().length }})
+            </h2>
+          </div>
+
+          <input
+            type="search"
+            [value]="vm.townSearch()"
+            (input)="vm.townSearch.set($any($event.target).value)"
+            placeholder="Search towns..."
+            aria-label="Search towns"
+            class="w-full md:w-72 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (t of vm.filteredTowns(); track t.slug) {
+            <a
+              [routerLink]="['/routes', r.routeSlug, 'towns', t.slug]"
+              class="group rounded-2xl border border-slate-800 bg-slate-950/80 p-4 hover:border-cyan-500/50 transition-all flex flex-col justify-between gap-3"
+            >
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-bold text-white group-hover:text-cyan-300 transition-colors">{{ t.name }}</span>
+                  <span class="text-[11px] font-mono text-cyan-400 shrink-0">KM {{ t.routeKm.toFixed(1) }}</span>
+                </div>
+                <div class="text-xs font-mono text-slate-400">
+                  {{ t.poiCount }} POIs
+                  @if (t.categoryCounts['grocery']) {
+                    • {{ t.categoryCounts['grocery'] }} Grocery
+                  }
+                  @if ((t.categoryCounts['lodging'] || 0) + (t.categoryCounts['campground'] || 0) > 0) {
+                    • {{ (t.categoryCounts['lodging'] || 0) + (t.categoryCounts['campground'] || 0) }} Lodging/Camp
+                  }
+                  @if (t.categoryCounts['bike_shop']) {
+                    • {{ t.categoryCounts['bike_shop'] }} Bike
+                  }
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-800/80 text-[11px] font-mono">
+                @if (t.stopRatePct != null) {
+                  <span class="text-emerald-400">{{ t.stopRatePct }}% stop rate • {{ t.dwellMinutesP50 }}m dwell</span>
+                } @else {
+                  <span class="text-slate-500">Resupply Directory</span>
+                }
+                <span class="text-cyan-400 group-hover:translate-x-0.5 transition-transform">→</span>
+              </div>
+            </a>
+          }
+        </div>
+      </section>
+    </section>
+  }
+</div>

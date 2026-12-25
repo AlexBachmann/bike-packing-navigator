@@ -74,4 +74,36 @@ describe('map-dom-elements.factory', () => {
     expect(riderHtml).toContain('Mile 10.0');
     expect(riderHtml).toContain('3,281 ft');
   });
+
+  it('renders closed business status, address, and water safety metadata safely escaped', () => {
+    const water: Place = {
+      id: 'wat-1',
+      name: 'Bear Creek',
+      category: 'water',
+      type: 'stream',
+      is_in_town: false,
+      location: { lat: 45, lon: -112 },
+      distance_to_trail_km: 0.05,
+      route_km: 50,
+      route_mile: 31,
+      source_type: 'stream',
+      reliability: 'seasonal',
+      treatment_required: true,
+      address: 'MM 31 <trail>'
+    };
+    const waterHtml = createPoiPopupHtml(water, getPoiIconConfig(water), 'miles');
+    expect(waterHtml).toContain('stream');
+    expect(waterHtml).toContain('seasonal');
+    expect(waterHtml).toContain('Filter/boil required');
+    expect(waterHtml).toContain('MM 31 &lt;trail&gt;');
+
+    const closedShop: Place = {
+      ...water,
+      id: 'shop-1',
+      category: 'bike_shop',
+      business_status: 'CLOSED_TEMPORARILY'
+    };
+    const closedHtml = createPoiPopupHtml(closedShop, getPoiIconConfig(closedShop), 'miles');
+    expect(closedHtml).toContain('Temporarily Closed');
+  });
 });

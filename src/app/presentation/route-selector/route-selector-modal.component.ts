@@ -32,6 +32,7 @@ export class RouteSelectorModalComponent implements OnInit, OnDestroy {
   readonly vm = inject(RouteSelectorViewModel);
 
   readonly searchInputRef = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+  readonly gpxInputRef = viewChild<ElementRef<HTMLInputElement>>('gpxFileInput');
 
   readonly activeRouteId = input<string | null | undefined>(undefined);
   readonly availableRoutes = input<RouteSummary[] | null>(null);
@@ -74,6 +75,26 @@ export class RouteSelectorModalComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     event.preventDefault();
     await this.vm.downloadVector(routeId);
+  }
+
+  async onDeleteCustomRoute(event: Event, routeId: string): Promise<void> {
+    event.stopPropagation();
+    event.preventDefault();
+    await this.vm.deleteCustomRoute(routeId);
+  }
+
+  triggerImportGpx(): void {
+    this.gpxInputRef()?.nativeElement?.click();
+  }
+
+  async onGpxFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (!file) return;
+    await this.vm.importGpxFile(file);
+    if (input) {
+      input.value = '';
+    }
   }
 
   onCardKeydown(routeId: string, event: Event): void {

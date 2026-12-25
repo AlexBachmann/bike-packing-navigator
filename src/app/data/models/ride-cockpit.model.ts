@@ -17,7 +17,7 @@ export interface OsmTurnDefinition {
   direction: TurnDirection;
   deflectionDeg: number;
   roadName?: string;
-  junctionType?: 'fork' | 'intersection' | 't-junction' | 'crossroad' | string;
+  junctionType?: 'fork' | 'intersection' | 't-junction' | 't_junction' | 'crossroad' | string;
   branchCount?: number;
 }
 
@@ -61,3 +61,23 @@ export interface ClimbStatus {
   elevationGainRemainingM?: number;
   progressRatio?: number;
 }
+
+export interface BreadcrumbPoint {
+  lat: number;
+  lon: number;
+  ele?: number;
+  timestamp: number;
+  speedKph?: number;
+}
+
+export interface RideRecordingSummary {
+  routeId: string;
+  pointCount: number;
+  totalDistanceKm: number;
+  startedAt: number | null;
+  endedAt: number | null;
+}
+
+export type RouteColorMode = 'standard' | 'surface' | 'grade';
+
+export type NightHudMode = 'auto' | 'on' | 'off';

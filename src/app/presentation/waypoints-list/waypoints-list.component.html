@@ -1,3 +1,72 @@
+<!-- Nearest Bailout / Escape Town Banner -->
+@if (bailoutTown(); as bailout) {
+  <div
+    class="mb-3 bg-slate-900/90 border border-amber-500/30 rounded-xl p-3 flex items-center justify-between gap-3"
+    data-testid="bailout-town-banner"
+  >
+    <div class="min-w-0">
+      <div class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1">
+        <span aria-hidden="true">🛟</span>
+        <span>Nearest Bailout Town</span>
+      </div>
+      <div class="text-sm font-bold text-white truncate mt-0.5">{{ bailout.place.name }}</div>
+      <div class="text-[11px] font-mono text-slate-400 mt-0.5">
+        @if (bailout.direction === 'at') {
+          <span>At current position</span>
+        } @else if (unit() === 'miles') {
+          <span>{{ bailout.routeDeltaMiles.toFixed(1) }} mi {{ bailout.direction }}</span>
+        } @else {
+          <span>{{ bailout.routeDeltaKm.toFixed(1) }} km {{ bailout.direction }}</span>
+        }
+        @if (bailout.offRouteKm > 0.05) {
+          <span> · </span>
+          @if (unit() === 'miles') {
+            <span class="text-amber-300">{{ bailout.offRouteMiles.toFixed(1) }} mi off-trail</span>
+          } @else {
+            <span class="text-amber-300">{{ bailout.offRouteKm.toFixed(1) }} km off-trail</span>
+          }
+        }
+      </div>
+    </div>
+    <button
+      type="button"
+      (click)="jumpToMile.emit(bailout.place.route_mile)"
+      class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-mono font-bold transition cursor-pointer"
+    >
+      Jump →
+    </button>
+  </div>
+}
+
+<!-- Collapsible Route Milestones Drawer -->
+<div class="mb-3">
+  <button
+    type="button"
+    (click)="toggleMilestones()"
+    [attr.aria-expanded]="showMilestones()"
+    class="w-full flex items-center justify-between px-3.5 py-2 bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-xl text-xs font-semibold text-slate-200 transition cursor-pointer"
+  >
+    <span class="flex items-center gap-1.5">
+      <span aria-hidden="true">🚩</span>
+      <span>Route Milestones &amp; Jump Tools</span>
+    </span>
+    <span class="text-[10px] font-mono text-emerald-400">
+      {{ showMilestones() ? 'Hide ▲' : 'Show ▼' }}
+    </span>
+  </button>
+
+  @if (showMilestones()) {
+    <div class="mt-2">
+      <app-milestone-jump
+        [unit]="unit()"
+        [milestones]="milestones()"
+        (jumpToMilestone)="jumpToMile.emit($event); showMilestones.set(false)"
+        (simulateGps)="simulateGps.emit($event)"
+      />
+    </div>
+  }
+</div>
+
 <!-- Search Input -->
 <div class="relative mb-3">
   <input

@@ -23,7 +23,30 @@ export type GroceryDepartmentGroup = DepartmentGroup;
           </p>
         </div>
 
-        <div class="flex items-center gap-2 self-end sm:self-auto">
+        <div class="flex flex-wrap items-center gap-2 self-end sm:self-auto">
+          <div
+            class="inline-flex items-center bg-slate-950 p-0.5 rounded-lg border border-slate-800 font-mono text-[10px]"
+            role="group"
+            aria-label="Shopping list unit system"
+            data-testid="shopping-unit-toggle"
+          >
+            <button
+              type="button"
+              (click)="unitSystemChange.emit('imperial')"
+              class="px-2 py-1 rounded-md font-bold transition cursor-pointer"
+              [class]="unitSystem() === 'imperial' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'"
+            >
+              oz/lb
+            </button>
+            <button
+              type="button"
+              (click)="unitSystemChange.emit('metric')"
+              class="px-2 py-1 rounded-md font-bold transition cursor-pointer"
+              [class]="unitSystem() === 'metric' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'"
+            >
+              g/ml
+            </button>
+          </div>
           <button
             type="button"
             (click)="copyShoppingList.emit()"
@@ -99,7 +122,7 @@ export type GroceryDepartmentGroup = DepartmentGroup;
                     <div class="flex-1 text-xs flex items-center justify-between">
                       <span class="font-medium">{{ item.name }}</span>
                       <span class="font-mono font-bold text-slate-400 ml-2">
-                        {{ item.totalQuantity }} {{ item.unit }}
+                        {{ formatQtyUnit(item.totalQuantity, item.unit) }}
                       </span>
                     </div>
                   </label>
@@ -119,9 +142,27 @@ export class ResupplyShoppingListComponent {
   readonly departmentIcons = input<Partial<Record<GroceryDepartment, string>>>({});
   readonly totalItemsCount = input<number>(0);
   readonly hasCheckedItems = input<boolean>(false);
+  readonly unitSystem = input<'imperial' | 'metric'>('imperial');
 
   readonly toggleItemChecked = output<string>();
   readonly uncheckAllItems = output<void>();
   readonly copyShoppingList = output<void>();
   readonly openBuilder = output<void>();
+  readonly unitSystemChange = output<'imperial' | 'metric'>();
+
+  formatQtyUnit(quantity: number, unit: string): string {
+    if (this.unitSystem() === 'metric') {
+      const lower = (unit || '').toLowerCase().trim();
+      if (lower === 'oz' || lower === 'ounce' || lower === 'ounces') {
+        return `${Math.round(quantity * 28.3495)} g`;
+      }
+      if (lower === 'lb' || lower === 'lbs' || lower === 'pound' || lower === 'pounds') {
+        return `${Math.round(quantity * 453.592)} g`;
+      }
+      if (lower === 'fl oz') {
+        return `${Math.round(quantity * 29.5735)} ml`;
+      }
+    }
+    return `${quantity} ${unit}`;
+  }
 }

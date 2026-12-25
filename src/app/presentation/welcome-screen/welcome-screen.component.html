@@ -10,6 +10,28 @@
     <p class="text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
       Choose a route below to load GPS tracks, water & resupply waypoints, mountain pass elevation profiles, and physics pacing models.
     </p>
+    <!-- Concise 2-line Quick-Start Onboarding Hint -->
+    <div class="max-w-lg mx-auto mt-3 px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
+      <strong class="text-emerald-400">Offline tip:</strong> Download your route vector map in Settings before leaving service.<br />
+      <strong class="text-cyan-400">Dry-run tip:</strong> Use the GPS Simulator in Waypoints → Route Milestones to preview pacing &amp; turns.
+    </div>
+    <div class="pt-2">
+      <input
+        #welcomeGpxInput
+        type="file"
+        accept=".gpx,application/gpx+xml"
+        class="hidden"
+        (change)="onGpxFileSelected($event)"
+      />
+      <button
+        type="button"
+        (click)="welcomeGpxInput.click()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/50 text-xs font-mono font-semibold text-emerald-300 transition cursor-pointer"
+      >
+        <span aria-hidden="true">📂</span>
+        <span>Import Custom GPX</span>
+      </button>
+    </div>
   </div>
 
   <!-- Route Cards Grid -->

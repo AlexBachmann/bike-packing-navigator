@@ -23,6 +23,8 @@ export interface MountainPass {
   lon: number;
   difficulty: 'moderate' | 'difficult' | 'extreme';
   notes: string;
+  is_high_point?: boolean;
+  climb_id?: string;
 }
 
 export type ProfileWindowMode = 'next10' | 'next25' | 'next50' | 'next100' | 'full';
@@ -67,6 +69,9 @@ export interface Climb {
   firmness?: string;
   tracktype?: string;
   researched?: boolean;
+  category?: string;
+  fiets_score?: number;
+  surface_summary?: string;
 }
 
 export interface ClimbGradientStop {
@@ -108,6 +113,7 @@ export interface UpcomingClimb extends Climb {
   hikeBikeTimeFormatted: string;
   miniProfile?: ClimbMiniProfile;
   climbWeather?: ClimbWeatherForecast | null;
+  summitClockTimeFormatted?: string;
 }
 
 /**

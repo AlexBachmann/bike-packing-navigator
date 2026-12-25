@@ -255,6 +255,15 @@ export class ClimbWeatherService {
     precipitationMm: number;
     windSpeedKmh: number;
     windDirectionDeg: number;
+    windGustsKmh?: number;
+    apparentTempC?: number;
+    relativeHumidity?: number;
+    precipProbability?: number;
+    soilMoisture?: number;
+    freezingLevelM?: number;
+    snowfallCm?: number;
+    uvIndex?: number;
+    visibilityM?: number;
   } | null {
     const rawClimbs = this.rawClimbData();
     for (const climb of rawClimbs) {
@@ -276,12 +285,37 @@ export class ClimbWeatherService {
         const times = bestPt.hourly.time;
         if (times && times.length > 0) {
           const bestIdx = this.findNearestTimeIndex(times, arrivalUnix);
+          const hourlyExt = bestPt.hourly as Record<string, (number | undefined)[] | undefined>;
+          const opt = (key: string): number | undefined => {
+            const val = hourlyExt[key]?.[bestIdx];
+            return typeof val === 'number' && Number.isFinite(val) ? val : undefined;
+          };
+
+          const windGustsKmh = opt('wind_gusts_10m');
+          const apparentTempC = opt('apparent_temperature');
+          const relativeHumidity = opt('relative_humidity_2m');
+          const precipProbability = opt('precipitation_probability');
+          const soilMoisture = opt('soil_moisture_0_to_7cm') ?? opt('soil_moisture');
+          const freezingLevelM = opt('freezing_level_height');
+          const snowfallCm = opt('snowfall');
+          const uvIndex = opt('uv_index');
+          const visibilityM = opt('visibility');
+
           return {
             weatherCode: bestPt.hourly.weather_code[bestIdx] ?? 0,
             tempC: bestPt.hourly.temperature_2m[bestIdx] ?? 15,
             precipitationMm: bestPt.hourly.precipitation[bestIdx] ?? 0,
             windSpeedKmh: bestPt.hourly.wind_speed_10m[bestIdx] ?? 5,
             windDirectionDeg: bestPt.hourly.wind_direction_10m[bestIdx] ?? 0,
+            ...(windGustsKmh !== undefined ? { windGustsKmh } : {}),
+            ...(apparentTempC !== undefined ? { apparentTempC } : {}),
+            ...(relativeHumidity !== undefined ? { relativeHumidity } : {}),
+            ...(precipProbability !== undefined ? { precipProbability } : {}),
+            ...(soilMoisture !== undefined ? { soilMoisture } : {}),
+            ...(freezingLevelM !== undefined ? { freezingLevelM } : {}),
+            ...(snowfallCm !== undefined ? { snowfallCm } : {}),
+            ...(uvIndex !== undefined ? { uvIndex } : {}),
+            ...(visibilityM !== undefined ? { visibilityM } : {}),
           };
         }
       }

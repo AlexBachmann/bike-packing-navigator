@@ -13,6 +13,16 @@ export interface WeatherHourPoint {
   weatherCode: number;              // WMO code
   weatherDescription: string;       // e.g. "Clear sky", "Light rain", "Thunderstorm"
   weatherIcon: string;              // Emoji e.g. '☀️', '🌧️', '⚡'
+  windGustsKmh?: number;
+  apparentTempC?: number;
+  apparentTempF?: number;
+  relativeHumidity?: number;
+  precipProbability?: number;
+  soilMoisture?: number;
+  freezingLevelM?: number;
+  snowfallCm?: number;
+  uvIndex?: number;
+  visibilityM?: number;
 }
 
 export interface WeatherCurrentConditions {
@@ -28,6 +38,22 @@ export interface WeatherCurrentConditions {
   weatherCode: number;
   weatherDescription: string;
   weatherIcon: string;
+  windGustsKmh?: number;
+  apparentTempC?: number;
+  apparentTempF?: number;
+  relativeHumidity?: number;
+  precipProbability?: number;
+  soilMoisture?: number;
+  freezingLevelM?: number;
+  snowfallCm?: number;
+  uvIndex?: number;
+  visibilityM?: number;
+}
+
+export interface DailySunTimes {
+  date: string;      // YYYY-MM-DD
+  sunrise: string;   // ISO or unix timestamp string
+  sunset: string;    // ISO or unix timestamp string
 }
 
 export interface WeatherSegment {
@@ -39,6 +65,8 @@ export interface WeatherSegment {
   elevationM: number;
   current: WeatherCurrentConditions;
   hourly24h: WeatherHourPoint[];
+  hourly7d?: WeatherHourPoint[];
+  dailySun?: DailySunTimes[];
 }
 
 export interface RawClimbPointForecast {
@@ -211,7 +239,15 @@ export function isRainWeatherCode(code: number): boolean {
   return (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
 }
 
-export type TwoHourAlertKind = 'thunderstorm' | 'mud' | 'headwind' | 'tailwind' | 'normal';
+export type TwoHourAlertKind =
+  | 'thunderstorm'
+  | 'mud'
+  | 'headwind'
+  | 'tailwind'
+  | 'wind_gusts'
+  | 'freezing'
+  | 'heat_uv'
+  | 'normal';
 
 export interface TwoHourWeatherOutlook {
   alertKind: TwoHourAlertKind;

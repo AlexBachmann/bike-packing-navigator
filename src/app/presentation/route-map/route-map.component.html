@@ -9,9 +9,14 @@
   <app-route-map-controls
     [mapStyle]="vm.mapStyle()"
     [totalDistanceKm]="vm.routeService.totalDistanceKm"
+    [showCorridor]="vm.showCorridor()"
+    [routeColorMode]="vm.routeColorMode()"
     (centerOnRider)="centerOnRider()"
     (fitFullRoute)="fitFullRoute()"
     (toggleMapStyle)="toggleMapStyle()"
+    (toggleCorridor)="vm.toggleCorridor()"
+    (cycleColorMode)="vm.cycleRouteColorMode()"
+    (exportGpx)="vm.exportActiveRouteGpx()"
   />
 
   <app-route-map-status-pill

@@ -1,0 +1,331 @@
+{
+  "route": {
+    "routeSlug": "colorado-trail",
+    "routeId": "colorado-trail",
+    "name": "The Colorado Trail",
+    "shortName": "Colorado Trail",
+    "badge": "CT",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/colorado-trail.gpx"
+  },
+  "climb": {
+    "id": "climb-13",
+    "slug": "marshall-pass-saddle",
+    "name": "Marshall Pass Saddle",
+    "category": "Cat 3",
+    "startKm": 478.1,
+    "endKm": 478.6,
+    "lengthKm": 1.0,
+    "elevationGainM": 50,
+    "avgGradePct": 5.0,
+    "maxGradePct": 5.3,
+    "startEleM": 3302,
+    "summitEleM": 3322,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Gravel (grade2)",
+    "parkName": "San Isabel National Forest / Gunnison National Forest",
+    "trailName": "Colorado Trail Segment 15",
+    "landmark": "Mount Ouray / Historic Railroad Grade",
+    "state": "CO",
+    "notes": "A short, sharp crest following the historic Denver and Rio Grande narrow-gauge railroad corridor over the Continental Divide at 10,899 feet. Flanked by the southern bulk of Mount Ouray, this smooth gravel pass provides a brief respite and key junction for resupply toward Salida. It serves as the historic divide transition before plunging deeper south into the remote, desolate stretches of the Cochetopa Hills.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 477.66,
+      "ele": 3329.0,
+      "gradePct": -12.1,
+      "hab": false
+    },
+    {
+      "km": 477.77,
+      "ele": 3316.0,
+      "gradePct": -12.1,
+      "hab": false
+    },
+    {
+      "km": 477.78,
+      "ele": 3314.0,
+      "gradePct": -20.0,
+      "hab": false
+    },
+    {
+      "km": 477.82,
+      "ele": 3311.0,
+      "gradePct": -6.7,
+      "hab": false
+    },
+    {
+      "km": 477.89,
+      "ele": 3310.0,
+      "gradePct": -1.5,
+      "hab": false
+    },
+    {
+      "km": 477.9,
+      "ele": 3309.0,
+      "gradePct": -9.1,
+      "hab": false
+    },
+    {
+      "km": 478.0,
+      "ele": 3303.0,
+      "gradePct": -6.2,
+      "hab": false
+    },
+    {
+      "km": 478.08,
+      "ele": 3302.0,
+      "gradePct": -1.2,
+      "hab": false
+    },
+    {
+      "km": 478.12,
+      "ele": 3304.0,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 478.15,
+      "ele": 3304.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 478.24,
+      "ele": 3309.0,
+      "gradePct": 5.9,
+      "hab": false
+    },
+    {
+      "km": 478.39,
+      "ele": 3311.0,
+      "gradePct": 1.3,
+      "hab": false
+    },
+    {
+      "km": 478.41,
+      "ele": 3308.0,
+      "gradePct": -15.0,
+      "hab": false
+    },
+    {
+      "km": 478.47,
+      "ele": 3311.0,
+      "gradePct": 5.3,
+      "hab": false
+    },
+    {
+      "km": 478.49,
+      "ele": 3315.0,
+      "gradePct": 15.4,
+      "hab": false
+    },
+    {
+      "km": 478.55,
+      "ele": 3319.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 478.58,
+      "ele": 3321.0,
+      "gradePct": 7.1,
+      "hab": false
+    },
+    {
+      "km": 478.61,
+      "ele": 3322.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 478.65,
+      "ele": 3325.0,
+      "gradePct": 7.3,
+      "hab": false
+    },
+    {
+      "km": 478.76,
+      "ele": 3336.0,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 478.86,
+      "ele": 3349.0,
+      "gradePct": 13.0,
+      "hab": false
+    },
+    {
+      "km": 478.95,
+      "ele": 3352.0,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 479.0,
+      "ele": 3350.0,
+      "gradePct": -4.2,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      38.39614,
+      -106.24915,
+      3329.0,
+      477.66
+    ],
+    [
+      38.39543,
+      -106.24831,
+      3316.0,
+      477.77
+    ],
+    [
+      38.39544,
+      -106.24819,
+      3314.0,
+      477.78
+    ],
+    [
+      38.39582,
+      -106.24802,
+      3311.0,
+      477.82
+    ],
+    [
+      38.39641,
+      -106.24823,
+      3310.0,
+      477.89
+    ],
+    [
+      38.39641,
+      -106.2481,
+      3309.0,
+      477.9
+    ],
+    [
+      38.39571,
+      -106.24744,
+      3303.0,
+      478.0
+    ],
+    [
+      38.39498,
+      -106.24747,
+      3302.0,
+      478.08
+    ],
+    [
+      38.39479,
+      -106.24785,
+      3304.0,
+      478.12
+    ],
+    [
+      38.39452,
+      -106.24798,
+      3304.0,
+      478.15
+    ],
+    [
+      38.39377,
+      -106.24783,
+      3309.0,
+      478.24
+    ],
+    [
+      38.39252,
+      -106.24708,
+      3311.0,
+      478.39
+    ],
+    [
+      38.39242,
+      -106.24688,
+      3308.0,
+      478.41
+    ],
+    [
+      38.39196,
+      -106.24661,
+      3311.0,
+      478.47
+    ],
+    [
+      38.39173,
+      -106.24668,
+      3315.0,
+      478.49
+    ],
+    [
+      38.39129,
+      -106.24707,
+      3319.0,
+      478.55
+    ],
+    [
+      38.39111,
+      -106.24686,
+      3321.0,
+      478.58
+    ],
+    [
+      38.39086,
+      -106.24686,
+      3322.0,
+      478.61
+    ],
+    [
+      38.39052,
+      -106.24667,
+      3325.0,
+      478.65
+    ],
+    [
+      38.38985,
+      -106.24565,
+      3336.0,
+      478.76
+    ],
+    [
+      38.38917,
+      -106.2449,
+      3349.0,
+      478.86
+    ],
+    [
+      38.3884,
+      -106.24455,
+      3352.0,
+      478.95
+    ],
+    [
+      38.38796,
+      -106.24454,
+      3350.0,
+      479.0
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "monarch-crest-trail",
+    "name": "Monarch Crest Trail",
+    "category": "HC"
+  },
+  "nextClimb": {
+    "slug": "sargents-mesa-crest",
+    "name": "Sargents Mesa Crest",
+    "category": "Cat 3"
+  }
+}

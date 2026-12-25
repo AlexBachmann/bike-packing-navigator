@@ -1,0 +1,667 @@
+{
+  "route": {
+    "routeSlug": "colorado-trail",
+    "routeId": "colorado-trail",
+    "name": "The Colorado Trail",
+    "shortName": "Colorado Trail",
+    "badge": "CT",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/colorado-trail.gpx"
+  },
+  "climb": {
+    "id": "climb-21",
+    "slug": "blackhawk-pass",
+    "name": "Blackhawk Pass",
+    "category": "Cat 2",
+    "startKm": 753.4,
+    "endKm": 755.1,
+    "lengthKm": 1.7,
+    "elevationGainM": 155,
+    "avgGradePct": 9.1,
+    "maxGradePct": 17.3,
+    "startEleM": 3501,
+    "summitEleM": 3656,
+    "isIconic": true,
+    "surfaceSummary": "Natural Dirt / Ground (grade4)",
+    "parkName": "San Juan National Forest / Hermosa Creek Wilderness",
+    "trailName": "Colorado Trail Segment 26",
+    "landmark": "Blackhawk Mountain / Hermosa Creek Basin",
+    "state": "CO",
+    "notes": "A steep, breathtaking alpine staircase that punches through lush wildflower meadows and subalpine cirques in the Hermosa Creek headwaters. With grades averaging over 9% and ramping to 17% across exposed switchbacks, riders must exert intense anaerobic power to crest the razor ridge at 11,995 feet. The summit presents stunning, layered views of Blackhawk Mountain and the distant red amphitheaters of the Lizard Head Wilderness.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 752.97,
+      "ele": 3507.0,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 753.06,
+      "ele": 3513.0,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 753.16,
+      "ele": 3512.0,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 753.37,
+      "ele": 3506.0,
+      "gradePct": -2.9,
+      "hab": false
+    },
+    {
+      "km": 753.39,
+      "ele": 3501.0,
+      "gradePct": -23.8,
+      "hab": false
+    },
+    {
+      "km": 753.54,
+      "ele": 3506.0,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 753.69,
+      "ele": 3510.0,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 753.74,
+      "ele": 3506.0,
+      "gradePct": -7.5,
+      "hab": false
+    },
+    {
+      "km": 753.76,
+      "ele": 3509.0,
+      "gradePct": 21.4,
+      "hab": false
+    },
+    {
+      "km": 753.77,
+      "ele": 3506.0,
+      "gradePct": -17.6,
+      "hab": false
+    },
+    {
+      "km": 753.83,
+      "ele": 3515.0,
+      "gradePct": 17.3,
+      "hab": false
+    },
+    {
+      "km": 753.85,
+      "ele": 3511.0,
+      "gradePct": -15.4,
+      "hab": false
+    },
+    {
+      "km": 753.9,
+      "ele": 3515.0,
+      "gradePct": 8.5,
+      "hab": false
+    },
+    {
+      "km": 753.91,
+      "ele": 3514.0,
+      "gradePct": -9.1,
+      "hab": false
+    },
+    {
+      "km": 754.06,
+      "ele": 3535.0,
+      "gradePct": 14.2,
+      "hab": false
+    },
+    {
+      "km": 754.08,
+      "ele": 3532.0,
+      "gradePct": -12.0,
+      "hab": false
+    },
+    {
+      "km": 754.15,
+      "ele": 3540.0,
+      "gradePct": 11.4,
+      "hab": false
+    },
+    {
+      "km": 754.17,
+      "ele": 3541.0,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 754.18,
+      "ele": 3540.0,
+      "gradePct": -14.3,
+      "hab": false
+    },
+    {
+      "km": 754.2,
+      "ele": 3542.0,
+      "gradePct": 11.8,
+      "hab": false
+    },
+    {
+      "km": 754.21,
+      "ele": 3541.0,
+      "gradePct": -7.7,
+      "hab": false
+    },
+    {
+      "km": 754.22,
+      "ele": 3542.0,
+      "gradePct": 12.5,
+      "hab": false
+    },
+    {
+      "km": 754.24,
+      "ele": 3548.0,
+      "gradePct": 24.0,
+      "hab": false
+    },
+    {
+      "km": 754.27,
+      "ele": 3551.0,
+      "gradePct": 11.5,
+      "hab": false
+    },
+    {
+      "km": 754.32,
+      "ele": 3560.0,
+      "gradePct": 18.0,
+      "hab": false
+    },
+    {
+      "km": 754.41,
+      "ele": 3572.0,
+      "gradePct": 13.2,
+      "hab": false
+    },
+    {
+      "km": 754.46,
+      "ele": 3575.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 754.51,
+      "ele": 3578.0,
+      "gradePct": 5.2,
+      "hab": false
+    },
+    {
+      "km": 754.54,
+      "ele": 3584.0,
+      "gradePct": 18.8,
+      "hab": false
+    },
+    {
+      "km": 754.57,
+      "ele": 3590.0,
+      "gradePct": 20.7,
+      "hab": false
+    },
+    {
+      "km": 754.59,
+      "ele": 3589.0,
+      "gradePct": -5.9,
+      "hab": false
+    },
+    {
+      "km": 754.69,
+      "ele": 3601.0,
+      "gradePct": 12.1,
+      "hab": false
+    },
+    {
+      "km": 754.73,
+      "ele": 3612.0,
+      "gradePct": 25.0,
+      "hab": false
+    },
+    {
+      "km": 754.77,
+      "ele": 3623.0,
+      "gradePct": 26.8,
+      "hab": false
+    },
+    {
+      "km": 754.82,
+      "ele": 3633.0,
+      "gradePct": 21.3,
+      "hab": false
+    },
+    {
+      "km": 754.9,
+      "ele": 3641.0,
+      "gradePct": 9.9,
+      "hab": false
+    },
+    {
+      "km": 755.0,
+      "ele": 3652.0,
+      "gradePct": 11.2,
+      "hab": false
+    },
+    {
+      "km": 755.04,
+      "ele": 3652.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 755.07,
+      "ele": 3657.0,
+      "gradePct": 17.9,
+      "hab": false
+    },
+    {
+      "km": 755.08,
+      "ele": 3653.0,
+      "gradePct": -28.6,
+      "hab": false
+    },
+    {
+      "km": 755.1,
+      "ele": 3656.0,
+      "gradePct": 23.1,
+      "hab": false
+    },
+    {
+      "km": 755.12,
+      "ele": 3652.0,
+      "gradePct": -13.8,
+      "hab": false
+    },
+    {
+      "km": 755.25,
+      "ele": 3626.0,
+      "gradePct": -20.2,
+      "hab": false
+    },
+    {
+      "km": 755.36,
+      "ele": 3616.0,
+      "gradePct": -9.8,
+      "hab": false
+    },
+    {
+      "km": 755.44,
+      "ele": 3602.0,
+      "gradePct": -16.1,
+      "hab": false
+    },
+    {
+      "km": 755.46,
+      "ele": 3601.0,
+      "gradePct": -4.8,
+      "hab": false
+    },
+    {
+      "km": 755.48,
+      "ele": 3595.0,
+      "gradePct": -28.6,
+      "hab": false
+    },
+    {
+      "km": 755.52,
+      "ele": 3594.0,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 755.55,
+      "ele": 3586.0,
+      "gradePct": -24.2,
+      "hab": false
+    },
+    {
+      "km": 755.56,
+      "ele": 3589.0,
+      "gradePct": 20.0,
+      "hab": false
+    },
+    {
+      "km": 755.59,
+      "ele": 3584.0,
+      "gradePct": -23.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      37.69289,
+      -107.96962,
+      3507.0,
+      752.97
+    ],
+    [
+      37.69215,
+      -107.97004,
+      3513.0,
+      753.06
+    ],
+    [
+      37.69144,
+      -107.97078,
+      3512.0,
+      753.16
+    ],
+    [
+      37.68985,
+      -107.97192,
+      3506.0,
+      753.37
+    ],
+    [
+      37.68977,
+      -107.97213,
+      3501.0,
+      753.39
+    ],
+    [
+      37.68835,
+      -107.97218,
+      3506.0,
+      753.54
+    ],
+    [
+      37.68758,
+      -107.97351,
+      3510.0,
+      753.69
+    ],
+    [
+      37.68746,
+      -107.97409,
+      3506.0,
+      753.74
+    ],
+    [
+      37.68736,
+      -107.9742,
+      3509.0,
+      753.76
+    ],
+    [
+      37.68743,
+      -107.97437,
+      3506.0,
+      753.77
+    ],
+    [
+      37.68736,
+      -107.97495,
+      3515.0,
+      753.83
+    ],
+    [
+      37.68744,
+      -107.97523,
+      3511.0,
+      753.85
+    ],
+    [
+      37.68741,
+      -107.97576,
+      3515.0,
+      753.9
+    ],
+    [
+      37.68748,
+      -107.97585,
+      3514.0,
+      753.91
+    ],
+    [
+      37.68749,
+      -107.97753,
+      3535.0,
+      754.06
+    ],
+    [
+      37.6877,
+      -107.97766,
+      3532.0,
+      754.08
+    ],
+    [
+      37.68772,
+      -107.97845,
+      3540.0,
+      754.15
+    ],
+    [
+      37.68779,
+      -107.97867,
+      3541.0,
+      754.17
+    ],
+    [
+      37.68786,
+      -107.97865,
+      3540.0,
+      754.18
+    ],
+    [
+      37.68791,
+      -107.97884,
+      3542.0,
+      754.2
+    ],
+    [
+      37.68802,
+      -107.9788,
+      3541.0,
+      754.21
+    ],
+    [
+      37.68796,
+      -107.97883,
+      3542.0,
+      754.22
+    ],
+    [
+      37.68801,
+      -107.97911,
+      3548.0,
+      754.24
+    ],
+    [
+      37.68791,
+      -107.97937,
+      3551.0,
+      754.27
+    ],
+    [
+      37.68806,
+      -107.9799,
+      3560.0,
+      754.32
+    ],
+    [
+      37.68725,
+      -107.97972,
+      3572.0,
+      754.41
+    ],
+    [
+      37.68757,
+      -107.98,
+      3575.0,
+      754.46
+    ],
+    [
+      37.68707,
+      -107.97983,
+      3578.0,
+      754.51
+    ],
+    [
+      37.6868,
+      -107.97996,
+      3584.0,
+      754.54
+    ],
+    [
+      37.68662,
+      -107.98019,
+      3590.0,
+      754.57
+    ],
+    [
+      37.68647,
+      -107.98019,
+      3589.0,
+      754.59
+    ],
+    [
+      37.68585,
+      -107.98101,
+      3601.0,
+      754.69
+    ],
+    [
+      37.6858,
+      -107.98151,
+      3612.0,
+      754.73
+    ],
+    [
+      37.6859,
+      -107.98195,
+      3623.0,
+      754.77
+    ],
+    [
+      37.68557,
+      -107.98227,
+      3633.0,
+      754.82
+    ],
+    [
+      37.68505,
+      -107.98163,
+      3641.0,
+      754.9
+    ],
+    [
+      37.68467,
+      -107.98062,
+      3652.0,
+      755.0
+    ],
+    [
+      37.6846,
+      -107.98018,
+      3652.0,
+      755.04
+    ],
+    [
+      37.68445,
+      -107.98042,
+      3657.0,
+      755.07
+    ],
+    [
+      37.68454,
+      -107.98032,
+      3653.0,
+      755.08
+    ],
+    [
+      37.68444,
+      -107.9804,
+      3656.0,
+      755.1
+    ],
+    [
+      37.68441,
+      -107.98007,
+      3652.0,
+      755.12
+    ],
+    [
+      37.68362,
+      -107.979,
+      3626.0,
+      755.25
+    ],
+    [
+      37.68378,
+      -107.98013,
+      3616.0,
+      755.36
+    ],
+    [
+      37.68335,
+      -107.98095,
+      3602.0,
+      755.44
+    ],
+    [
+      37.68319,
+      -107.98108,
+      3601.0,
+      755.46
+    ],
+    [
+      37.68306,
+      -107.9809,
+      3595.0,
+      755.48
+    ],
+    [
+      37.68325,
+      -107.98061,
+      3594.0,
+      755.52
+    ],
+    [
+      37.6831,
+      -107.98029,
+      3586.0,
+      755.55
+    ],
+    [
+      37.68317,
+      -107.98016,
+      3589.0,
+      755.56
+    ],
+    [
+      37.68303,
+      -107.98,
+      3584.0,
+      755.59
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "molas-pass-ridge",
+    "name": "Molas Pass Ridge",
+    "category": "HC"
+  },
+  "nextClimb": {
+    "slug": "kennebec-pass-indian-trail-ridge",
+    "name": "Kennebec Pass (Indian Trail Ridge)",
+    "category": "Cat 2"
+  }
+}

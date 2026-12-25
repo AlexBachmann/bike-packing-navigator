@@ -89,13 +89,19 @@
       />
     } @else {
       @if (activeTab() === 'ride') {
-        <app-ride-cockpit
-          [currentMile]="currentMile()"
-          [unit]="unit()"
-          [gpsState]="gpsState()"
-          (selectMile)="selectMileFromUser($event)"
-          (enableGps)="startGpsTracking()"
-        />
+        @defer (when activeTab() === 'ride') {
+          <app-ride-cockpit
+            [currentMile]="currentMile()"
+            [unit]="unit()"
+            [gpsState]="gpsState()"
+            (selectMile)="selectMileFromUser($event)"
+            (enableGps)="startGpsTracking()"
+          />
+        } @placeholder {
+          <div class="flex-1 min-h-[240px] rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+            Loading Ride Cockpit...
+          </div>
+        }
       }
 
       @if (activeTab() === 'waypoints') {
@@ -105,39 +111,68 @@
           [currentMile]="currentMile()"
           [isLoading]="routeService.isLoading()"
           [error]="routeService.error()"
+          [bailoutTown]="nearestBailoutTown()"
+          [milestones]="majorMilestones()"
+          [(showMilestones)]="showMilestonesDrawer"
           [(searchQuery)]="searchQuery"
+          (jumpToMile)="selectMileFromUser($event)"
+          (simulateGps)="simulateGpsLocation($event.lat, $event.lon)"
         />
       }
 
       @if (activeTab() === 'profile') {
-        <app-elevation-profile
-          [currentMile]="currentMile()"
-          [unit]="unit()"
-          [avgSpeedMph]="avgSpeedMph()"
-          [riderPowerWatts]="riderPowerWatts()"
-          (selectMile)="selectMileFromUser($event)"
-        />
+        @defer (when activeTab() === 'profile') {
+          <app-elevation-profile
+            [currentMile]="currentMile()"
+            [unit]="unit()"
+            [avgSpeedMph]="avgSpeedMph()"
+            [riderPowerWatts]="riderPowerWatts()"
+            (selectMile)="selectMileFromUser($event)"
+          />
+        } @placeholder {
+          <div class="min-h-[240px] rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+            Loading Elevation Profile...
+          </div>
+        }
       }
 
       @if (activeTab() === 'map') {
-        <app-route-map
-          [currentMile]="currentMile()"
-          [unit]="unit()"
-          [gpsState]="gpsState()"
-          (selectMile)="selectMileFromUser($event)"
-        />
+        @defer (when activeTab() === 'map') {
+          <app-route-map
+            [currentMile]="currentMile()"
+            [unit]="unit()"
+            [gpsState]="gpsState()"
+            (selectMile)="selectMileFromUser($event)"
+          />
+        } @placeholder {
+          <div class="flex-1 min-h-[240px] rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+            Loading Interactive Map...
+          </div>
+        }
       }
 
       @if (activeTab() === 'resupply') {
-        <app-resupply-planner
-          [currentMile]="currentMile()"
-          [unit]="unit()"
-          (selectMile)="selectMileFromUser($event)"
-        />
+        @defer (when activeTab() === 'resupply') {
+          <app-resupply-planner
+            [currentMile]="currentMile()"
+            [unit]="unit()"
+            (selectMile)="selectMileFromUser($event)"
+          />
+        } @placeholder {
+          <div class="min-h-[240px] rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+            Loading Resupply Planner...
+          </div>
+        }
       }
 
       @if (activeTab() === 'settings') {
-        <app-settings-tab />
+        @defer (when activeTab() === 'settings') {
+          <app-settings-tab />
+        } @placeholder {
+          <div class="min-h-[200px] rounded-2xl bg-slate-900/70 border border-slate-800 animate-pulse flex items-center justify-center text-xs font-mono text-slate-400">
+            Loading Settings...
+          </div>
+        }
       }
     }
   </main>
@@ -158,7 +193,13 @@
       (click)="showWeatherModal.set(false)"
     >
       <div class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl" (click)="$event.stopPropagation()">
-        <app-weather-forecast (close)="showWeatherModal.set(false)" />
+        @defer (when showWeatherModal()) {
+          <app-weather-forecast (close)="showWeatherModal.set(false)" />
+        } @placeholder {
+          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center text-xs font-mono text-slate-400">
+            Loading Weather Forecast...
+          </div>
+        }
       </div>
     </div>
   }
@@ -173,13 +214,19 @@
       (click)="showRouteModal.set(false)"
     >
       <div class="max-w-2xl w-full max-h-[90vh] overflow-hidden rounded-2xl shadow-2xl" (click)="$event.stopPropagation()">
-        <app-route-selector-modal
-          [activeRouteId]="activeRouteId()"
-          [availableRoutes]="manifestService.availableRoutes()"
-          [unit]="unit()"
-          (routeSelect)="selectRoute($event); showRouteModal.set(false)"
-          (close)="showRouteModal.set(false)"
-        />
+        @defer (when showRouteModal()) {
+          <app-route-selector-modal
+            [activeRouteId]="activeRouteId()"
+            [availableRoutes]="manifestService.availableRoutes()"
+            [unit]="unit()"
+            (routeSelect)="selectRoute($event); showRouteModal.set(false)"
+            (close)="showRouteModal.set(false)"
+          />
+        } @placeholder {
+          <div class="p-6 bg-slate-900 border border-slate-800 rounded-2xl text-center text-xs font-mono text-slate-400">
+            Loading Routes...
+          </div>
+        }
       </div>
     </div>
   }

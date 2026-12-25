@@ -117,10 +117,50 @@ export class RouteMapComponent implements AfterViewInit, OnDestroy {
         if (raw.length >= 2 || guidance.length >= 2) {
           this.mapController.runWhenStyleLoaded(() => {
             this.mapController.drawRouteLayers(raw, guidance, hasGuidance);
+            this.mapController.setRouteColorMode(
+              this.vm.routeColorMode(),
+              raw,
+              guidance,
+              this.vm.etaPhysics.surfaceIntervals()
+            );
           });
         } else {
           this.mapController.clearRouteLayers();
         }
+      });
+    });
+
+    effect(() => {
+      const geojson = this.vm.routeService.corridorGeoJson();
+      const visible = this.vm.showCorridor();
+      if (!this.mapController.getMap()) return;
+      untracked(() => {
+        this.mapController.runWhenStyleLoaded(() => {
+          this.mapController.setCorridorGeoJson(geojson, visible);
+        });
+      });
+    });
+
+    effect(() => {
+      const colorMode = this.vm.routeColorMode();
+      const surfaces = this.vm.etaPhysics.surfaceIntervals();
+      const raw = this.vm.routeService.trackPoints();
+      const guidance = this.vm.routeService.guidanceTrackPoints();
+      if (!this.mapController.getMap()) return;
+      untracked(() => {
+        this.mapController.runWhenStyleLoaded(() => {
+          this.mapController.setRouteColorMode(colorMode, raw, guidance, surfaces);
+        });
+      });
+    });
+
+    effect(() => {
+      const breadcrumbs = this.vm.recordedPoints();
+      if (!this.mapController.getMap()) return;
+      untracked(() => {
+        this.mapController.runWhenStyleLoaded(() => {
+          this.mapController.setBreadcrumbTrail(breadcrumbs);
+        });
       });
     });
   }
@@ -244,7 +284,19 @@ export class RouteMapComponent implements AfterViewInit, OnDestroy {
     const hasGuidance = this.vm.routeService.hasGuidanceTrack();
     if (raw.length >= 2 || guidance.length >= 2) {
       this.mapController.drawRouteLayers(raw, guidance, hasGuidance);
+      this.mapController.setRouteColorMode(
+        this.vm.routeColorMode(),
+        raw,
+        guidance,
+        this.vm.etaPhysics.surfaceIntervals()
+      );
     }
+
+    this.mapController.setCorridorGeoJson(
+      this.vm.routeService.corridorGeoJson(),
+      this.vm.showCorridor()
+    );
+    this.mapController.setBreadcrumbTrail(this.vm.recordedPoints());
 
     const loc = this.vm.riderLocation();
     if (loc) {

@@ -1,0 +1,283 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-13",
+    "slug": "glenbeg-stalker-crossing",
+    "name": "Glenbeg Stalker Crossing",
+    "category": "Uncategorized",
+    "startKm": 275.5,
+    "endKm": 279.1,
+    "lengthKm": 3.6,
+    "elevationGainM": 95,
+    "avgGradePct": 2.6,
+    "maxGradePct": 4.7,
+    "startEleM": 273,
+    "summitEleM": 368,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Alladale Wild Land",
+    "trailName": "Strath Rannoch Trail",
+    "landmark": "Carn Chuinneag",
+    "state": "Highlands",
+    "notes": "Exposed moorland doubletrack connecting Strath Rannoch to the upper Carron drainage.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 275.32,
+      "ele": 278.4,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 275.48,
+      "ele": 273.2,
+      "gradePct": -3.4,
+      "hab": false
+    },
+    {
+      "km": 275.7,
+      "ele": 274.9,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 275.88,
+      "ele": 272.1,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 276.01,
+      "ele": 277.9,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 276.21,
+      "ele": 276.8,
+      "gradePct": -0.6,
+      "hab": false
+    },
+    {
+      "km": 276.49,
+      "ele": 282.5,
+      "gradePct": 2.0,
+      "hab": false
+    },
+    {
+      "km": 276.62,
+      "ele": 292.0,
+      "gradePct": 7.3,
+      "hab": false
+    },
+    {
+      "km": 276.96,
+      "ele": 294.9,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 277.18,
+      "ele": 307.6,
+      "gradePct": 5.9,
+      "hab": false
+    },
+    {
+      "km": 277.33,
+      "ele": 319.7,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 277.59,
+      "ele": 327.2,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 277.76,
+      "ele": 329.8,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 278.32,
+      "ele": 339.9,
+      "gradePct": 1.8,
+      "hab": false
+    },
+    {
+      "km": 278.56,
+      "ele": 333.8,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 278.7,
+      "ele": 347.2,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 279.11,
+      "ele": 368.3,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 279.29,
+      "ele": 367.4,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 279.51,
+      "ele": 356.9,
+      "gradePct": -4.9,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      57.77166,
+      -4.77379,
+      278.4,
+      275.32
+    ],
+    [
+      57.77299,
+      -4.77447,
+      273.2,
+      275.48
+    ],
+    [
+      57.775,
+      -4.77449,
+      274.9,
+      275.7
+    ],
+    [
+      57.77658,
+      -4.77512,
+      272.1,
+      275.88
+    ],
+    [
+      57.77767,
+      -4.77409,
+      277.9,
+      276.01
+    ],
+    [
+      57.77939,
+      -4.77421,
+      276.8,
+      276.21
+    ],
+    [
+      57.78191,
+      -4.77318,
+      282.5,
+      276.49
+    ],
+    [
+      57.78296,
+      -4.77217,
+      292.0,
+      276.62
+    ],
+    [
+      57.78596,
+      -4.77243,
+      294.9,
+      276.96
+    ],
+    [
+      57.78781,
+      -4.7713,
+      307.6,
+      277.18
+    ],
+    [
+      57.78903,
+      -4.76987,
+      319.7,
+      277.33
+    ],
+    [
+      57.79122,
+      -4.76851,
+      327.2,
+      277.59
+    ],
+    [
+      57.79252,
+      -4.76717,
+      329.8,
+      277.76
+    ],
+    [
+      57.7958,
+      -4.7598,
+      339.9,
+      278.32
+    ],
+    [
+      57.79765,
+      -4.75797,
+      333.8,
+      278.56
+    ],
+    [
+      57.79891,
+      -4.75746,
+      347.2,
+      278.7
+    ],
+    [
+      57.80168,
+      -4.75286,
+      368.3,
+      279.11
+    ],
+    [
+      57.80317,
+      -4.75178,
+      367.4,
+      279.29
+    ],
+    [
+      57.8051,
+      -4.7514,
+      356.9,
+      279.51
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "strath-vaich-high-pass",
+    "name": "Strath Vaich High Pass",
+    "category": "Uncategorized"
+  },
+  "nextClimb": {
+    "slug": "bealach-na-h-uidhe-sutherland-plateau",
+    "name": "Bealach na h-Uidhe (Sutherland Plateau)",
+    "category": "Cat 4"
+  }
+}

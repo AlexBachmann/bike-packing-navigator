@@ -194,3 +194,47 @@ def test_cli_zwift_subcommand(tmp_path: Path):
     assert len(zwo_files) == 30
     assert (tmp_path / "04_galton-pass.zwo").exists()
 
+
+def test_select_big_passes_fallback_for_uncurated_routes():
+    passes = [
+        {"id": "low", "name": "Low Pass", "route_km": 10.0, "elevation_m": 1200.0, "is_iconic": False, "difficulty": "moderate", "climb_id": "c1"},
+        {"id": "high", "name": "High Pass", "route_km": 50.0, "elevation_m": 3200.0, "is_iconic": False, "difficulty": "moderate", "climb_id": "c2"},
+    ]
+    climbs_by_id = {
+        "c1": {"id": "c1", "fiets_score": 1.2, "elevationGainMeters": 200},
+        "c2": {"id": "c2", "fiets_score": 6.8, "elevationGainMeters": 1100},
+    }
+    selected = select_big_passes(passes, climbs_by_id=climbs_by_id, fallback_limit=1)
+    assert [p["id"] for p in selected] == ["high"]
+
+
+def test_freeride_mode_and_dynamic_route_metadata(tmp_path: Path):
+    route_dir = tmp_path / "custom-gravel-loop"
+    out_dir = tmp_path / "out_freeride"
+    points = [[40.0 + i * 0.001, -105.0, 1500.0 + max(0.0, (i * 0.1 - 3.0) * 80.0), i * 0.1, i * 0.1 * 0.621371] for i in range(101)]
+    atomic_write_json(route_dir / "route-track.json", {"points": points})
+    atomic_write_json(route_dir / "surfaces.json", [[0.0, 10.0, "track", "dirt", "grade3"]])
+    atomic_write_json(route_dir / "climbs.json", [{"id": "c1", "start_km": 3.0, "end_km": 10.0, "elevation_gain_m": 560.0}])
+    atomic_write_json(
+        route_dir / "passes.json",
+        [{"id": "ridge-pass", "name": "Ridge Pass", "route_km": 10.0, "elevation_m": 2060.0, "is_iconic": False, "difficulty": "moderate", "climb_id": "c1"}],
+    )
+
+    summaries = generate_route_zwift_workouts(route_dir=route_dir, output_dir=out_dir, mode="freeride")
+    assert len(summaries) == 1
+    xml_text = summaries[0].output_path.read_text(encoding="utf-8")
+    root = ET.fromstring(xml_text)
+    desc = root.findtext("description") or ""
+    assert "Tour Divide" not in desc
+    assert "Custom Gravel Loop" in desc
+    tags = [t.attrib["name"] for t in root.findall("./tags/tag")]
+    assert "Tour Divide" not in tags
+    assert "FreeRide" in tags
+    workout_children = list(root.find("workout"))
+    assert workout_children[0].tag == "Warmup"
+    assert workout_children[-1].tag == "Cooldown"
+    mid_blocks = workout_children[1:-1]
+    assert len(mid_blocks) >= 1
+    assert all(el.tag == "FreeRide" for el in mid_blocks)
+    assert all(el.attrib.get("FlatRoad") == "0" for el in mid_blocks)
+

@@ -4,7 +4,9 @@ import { DownloadProgress } from '../../data/models/pmtiles.model';
 import { TurnCue } from '../../data/models/ride-cockpit.model';
 import { GpsState } from '../../data/models/waypoint.model';
 import { calculateDeflectionAngle, interpolateTrackPointAtMile } from '../../data/math/geo-math';
-import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
+import { computeSolarTimes } from '../../data/math/solar-math';
+import { KM_PER_MILE, MILES_PER_KM, formatDurationHours } from '../../data/math/units';
+import { FileIoService } from '../../system/hardware/file-io.service';
 import { getRasterBaselineStyle, getVectorStyleSpec } from '../../system/map/map-styles.factory';
 import { PmtilesStorageService } from '../../system/pmtiles/pmtiles-storage.service';
 import { AudioAlertService } from '../../framework/navigation/audio-alert.service';
@@ -14,10 +16,22 @@ import {
   ProximityAlert,
   computeProximityAlerts
 } from '../../framework/navigation/proximity-alert.service';
+import { RideRecordingService } from '../../framework/navigation/ride-recording.service';
 import { TurnGuidanceService } from '../../framework/navigation/turn-guidance.service';
+import { ToastService } from '../../framework/notifications/toast.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { RouteManifestService } from '../../framework/route/route-manifest.service';
 import { SettingsService } from '../../framework/settings/settings.service';
+import { WeatherService } from '../../framework/weather/weather.service';
+
+export interface SolarCockpitStatus {
+  isDaylight: boolean;
+  remainingMinutes: number;
+  label: string;
+  isNightfallWarning: boolean;
+  polarDay: boolean;
+  polarNight: boolean;
+}
 
 export interface OffCourseAlertStatus {
   isOffCourse: boolean;
@@ -48,7 +62,9 @@ export function formatCockpitSpeed(speedKph: number, unit: 'miles' | 'km'): stri
 /**
  * Component-scoped ViewModel for the 3D Ride Navigation Cockpit.
  * Holds all cockpit telemetry, off-course audio monitoring (including reset at 0m),
- * vector cache gating (awaiting `pmtilesStorage.ready`), and UI simulator controls.
+ * turn/proximity/nightfall chimes, solar/night HUD state, live grade/VAM,
+ * breadcrumb recording, vector cache gating (awaiting `pmtilesStorage.ready`),
+ * and UI simulator controls.
  */
 @Injectable()
 export class RideCockpitViewModel implements OnDestroy {
@@ -60,6 +76,10 @@ export class RideCockpitViewModel implements OnDestroy {
   readonly gpsSimulator = inject(GpsSimulatorService);
   readonly audioAlert = inject(AudioAlertService);
   readonly deadReckoning = inject(DeadReckoningService);
+  readonly rideRecording = inject(RideRecordingService);
+  readonly fileIo = inject(FileIoService);
+  readonly weather = inject(WeatherService, { optional: true });
+  readonly toast = inject(ToastService, { optional: true });
 
   // Inputs bound by the thin RideCockpitComponent
   readonly currentMile = signal<number>(0);
@@ -77,7 +97,16 @@ export class RideCockpitViewModel implements OnDestroy {
   readonly isSimulatorOpen = signal<boolean>(false);
   readonly simSpeedInput = signal<number>(15);
 
+  // Recording state exposed to cockpit controls and 3D map overlay
+  readonly isRecording = this.rideRecording.isRecording;
+  readonly recordedPoints = this.rideRecording.points;
+  readonly recordedDistanceKm = this.rideRecording.recordedDistanceKm;
+
   private destroyed = false;
+  private lastChimedTurnMile: number | null = null;
+  private readonly lastChimedPlaceIds = new Set<string>();
+  private hasPlayedNightfallChime = false;
+  private lastAudioRouteId: string | null = null;
 
   readonly activeRouteId = computed<string | null>(() => {
     return this.routeService.activeRouteId() || this.settings.selectedRouteKey() || null;
@@ -203,6 +232,133 @@ export class RideCockpitViewModel implements OnDestroy {
     };
   });
 
+  readonly solarStatus = computed<SolarCockpitStatus>(() => {
+    const coords = this.effectiveCoords();
+    const rawPts = this.routeService.trackPoints();
+    const lat = coords ? coords[0] : (rawPts[0]?.[0] ?? 40);
+    const lon = coords ? coords[1] : (rawPts[0]?.[1] ?? -105);
+    const now = new Date();
+    const solar = computeSolarTimes(lat, lon, now);
+
+    if (solar.polarDay) {
+      return {
+        isDaylight: true,
+        remainingMinutes: 1440,
+        label: '☀️ 24h daylight',
+        isNightfallWarning: false,
+        polarDay: true,
+        polarNight: false
+      };
+    }
+
+    if (solar.polarNight) {
+      return {
+        isDaylight: false,
+        remainingMinutes: 0,
+        label: '🌙 Polar night',
+        isNightfallWarning: false,
+        polarDay: false,
+        polarNight: true
+      };
+    }
+
+    if (solar.isDaylight) {
+      const rem = solar.daylightRemainingMinutes;
+      return {
+        isDaylight: true,
+        remainingMinutes: rem,
+        label: `☀️ ${formatDurationHours(rem / 60)} daylight`,
+        isNightfallWarning: rem > 0 && rem <= 30,
+        polarDay: false,
+        polarNight: false
+      };
+    }
+
+    const minutesToDawn = solar.nextSunriseDate
+      ? Math.max(0, Math.round((solar.nextSunriseDate.getTime() - now.getTime()) / 60_000))
+      : 0;
+    return {
+      isDaylight: false,
+      remainingMinutes: 0,
+      label: `🌙 Dawn in ${formatDurationHours(minutesToDawn / 60)}`,
+      isNightfallWarning: false,
+      polarDay: false,
+      polarNight: false
+    };
+  });
+
+  readonly isNightHudActive = computed<boolean>(() => {
+    const mode = this.settings.nightHudMode();
+    if (mode === 'on') return true;
+    if (mode === 'off') return false;
+    return !this.solarStatus().isDaylight;
+  });
+
+  readonly liveGradePercent = computed<number>(() => {
+    const pts = this.routeService.trackPoints();
+    if (pts.length < 2) return 0;
+    const totalMiles = pts[pts.length - 1][4];
+    if (totalMiles <= 0) return 0;
+
+    const mile = this.effectiveMile();
+    const mA = Math.max(0, mile - 0.05);
+    const mB = Math.min(totalMiles, mile + 0.05);
+    const spanMeters = (mB - mA) * KM_PER_MILE * 1000;
+    if (spanMeters < 20) return 0;
+
+    const pA = interpolateTrackPointAtMile(mA, pts);
+    const pB = interpolateTrackPointAtMile(mB, pts);
+    if (!pA || !pB) return 0;
+
+    const grade = ((pB.ele - pA.ele) / spanMeters) * 100;
+    const clamped = Math.max(-35, Math.min(35, grade));
+    return Math.round(clamped * 10) / 10;
+  });
+
+  readonly liveVamMph = computed<number>(() => {
+    const grade = this.liveGradePercent();
+    const speedKph = this.currentSpeedKph();
+    if (grade <= 0.5 || speedKph <= 0.5) return 0;
+    return Math.round(speedKph * 1000 * (grade / 100));
+  });
+
+  readonly nextWaterSummary = computed<string | null>(() => {
+    const mile = this.effectiveMile();
+    const places = this.routeService.places();
+    let bestDelta = Number.POSITIVE_INFINITY;
+    for (const p of places) {
+      if (p.category !== 'water') continue;
+      const delta = (p.route_mile ?? 0) - mile;
+      if (delta >= -0.05 && delta < bestDelta) {
+        bestDelta = Math.max(0, delta);
+      }
+    }
+    if (!Number.isFinite(bestDelta)) return null;
+    return this.unit() === 'km'
+      ? `💧 ${(bestDelta * KM_PER_MILE).toFixed(1)} km`
+      : `💧 ${bestDelta.toFixed(1)} mi`;
+  });
+
+  readonly nextTownSummary = computed<string | null>(() => {
+    const mile = this.effectiveMile();
+    const places = this.routeService.places();
+    let bestPlaceName = '';
+    let bestDelta = Number.POSITIVE_INFINITY;
+    for (const p of places) {
+      if (p.category !== 'town') continue;
+      const delta = (p.route_mile ?? 0) - mile;
+      if (delta >= -0.05 && delta < bestDelta) {
+        bestDelta = Math.max(0, delta);
+        bestPlaceName = p.name;
+      }
+    }
+    if (!Number.isFinite(bestDelta)) return null;
+    const dist = this.unit() === 'km'
+      ? `${(bestDelta * KM_PER_MILE).toFixed(1)} km`
+      : `${bestDelta.toFixed(1)} mi`;
+    return bestPlaceName ? `🏘️ ${dist} · ${bestPlaceName}` : `🏘️ ${dist}`;
+  });
+
   readonly turnCue = computed<TurnCue | null>(() => {
     const mile = this.effectiveMile();
     const rawPts = this.routeService.trackPoints();
@@ -317,6 +473,28 @@ export class RideCockpitViewModel implements OnDestroy {
   });
 
   constructor() {
+    // Initialize lastAudioRouteId before chime effects so initial route load
+    // never clears latches after the first proximity/turn chime fires.
+    this.lastAudioRouteId = this.activeRouteId();
+
+    // Check vector cache, load turns/recordings, and reset audio latches whenever active route changes.
+    effect(() => {
+      const routeId = this.activeRouteId();
+      if (routeId) {
+        untracked(() => {
+          if (routeId !== this.lastAudioRouteId) {
+            this.lastAudioRouteId = routeId;
+            this.lastChimedTurnMile = null;
+            this.lastChimedPlaceIds.clear();
+            this.hasPlayedNightfallChime = false;
+          }
+          void this.checkVectorCache(routeId);
+          void this.rideRecording.loadRoute(routeId);
+          this.routeService.loadTurns(routeId);
+        });
+      }
+    });
+
     // Always feed deviation (including 0m) to AudioAlertService so returning on-course resets the latch.
     effect(() => {
       const status = this.offCourseStatus();
@@ -325,15 +503,46 @@ export class RideCockpitViewModel implements OnDestroy {
       });
     });
 
-    // Check vector cache and load turns whenever active route changes.
+    // Deduped turn chime trigger
     effect(() => {
-      const routeId = this.activeRouteId();
-      if (routeId) {
-        untracked(() => {
-          void this.checkVectorCache(routeId);
-          this.routeService.loadTurns(routeId);
-        });
-      }
+      const cue = this.turnCue();
+      if (!cue) return;
+      untracked(() => {
+        const cueKey = typeof cue.turnMile === 'number'
+          ? cue.turnMile
+          : this.effectiveMile() + cue.distanceMeters / (KM_PER_MILE * 1000);
+        if (this.lastChimedTurnMile === null || Math.abs(cueKey - this.lastChimedTurnMile) > 0.05) {
+          this.lastChimedTurnMile = cueKey;
+          void this.audioAlert.playTurnChime(cue.direction);
+        }
+      });
+    });
+
+    // Deduped proximity chime trigger
+    effect(() => {
+      const alerts = this.proximityAlerts();
+      if (alerts.length === 0) return;
+      untracked(() => {
+        for (const alert of alerts) {
+          if (!this.lastChimedPlaceIds.has(alert.id)) {
+            this.lastChimedPlaceIds.add(alert.id);
+            void this.audioAlert.playProximityChime(String(alert.category));
+          }
+        }
+      });
+    });
+
+    // One-shot nightfall warning chime (< 30 min daylight remaining)
+    effect(() => {
+      const solar = this.solarStatus();
+      untracked(() => {
+        if (solar.isNightfallWarning && !this.hasPlayedNightfallChime) {
+          this.hasPlayedNightfallChime = true;
+          void this.audioAlert.playNightfallChime();
+        } else if (solar.remainingMinutes > 35) {
+          this.hasPlayedNightfallChime = false;
+        }
+      });
     });
   }
 
@@ -345,6 +554,38 @@ export class RideCockpitViewModel implements OnDestroy {
     this.currentMile.set(currentMile);
     this.unit.set(unit);
     this.gpsState.set(gpsState);
+  }
+
+  toggleNightHudMode(): void {
+    const cur = this.settings.nightHudMode();
+    const next = cur === 'auto' ? 'on' : cur === 'on' ? 'off' : 'auto';
+    this.settings.setNightHudMode(next);
+  }
+
+  toggleRecording(): void {
+    const routeId = this.activeRouteId();
+    if (!routeId) return;
+    if (this.rideRecording.isRecording()) {
+      this.rideRecording.pause();
+    } else {
+      this.rideRecording.start(routeId);
+    }
+  }
+
+  async clearRecording(): Promise<void> {
+    const routeId = this.activeRouteId();
+    if (!routeId) return;
+    await this.rideRecording.clear(routeId);
+  }
+
+  exportRecordedGpx(): boolean {
+    const gpx = this.rideRecording.exportGpx(this.routeTitle());
+    const slug = (this.activeRouteId() || 'ride').replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
+    const ok = this.fileIo.downloadTextFile(`${slug}-recorded.gpx`, gpx, 'application/gpx+xml');
+    if (ok) {
+      this.toast?.showSuccess('Recorded GPX track exported');
+    }
+    return ok;
   }
 
   async checkVectorCache(routeId?: string): Promise<boolean> {

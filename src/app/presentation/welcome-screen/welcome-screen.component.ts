@@ -30,4 +30,17 @@ export class WelcomeScreenComponent {
     // Emit only; parent shell coordinates route selection once (prevents double selection).
     this.routeSelect.emit(routeId);
   }
+
+  async onGpxFileSelected(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement | null;
+    const file = inputEl?.files?.[0];
+    if (!file) return;
+    try {
+      await this.shellVm.importCustomGpxFile(file);
+    } finally {
+      if (inputEl) {
+        inputEl.value = '';
+      }
+    }
+  }
 }

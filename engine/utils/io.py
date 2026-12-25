@@ -49,6 +49,7 @@ def atomic_write_text(
             tmp_name = tf.name
             tf.write(content)
 
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, target)
         success = True
     finally:
@@ -79,6 +80,7 @@ def atomic_write_bytes(
             tmp_name = tf.name
             tf.write(data)
 
+        os.chmod(tmp_name, 0o644)
         os.replace(tmp_name, target)
         success = True
     finally:

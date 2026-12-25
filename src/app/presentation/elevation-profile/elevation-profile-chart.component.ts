@@ -7,6 +7,7 @@ import {
   SvgPoint,
 } from '../../data/models/elevation.model';
 import { DistanceUnit } from '../../data/models/settings.model';
+import { SurfaceStripSegment } from '../../features/elevation-profile/elevation-profile.viewmodel';
 
 export interface VisiblePassMarker extends MountainPass {
   svgX: number;
@@ -42,6 +43,20 @@ export interface ActiveProfileWindow {
       class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 shadow-xl relative overflow-hidden"
       data-testid="elevation-profile-chart"
     >
+      @if (customWindowLabel(); as zoomLabel) {
+        <div class="mb-2 flex items-center justify-between gap-2 bg-cyan-950/50 border border-cyan-500/40 rounded-lg px-2.5 py-1.5 text-[11px] font-mono">
+          <span class="text-cyan-200 truncate">Zoomed to: <strong class="text-white">{{ zoomLabel }}</strong></span>
+          <button
+            type="button"
+            (click)="clearCustomWindow.emit()"
+            class="px-2 py-0.5 rounded bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-[10px] shrink-0 cursor-pointer transition"
+            data-testid="clear-zoom-btn"
+          >
+            Clear Zoom
+          </button>
+        </div>
+      }
+
       @if (scrubData(); as s) {
         <div
           class="absolute top-3 sm:top-4 z-20 bg-slate-950/95 border border-emerald-500/50 rounded-lg p-2.5 text-xs shadow-2xl backdrop-blur-md w-[190px] sm:w-[200px]"
@@ -270,6 +285,23 @@ export interface ActiveProfileWindow {
             <path [attr.d]="areaPathD()" fill="url(#areaGradient)" />
           }
 
+          @if (surfaceSegments().length > 0) {
+            <g data-testid="surface-color-strip" aria-label="Surface type along route">
+              @for (seg of surfaceSegments(); track $index) {
+                <rect
+                  [attr.x]="seg.x"
+                  [attr.y]="svgHeight() - padBottom() + 2"
+                  [attr.width]="seg.width"
+                  height="5"
+                  [attr.fill]="seg.color"
+                  opacity="0.95"
+                >
+                  <title>{{ seg.label }}</title>
+                </rect>
+              }
+            </g>
+          }
+
           @if (linePathD()) {
             <path
               [attr.d]="linePathD()"
@@ -403,6 +435,18 @@ export interface ActiveProfileWindow {
         </svg>
       </div>
 
+      @if (surfaceSegments().length > 0) {
+        <div
+          class="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[9.5px] font-mono text-slate-400"
+          data-testid="surface-legend"
+        >
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-sm bg-slate-500 inline-block"></span>Paved</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-sm bg-amber-500 inline-block"></span>Gravel</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-sm bg-amber-700 inline-block"></span>Dirt/Track</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-1.5 rounded-sm bg-emerald-500 inline-block"></span>Singletrack</span>
+        </div>
+      }
+
       <div class="mt-2 text-center text-[10px] text-slate-500 font-mono">
         <span aria-hidden="true">💡 </span>Touch &amp; scrub along profile to inspect grades, summits,
         and jump position.
@@ -450,7 +494,10 @@ export class ElevationProfileChartComponent {
   readonly padLeft = input<number>(46);
   readonly padRight = input<number>(16);
   readonly padTop = input<number>(24);
-  readonly padBottom = input<number>(28);
+  readonly padBottom = input<number>(32);
+
+  readonly surfaceSegments = input<SurfaceStripSegment[]>([]);
+  readonly customWindowLabel = input<string | null>(null);
 
   readonly chartMouseMove = output<MouseEvent>();
   readonly chartClick = output<MouseEvent>();
@@ -458,6 +505,7 @@ export class ElevationProfileChartComponent {
   readonly chartTouchMove = output<TouchEvent>();
   readonly chartMouseLeave = output<void>();
   readonly clearScrub = output<boolean>();
+  readonly clearCustomWindow = output<void>();
   readonly jumpToMile = output<number>();
 
   protected readonly Math = Math;

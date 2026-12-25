@@ -1,0 +1,906 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Boulder",
+    "slug": "boulder",
+    "routeKm": 1969.9,
+    "lat": 42.74959,
+    "lon": -109.72318,
+    "poiCount": 12,
+    "categoryCounts": {
+      "campground": 2,
+      "lodging": 5,
+      "grocery": 2,
+      "services": 2,
+      "dining": 1
+    },
+    "townTax": {
+      "placeName": "Boulder",
+      "routeKm": 1969.9,
+      "stopRatePct": 12.6,
+      "dwellMinutesP25": 27,
+      "dwellMinutesP50": 30,
+      "dwellMinutesP75": 60,
+      "overnightTrapByArrivalHour": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2,
+        0.0,
+        0.222,
+        0.0,
+        0.111,
+        0.167,
+        0.286,
+        0.429,
+        0.583,
+        0.143,
+        0.533,
+        0.643,
+        0.92,
+        0.667,
+        0.875,
+        0.0
+      ]
+    }
+  },
+  "track": [
+    [
+      42.7844,
+      -109.76944,
+      2147.0,
+      1963.99
+    ],
+    [
+      42.78379,
+      -109.76853,
+      2146.9,
+      1964.09
+    ],
+    [
+      42.7832,
+      -109.76763,
+      2146.7,
+      1964.19
+    ],
+    [
+      42.782,
+      -109.76583,
+      2146.5,
+      1964.38
+    ],
+    [
+      42.7814,
+      -109.76493,
+      2146.3,
+      1964.48
+    ],
+    [
+      42.7808,
+      -109.76403,
+      2146.2,
+      1964.58
+    ],
+    [
+      42.7802,
+      -109.76313,
+      2146.1,
+      1964.68
+    ],
+    [
+      42.779,
+      -109.76132,
+      2145.8,
+      1964.88
+    ],
+    [
+      42.7784,
+      -109.76042,
+      2145.6,
+      1964.98
+    ],
+    [
+      42.7778,
+      -109.75952,
+      2145.5,
+      1965.08
+    ],
+    [
+      42.7772,
+      -109.75862,
+      2145.4,
+      1965.18
+    ],
+    [
+      42.776,
+      -109.75681,
+      2145.1,
+      1965.38
+    ],
+    [
+      42.7754,
+      -109.75591,
+      2145.0,
+      1965.48
+    ],
+    [
+      42.7748,
+      -109.75501,
+      2144.8,
+      1965.58
+    ],
+    [
+      42.7742,
+      -109.75411,
+      2144.7,
+      1965.68
+    ],
+    [
+      42.7736,
+      -109.75321,
+      2144.6,
+      1965.78
+    ],
+    [
+      42.7724,
+      -109.7514,
+      2144.3,
+      1965.97
+    ],
+    [
+      42.77181,
+      -109.7505,
+      2144.2,
+      1966.07
+    ],
+    [
+      42.77121,
+      -109.7496,
+      2144.0,
+      1966.17
+    ],
+    [
+      42.77061,
+      -109.7487,
+      2143.9,
+      1966.27
+    ],
+    [
+      42.76941,
+      -109.74689,
+      2143.6,
+      1966.47
+    ],
+    [
+      42.76881,
+      -109.74599,
+      2143.5,
+      1966.57
+    ],
+    [
+      42.76821,
+      -109.74509,
+      2143.4,
+      1966.67
+    ],
+    [
+      42.76761,
+      -109.74419,
+      2143.2,
+      1966.77
+    ],
+    [
+      42.76641,
+      -109.74239,
+      2142.9,
+      1966.97
+    ],
+    [
+      42.76581,
+      -109.74148,
+      2142.8,
+      1967.07
+    ],
+    [
+      42.76521,
+      -109.74058,
+      2142.7,
+      1967.16
+    ],
+    [
+      42.76461,
+      -109.73968,
+      2142.5,
+      1967.27
+    ],
+    [
+      42.76341,
+      -109.73788,
+      2142.3,
+      1967.46
+    ],
+    [
+      42.76281,
+      -109.73698,
+      2142.1,
+      1967.56
+    ],
+    [
+      42.76221,
+      -109.73607,
+      2142.0,
+      1967.66
+    ],
+    [
+      42.76149,
+      -109.73539,
+      2141.7,
+      1967.76
+    ],
+    [
+      42.76078,
+      -109.7347,
+      2141.3,
+      1967.86
+    ],
+    [
+      42.75935,
+      -109.73333,
+      2140.7,
+      1968.05
+    ],
+    [
+      42.75863,
+      -109.73265,
+      2140.3,
+      1968.15
+    ],
+    [
+      42.75791,
+      -109.73196,
+      2140.0,
+      1968.25
+    ],
+    [
+      42.75709,
+      -109.73154,
+      2139.7,
+      1968.34
+    ],
+    [
+      42.75546,
+      -109.73071,
+      2139.0,
+      1968.54
+    ],
+    [
+      42.75464,
+      -109.73029,
+      2138.7,
+      1968.63
+    ],
+    [
+      42.75382,
+      -109.72987,
+      2138.3,
+      1968.73
+    ],
+    [
+      42.753,
+      -109.72946,
+      2138.0,
+      1968.83
+    ],
+    [
+      42.75162,
+      -109.72817,
+      2130.0,
+      1969.02
+    ],
+    [
+      42.751,
+      -109.72733,
+      2130.9,
+      1969.11
+    ],
+    [
+      42.75037,
+      -109.72649,
+      2131.8,
+      1969.21
+    ],
+    [
+      42.74975,
+      -109.72565,
+      2132.6,
+      1969.31
+    ],
+    [
+      42.74913,
+      -109.7248,
+      2133.5,
+      1969.41
+    ],
+    [
+      42.74788,
+      -109.72312,
+      2135.2,
+      1969.6
+    ],
+    [
+      42.74726,
+      -109.72228,
+      2136.1,
+      1969.7
+    ],
+    [
+      42.74664,
+      -109.72143,
+      2137.0,
+      1969.8
+    ],
+    [
+      42.74688,
+      -109.72062,
+      2137.0,
+      1969.87
+    ],
+    [
+      42.74683,
+      -109.71966,
+      2137.2,
+      1970.01
+    ],
+    [
+      42.74728,
+      -109.71878,
+      2137.5,
+      1970.1
+    ],
+    [
+      42.74774,
+      -109.71791,
+      2137.8,
+      1970.19
+    ],
+    [
+      42.7482,
+      -109.71703,
+      2138.0,
+      1970.28
+    ],
+    [
+      42.74911,
+      -109.71527,
+      2138.5,
+      1970.45
+    ],
+    [
+      42.74956,
+      -109.71439,
+      2138.8,
+      1970.54
+    ],
+    [
+      42.75002,
+      -109.71351,
+      2139.0,
+      1970.63
+    ],
+    [
+      42.75017,
+      -109.71264,
+      2139.5,
+      1970.7
+    ],
+    [
+      42.75033,
+      -109.71176,
+      2140.0,
+      1970.77
+    ],
+    [
+      42.75032,
+      -109.70932,
+      2140.5,
+      1970.97
+    ],
+    [
+      42.75031,
+      -109.7081,
+      2140.8,
+      1971.07
+    ],
+    [
+      42.75031,
+      -109.70688,
+      2141.0,
+      1971.17
+    ],
+    [
+      42.7503,
+      -109.70566,
+      2141.3,
+      1971.27
+    ],
+    [
+      42.75029,
+      -109.70322,
+      2141.8,
+      1971.47
+    ],
+    [
+      42.75028,
+      -109.702,
+      2142.1,
+      1971.57
+    ],
+    [
+      42.75028,
+      -109.70078,
+      2142.3,
+      1971.67
+    ],
+    [
+      42.75027,
+      -109.69956,
+      2142.6,
+      1971.77
+    ],
+    [
+      42.75026,
+      -109.69712,
+      2143.1,
+      1971.97
+    ],
+    [
+      42.75026,
+      -109.6959,
+      2143.4,
+      1972.07
+    ],
+    [
+      42.75025,
+      -109.69468,
+      2143.6,
+      1972.17
+    ],
+    [
+      42.75024,
+      -109.69346,
+      2143.9,
+      1972.27
+    ],
+    [
+      42.75024,
+      -109.69224,
+      2144.2,
+      1972.37
+    ],
+    [
+      42.75023,
+      -109.6898,
+      2144.7,
+      1972.57
+    ],
+    [
+      42.75022,
+      -109.68858,
+      2144.9,
+      1972.67
+    ],
+    [
+      42.75021,
+      -109.68736,
+      2145.2,
+      1972.77
+    ],
+    [
+      42.75021,
+      -109.68614,
+      2145.5,
+      1972.87
+    ],
+    [
+      42.7502,
+      -109.6837,
+      2146.0,
+      1973.07
+    ],
+    [
+      42.75019,
+      -109.68248,
+      2146.2,
+      1973.16
+    ],
+    [
+      42.75019,
+      -109.68126,
+      2146.5,
+      1973.26
+    ],
+    [
+      42.75018,
+      -109.68004,
+      2146.8,
+      1973.36
+    ],
+    [
+      42.75017,
+      -109.6776,
+      2147.3,
+      1973.56
+    ],
+    [
+      42.75016,
+      -109.67638,
+      2147.5,
+      1973.66
+    ],
+    [
+      42.75016,
+      -109.67516,
+      2147.8,
+      1973.76
+    ],
+    [
+      42.75015,
+      -109.67394,
+      2148.1,
+      1973.86
+    ],
+    [
+      42.75014,
+      -109.67149,
+      2148.6,
+      1974.06
+    ],
+    [
+      42.75013,
+      -109.67028,
+      2148.8,
+      1974.16
+    ],
+    [
+      42.75013,
+      -109.66906,
+      2149.1,
+      1974.26
+    ],
+    [
+      42.75012,
+      -109.66783,
+      2149.4,
+      1974.36
+    ],
+    [
+      42.75012,
+      -109.66661,
+      2149.6,
+      1974.46
+    ],
+    [
+      42.75011,
+      -109.66417,
+      2150.1,
+      1974.66
+    ],
+    [
+      42.7501,
+      -109.66295,
+      2150.4,
+      1974.76
+    ],
+    [
+      42.75009,
+      -109.66173,
+      2150.7,
+      1974.86
+    ],
+    [
+      42.75009,
+      -109.66051,
+      2150.9,
+      1974.96
+    ],
+    [
+      42.75008,
+      -109.65807,
+      2151.4,
+      1975.16
+    ],
+    [
+      42.75007,
+      -109.65685,
+      2151.7,
+      1975.26
+    ],
+    [
+      42.75006,
+      -109.65563,
+      2152.0,
+      1975.36
+    ],
+    [
+      42.75006,
+      -109.65441,
+      2152.2,
+      1975.46
+    ],
+    [
+      42.75005,
+      -109.65197,
+      2152.7,
+      1975.65
+    ],
+    [
+      42.75004,
+      -109.65075,
+      2153.0,
+      1975.76
+    ],
+    [
+      42.75015,
+      -109.64985,
+      2153.7,
+      1975.83
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJxYjYf0SFV4cRlUbpGWs_-Rc",
+      "name": "Boulder Bar & Grill",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 42.746493,
+      "lon": -109.720788,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1969.9,
+      "address": "8782 US-191, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 8:00 PM",
+        "Tuesday: 8:00 AM – 8:00 PM",
+        "Wednesday: 8:00 AM – 8:00 PM",
+        "Thursday: 8:00 AM – 8:00 PM",
+        "Friday: 8:00 AM – 8:00 PM",
+        "Saturday: 8:00 AM – 8:00 PM",
+        "Sunday: 8:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.746493,-109.720788"
+    },
+    {
+      "id": "ChIJGYfBrIOEV4cRzCJYoCjYHuA",
+      "name": "Boulder Inn",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 42.746661,
+      "lon": -109.720681,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1969.9,
+      "address": "8782 US-191, Boulder, WY 82923, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.746661,-109.720681"
+    },
+    {
+      "id": "ChIJTW3Ai4KEV4cRJcZpynl3eQY",
+      "name": "Boulder Inn - Deluxe King Studio",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 42.746521,
+      "lon": -109.720749,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1969.9,
+      "address": "Boulder, WY 82923, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.746521,-109.720749"
+    },
+    {
+      "id": "ChIJGYfBrIOEV4cRnkgrTN0W9nI",
+      "name": "Boulder Store",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 42.746661,
+      "lon": -109.720681,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1969.9,
+      "address": "8782 US-191, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 9:00 PM",
+        "Tuesday: 6:00 AM – 9:00 PM",
+        "Wednesday: 6:00 AM – 9:00 PM",
+        "Thursday: 6:00 AM – 9:00 PM",
+        "Friday: 6:00 AM – 9:00 PM",
+        "Saturday: 6:00 AM – 9:00 PM",
+        "Sunday: 6:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.746661,-109.720681"
+    },
+    {
+      "id": "ChIJqxEci4KEV4cReNrll8gMbLw",
+      "name": "Phillips 66",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 42.746458,
+      "lon": -109.720787,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1969.9,
+      "address": "8782 US-191, Pinedale, WY 82941, USA",
+      "openingHours": [
+        "Monday: 5:00 – 8:00 AM",
+        "Tuesday: 5:00 – 8:00 AM",
+        "Wednesday: 5:00 – 8:00 AM",
+        "Thursday: 5:00 – 8:00 AM",
+        "Friday: 5:00 – 8:00 AM",
+        "Saturday: 5:00 – 8:00 AM",
+        "Sunday: 5:00 – 8:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.746458,-109.720787"
+    },
+    {
+      "id": "ChIJSXYXXYKEV4cR4GiansyaGAU",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 42.747014,
+      "lon": -109.719837,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 1969.9,
+      "address": "7 WY-353, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 3:00 PM, 3:30 – 5:30 PM",
+        "Tuesday: 11:00 AM – 3:00 PM, 3:30 – 5:30 PM",
+        "Wednesday: 11:00 AM – 3:00 PM, 3:30 – 5:30 PM",
+        "Thursday: 11:00 AM – 3:00 PM, 3:30 – 5:30 PM",
+        "Friday: 11:00 AM – 3:00 PM, 3:30 – 5:30 PM",
+        "Saturday: 8:00 – 9:45 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.747014,-109.719837"
+    },
+    {
+      "id": "ChIJE-66AMGEV4cR02dnG-lS3as",
+      "name": "Log cabin in the National Forest, full restaurant / bar on site, near ski lift.\\n",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 42.763821,
+      "lon": -109.738388,
+      "distanceToTrailKm": 0.26,
+      "routeKm": 1967.7,
+      "address": "Wyoming 82941, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.763821,-109.738388"
+    },
+    {
+      "id": "ChIJ-bhQ1r-EV4cRXicaacNISMI",
+      "name": "Wind River View Campground",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 42.759839,
+      "lon": -109.735596,
+      "distanceToTrailKm": 0.27,
+      "routeKm": 1967.7,
+      "address": "8889 US-191, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.759839,-109.735596"
+    },
+    {
+      "id": "ChIJHYRAlMCEV4cRj2JkTCLj7_g",
+      "name": "3BR/2BA Private Acreage Home near Pinedale",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 42.761967,
+      "lon": -109.739555,
+      "distanceToTrailKm": 0.29,
+      "routeKm": 1967.7,
+      "address": "Wyoming 82941, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.761967,-109.739555"
+    },
+    {
+      "id": "ChIJkaQIVH6DV4cR5gwq2Ia5PK0",
+      "name": "Wyoming Ranch & Recreation Services",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 42.745183,
+      "lon": -109.714397,
+      "distanceToTrailKm": 0.52,
+      "routeKm": 1969.9,
+      "address": "17 Front St, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.745183,-109.714397"
+    },
+    {
+      "id": "ChIJ82dw_AKDV4cRUlj7Pk8mKD4",
+      "name": "Wyoming Rivers and Trails",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 42.745159,
+      "lon": -109.714338,
+      "distanceToTrailKm": 0.52,
+      "routeKm": 1969.9,
+      "address": "17 Front St #279, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.745159,-109.714338"
+    },
+    {
+      "id": "ChIJFfQ0bniDV4cRi59JOFnVTwA",
+      "name": "Highline Trail RV Park LLC",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 42.739269,
+      "lon": -109.712368,
+      "distanceToTrailKm": 1.03,
+      "routeKm": 1969.9,
+      "address": "8718 US-191, Boulder, WY 82923, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 10:00 PM",
+        "Tuesday: 6:00 AM – 10:00 PM",
+        "Wednesday: 6:00 AM – 10:00 PM",
+        "Thursday: 6:00 AM – 10:00 PM",
+        "Friday: 6:00 AM – 10:00 PM",
+        "Saturday: 6:00 AM – 10:30 PM",
+        "Sunday: 6:30 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=42.739269,-109.712368"
+    }
+  ],
+  "prevTown": {
+    "slug": "pinedale",
+    "name": "Pinedale",
+    "routeKm": 1951.5
+  },
+  "nextTown": {
+    "slug": "south-pass-city",
+    "name": "South Pass City",
+    "routeKm": 2081.7
+  }
+}

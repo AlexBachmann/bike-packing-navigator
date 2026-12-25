@@ -1,0 +1,843 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Swan Lake",
+    "slug": "swan-lake",
+    "routeKm": 679.9,
+    "lat": 47.9249,
+    "lon": -113.84421,
+    "poiCount": 11,
+    "categoryCounts": {
+      "lodging": 8,
+      "campground": 1,
+      "services": 1,
+      "grocery": 1
+    },
+    "townTax": {
+      "placeName": "Swan Lake",
+      "routeKm": 678.2,
+      "stopRatePct": 3.8,
+      "dwellMinutesP25": 28,
+      "dwellMinutesP50": 36,
+      "dwellMinutesP75": 63,
+      "overnightTrapByArrivalHour": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.667,
+        0.5,
+        0.0,
+        0.75,
+        0.625,
+        0.7,
+        0.889,
+        0.923,
+        1.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "track": [
+    [
+      47.93193,
+      -113.8992,
+      1128.0,
+      673.94
+    ],
+    [
+      47.93163,
+      -113.89841,
+      1126.0,
+      674.0
+    ],
+    [
+      47.93103,
+      -113.89682,
+      1122.0,
+      674.14
+    ],
+    [
+      47.93035,
+      -113.89609,
+      1115.0,
+      674.23
+    ],
+    [
+      47.92898,
+      -113.89465,
+      1101.0,
+      674.42
+    ],
+    [
+      47.9283,
+      -113.89392,
+      1094.0,
+      674.51
+    ],
+    [
+      47.92765,
+      -113.89212,
+      1081.3,
+      674.69
+    ],
+    [
+      47.92768,
+      -113.89105,
+      1075.7,
+      674.77
+    ],
+    [
+      47.92815,
+      -113.88911,
+      1071.0,
+      674.93
+    ],
+    [
+      47.92859,
+      -113.88824,
+      1072.0,
+      675.01
+    ],
+    [
+      47.92963,
+      -113.88787,
+      1071.0,
+      675.13
+    ],
+    [
+      47.93028,
+      -113.88808,
+      1065.0,
+      675.2
+    ],
+    [
+      47.93144,
+      -113.88927,
+      1060.5,
+      675.37
+    ],
+    [
+      47.93195,
+      -113.89024,
+      1062.0,
+      675.46
+    ],
+    [
+      47.9329,
+      -113.89048,
+      1044.0,
+      675.57
+    ],
+    [
+      47.93254,
+      -113.88926,
+      1036.0,
+      675.67
+    ],
+    [
+      47.93181,
+      -113.88682,
+      1020.0,
+      675.87
+    ],
+    [
+      47.93117,
+      -113.88594,
+      1014.5,
+      675.96
+    ],
+    [
+      47.92995,
+      -113.88479,
+      1005.0,
+      676.13
+    ],
+    [
+      47.92937,
+      -113.88452,
+      1001.0,
+      676.19
+    ],
+    [
+      47.92859,
+      -113.88453,
+      992.7,
+      676.28
+    ],
+    [
+      47.92703,
+      -113.88457,
+      976.0,
+      676.45
+    ],
+    [
+      47.92643,
+      -113.88506,
+      972.5,
+      676.53
+    ],
+    [
+      47.92521,
+      -113.88604,
+      965.5,
+      676.68
+    ],
+    [
+      47.9246,
+      -113.88653,
+      962.0,
+      676.76
+    ],
+    [
+      47.92412,
+      -113.88812,
+      960.0,
+      676.89
+    ],
+    [
+      47.92349,
+      -113.8885,
+      956.5,
+      676.97
+    ],
+    [
+      47.9222,
+      -113.88878,
+      951.0,
+      677.12
+    ],
+    [
+      47.92155,
+      -113.88867,
+      949.0,
+      677.19
+    ],
+    [
+      47.92009,
+      -113.88763,
+      951.3,
+      677.37
+    ],
+    [
+      47.91935,
+      -113.88711,
+      952.4,
+      677.46
+    ],
+    [
+      47.91788,
+      -113.88606,
+      954.7,
+      677.64
+    ],
+    [
+      47.91715,
+      -113.88554,
+      955.9,
+      677.73
+    ],
+    [
+      47.91584,
+      -113.88539,
+      958.0,
+      677.89
+    ],
+    [
+      47.91525,
+      -113.88577,
+      959.0,
+      677.96
+    ],
+    [
+      47.91402,
+      -113.88427,
+      955.8,
+      678.14
+    ],
+    [
+      47.9134,
+      -113.88352,
+      954.2,
+      678.23
+    ],
+    [
+      47.91217,
+      -113.88203,
+      951.0,
+      678.4
+    ],
+    [
+      47.9117,
+      -113.88177,
+      950.5,
+      678.46
+    ],
+    [
+      47.91062,
+      -113.88166,
+      951.5,
+      678.59
+    ],
+    [
+      47.91,
+      -113.88182,
+      953.0,
+      678.65
+    ],
+    [
+      47.9092,
+      -113.88131,
+      952.8,
+      678.75
+    ],
+    [
+      47.90758,
+      -113.8803,
+      952.2,
+      678.95
+    ],
+    [
+      47.90677,
+      -113.8798,
+      952.0,
+      679.04
+    ],
+    [
+      47.90595,
+      -113.87847,
+      951.0,
+      679.18
+    ],
+    [
+      47.9053,
+      -113.87799,
+      951.0,
+      679.26
+    ],
+    [
+      47.90401,
+      -113.87703,
+      951.0,
+      679.42
+    ],
+    [
+      47.90337,
+      -113.87655,
+      951.0,
+      679.5
+    ],
+    [
+      47.9028,
+      -113.87511,
+      952.0,
+      679.65
+    ],
+    [
+      47.90287,
+      -113.87415,
+      953.0,
+      679.72
+    ],
+    [
+      47.90255,
+      -113.87253,
+      958.0,
+      679.86
+    ],
+    [
+      47.90216,
+      -113.87187,
+      962.0,
+      679.93
+    ],
+    [
+      47.90062,
+      -113.87086,
+      963.1,
+      680.12
+    ],
+    [
+      47.89985,
+      -113.87035,
+      963.7,
+      680.21
+    ],
+    [
+      47.89832,
+      -113.86933,
+      964.9,
+      680.39
+    ],
+    [
+      47.89755,
+      -113.86882,
+      965.4,
+      680.49
+    ],
+    [
+      47.89604,
+      -113.86831,
+      966.8,
+      680.66
+    ],
+    [
+      47.8953,
+      -113.8683,
+      967.6,
+      680.75
+    ],
+    [
+      47.89382,
+      -113.86829,
+      969.2,
+      680.91
+    ],
+    [
+      47.89308,
+      -113.86828,
+      970.0,
+      680.99
+    ],
+    [
+      47.89227,
+      -113.86887,
+      971.0,
+      681.09
+    ],
+    [
+      47.89067,
+      -113.87005,
+      973.0,
+      681.29
+    ],
+    [
+      47.8901,
+      -113.86998,
+      969.0,
+      681.36
+    ],
+    [
+      47.88885,
+      -113.86917,
+      964.0,
+      681.51
+    ],
+    [
+      47.88815,
+      -113.86842,
+      963.0,
+      681.61
+    ],
+    [
+      47.88681,
+      -113.86741,
+      962.0,
+      681.78
+    ],
+    [
+      47.88616,
+      -113.86715,
+      962.0,
+      681.85
+    ],
+    [
+      47.88509,
+      -113.86591,
+      963.0,
+      682.01
+    ],
+    [
+      47.88493,
+      -113.86722,
+      967.0,
+      682.11
+    ],
+    [
+      47.88486,
+      -113.86979,
+      977.0,
+      682.3
+    ],
+    [
+      47.88418,
+      -113.87019,
+      981.5,
+      682.38
+    ],
+    [
+      47.88302,
+      -113.87125,
+      990.0,
+      682.53
+    ],
+    [
+      47.88253,
+      -113.8719,
+      994.0,
+      682.61
+    ],
+    [
+      47.88136,
+      -113.87312,
+      1000.2,
+      682.76
+    ],
+    [
+      47.88067,
+      -113.87367,
+      1002.5,
+      682.85
+    ],
+    [
+      47.8793,
+      -113.87477,
+      1007.0,
+      683.03
+    ],
+    [
+      47.87892,
+      -113.87561,
+      1013.0,
+      683.1
+    ],
+    [
+      47.87815,
+      -113.87729,
+      1025.0,
+      683.25
+    ],
+    [
+      47.87776,
+      -113.87813,
+      1031.0,
+      683.33
+    ],
+    [
+      47.87619,
+      -113.87897,
+      1036.2,
+      683.51
+    ],
+    [
+      47.8754,
+      -113.87939,
+      1038.8,
+      683.61
+    ],
+    [
+      47.87462,
+      -113.87981,
+      1041.4,
+      683.7
+    ],
+    [
+      47.87324,
+      -113.88122,
+      1042.0,
+      683.89
+    ],
+    [
+      47.87266,
+      -113.88221,
+      1040.0,
+      683.99
+    ],
+    [
+      47.87149,
+      -113.88419,
+      1036.0,
+      684.19
+    ],
+    [
+      47.87099,
+      -113.88335,
+      1029.0,
+      684.27
+    ],
+    [
+      47.86999,
+      -113.88166,
+      1015.0,
+      684.44
+    ],
+    [
+      47.86928,
+      -113.88159,
+      1013.0,
+      684.52
+    ],
+    [
+      47.86786,
+      -113.88144,
+      1009.0,
+      684.67
+    ],
+    [
+      47.86745,
+      -113.88076,
+      1008.0,
+      684.74
+    ],
+    [
+      47.86664,
+      -113.87942,
+      1006.0,
+      684.88
+    ],
+    [
+      47.86582,
+      -113.87959,
+      1003.7,
+      684.97
+    ],
+    [
+      47.86418,
+      -113.87995,
+      999.0,
+      685.15
+    ],
+    [
+      47.86337,
+      -113.88012,
+      996.7,
+      685.25
+    ],
+    [
+      47.86173,
+      -113.88048,
+      992.0,
+      685.43
+    ],
+    [
+      47.86168,
+      -113.87985,
+      993.0,
+      685.48
+    ],
+    [
+      47.86286,
+      -113.87901,
+      990.0,
+      685.62
+    ],
+    [
+      47.86329,
+      -113.87832,
+      987.5,
+      685.69
+    ],
+    [
+      47.86371,
+      -113.87688,
+      982.5,
+      685.82
+    ],
+    [
+      47.8637,
+      -113.87614,
+      980.0,
+      685.87
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJy2_6nNG7Z1MRipOhRhE8cAQ",
+      "name": "Swan Lake Gas & Grocery",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 47.93519,
+      "lon": -113.859483,
+      "distanceToTrailKm": 1.97,
+      "routeKm": 676.2,
+      "address": "21385 MT-83, Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.935190,-113.859483"
+    },
+    {
+      "id": "ChIJbYAT0ti7Z1MRhNvQmGx3tNs",
+      "name": "Swan Lake Campground",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 47.935958,
+      "lon": -113.851087,
+      "distanceToTrailKm": 2.6,
+      "routeKm": 676.2,
+      "address": "NHN, MT-83, Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.935958,-113.851087"
+    },
+    {
+      "id": "ChIJiVXEque7Z1MRXSWU4pADK1g",
+      "name": "Summertime with the family! Minutes to Bigfork & an hour to Glacier.",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.920666,
+      "lon": -113.846588,
+      "distanceToTrailKm": 2.79,
+      "routeKm": 679.9,
+      "address": "Montana 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.920666,-113.846588"
+    },
+    {
+      "id": "ChIJT4LFque7Z1MR2xypikLToi4",
+      "name": "Summertime with the family! Minutes to Bigfork an hour to Glacier.",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.920658,
+      "lon": -113.846581,
+      "distanceToTrailKm": 2.79,
+      "routeKm": 679.9,
+      "address": "Montana 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.920658,-113.846581"
+    },
+    {
+      "id": "ChIJCf0UZfm7Z1MRI52RAvPpqCc",
+      "name": "SWAN GUARD STATION",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.909444,
+      "lon": -113.835278,
+      "distanceToTrailKm": 2.84,
+      "routeKm": 680.6,
+      "address": "Daryl Soltesz Memorial Hwy, Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.909444,-113.835278"
+    },
+    {
+      "id": "ChIJYwE8Gti7Z1MRe8k4qirb8M4",
+      "name": "The Swan Lake Hideaway, a true Montana Experience!",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.933136,
+      "lon": -113.846672,
+      "distanceToTrailKm": 2.85,
+      "routeKm": 676.2,
+      "address": "Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.933136,-113.846672"
+    },
+    {
+      "id": "ChIJbxXj6ua7Z1MRUcqmmB_Lsjc",
+      "name": "Sunset Shores, Swan Lake Waterfront",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.919998,
+      "lon": -113.844002,
+      "distanceToTrailKm": 2.87,
+      "routeKm": 679.9,
+      "address": "Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.919998,-113.844002"
+    },
+    {
+      "id": "ChIJOVGxwt67Z1MRCljQiNB11GI",
+      "name": "Lakefront access to Swan Lake w/fireplace, firepit & stunning views - Swan Lake Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 47.92749,
+      "lon": -113.84536,
+      "distanceToTrailKm": 2.92,
+      "routeKm": 676.5,
+      "address": "Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.927490,-113.845360"
+    },
+    {
+      "id": "ChIJoxd9S9i7Z1MRgmrDq5KNOGI",
+      "name": "Laughing Horse Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 47.929224,
+      "lon": -113.845047,
+      "distanceToTrailKm": 2.93,
+      "routeKm": 676.2,
+      "address": "22360 Mount Hwy 83, Swan Lake, MT 59911, USA",
+      "openingHours": [
+        "Monday: 5:00 – 7:30 PM",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 5:00 – 8:00 PM",
+        "Friday: 5:00 – 8:00 PM",
+        "Saturday: 5:00 – 8:00 PM",
+        "Sunday: 5:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.929224,-113.845047"
+    },
+    {
+      "id": "ChIJ0YuabeG7Z1MRhKZSMSXnZ5M",
+      "name": "Swan Lake Trading Post Campground",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "general_store",
+      "lat": 47.92058,
+      "lon": -113.84001,
+      "distanceToTrailKm": 3.14,
+      "routeKm": 679.9,
+      "address": "22998 MT-83, Swan Lake, MT 59911, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 8:00 PM",
+        "Tuesday: 8:00 AM – 8:00 PM",
+        "Wednesday: 8:00 AM – 8:00 PM",
+        "Thursday: 8:00 AM – 8:00 PM",
+        "Friday: 8:00 AM – 8:00 PM",
+        "Saturday: 8:00 AM – 8:00 PM",
+        "Sunday: 8:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.920580,-113.840010"
+    },
+    {
+      "id": "ChIJbXUX5Fu5Z1MRwb092Qrr6_U",
+      "name": "Peacful and cozy cottage in the mountains",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 47.921551,
+      "lon": -113.826149,
+      "distanceToTrailKm": 4.03,
+      "routeKm": 679.9,
+      "address": "Swan Lake, MT 59911, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=47.921551,-113.826149"
+    }
+  ],
+  "prevTown": {
+    "slug": "bigfork",
+    "name": "Bigfork",
+    "routeKm": 649.1
+  },
+  "nextTown": {
+    "slug": "condon",
+    "name": "Condon",
+    "routeKm": 748.0
+  }
+}

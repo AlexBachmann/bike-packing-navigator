@@ -1,0 +1,2121 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Salida",
+    "slug": "salida",
+    "routeKm": 2856.9,
+    "lat": 38.52894,
+    "lon": -105.9985,
+    "poiCount": 73,
+    "categoryCounts": {
+      "grocery": 12,
+      "services": 14,
+      "lodging": 17,
+      "bike_shop": 4,
+      "dining": 17,
+      "campground": 9
+    },
+    "townTax": {
+      "placeName": "Salida",
+      "routeKm": 2856.9,
+      "stopRatePct": 68.4,
+      "dwellMinutesP25": 30,
+      "dwellMinutesP50": 60,
+      "dwellMinutesP75": 90,
+      "overnightTrapByArrivalHour": [
+        1.0,
+        0.923,
+        0.8,
+        0.75,
+        0.429,
+        0.111,
+        0.0,
+        0.0,
+        0.0,
+        0.019,
+        0.019,
+        0.0,
+        0.062,
+        0.141,
+        0.085,
+        0.216,
+        0.254,
+        0.276,
+        0.45,
+        0.58,
+        0.596,
+        0.719,
+        0.745,
+        0.778
+      ]
+    }
+  },
+  "track": [
+    [
+      38.58036,
+      -105.97449,
+      2452.0,
+      2850.91
+    ],
+    [
+      38.5798,
+      -105.97435,
+      2454.0,
+      2850.97
+    ],
+    [
+      38.57888,
+      -105.97446,
+      2419.0,
+      2851.11
+    ],
+    [
+      38.57829,
+      -105.97454,
+      2422.0,
+      2851.17
+    ],
+    [
+      38.57721,
+      -105.975,
+      2419.5,
+      2851.3
+    ],
+    [
+      38.57672,
+      -105.97538,
+      2414.0,
+      2851.37
+    ],
+    [
+      38.57652,
+      -105.97609,
+      2399.5,
+      2851.43
+    ],
+    [
+      38.57571,
+      -105.97762,
+      2382.0,
+      2851.6
+    ],
+    [
+      38.57511,
+      -105.97844,
+      2379.0,
+      2851.69
+    ],
+    [
+      38.57457,
+      -105.97837,
+      2380.5,
+      2851.75
+    ],
+    [
+      38.5734,
+      -105.97854,
+      2372.3,
+      2851.89
+    ],
+    [
+      38.57278,
+      -105.97878,
+      2362.7,
+      2851.96
+    ],
+    [
+      38.57152,
+      -105.97958,
+      2348.5,
+      2852.12
+    ],
+    [
+      38.57088,
+      -105.98014,
+      2344.0,
+      2852.2
+    ],
+    [
+      38.57025,
+      -105.9807,
+      2339.5,
+      2852.29
+    ],
+    [
+      38.56901,
+      -105.98196,
+      2327.4,
+      2852.47
+    ],
+    [
+      38.56841,
+      -105.98267,
+      2319.8,
+      2852.56
+    ],
+    [
+      38.5672,
+      -105.98409,
+      2304.6,
+      2852.74
+    ],
+    [
+      38.56659,
+      -105.9848,
+      2297.0,
+      2852.83
+    ],
+    [
+      38.56589,
+      -105.98481,
+      2302.0,
+      2852.91
+    ],
+    [
+      38.56444,
+      -105.98615,
+      2291.7,
+      2853.11
+    ],
+    [
+      38.56372,
+      -105.98683,
+      2286.5,
+      2853.21
+    ],
+    [
+      38.563,
+      -105.9875,
+      2281.3,
+      2853.31
+    ],
+    [
+      38.56156,
+      -105.98885,
+      2271.0,
+      2853.51
+    ],
+    [
+      38.56103,
+      -105.98972,
+      2264.3,
+      2853.6
+    ],
+    [
+      38.55997,
+      -105.99145,
+      2251.0,
+      2853.79
+    ],
+    [
+      38.55944,
+      -105.99232,
+      2244.3,
+      2853.89
+    ],
+    [
+      38.55891,
+      -105.99319,
+      2237.7,
+      2853.98
+    ],
+    [
+      38.55804,
+      -105.99491,
+      2226.0,
+      2854.16
+    ],
+    [
+      38.55771,
+      -105.99576,
+      2221.0,
+      2854.24
+    ],
+    [
+      38.55704,
+      -105.99746,
+      2211.0,
+      2854.41
+    ],
+    [
+      38.55671,
+      -105.99832,
+      2206.0,
+      2854.49
+    ],
+    [
+      38.55615,
+      -105.99898,
+      2203.6,
+      2854.58
+    ],
+    [
+      38.55503,
+      -106.0003,
+      2198.8,
+      2854.75
+    ],
+    [
+      38.55447,
+      -106.00096,
+      2196.4,
+      2854.83
+    ],
+    [
+      38.55391,
+      -106.00162,
+      2194.0,
+      2854.92
+    ],
+    [
+      38.55233,
+      -106.00113,
+      2188.0,
+      2855.1
+    ],
+    [
+      38.55143,
+      -106.00115,
+      2183.6,
+      2855.2
+    ],
+    [
+      38.54964,
+      -106.0012,
+      2174.7,
+      2855.4
+    ],
+    [
+      38.54875,
+      -106.00123,
+      2170.3,
+      2855.5
+    ],
+    [
+      38.54786,
+      -106.00126,
+      2165.9,
+      2855.6
+    ],
+    [
+      38.54607,
+      -106.00131,
+      2157.0,
+      2855.8
+    ],
+    [
+      38.54576,
+      -106.00168,
+      2156.0,
+      2855.84
+    ],
+    [
+      38.5457,
+      -106.00367,
+      2155.5,
+      2856.01
+    ],
+    [
+      38.54566,
+      -106.00467,
+      2155.2,
+      2856.1
+    ],
+    [
+      38.54563,
+      -106.00567,
+      2155.0,
+      2856.19
+    ],
+    [
+      38.54409,
+      -106.00638,
+      2155.7,
+      2856.37
+    ],
+    [
+      38.54332,
+      -106.00673,
+      2156.0,
+      2856.46
+    ],
+    [
+      38.54288,
+      -106.00582,
+      2155.0,
+      2856.55
+    ],
+    [
+      38.54194,
+      -106.00496,
+      2158.5,
+      2856.7
+    ],
+    [
+      38.54143,
+      -106.00501,
+      2163.0,
+      2856.76
+    ],
+    [
+      38.54019,
+      -106.00392,
+      2171.0,
+      2856.93
+    ],
+    [
+      38.54039,
+      -106.00487,
+      2172.3,
+      2857.01
+    ],
+    [
+      38.54059,
+      -106.00582,
+      2173.7,
+      2857.1
+    ],
+    [
+      38.54098,
+      -106.00772,
+      2176.3,
+      2857.27
+    ],
+    [
+      38.54118,
+      -106.00867,
+      2177.7,
+      2857.36
+    ],
+    [
+      38.54137,
+      -106.00963,
+      2179.0,
+      2857.44
+    ],
+    [
+      38.54124,
+      -106.01176,
+      2180.3,
+      2857.63
+    ],
+    [
+      38.54117,
+      -106.01282,
+      2181.0,
+      2857.72
+    ],
+    [
+      38.54142,
+      -106.01478,
+      2182.7,
+      2857.89
+    ],
+    [
+      38.54154,
+      -106.01575,
+      2183.6,
+      2857.98
+    ],
+    [
+      38.54167,
+      -106.01673,
+      2184.4,
+      2858.07
+    ],
+    [
+      38.54192,
+      -106.01869,
+      2186.1,
+      2858.24
+    ],
+    [
+      38.54204,
+      -106.01966,
+      2187.0,
+      2858.32
+    ],
+    [
+      38.54115,
+      -106.02159,
+      2190.3,
+      2858.52
+    ],
+    [
+      38.54071,
+      -106.02255,
+      2192.0,
+      2858.62
+    ],
+    [
+      38.5407,
+      -106.02323,
+      2193.5,
+      2858.68
+    ],
+    [
+      38.53989,
+      -106.02395,
+      2196.0,
+      2858.82
+    ],
+    [
+      38.53909,
+      -106.02399,
+      2197.0,
+      2858.91
+    ],
+    [
+      38.53829,
+      -106.02402,
+      2198.0,
+      2859.0
+    ],
+    [
+      38.53669,
+      -106.0241,
+      2200.0,
+      2859.18
+    ],
+    [
+      38.53589,
+      -106.02414,
+      2201.0,
+      2859.27
+    ],
+    [
+      38.53509,
+      -106.02521,
+      2203.2,
+      2859.45
+    ],
+    [
+      38.5351,
+      -106.02624,
+      2204.4,
+      2859.54
+    ],
+    [
+      38.5351,
+      -106.02727,
+      2205.7,
+      2859.63
+    ],
+    [
+      38.53511,
+      -106.02933,
+      2208.1,
+      2859.81
+    ],
+    [
+      38.53512,
+      -106.03036,
+      2209.3,
+      2859.89
+    ],
+    [
+      38.53513,
+      -106.03242,
+      2211.8,
+      2860.07
+    ],
+    [
+      38.53514,
+      -106.03344,
+      2213.0,
+      2860.16
+    ],
+    [
+      38.53432,
+      -106.03346,
+      2213.7,
+      2860.26
+    ],
+    [
+      38.53267,
+      -106.03349,
+      2215.0,
+      2860.44
+    ],
+    [
+      38.53184,
+      -106.0335,
+      2215.7,
+      2860.53
+    ],
+    [
+      38.53102,
+      -106.03352,
+      2216.3,
+      2860.62
+    ],
+    [
+      38.52937,
+      -106.03355,
+      2217.7,
+      2860.81
+    ],
+    [
+      38.52855,
+      -106.03356,
+      2218.3,
+      2860.9
+    ],
+    [
+      38.5269,
+      -106.03359,
+      2219.7,
+      2861.08
+    ],
+    [
+      38.52607,
+      -106.0336,
+      2220.3,
+      2861.17
+    ],
+    [
+      38.52525,
+      -106.03362,
+      2221.0,
+      2861.26
+    ],
+    [
+      38.52452,
+      -106.03567,
+      2224.2,
+      2861.46
+    ],
+    [
+      38.52415,
+      -106.0367,
+      2225.8,
+      2861.56
+    ],
+    [
+      38.52342,
+      -106.03876,
+      2229.0,
+      2861.76
+    ],
+    [
+      38.52305,
+      -106.03979,
+      2230.6,
+      2861.85
+    ],
+    [
+      38.52268,
+      -106.04082,
+      2232.2,
+      2861.95
+    ],
+    [
+      38.52195,
+      -106.04287,
+      2235.4,
+      2862.15
+    ],
+    [
+      38.52158,
+      -106.0439,
+      2237.0,
+      2862.25
+    ],
+    [
+      38.52132,
+      -106.04492,
+      2238.3,
+      2862.34
+    ],
+    [
+      38.5208,
+      -106.04695,
+      2241.0,
+      2862.53
+    ],
+    [
+      38.52054,
+      -106.04796,
+      2242.3,
+      2862.62
+    ],
+    [
+      38.52002,
+      -106.04999,
+      2245.0,
+      2862.8
+    ],
+    [
+      38.51976,
+      -106.05101,
+      2246.3,
+      2862.9
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJLSp3yU49FYcR_H-FTLNeg2s",
+      "name": "HRRMC Pharmacy",
+      "group": "services",
+      "rawCategory": "pharmacy",
+      "type": "pharmacy",
+      "lat": 38.543156,
+      "lon": -106.008825,
+      "distanceToTrailKm": 0.18,
+      "routeKm": 2856.5,
+      "address": "1000 Rush Drive First floor, Outpatient Pavilion, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 6:30 PM",
+        "Tuesday: 8:30 AM – 6:30 PM",
+        "Wednesday: 8:30 AM – 6:30 PM",
+        "Thursday: 8:30 AM – 6:30 PM",
+        "Friday: 8:30 AM – 6:30 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.543156,-106.008825"
+    },
+    {
+      "id": "ChIJAzIv7NgXFYcRmC0FT48hgi0",
+      "name": "Salida Guest House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hostel",
+      "lat": 38.542281,
+      "lon": -106.001066,
+      "distanceToTrailKm": 0.34,
+      "routeKm": 2856.6,
+      "address": "225 Grand Ave, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.542281,-106.001066"
+    },
+    {
+      "id": "ChIJhyvgKN8XFYcRrjsFPUZInE8",
+      "name": "Woodland Motel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.541869,
+      "lon": -105.998862,
+      "distanceToTrailKm": 0.48,
+      "routeKm": 2856.9,
+      "address": "903 W 1st St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 9:00 PM",
+        "Tuesday: 8:00 AM – 9:00 PM",
+        "Wednesday: 8:00 AM – 9:00 PM",
+        "Thursday: 8:00 AM – 9:00 PM",
+        "Friday: 8:00 AM – 9:00 PM",
+        "Saturday: 8:00 AM – 9:00 PM",
+        "Sunday: 8:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.541869,-105.998862"
+    },
+    {
+      "id": "ChIJO9pQoXE9FYcRqfkwkuYN7Eg",
+      "name": "Scanga Meat Company",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.553558,
+      "lon": -106.009282,
+      "distanceToTrailKm": 0.67,
+      "routeKm": 2854.9,
+      "address": "9250 Co Rd 156, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 5:00 PM",
+        "Tuesday: 8:30 AM – 5:00 PM",
+        "Wednesday: 8:30 AM – 5:00 PM",
+        "Thursday: 8:30 AM – 5:00 PM",
+        "Friday: 8:30 AM – 5:00 PM",
+        "Saturday: 8:30 AM – 5:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.553558,-106.009282"
+    },
+    {
+      "id": "ChIJJbiq0qIXFYcRTXD1V_ZGHe8",
+      "name": "Robin's in Salida",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "bakery",
+      "lat": 38.521587,
+      "lon": -106.026042,
+      "distanceToTrailKm": 0.77,
+      "routeKm": 2861.3,
+      "address": "8046 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 2:00 PM",
+        "Tuesday: 7:00 AM – 2:00 PM",
+        "Wednesday: 7:00 AM – 2:00 PM",
+        "Thursday: 7:00 AM – 2:00 PM",
+        "Friday: 7:00 AM – 2:00 PM",
+        "Saturday: 7:00 AM – 2:00 PM",
+        "Sunday: 7:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.521587,-106.026042"
+    },
+    {
+      "id": "ChIJywpoPd0XFYcRaZxV0sh2inA",
+      "name": "Mo Burrito",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.535714,
+      "lon": -105.995511,
+      "distanceToTrailKm": 0.88,
+      "routeKm": 2856.9,
+      "address": "311 H St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 8:00 PM",
+        "Tuesday: 7:00 AM – 8:00 PM",
+        "Wednesday: 7:00 AM – 8:00 PM",
+        "Thursday: 7:00 AM – 8:00 PM",
+        "Friday: 7:00 AM – 8:00 PM",
+        "Saturday: 7:00 AM – 8:00 PM",
+        "Sunday: 7:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535714,-105.995511"
+    },
+    {
+      "id": "ChIJjS66hd0XFYcRPp_x9b-jT-Y",
+      "name": "Conoco",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.537839,
+      "lon": -105.994004,
+      "distanceToTrailKm": 0.9,
+      "routeKm": 2856.9,
+      "address": "337 W 1st St, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537839,-105.994004"
+    },
+    {
+      "id": "ChIJ52PKhd0XFYcR1R4eeLP0tfA",
+      "name": "Alta Convenience",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 38.537625,
+      "lon": -105.993998,
+      "distanceToTrailKm": 0.91,
+      "routeKm": 2856.9,
+      "address": "337 W 1st St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 4:30 AM – 12:30 AM",
+        "Tuesday: 4:30 AM – 12:30 AM",
+        "Wednesday: 4:30 AM – 12:30 AM",
+        "Thursday: 4:30 AM – 12:30 AM",
+        "Friday: 4:30 AM – 12:30 AM",
+        "Saturday: 4:30 AM – 12:30 AM",
+        "Sunday: 4:30 AM – 12:30 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537625,-105.993998"
+    },
+    {
+      "id": "ChIJg3rtZt0XFYcRvLtg9GXDBuY",
+      "name": "Safeway",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.536133,
+      "lon": -105.994451,
+      "distanceToTrailKm": 0.94,
+      "routeKm": 2856.9,
+      "address": "232 G St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 10:00 PM",
+        "Tuesday: 6:00 AM – 10:00 PM",
+        "Wednesday: 6:00 AM – 10:00 PM",
+        "Thursday: 6:00 AM – 10:00 PM",
+        "Friday: 6:00 AM – 10:00 PM",
+        "Saturday: 6:00 AM – 10:00 PM",
+        "Sunday: 6:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536133,-105.994451"
+    },
+    {
+      "id": "ChIJg3rtZt0XFYcR9iyUZfpV_2M",
+      "name": "Safeway Pharmacy",
+      "group": "services",
+      "rawCategory": "pharmacy",
+      "type": "pharmacy",
+      "lat": 38.536115,
+      "lon": -105.994428,
+      "distanceToTrailKm": 0.94,
+      "routeKm": 2856.9,
+      "address": "232 G St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 1:30 PM, 2:00 – 7:00 PM",
+        "Tuesday: 8:00 AM – 1:30 PM, 2:00 – 7:00 PM",
+        "Wednesday: 8:00 AM – 1:30 PM, 2:00 – 7:00 PM",
+        "Thursday: 8:00 AM – 1:30 PM, 2:00 – 7:00 PM",
+        "Friday: 8:00 AM – 1:30 PM, 2:00 – 7:00 PM",
+        "Saturday: 9:00 AM – 1:30 PM, 2:00 – 5:00 PM",
+        "Sunday: 10:00 AM – 1:30 PM, 2:00 – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536115,-105.994428"
+    },
+    {
+      "id": "ChIJD1xBHzQWFYcRLrmp_2w2hl4",
+      "name": "Walmart Pharmacy",
+      "group": "services",
+      "rawCategory": "pharmacy",
+      "type": "pharmacy",
+      "lat": 38.524656,
+      "lon": -106.02269,
+      "distanceToTrailKm": 0.95,
+      "routeKm": 2861.3,
+      "address": "7865 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 7:00 PM",
+        "Tuesday: 9:00 AM – 7:00 PM",
+        "Wednesday: 9:00 AM – 7:00 PM",
+        "Thursday: 9:00 AM – 7:00 PM",
+        "Friday: 9:00 AM – 7:00 PM",
+        "Saturday: 9:00 AM – 6:00 PM",
+        "Sunday: 10:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524656,-106.022690"
+    },
+    {
+      "id": "ChIJD1xBHzQWFYcRLNH6rG6PQH4",
+      "name": "Walmart Supercenter",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.524656,
+      "lon": -106.02269,
+      "distanceToTrailKm": 0.95,
+      "routeKm": 2861.3,
+      "address": "7865 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 11:00 PM",
+        "Tuesday: 6:00 AM – 11:00 PM",
+        "Wednesday: 6:00 AM – 11:00 PM",
+        "Thursday: 6:00 AM – 11:00 PM",
+        "Friday: 6:00 AM – 11:00 PM",
+        "Saturday: 6:00 AM – 11:00 PM",
+        "Sunday: 6:00 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524656,-106.022690"
+    },
+    {
+      "id": "ChIJ2fXGArMXFYcRl9PwofwaBbg",
+      "name": "Bunny and Clyde's Corner Cafe and Market",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 38.536805,
+      "lon": -105.993194,
+      "distanceToTrailKm": 1.01,
+      "routeKm": 2856.9,
+      "address": "203 W 1st St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 4:00 PM",
+        "Tuesday: 8:00 AM – 4:00 PM",
+        "Wednesday: 8:00 AM – 4:00 PM",
+        "Thursday: 8:00 AM – 4:00 PM",
+        "Friday: 8:00 AM – 4:00 PM",
+        "Saturday: 8:00 AM – 2:00 PM",
+        "Sunday: 8:00 AM – 12:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536805,-105.993194"
+    },
+    {
+      "id": "ChIJ3VtOaecXFYcRJaUZpjpjkRY",
+      "name": "Absolute Bikes",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bicycle_store",
+      "lat": 38.538398,
+      "lon": -105.992339,
+      "distanceToTrailKm": 1.03,
+      "routeKm": 2856.9,
+      "address": "330 W Sackett Ave, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 6:00 PM",
+        "Tuesday: 10:00 AM – 6:00 PM",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 6:00 PM",
+        "Sunday: 10:00 AM – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.538398,-105.992339"
+    },
+    {
+      "id": "ChIJVe9eaBkXFYcRNpxDRwo0bF4",
+      "name": "High Side! Bar & Grill",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.538299,
+      "lon": -105.992246,
+      "distanceToTrailKm": 1.04,
+      "routeKm": 2856.9,
+      "address": "300 W Sackett Ave, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.538299,-105.992246"
+    },
+    {
+      "id": "ChIJJ3fL3jUWFYcRvPS0LwZYHic",
+      "name": "Riverside Lodge Motel & Family",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 38.522285,
+      "lon": -106.022197,
+      "distanceToTrailKm": 1.05,
+      "routeKm": 2861.3,
+      "address": "7870 US-50, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.522285,-106.022197"
+    },
+    {
+      "id": "ChIJlSLKRU4XFYcR3d_Wy0ekgBg",
+      "name": "Riverside RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.521541,
+      "lon": -106.022552,
+      "distanceToTrailKm": 1.05,
+      "routeKm": 2861.3,
+      "address": "7580 Co Rd 111, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 7:00 PM",
+        "Tuesday: 10:00 AM – 7:00 PM",
+        "Wednesday: 10:00 AM – 7:00 PM",
+        "Thursday: 10:00 AM – 7:00 PM",
+        "Friday: 10:00 AM – 7:00 PM",
+        "Saturday: 9:00 AM – 7:00 PM",
+        "Sunday: 9:00 AM – 7:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.521541,-106.022552"
+    },
+    {
+      "id": "ChIJqXUDrgMXFYcRg7EvGbtcdzM",
+      "name": "Natural Grocers",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.535517,
+      "lon": -105.993269,
+      "distanceToTrailKm": 1.06,
+      "routeKm": 2856.9,
+      "address": "200 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:27 AM – 8:36 PM",
+        "Tuesday: 8:27 AM – 8:36 PM",
+        "Wednesday: 8:27 AM – 8:36 PM",
+        "Thursday: 8:27 AM – 8:36 PM",
+        "Friday: 8:27 AM – 8:36 PM",
+        "Saturday: 8:27 AM – 8:36 PM",
+        "Sunday: 8:57 AM – 7:36 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535517,-105.993269"
+    },
+    {
+      "id": "ChIJb2WPVd0XFYcR1Zqk98HcwYs",
+      "name": "Moonlight Pizza & Brewpub",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 38.534912,
+      "lon": -105.993523,
+      "distanceToTrailKm": 1.08,
+      "routeKm": 2856.9,
+      "address": "242 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.534912,-105.993523"
+    },
+    {
+      "id": "ChIJeRk4JuYXFYcRxY3mn8eGaIc",
+      "name": "Sub-Culture Cyclery",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bicycle_store",
+      "lat": 38.537223,
+      "lon": -105.992129,
+      "distanceToTrailKm": 1.08,
+      "routeKm": 2856.9,
+      "address": "129 G St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 6:00 PM",
+        "Tuesday: 10:00 AM – 6:00 PM",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 6:00 PM",
+        "Sunday: 10:00 AM – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537223,-105.992129"
+    },
+    {
+      "id": "ChIJRXtp6-cXFYcRM6oZ-zGfoTw",
+      "name": "Sweetie's Sandwich Shop",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "bakery",
+      "lat": 38.537397,
+      "lon": -105.991712,
+      "distanceToTrailKm": 1.11,
+      "routeKm": 2856.9,
+      "address": "129 W Sackett Ave St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 4:00 PM",
+        "Tuesday: 10:00 AM – 4:00 PM",
+        "Wednesday: 10:00 AM – 4:00 PM",
+        "Thursday: 10:00 AM – 4:00 PM",
+        "Friday: 10:00 AM – 4:00 PM",
+        "Saturday: 10:00 AM – 4:00 PM",
+        "Sunday: 10:00 AM – 4:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537397,-105.991712"
+    },
+    {
+      "id": "ChIJ60LJlecXFYcR7w9kG03NVhE",
+      "name": "The Biker & The Baker",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.537394,
+      "lon": -105.991698,
+      "distanceToTrailKm": 1.11,
+      "routeKm": 2856.9,
+      "address": "129 W Sackett Ave St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM",
+        "Tuesday: 8:00 AM – 12:00 PM",
+        "Wednesday: 8:00 AM – 12:00 PM",
+        "Thursday: 8:00 AM – 12:00 PM, 4:00 – 10:00 PM",
+        "Friday: 8:00 AM – 12:00 PM, 4:00 – 10:00 PM",
+        "Saturday: 8:00 AM – 12:00 PM, 4:00 – 10:00 PM",
+        "Sunday: 8:00 AM – 12:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537394,-105.991698"
+    },
+    {
+      "id": "ChIJvUAtj8bNXisRHxlyHYPkEHY",
+      "name": "Coffee by Topo",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 38.534847,
+      "lon": -105.992863,
+      "distanceToTrailKm": 1.13,
+      "routeKm": 2856.9,
+      "address": "211 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 2:00 PM",
+        "Tuesday: 7:00 AM – 2:00 PM",
+        "Wednesday: 7:00 AM – 2:00 PM",
+        "Thursday: 7:00 AM – 2:00 PM",
+        "Friday: 7:00 AM – 2:00 PM",
+        "Saturday: 7:00 AM – 2:00 PM",
+        "Sunday: 8:00 AM – 3:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.534847,-105.992863"
+    },
+    {
+      "id": "ChIJg1CJOx8XFYcRaOiio0RWhtY",
+      "name": "Salida Pharmacy and Fountain",
+      "group": "services",
+      "rawCategory": "pharmacy",
+      "type": "pharmacy",
+      "lat": 38.535523,
+      "lon": -105.992236,
+      "distanceToTrailKm": 1.14,
+      "routeKm": 2856.9,
+      "address": "137 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 7:00 PM",
+        "Tuesday: 9:00 AM – 7:00 PM",
+        "Wednesday: 9:00 AM – 7:00 PM",
+        "Thursday: 9:00 AM – 7:00 PM",
+        "Friday: 9:00 AM – 8:00 PM",
+        "Saturday: 11:00 AM – 8:00 PM",
+        "Sunday: 11:00 AM – 7:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535523,-105.992236"
+    },
+    {
+      "id": "ChIJy06u3-cXFYcRXxJZNVj0wgw",
+      "name": "Amicas Pizza Microbrew & More",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 38.5356,
+      "lon": -105.992075,
+      "distanceToTrailKm": 1.15,
+      "routeKm": 2856.9,
+      "address": "127 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 8:00 PM",
+        "Tuesday: 11:00 AM – 8:00 PM",
+        "Wednesday: 11:00 AM – 8:00 PM",
+        "Thursday: 11:00 AM – 8:30 PM",
+        "Friday: 11:00 AM – 8:30 PM",
+        "Saturday: 11:00 AM – 8:30 PM",
+        "Sunday: 12:00 – 7:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535600,-105.992075"
+    },
+    {
+      "id": "ChIJWbfgwOcXFYcR-KxCAYQmzTU",
+      "name": "Brown Dog Coffee Company",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 38.53604,
+      "lon": -105.991751,
+      "distanceToTrailKm": 1.15,
+      "routeKm": 2856.9,
+      "address": "105 F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 5:00 PM",
+        "Tuesday: 7:00 AM – 5:00 PM",
+        "Wednesday: 7:00 AM – 5:00 PM",
+        "Thursday: 7:00 AM – 5:00 PM",
+        "Friday: 7:00 AM – 5:00 PM",
+        "Saturday: 7:00 AM – 5:00 PM",
+        "Sunday: 7:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536040,-105.991751"
+    },
+    {
+      "id": "ChIJg95a6ucXFYcRG6V64QG84N4",
+      "name": "Currents Steak & Seafood",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.536689,
+      "lon": -105.991521,
+      "distanceToTrailKm": 1.15,
+      "routeKm": 2856.9,
+      "address": "122 N F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536689,-105.991521"
+    },
+    {
+      "id": "ChIJy1OqiL4XFYcRR5--RsX7lz0",
+      "name": "Oveja Negra Downtown Retail",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.536278,
+      "lon": -105.991494,
+      "distanceToTrailKm": 1.16,
+      "routeKm": 2856.9,
+      "address": "101 N F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 6:00 PM",
+        "Tuesday: 10:00 AM – 6:00 PM",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 6:00 PM",
+        "Sunday: 10:00 AM – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.536278,-105.991494"
+    },
+    {
+      "id": "ChIJ84NAAOcXFYcRmfPi9tqY3Ho",
+      "name": "Boathouse Cantina",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.53767,
+      "lon": -105.990658,
+      "distanceToTrailKm": 1.19,
+      "routeKm": 2856.9,
+      "address": "228 N F St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 8:00 PM",
+        "Tuesday: 11:00 AM – 8:00 PM",
+        "Wednesday: 11:00 AM – 8:00 PM",
+        "Thursday: 11:00 AM – 8:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537670,-105.990658"
+    },
+    {
+      "id": "ChIJSVJpAOcXFYcRPjkWxGIi4D0",
+      "name": "Manhattan Hotel Salida",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 38.537674,
+      "lon": -105.99067,
+      "distanceToTrailKm": 1.19,
+      "routeKm": 2856.9,
+      "address": "228 N F St Suite # 300, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.537674,-105.990670"
+    },
+    {
+      "id": "ChIJXaiRqYIXFYcR1GeiZUH5e4Y",
+      "name": "Osake Steak and Sushi Bar",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.535636,
+      "lon": -105.991219,
+      "distanceToTrailKm": 1.22,
+      "routeKm": 2856.9,
+      "address": "137 E 1st St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535636,-105.991219"
+    },
+    {
+      "id": "ChIJlxdEmy0XFYcRcV4PdhiVyjg",
+      "name": "Salida E-Bike Rentals",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bike_rental",
+      "lat": 38.523084,
+      "lon": -106.019681,
+      "distanceToTrailKm": 1.24,
+      "routeKm": 2861.3,
+      "address": "7706 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 5:00 PM",
+        "Tuesday: 9:00 AM – 5:00 PM",
+        "Wednesday: 9:00 AM – 5:00 PM",
+        "Thursday: 9:00 AM – 5:00 PM",
+        "Friday: 9:00 AM – 5:00 PM",
+        "Saturday: 9:00 AM – 5:00 PM",
+        "Sunday: 9:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523084,-106.019681"
+    },
+    {
+      "id": "ChIJnUrGRugXFYcRUWrCZ4c6f6o",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 38.533256,
+      "lon": -105.991758,
+      "distanceToTrailKm": 1.31,
+      "routeKm": 2856.9,
+      "address": "310 D St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:30 AM – 5:00 PM",
+        "Tuesday: 7:30 AM – 5:00 PM",
+        "Wednesday: 7:30 AM – 5:00 PM",
+        "Thursday: 7:30 AM – 5:00 PM",
+        "Friday: 7:30 AM – 5:00 PM",
+        "Saturday: 8:30 AM – 12:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.533256,-105.991758"
+    },
+    {
+      "id": "ChIJaeYwL-YXFYcR7LZC1knnC6w",
+      "name": "Simple Lodge & Hostel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hostel",
+      "lat": 38.535452,
+      "lon": -105.990022,
+      "distanceToTrailKm": 1.32,
+      "routeKm": 2856.9,
+      "address": "224 E 1st St, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.535452,-105.990022"
+    },
+    {
+      "id": "ChIJBxlLOMsXFYcRNnI51qVOKYk",
+      "name": "American Classic Motor Inn",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.524424,
+      "lon": -106.016485,
+      "distanceToTrailKm": 1.36,
+      "routeKm": 2859.4,
+      "address": "7545 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 10:00 PM",
+        "Tuesday: 8:00 AM – 10:00 PM",
+        "Wednesday: 8:00 AM – 10:00 PM",
+        "Thursday: 8:00 AM – 10:00 PM",
+        "Friday: 8:00 AM – 10:00 PM",
+        "Saturday: 8:00 AM – 10:00 PM",
+        "Sunday: 8:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524424,-106.016485"
+    },
+    {
+      "id": "ChIJrSuPADkXFYcRBB_OcFEFOZs",
+      "name": "Baymont by Wyndham Salida CO",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 38.523862,
+      "lon": -106.015491,
+      "distanceToTrailKm": 1.46,
+      "routeKm": 2859.4,
+      "address": "7400 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523862,-106.015491"
+    },
+    {
+      "id": "ChIJV3fZVsoXFYcR_R6_w-Ezq9o",
+      "name": "Amigo Motor Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 38.523815,
+      "lon": -106.013976,
+      "distanceToTrailKm": 1.54,
+      "routeKm": 2859.4,
+      "address": "7350 US-50, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523815,-106.013976"
+    },
+    {
+      "id": "ChIJCXe4ScoXFYcRyiu7Tfoslvk",
+      "name": "Salida Inn & Monarch Suites",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.52374,
+      "lon": -106.012719,
+      "distanceToTrailKm": 1.61,
+      "routeKm": 2859.4,
+      "address": "7310 West US Highway, 50 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523740,-106.012719"
+    },
+    {
+      "id": "ChIJqybjmskXFYcRC6Ob-rpPY9k",
+      "name": "Silver Ridge Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 38.523796,
+      "lon": -106.011197,
+      "distanceToTrailKm": 1.69,
+      "routeKm": 2859.4,
+      "address": "545 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 10:00 PM",
+        "Tuesday: 7:00 AM – 10:00 PM",
+        "Wednesday: 7:00 AM – 10:00 PM",
+        "Thursday: 7:00 AM – 10:00 PM",
+        "Friday: 7:00 AM – 10:00 PM",
+        "Saturday: 7:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523796,-106.011197"
+    },
+    {
+      "id": "ChIJg5M7NAAXFYcRSETPRXFX6XE",
+      "name": "Skelly Motor Inn",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.525036,
+      "lon": -106.009432,
+      "distanceToTrailKm": 1.7,
+      "routeKm": 2859.4,
+      "address": "Bike Park, 410 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.525036,-106.009432"
+    },
+    {
+      "id": "ChIJS1_qb84XFYcR_Am4PAftUh8",
+      "name": "Loyal Duke Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 38.523786,
+      "lon": -106.010777,
+      "distanceToTrailKm": 1.71,
+      "routeKm": 2859.4,
+      "address": "525 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523786,-106.010777"
+    },
+    {
+      "id": "ChIJ1RkVDMcXFYcRvvXOZVxVvrA",
+      "name": "Salida Laundromat",
+      "group": "services",
+      "rawCategory": "laundromat",
+      "type": "laundromat",
+      "lat": 38.524775,
+      "lon": -106.001855,
+      "distanceToTrailKm": 1.72,
+      "routeKm": 2856.9,
+      "address": "1410 E St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 9:00 PM",
+        "Tuesday: 8:00 AM – 9:00 PM",
+        "Wednesday: 8:00 AM – 9:00 PM",
+        "Thursday: 8:00 AM – 9:00 PM",
+        "Friday: 8:00 AM – 9:00 PM",
+        "Saturday: 8:00 AM – 9:00 PM",
+        "Sunday: 8:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524775,-106.001855"
+    },
+    {
+      "id": "ChIJzZsRl8kXFYcR9AbCXJ2WqnA",
+      "name": "Sinclair",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.523944,
+      "lon": -106.009904,
+      "distanceToTrailKm": 1.75,
+      "routeKm": 2859.4,
+      "address": "445 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 7:00 PM",
+        "Tuesday: 7:00 AM – 7:00 PM",
+        "Wednesday: 7:00 AM – 7:00 PM",
+        "Thursday: 7:00 AM – 7:00 PM",
+        "Friday: 7:00 AM – 7:00 PM",
+        "Saturday: 8:00 AM – 5:00 PM",
+        "Sunday: 8:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523944,-106.009904"
+    },
+    {
+      "id": "ChIJV6roZcgXFYcRDYjB8vXOtXE",
+      "name": "Soulcraft Brewing",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.524562,
+      "lon": -106.006339,
+      "distanceToTrailKm": 1.75,
+      "routeKm": 2856.9,
+      "address": "248 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 12:00 – 9:00 PM",
+        "Tuesday: 12:00 – 9:00 PM",
+        "Wednesday: 12:00 – 9:00 PM",
+        "Thursday: 12:00 – 9:00 PM",
+        "Friday: 12:00 – 9:00 PM",
+        "Saturday: 12:00 – 9:00 PM",
+        "Sunday: 12:00 – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524562,-106.006339"
+    },
+    {
+      "id": "ChIJd-cy68kXFYcRGBzUYXtDYPA",
+      "name": "A-1 AUTO SERVICE",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.523798,
+      "lon": -106.009962,
+      "distanceToTrailKm": 1.76,
+      "routeKm": 2859.4,
+      "address": "445 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 5:00 PM",
+        "Tuesday: 8:00 AM – 5:00 PM",
+        "Wednesday: 8:00 AM – 5:00 PM",
+        "Thursday: 8:00 AM – 5:00 PM",
+        "Friday: 8:00 AM – 5:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523798,-106.009962"
+    },
+    {
+      "id": "ChIJ59Nz5-QXFYcRdYGYpqc7VBI",
+      "name": "Monarca Market",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 38.524401,
+      "lon": -106.004617,
+      "distanceToTrailKm": 1.76,
+      "routeKm": 2856.9,
+      "address": "136 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 8:30 PM",
+        "Tuesday: 10:00 AM – 8:30 PM",
+        "Wednesday: 10:00 AM – 8:30 PM",
+        "Thursday: 10:00 AM – 8:30 PM",
+        "Friday: 10:00 AM – 8:30 PM",
+        "Saturday: 10:00 AM – 8:30 PM",
+        "Sunday: 10:00 AM – 8:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524401,-106.004617"
+    },
+    {
+      "id": "ChIJ3XvmWsgXFYcRyWhKGsYwyyw",
+      "name": "Alta Convenience",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 38.524514,
+      "lon": -106.007402,
+      "distanceToTrailKm": 1.77,
+      "routeKm": 2856.9,
+      "address": "310 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 12:00 AM",
+        "Tuesday: 5:00 AM – 12:00 AM",
+        "Wednesday: 5:00 AM – 12:00 AM",
+        "Thursday: 5:00 AM – 12:00 AM",
+        "Friday: 5:00 AM – 12:00 AM",
+        "Saturday: 5:00 AM – 12:00 AM",
+        "Sunday: 5:00 AM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524514,-106.007402"
+    },
+    {
+      "id": "ChIJf9finOUXFYcRwSeH5bX1UVQ",
+      "name": "Casa Calaca",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.523925,
+      "lon": -106.009496,
+      "distanceToTrailKm": 1.78,
+      "routeKm": 2859.4,
+      "address": "413 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 8:30 PM",
+        "Tuesday: 11:00 AM – 8:30 PM",
+        "Wednesday: 11:00 AM – 8:30 PM",
+        "Thursday: 11:00 AM – 8:30 PM",
+        "Friday: 11:00 AM – 8:30 PM",
+        "Saturday: 11:00 AM – 8:30 PM",
+        "Sunday: 11:00 AM – 8:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523925,-106.009496"
+    },
+    {
+      "id": "ChIJgwNiTMcXFYcR-_TGq5HJxew",
+      "name": "Circle R Motel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.524536,
+      "lon": -105.99967,
+      "distanceToTrailKm": 1.78,
+      "routeKm": 2856.9,
+      "address": "304 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Tuesday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Wednesday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Thursday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Friday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Saturday: 8:00 – 11:30 AM, 3:00 – 9:30 PM",
+        "Sunday: 8:00 – 11:30 AM, 3:00 – 9:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524536,-105.999670"
+    },
+    {
+      "id": "ChIJe6OCWsgXFYcRFC6FVRYSTvE",
+      "name": "Phillips 66",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.524386,
+      "lon": -106.007219,
+      "distanceToTrailKm": 1.78,
+      "routeKm": 2856.9,
+      "address": "310 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524386,-106.007219"
+    },
+    {
+      "id": "ChIJs1fxU8gXFYcRGqX0MACwpQE",
+      "name": "Great Western Colorado Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 38.52437,
+      "lon": -106.007861,
+      "distanceToTrailKm": 1.79,
+      "routeKm": 2856.9,
+      "address": "352 W Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524370,-106.007861"
+    },
+    {
+      "id": "ChIJ4WvtmsAXFYcRiw5ySDWbOus",
+      "name": "Loaf 'N Jug",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.524588,
+      "lon": -105.997411,
+      "distanceToTrailKm": 1.83,
+      "routeKm": 2856.9,
+      "address": "448 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524588,-105.997411"
+    },
+    {
+      "id": "ChIJPyf-WscXFYcRxQn4bbwWp_g",
+      "name": "Comfort Inn Salida",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.52361,
+      "lon": -105.999751,
+      "distanceToTrailKm": 1.88,
+      "routeKm": 2856.9,
+      "address": "315 E Rainbow Blvd US 50, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523610,-105.999751"
+    },
+    {
+      "id": "ChIJlfxn3xEXFYcRUmmzyV4Q0j4",
+      "name": "Fish Acres MHP",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.522946,
+      "lon": -106.009031,
+      "distanceToTrailKm": 1.89,
+      "routeKm": 2859.4,
+      "address": "7125 Co Rd 109, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.522946,-106.009031"
+    },
+    {
+      "id": "ChIJycBrX78XFYcRVOmTPOkS1M8",
+      "name": "Browns Canyon Inn",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.523701,
+      "lon": -105.998158,
+      "distanceToTrailKm": 1.9,
+      "routeKm": 2856.9,
+      "address": "407 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523701,-105.998158"
+    },
+    {
+      "id": "ChIJpcuSYb8XFYcR_8Fxx4uxxx4",
+      "name": "50 Burger Shakes & Beer",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 38.52379,
+      "lon": -105.99752,
+      "distanceToTrailKm": 1.91,
+      "routeKm": 2856.9,
+      "address": "445 E. Hwy 50, 445 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 12:00 – 8:00 PM",
+        "Tuesday: Closed",
+        "Wednesday: 12:00 – 8:00 PM",
+        "Thursday: 12:00 – 8:00 PM",
+        "Friday: 12:00 – 8:00 PM",
+        "Saturday: 12:00 – 8:00 PM",
+        "Sunday: 12:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523790,-105.997520"
+    },
+    {
+      "id": "ChIJhZ5VTZUXFYcRUOJLlXnPBf4",
+      "name": "McDonald's",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 38.52448,
+      "lon": -105.992848,
+      "distanceToTrailKm": 1.99,
+      "routeKm": 2856.9,
+      "address": "840 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 5:30 AM – 11:00 PM",
+        "Tuesday: 5:30 AM – 11:00 PM",
+        "Wednesday: 5:30 AM – 11:00 PM",
+        "Thursday: 5:30 AM – 11:00 PM",
+        "Friday: 4:45 AM – 12:00 AM",
+        "Saturday: 4:45 AM – 12:00 AM",
+        "Sunday: 5:30 AM – 11:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524480,-105.992848"
+    },
+    {
+      "id": "ChIJEX8-UOYXFYcRa7dWAxFu6XI",
+      "name": "Hampton Inn & Suites Salida",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.5236,
+      "lon": -105.993904,
+      "distanceToTrailKm": 2.04,
+      "routeKm": 2856.9,
+      "address": "785 US-50, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523600,-105.993904"
+    },
+    {
+      "id": "ChIJd48-5Q8XFYcRHLOh4jO0dXY",
+      "name": "Alta Convenience",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 38.524529,
+      "lon": -105.991551,
+      "distanceToTrailKm": 2.05,
+      "routeKm": 2856.9,
+      "address": "946 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 10:00 PM",
+        "Tuesday: 5:00 AM – 10:00 PM",
+        "Wednesday: 5:00 AM – 10:00 PM",
+        "Thursday: 5:00 AM – 10:00 PM",
+        "Friday: 5:00 AM – 10:00 PM",
+        "Saturday: 5:00 AM – 10:00 PM",
+        "Sunday: 5:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524529,-105.991551"
+    },
+    {
+      "id": "ChIJQ3ZZ-S8XFYcRhY1Rhi_YM7E",
+      "name": "Conoco",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.524255,
+      "lon": -105.99139,
+      "distanceToTrailKm": 2.08,
+      "routeKm": 2856.9,
+      "address": "946 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524255,-105.991390"
+    },
+    {
+      "id": "ChIJ6wKaZdsXFYcRDXxJdrNYnEA",
+      "name": "Rivers Edge MHP",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.530612,
+      "lon": -105.983369,
+      "distanceToTrailKm": 2.08,
+      "routeKm": 2856.9,
+      "address": "226 Scott St, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.530612,-105.983369"
+    },
+    {
+      "id": "ChIJ51O0pNwXFYcRlr6-KbF_f2I",
+      "name": "Mc Farland Oil Inc",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.524754,
+      "lon": -105.990004,
+      "distanceToTrailKm": 2.1,
+      "routeKm": 2856.9,
+      "address": "700-798 Palmer St, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 5:00 PM",
+        "Tuesday: 8:00 AM – 5:00 PM",
+        "Wednesday: 8:00 AM – 5:00 PM",
+        "Thursday: 8:00 AM – 5:00 PM",
+        "Friday: 8:00 AM – 5:00 PM",
+        "Saturday: Closed",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524754,-105.990004"
+    },
+    {
+      "id": "ChIJxV2l3scXFYcRGcRiCuQbKlY",
+      "name": "Colorado Sports Recycler",
+      "group": "bike_shop",
+      "rawCategory": "bike_shop",
+      "type": "bicycle_store",
+      "lat": 38.524284,
+      "lon": -105.990715,
+      "distanceToTrailKm": 2.11,
+      "routeKm": 2856.9,
+      "address": "1070 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 10:00 AM – 6:00 PM",
+        "Thursday: 10:00 AM – 6:00 PM",
+        "Friday: 10:00 AM – 6:00 PM",
+        "Saturday: 10:00 AM – 6:00 PM",
+        "Sunday: 12:00 – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524284,-105.990715"
+    },
+    {
+      "id": "ChIJzbhI0ZQXFYcRVwfusy0Pp2E",
+      "name": "Shell",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 38.52439,
+      "lon": -105.990169,
+      "distanceToTrailKm": 2.13,
+      "routeKm": 2856.9,
+      "address": "1046 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524390,-105.990169"
+    },
+    {
+      "id": "ChIJ6_EUV5MXFYcRIaa8bVubMaM",
+      "name": "Gateway Inn & Suites",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 38.524366,
+      "lon": -105.987583,
+      "distanceToTrailKm": 2.26,
+      "routeKm": 2856.9,
+      "address": "1310 E Rainbow Blvd, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 10:00 PM",
+        "Tuesday: 7:00 AM – 10:00 PM",
+        "Wednesday: 7:00 AM – 10:00 PM",
+        "Thursday: 7:00 AM – 10:00 PM",
+        "Friday: 7:00 AM – 10:00 PM",
+        "Saturday: 7:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524366,-105.987583"
+    },
+    {
+      "id": "ChIJn6jh9x0XFYcRK7TKR9Wq0gE",
+      "name": "The Triangle Oasis",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 38.560463,
+      "lon": -106.032329,
+      "distanceToTrailKm": 2.32,
+      "routeKm": 2858.7,
+      "address": "8875 Co Rd 150, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: Closed",
+        "Friday: 4:00 – 6:00 PM",
+        "Saturday: 4:00 – 6:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.560463,-106.032329"
+    },
+    {
+      "id": "ChIJr1LQ3JIXFYcR35P_TpWTrjI",
+      "name": "Eastside Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.524658,
+      "lon": -105.983977,
+      "distanceToTrailKm": 2.45,
+      "routeKm": 2856.9,
+      "address": "845 Oak St, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.524658,-105.983977"
+    },
+    {
+      "id": "ChIJQT9GBdMXFYcRi2WOI7kZ1Zw",
+      "name": "Mojo’s Eatery",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 38.523117,
+      "lon": -105.983769,
+      "distanceToTrailKm": 2.58,
+      "routeKm": 2856.9,
+      "address": "144 Co Rd 105, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: 8:00 AM – 2:00 PM",
+        "Wednesday: 8:00 AM – 2:30 PM",
+        "Thursday: 8:00 AM – 2:30 PM",
+        "Friday: 8:00 AM – 2:30 PM",
+        "Saturday: 8:00 AM – 2:30 PM",
+        "Sunday: 8:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.523117,-105.983769"
+    },
+    {
+      "id": "ChIJx4M7TZcXFYcR5LizdDFlO2w",
+      "name": "Blue Coyote Ranch Hotel & Events",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 38.514811,
+      "lon": -105.985864,
+      "distanceToTrailKm": 3.23,
+      "routeKm": 2856.9,
+      "address": "6720 Co Rd 104, Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.514811,-105.985864"
+    },
+    {
+      "id": "ChIJBat8eWEXFYcRbQxXxQn4JuY",
+      "name": "Salida RV Resort",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.512776,
+      "lon": -105.972732,
+      "distanceToTrailKm": 4.08,
+      "routeKm": 2856.9,
+      "address": "6507 Co Rd 102, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 5:00 PM",
+        "Tuesday: 9:00 AM – 5:00 PM",
+        "Wednesday: 9:00 AM – 5:00 PM",
+        "Thursday: 9:00 AM – 5:00 PM",
+        "Friday: 9:00 AM – 5:00 PM",
+        "Saturday: 9:00 AM – 5:00 PM",
+        "Sunday: 9:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.512776,-105.972732"
+    },
+    {
+      "id": "ChIJAWOGACsYFYcRegs9wk-HPl8",
+      "name": "Four Seasons RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 38.51066,
+      "lon": -105.966795,
+      "distanceToTrailKm": 4.61,
+      "routeKm": 2856.9,
+      "address": "4305 US-50, Salida, CO 81201, USA",
+      "openingHours": [
+        "Monday: 10:00 AM – 4:00 PM",
+        "Tuesday: 10:00 AM – 4:00 PM",
+        "Wednesday: 10:00 AM – 4:00 PM",
+        "Thursday: 10:00 AM – 4:00 PM",
+        "Friday: 10:00 AM – 4:00 PM",
+        "Saturday: 10:00 AM – 4:00 PM",
+        "Sunday: 10:00 AM – 4:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.510660,-105.966795"
+    },
+    {
+      "id": "ChIJk4FNxiwYFYcRt0_3aDLF2ZI",
+      "name": "Salida BLM",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 38.50902,
+      "lon": -105.962448,
+      "distanceToTrailKm": 5.0,
+      "routeKm": 2856.9,
+      "address": "Colorado 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.509020,-105.962448"
+    },
+    {
+      "id": "ChIJtxXipW8ZFYcR78GRKp8MAas",
+      "name": "Salida East Campground and Boat Ramp",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 38.509054,
+      "lon": -105.962473,
+      "distanceToTrailKm": 5.0,
+      "routeKm": 2856.9,
+      "address": "Salida, CO 81201, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=38.509054,-105.962473"
+    }
+  ],
+  "prevTown": {
+    "slug": "hartsel",
+    "name": "Hartsel",
+    "routeKm": 2783.0
+  },
+  "nextTown": {
+    "slug": "poncha-springs",
+    "name": "Poncha Springs",
+    "routeKm": 2865.3
+  }
+}

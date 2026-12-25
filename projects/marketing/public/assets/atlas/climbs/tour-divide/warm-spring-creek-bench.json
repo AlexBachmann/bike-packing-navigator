@@ -1,0 +1,415 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-75",
+    "slug": "warm-spring-creek-bench",
+    "name": "Warm Spring Creek Bench",
+    "category": "Cat 3",
+    "startKm": 1864.0,
+    "endKm": 1865.45,
+    "lengthKm": 1.46,
+    "elevationGainM": 71,
+    "avgGradePct": 4.9,
+    "maxGradePct": 8.0,
+    "startEleM": 2680,
+    "summitEleM": 2752,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Bridger-Teton National Forest",
+    "trailName": "Union Pass Road",
+    "landmark": "Green River Basin",
+    "state": "",
+    "notes": "Rolling descent counter-climb on gravel through the Upper Green River valley. Fast-paced forest road with mountain stream crossings.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 7.1,
+      "maxHabProbFast": 5.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 1863.57,
+      "ele": 2707.5,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 1863.66,
+      "ele": 2704.0,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 1863.73,
+      "ele": 2702.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 1863.81,
+      "ele": 2700.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 1863.89,
+      "ele": 2698.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 1863.94,
+      "ele": 2681.0,
+      "gradePct": -33.3,
+      "hab": false
+    },
+    {
+      "km": 1864.0,
+      "ele": 2680.5,
+      "gradePct": -0.8,
+      "hab": false
+    },
+    {
+      "km": 1864.06,
+      "ele": 2680.0,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 1864.15,
+      "ele": 2687.0,
+      "gradePct": 7.1,
+      "hab": false
+    },
+    {
+      "km": 1864.25,
+      "ele": 2694.0,
+      "gradePct": 7.3,
+      "hab": false
+    },
+    {
+      "km": 1864.35,
+      "ele": 2701.0,
+      "gradePct": 7.2,
+      "hab": false
+    },
+    {
+      "km": 1864.43,
+      "ele": 2707.7,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 1864.52,
+      "ele": 2714.3,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 1864.6,
+      "ele": 2721.0,
+      "gradePct": 8.1,
+      "hab": false
+    },
+    {
+      "km": 1864.66,
+      "ele": 2723.0,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 1864.72,
+      "ele": 2725.0,
+      "gradePct": 3.3,
+      "hab": false
+    },
+    {
+      "km": 1864.81,
+      "ele": 2728.5,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 1864.91,
+      "ele": 2732.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 1864.99,
+      "ele": 2732.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 1865.09,
+      "ele": 2737.5,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 1865.19,
+      "ele": 2743.0,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 1865.28,
+      "ele": 2748.5,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 1865.38,
+      "ele": 2754.0,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 1865.45,
+      "ele": 2751.7,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 1865.53,
+      "ele": 2749.3,
+      "gradePct": -3.3,
+      "hab": false
+    },
+    {
+      "km": 1865.6,
+      "ele": 2747.0,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 1865.67,
+      "ele": 2744.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 1865.75,
+      "ele": 2741.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 1865.82,
+      "ele": 2738.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 1865.92,
+      "ele": 2739.0,
+      "gradePct": 1.0,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      43.46051,
+      -110.02126,
+      2707.5,
+      1863.57
+    ],
+    [
+      43.46098,
+      -110.02219,
+      2704.0,
+      1863.66
+    ],
+    [
+      43.46043,
+      -110.02275,
+      2702.0,
+      1863.73
+    ],
+    [
+      43.45987,
+      -110.02331,
+      2700.0,
+      1863.81
+    ],
+    [
+      43.45932,
+      -110.02386,
+      2698.0,
+      1863.89
+    ],
+    [
+      43.45938,
+      -110.0245,
+      2681.0,
+      1863.94
+    ],
+    [
+      43.4598,
+      -110.02493,
+      2680.5,
+      1864.0
+    ],
+    [
+      43.46023,
+      -110.02536,
+      2680.0,
+      1864.06
+    ],
+    [
+      43.46105,
+      -110.02497,
+      2687.0,
+      1864.15
+    ],
+    [
+      43.46188,
+      -110.02458,
+      2694.0,
+      1864.25
+    ],
+    [
+      43.4627,
+      -110.02419,
+      2701.0,
+      1864.35
+    ],
+    [
+      43.46345,
+      -110.02408,
+      2707.7,
+      1864.43
+    ],
+    [
+      43.4642,
+      -110.02397,
+      2714.3,
+      1864.52
+    ],
+    [
+      43.46495,
+      -110.02387,
+      2721.0,
+      1864.6
+    ],
+    [
+      43.46481,
+      -110.0246,
+      2723.0,
+      1864.66
+    ],
+    [
+      43.46466,
+      -110.02532,
+      2725.0,
+      1864.72
+    ],
+    [
+      43.46394,
+      -110.02594,
+      2728.5,
+      1864.81
+    ],
+    [
+      43.46322,
+      -110.02657,
+      2732.0,
+      1864.91
+    ],
+    [
+      43.4629,
+      -110.02754,
+      2732.0,
+      1864.99
+    ],
+    [
+      43.46299,
+      -110.02872,
+      2737.5,
+      1865.09
+    ],
+    [
+      43.46307,
+      -110.02991,
+      2743.0,
+      1865.19
+    ],
+    [
+      43.46316,
+      -110.0311,
+      2748.5,
+      1865.28
+    ],
+    [
+      43.46324,
+      -110.03228,
+      2754.0,
+      1865.38
+    ],
+    [
+      43.46372,
+      -110.0329,
+      2751.7,
+      1865.45
+    ],
+    [
+      43.46419,
+      -110.03353,
+      2749.3,
+      1865.53
+    ],
+    [
+      43.46467,
+      -110.03415,
+      2747.0,
+      1865.6
+    ],
+    [
+      43.46493,
+      -110.03501,
+      2744.0,
+      1865.67
+    ],
+    [
+      43.46519,
+      -110.03587,
+      2741.0,
+      1865.75
+    ],
+    [
+      43.46545,
+      -110.03672,
+      2738.0,
+      1865.82
+    ],
+    [
+      43.46602,
+      -110.03762,
+      2739.0,
+      1865.92
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "union-pass-summit-2",
+    "name": "Union Pass Summit",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "big-sandy-river-divide",
+    "name": "Big Sandy River Divide",
+    "category": "Cat 4"
+  }
+}

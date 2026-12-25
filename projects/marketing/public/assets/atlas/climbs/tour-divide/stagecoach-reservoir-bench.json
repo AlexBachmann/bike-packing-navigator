@@ -1,0 +1,307 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-92",
+    "slug": "stagecoach-reservoir-bench",
+    "name": "Stagecoach Reservoir Bench",
+    "category": "Cat 4",
+    "startKm": 2491.92,
+    "endKm": 2492.47,
+    "lengthKm": 0.55,
+    "elevationGainM": 28,
+    "avgGradePct": 5.1,
+    "maxGradePct": 7.5,
+    "startEleM": 2122,
+    "summitEleM": 2150,
+    "isIconic": false,
+    "surfaceSummary": "paved (grade2)",
+    "parkName": "Routt County",
+    "trailName": "Routt County Road 14",
+    "landmark": "Stagecoach Reservoir",
+    "state": "",
+    "notes": "Rolling paved and gravel climb departing Steamboat Springs towards Stagecoach State Park. Scenic vistas over the blue waters of Stagecoach Reservoir.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2491.45,
+      "ele": 2113.0,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 2491.51,
+      "ele": 2111.0,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 2491.56,
+      "ele": 2109.0,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 2491.62,
+      "ele": 2110.5,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 2491.69,
+      "ele": 2112.0,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 2491.77,
+      "ele": 2116.5,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 2491.85,
+      "ele": 2121.0,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 2491.92,
+      "ele": 2121.7,
+      "gradePct": 1.0,
+      "hab": false
+    },
+    {
+      "km": 2491.99,
+      "ele": 2122.3,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 2492.06,
+      "ele": 2123.0,
+      "gradePct": 1.0,
+      "hab": false
+    },
+    {
+      "km": 2492.14,
+      "ele": 2129.2,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 2492.22,
+      "ele": 2135.4,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2492.31,
+      "ele": 2141.6,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2492.39,
+      "ele": 2147.8,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 2492.47,
+      "ele": 2154.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2492.55,
+      "ele": 2148.5,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 2492.62,
+      "ele": 2143.0,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 2492.7,
+      "ele": 2137.5,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 2492.78,
+      "ele": 2132.0,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 2492.84,
+      "ele": 2132.5,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 2492.91,
+      "ele": 2133.0,
+      "gradePct": 0.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.34119,
+      -106.8141,
+      2113.0,
+      2491.45
+    ],
+    [
+      40.34072,
+      -106.81405,
+      2111.0,
+      2491.51
+    ],
+    [
+      40.34024,
+      -106.814,
+      2109.0,
+      2491.56
+    ],
+    [
+      40.33983,
+      -106.81452,
+      2110.5,
+      2491.62
+    ],
+    [
+      40.33942,
+      -106.81505,
+      2112.0,
+      2491.69
+    ],
+    [
+      40.33949,
+      -106.81598,
+      2116.5,
+      2491.77
+    ],
+    [
+      40.33955,
+      -106.81692,
+      2121.0,
+      2491.85
+    ],
+    [
+      40.33931,
+      -106.81768,
+      2121.7,
+      2491.92
+    ],
+    [
+      40.33906,
+      -106.81844,
+      2122.3,
+      2491.99
+    ],
+    [
+      40.33881,
+      -106.81921,
+      2123.0,
+      2492.06
+    ],
+    [
+      40.33868,
+      -106.82017,
+      2129.2,
+      2492.14
+    ],
+    [
+      40.33856,
+      -106.82113,
+      2135.4,
+      2492.22
+    ],
+    [
+      40.33844,
+      -106.82209,
+      2141.6,
+      2492.31
+    ],
+    [
+      40.33831,
+      -106.82305,
+      2147.8,
+      2492.39
+    ],
+    [
+      40.33819,
+      -106.82401,
+      2154.0,
+      2492.47
+    ],
+    [
+      40.33751,
+      -106.82379,
+      2148.5,
+      2492.55
+    ],
+    [
+      40.33684,
+      -106.82358,
+      2143.0,
+      2492.62
+    ],
+    [
+      40.33616,
+      -106.82336,
+      2137.5,
+      2492.7
+    ],
+    [
+      40.33548,
+      -106.82315,
+      2132.0,
+      2492.78
+    ],
+    [
+      40.33497,
+      -106.82347,
+      2132.5,
+      2492.84
+    ],
+    [
+      40.33445,
+      -106.82379,
+      2133.0,
+      2492.91
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "elk-river-valley-bench",
+    "name": "Elk River Valley Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "oak-creek-ridge",
+    "name": "Oak Creek Ridge",
+    "category": "Cat 4"
+  }
+}

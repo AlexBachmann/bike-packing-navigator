@@ -1,0 +1,259 @@
+{
+  "route": {
+    "routeSlug": "arizona-trail-300",
+    "routeId": "arizona-trail-300",
+    "name": "Arizona Trail 300",
+    "shortName": "AZT 300",
+    "badge": "AZT",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/arizona-trail-300.gpx"
+  },
+  "climb": {
+    "id": "climb-2",
+    "slug": "sunnyside-canyon-crest",
+    "name": "Sunnyside Canyon Crest",
+    "category": "Cat 4",
+    "startKm": 10.6,
+    "endKm": 14.7,
+    "lengthKm": 4.1,
+    "elevationGainM": 127,
+    "avgGradePct": 3.1,
+    "maxGradePct": 5.6,
+    "startEleM": 1645,
+    "summitEleM": 1772,
+    "isIconic": false,
+    "surfaceSummary": "Compacted Gravel (grade2)",
+    "parkName": "Coronado National Forest",
+    "trailName": "AZT Passage 1 - Huachuca Mountains",
+    "landmark": "Miller Peak / Sunnyside Canyon",
+    "state": "AZ",
+    "notes": "Traverses the western foothills of the Huachuca range through mixed juniper and oak scrub, topping out on a scenic divide before dropping toward Parker Canyon.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 10.1,
+      "ele": 1651.1,
+      "gradePct": 6.6,
+      "hab": false
+    },
+    {
+      "km": 10.15,
+      "ele": 1654.4,
+      "gradePct": 6.6,
+      "hab": false
+    },
+    {
+      "km": 10.61,
+      "ele": 1645.4,
+      "gradePct": -1.9,
+      "hab": false
+    },
+    {
+      "km": 11.26,
+      "ele": 1648.4,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 11.41,
+      "ele": 1655.5,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 11.46,
+      "ele": 1659.5,
+      "gradePct": 7.4,
+      "hab": false
+    },
+    {
+      "km": 11.55,
+      "ele": 1664.1,
+      "gradePct": 5.5,
+      "hab": false
+    },
+    {
+      "km": 11.61,
+      "ele": 1670.1,
+      "gradePct": 9.5,
+      "hab": false
+    },
+    {
+      "km": 11.71,
+      "ele": 1678.4,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 11.85,
+      "ele": 1687.0,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 11.92,
+      "ele": 1691.8,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 12.23,
+      "ele": 1701.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 12.46,
+      "ele": 1706.5,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 14.65,
+      "ele": 1771.1,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 14.72,
+      "ele": 1772.4,
+      "gradePct": 1.8,
+      "hab": false
+    },
+    {
+      "km": 14.96,
+      "ele": 1771.8,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 15.09,
+      "ele": 1765.4,
+      "gradePct": -5.0,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      31.37643,
+      -110.38373,
+      1651.1,
+      10.1
+    ],
+    [
+      31.37639,
+      -110.38425,
+      1654.4,
+      10.15
+    ],
+    [
+      31.37776,
+      -110.38887,
+      1645.4,
+      10.61
+    ],
+    [
+      31.37633,
+      -110.3955,
+      1648.4,
+      11.26
+    ],
+    [
+      31.37617,
+      -110.39702,
+      1655.5,
+      11.41
+    ],
+    [
+      31.3763,
+      -110.39757,
+      1659.5,
+      11.46
+    ],
+    [
+      31.37677,
+      -110.39826,
+      1664.1,
+      11.55
+    ],
+    [
+      31.37678,
+      -110.39892,
+      1670.1,
+      11.61
+    ],
+    [
+      31.37745,
+      -110.39967,
+      1678.4,
+      11.71
+    ],
+    [
+      31.37863,
+      -110.40011,
+      1687.0,
+      11.85
+    ],
+    [
+      31.37921,
+      -110.40046,
+      1691.8,
+      11.92
+    ],
+    [
+      31.38105,
+      -110.40291,
+      1701.0,
+      12.23
+    ],
+    [
+      31.38255,
+      -110.40462,
+      1706.5,
+      12.46
+    ],
+    [
+      31.40013,
+      -110.41484,
+      1771.1,
+      14.65
+    ],
+    [
+      31.4007,
+      -110.41524,
+      1772.4,
+      14.72
+    ],
+    [
+      31.40206,
+      -110.41726,
+      1771.8,
+      14.96
+    ],
+    [
+      31.40298,
+      -110.41804,
+      1765.4,
+      15.09
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "montezuma-canyon-saddle",
+    "name": "Montezuma Canyon Saddle",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "parker-canyon-ridge",
+    "name": "Parker Canyon Ridge",
+    "category": "Cat 4"
+  }
+}

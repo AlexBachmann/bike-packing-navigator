@@ -1,0 +1,475 @@
+{
+  "route": {
+    "routeSlug": "silk-road-mountain-race",
+    "routeId": "silk-road-mountain-race-2026",
+    "name": "Silk Road Mountain Race",
+    "shortName": "SRMR",
+    "badge": "SRMR",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/silk-road-mountain-race.gpx"
+  },
+  "climb": {
+    "id": "climb-26",
+    "slug": "climb-to-summit-at-mile-641-6",
+    "name": "Climb to Summit at Mile 641.6",
+    "category": "Cat 3",
+    "startKm": 1019.9,
+    "endKm": 1032.6,
+    "lengthKm": 12.8,
+    "elevationGainM": 286,
+    "avgGradePct": 2.2,
+    "maxGradePct": 4.0,
+    "startEleM": 3177,
+    "summitEleM": 3462,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Gravel & Dirt (grade2)",
+    "parkName": "Tian Shan Mountains",
+    "trailName": "Kyrgyz Mountain Track",
+    "landmark": "Summit Crest (11,360 ft)",
+    "state": "KG",
+    "notes": "Continuous ascent gaining 286m (937 ft) over 7.9 miles at 2.2% average gradient.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 1019.45,
+      "ele": 3178.9,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 1019.86,
+      "ele": 3176.7,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 1019.93,
+      "ele": 3178.0,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 1020.09,
+      "ele": 3179.8,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 1020.77,
+      "ele": 3192.4,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 1021.9,
+      "ele": 3208.9,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 1026.36,
+      "ele": 3279.0,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 1026.69,
+      "ele": 3277.7,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 1026.87,
+      "ele": 3283.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 1027.01,
+      "ele": 3289.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 1027.26,
+      "ele": 3294.3,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 1027.55,
+      "ele": 3296.0,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 1027.93,
+      "ele": 3300.2,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 1028.37,
+      "ele": 3306.4,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 1028.91,
+      "ele": 3314.9,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 1029.17,
+      "ele": 3323.2,
+      "gradePct": 3.1,
+      "hab": false
+    },
+    {
+      "km": 1029.46,
+      "ele": 3323.4,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 1029.83,
+      "ele": 3328.6,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 1030.01,
+      "ele": 3337.5,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 1030.21,
+      "ele": 3333.7,
+      "gradePct": -1.9,
+      "hab": false
+    },
+    {
+      "km": 1030.35,
+      "ele": 3333.8,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 1030.6,
+      "ele": 3342.7,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 1030.88,
+      "ele": 3349.9,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 1031.13,
+      "ele": 3343.3,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 1031.47,
+      "ele": 3352.4,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 1031.69,
+      "ele": 3380.3,
+      "gradePct": 12.5,
+      "hab": false
+    },
+    {
+      "km": 1032.04,
+      "ele": 3413.7,
+      "gradePct": 9.6,
+      "hab": false
+    },
+    {
+      "km": 1032.24,
+      "ele": 3438.6,
+      "gradePct": 12.4,
+      "hab": false
+    },
+    {
+      "km": 1032.36,
+      "ele": 3452.0,
+      "gradePct": 11.0,
+      "hab": false
+    },
+    {
+      "km": 1032.48,
+      "ele": 3458.1,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 1032.62,
+      "ele": 3462.4,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 1032.72,
+      "ele": 3450.9,
+      "gradePct": -10.8,
+      "hab": false
+    },
+    {
+      "km": 1032.79,
+      "ele": 3452.5,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 1032.87,
+      "ele": 3438.7,
+      "gradePct": -17.9,
+      "hab": false
+    },
+    {
+      "km": 1032.97,
+      "ele": 3422.9,
+      "gradePct": -16.3,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.8621,
+      76.24885,
+      3178.9,
+      1019.45
+    ],
+    [
+      40.86281,
+      76.25367,
+      3176.7,
+      1019.86
+    ],
+    [
+      40.8622,
+      76.25367,
+      3178.0,
+      1019.93
+    ],
+    [
+      40.86075,
+      76.25408,
+      3179.8,
+      1020.09
+    ],
+    [
+      40.85493,
+      76.25651,
+      3192.4,
+      1020.77
+    ],
+    [
+      40.84538,
+      76.26098,
+      3208.9,
+      1021.9
+    ],
+    [
+      40.80533,
+      76.26471,
+      3279.0,
+      1026.36
+    ],
+    [
+      40.80244,
+      76.26516,
+      3277.7,
+      1026.69
+    ],
+    [
+      40.80104,
+      76.26619,
+      3283.0,
+      1026.87
+    ],
+    [
+      40.80024,
+      76.26748,
+      3289.0,
+      1027.01
+    ],
+    [
+      40.79851,
+      76.26948,
+      3294.3,
+      1027.26
+    ],
+    [
+      40.79613,
+      76.27091,
+      3296.0,
+      1027.55
+    ],
+    [
+      40.79321,
+      76.27323,
+      3300.2,
+      1027.93
+    ],
+    [
+      40.78972,
+      76.27555,
+      3306.4,
+      1028.37
+    ],
+    [
+      40.78488,
+      76.27643,
+      3314.9,
+      1028.91
+    ],
+    [
+      40.78293,
+      76.27825,
+      3323.2,
+      1029.17
+    ],
+    [
+      40.78044,
+      76.27887,
+      3323.4,
+      1029.46
+    ],
+    [
+      40.77768,
+      76.28145,
+      3328.6,
+      1029.83
+    ],
+    [
+      40.77768,
+      76.28357,
+      3337.5,
+      1030.01
+    ],
+    [
+      40.77656,
+      76.2854,
+      3333.7,
+      1030.21
+    ],
+    [
+      40.77604,
+      76.28686,
+      3333.8,
+      1030.35
+    ],
+    [
+      40.77553,
+      76.28982,
+      3342.7,
+      1030.6
+    ],
+    [
+      40.77392,
+      76.29239,
+      3349.9,
+      1030.88
+    ],
+    [
+      40.77186,
+      76.29368,
+      3343.3,
+      1031.13
+    ],
+    [
+      40.76999,
+      76.29679,
+      3352.4,
+      1031.47
+    ],
+    [
+      40.77008,
+      76.29943,
+      3380.3,
+      1031.69
+    ],
+    [
+      40.76951,
+      76.30349,
+      3413.7,
+      1032.04
+    ],
+    [
+      40.76968,
+      76.30585,
+      3438.6,
+      1032.24
+    ],
+    [
+      40.76994,
+      76.30726,
+      3452.0,
+      1032.36
+    ],
+    [
+      40.77016,
+      76.30868,
+      3458.1,
+      1032.48
+    ],
+    [
+      40.77023,
+      76.31029,
+      3462.4,
+      1032.62
+    ],
+    [
+      40.76979,
+      76.31141,
+      3450.9,
+      1032.72
+    ],
+    [
+      40.76997,
+      76.31218,
+      3452.5,
+      1032.79
+    ],
+    [
+      40.76951,
+      76.31286,
+      3438.7,
+      1032.87
+    ],
+    [
+      40.7688,
+      76.31353,
+      3422.9,
+      1032.97
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "ak-beyit-border-crest",
+    "name": "Ak-Beyit Border Crest",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "climb-to-summit-at-mile-644-2",
+    "name": "Climb to Summit at Mile 644.2",
+    "category": "Cat 3"
+  }
+}

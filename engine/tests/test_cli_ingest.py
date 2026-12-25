@@ -161,11 +161,13 @@ class TestCLIIngestPipelineExecution:
         assert exit_code == 1
 
     def test_corrupt_gpx_file_returns_code_1(self, tmp_path: Path) -> None:
-        """Unparseable XML in GPX returns exit code 1."""
+        """Unparseable XML in GPX returns exit code 1 without creating output dir."""
         corrupt_gpx = tmp_path / "corrupt.gpx"
         corrupt_gpx.write_text("This is NOT xml", encoding="utf-8")
-        exit_code = main(["--gpx", str(corrupt_gpx)])
+        out_dir = tmp_path / "routes"
+        exit_code = main(["--gpx", str(corrupt_gpx), "--output-dir", str(out_dir)])
         assert exit_code == 1
+        assert not (out_dir / "corrupt").exists()
 
     def test_optional_pmtiles_fallback(
         self,

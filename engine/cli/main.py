@@ -170,8 +170,43 @@ def build_parser() -> argparse.ArgumentParser:
     p_zwift.add_argument("--warmup-km", type=float, default=2.0, help="Warmup approach stretch in km (default: 2.0)")
     p_zwift.add_argument("--ftp", type=float, default=250.0, help="Reference FTP in watts for block duration scaling (default: 250)")
     p_zwift.add_argument("--weight-kg", type=float, default=90.0, help="Total rider + bike weight in kg (default: 90)")
-    p_zwift.add_argument("--prefix", default="TD25", help="Workout display name prefix (default: TD25)")
+    p_zwift.add_argument("--prefix", default=None, help="Workout display name prefix (default: derived from route badge)")
+    p_zwift.add_argument(
+        "--mode",
+        choices=["erg", "freeride"],
+        default="erg",
+        help="Zwift workout mode: 'erg' (SteadyState %%FTP) or 'freeride' (FreeRide) (default: erg)",
+    )
     p_zwift.add_argument("--all-passes", action="store_true", help="Include all passes instead of only iconic/difficult/extreme")
+
+    # 10. Empirical Telemetry Subcommand
+    p_emp = subparsers.add_parser(
+        "empirical",
+        help="Build compact empirical telemetry datasets (physics, segments, stops, hazards, cohorts, climbs, ghosts) from rider JSON archives",
+    )
+    p_emp.add_argument("--route", required=True, help="Route ID slug under public/data/routes/<route>")
+    p_emp.add_argument("--riders-dir", required=True, help="Directory containing <year>/<slug>.json raw rider archives")
+    p_emp.add_argument(
+        "--output-dir",
+        "-o",
+        default=None,
+        help="Output directory for compiled empirical JSONs (default: public/data/routes/<route>/empirical)",
+    )
+    p_emp.add_argument("--fitness-anchors", default=None, help="Optional JSON file with known rider FTP anchors")
+    p_emp.add_argument("--years", nargs="*", type=int, default=None, help="Optional subset of years to include")
+    p_emp.add_argument("--bin-size-km", type=float, default=1.0, help="Canonical segment bin size in km (default: 1.0)")
+
+    # 11. Marketing Atlas Subcommand
+    p_atlas = subparsers.add_parser(
+        "marketing-atlas",
+        help="Generate static marketing atlas JSON datasets, GPX downloads, and SSR prerender manifest",
+    )
+    p_atlas.add_argument("--output-dir", "-o", default=None, help="Output directory (default: projects/marketing/public/assets/atlas)")
+    p_atlas.add_argument(
+        "--manifest-ts",
+        default=None,
+        help="Output TypeScript manifest path (default: projects/marketing/src/app/data/datasets/atlas-manifest.generated.ts)",
+    )
 
     return parser
 
@@ -573,6 +608,7 @@ def execute_zwift(args: argparse.Namespace) -> int:
         weight_kg=args.weight_kg,
         all_passes=args.all_passes,
         route_prefix=args.prefix,
+        mode=args.mode,
     )
 
     print(f"\nGenerated {len(summaries)} Zwift .zwo workouts in {output_dir}:")
@@ -589,6 +625,66 @@ def execute_zwift(args: argparse.Namespace) -> int:
             f"{_format_duration(item.total_duration_s):>8}  {item.filename}"
         )
 
+    return 0
+
+
+def execute_empirical(args: argparse.Namespace) -> int:
+    """Build compact empirical datasets from archived race telemetry."""
+    from engine.empirical import build_empirical_datasets
+
+    project_root = _resolve_project_root()
+    route_dir = project_root / "public" / "data" / "routes" / args.route
+    if not route_dir.exists():
+        print(f"Error: Route directory not found: {route_dir}", file=sys.stderr)
+        return 1
+
+    riders_dir = Path(args.riders_dir)
+    if not riders_dir.is_absolute():
+        riders_dir = project_root / riders_dir
+    if not riders_dir.exists():
+        print(f"Error: Riders directory not found: {riders_dir}", file=sys.stderr)
+        return 1
+
+    output_dir = Path(args.output_dir) if args.output_dir else route_dir / "empirical"
+    if not output_dir.is_absolute():
+        output_dir = project_root / output_dir
+
+    anchors_path = None
+    if args.fitness_anchors:
+        anchors_path = Path(args.fitness_anchors)
+        if not anchors_path.is_absolute():
+            anchors_path = project_root / anchors_path
+
+    summary = build_empirical_datasets(
+        route_dir=route_dir,
+        riders_dir=riders_dir,
+        output_dir=output_dir,
+        fitness_anchors_path=anchors_path,
+        years=args.years,
+        bin_size_km=args.bin_size_km,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def execute_marketing_atlas(args: argparse.Namespace) -> int:
+    """Generate static marketing atlas JSONs, GPX files, and prerender manifest."""
+    from engine.marketing_atlas import build_marketing_atlas
+
+    project_root = _resolve_project_root()
+    out_dir = Path(args.output_dir) if args.output_dir else None
+    if out_dir and not out_dir.is_absolute():
+        out_dir = project_root / out_dir
+    ts_path = Path(args.manifest_ts) if args.manifest_ts else None
+    if ts_path and not ts_path.is_absolute():
+        ts_path = project_root / ts_path
+
+    summary = build_marketing_atlas(
+        project_root=project_root,
+        output_dir=out_dir,
+        manifest_ts_path=ts_path,
+    )
+    print(json.dumps(summary, indent=2))
     return 0
 
 
@@ -649,6 +745,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         elif subcmd == "zwift":
             return execute_zwift(args)
+
+        elif subcmd == "empirical":
+            return execute_empirical(args)
+
+        elif subcmd == "marketing-atlas":
+            return execute_marketing_atlas(args)
 
         else:
             parser.print_help()

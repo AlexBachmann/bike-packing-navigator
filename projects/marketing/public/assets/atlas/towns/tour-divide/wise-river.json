@@ -1,0 +1,970 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Wise River",
+    "slug": "wise-river",
+    "routeKm": 1217.1,
+    "lat": 45.7749,
+    "lon": -112.9663,
+    "poiCount": 16,
+    "categoryCounts": {
+      "lodging": 7,
+      "campground": 2,
+      "grocery": 3,
+      "services": 1,
+      "dining": 3
+    },
+    "townTax": {
+      "placeName": "Wise River",
+      "routeKm": 1216.7,
+      "stopRatePct": 60.4,
+      "dwellMinutesP25": 30,
+      "dwellMinutesP50": 41,
+      "dwellMinutesP75": 60,
+      "overnightTrapByArrivalHour": [
+        0.95,
+        0.727,
+        0.9,
+        0.4,
+        0.286,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.051,
+        0.0,
+        0.024,
+        0.0,
+        0.031,
+        0.016,
+        0.078,
+        0.179,
+        0.206,
+        0.514,
+        0.559,
+        0.779,
+        0.729,
+        0.809,
+        0.938
+      ]
+    }
+  },
+  "track": [
+    [
+      45.80447,
+      -112.9002,
+      1745.8,
+      1211.1
+    ],
+    [
+      45.80386,
+      -112.90084,
+      1744.0,
+      1211.19
+    ],
+    [
+      45.80293,
+      -112.90121,
+      1741.0,
+      1211.3
+    ],
+    [
+      45.80236,
+      -112.90102,
+      1740.5,
+      1211.36
+    ],
+    [
+      45.8018,
+      -112.90083,
+      1740.0,
+      1211.42
+    ],
+    [
+      45.80095,
+      -112.90089,
+      1738.8,
+      1211.52
+    ],
+    [
+      45.79924,
+      -112.90101,
+      1736.2,
+      1211.71
+    ],
+    [
+      45.79838,
+      -112.90107,
+      1735.0,
+      1211.8
+    ],
+    [
+      45.79753,
+      -112.90113,
+      1733.8,
+      1211.9
+    ],
+    [
+      45.79582,
+      -112.90125,
+      1731.2,
+      1212.09
+    ],
+    [
+      45.79497,
+      -112.90131,
+      1730.0,
+      1212.18
+    ],
+    [
+      45.79421,
+      -112.9019,
+      1726.8,
+      1212.28
+    ],
+    [
+      45.79269,
+      -112.90309,
+      1720.2,
+      1212.47
+    ],
+    [
+      45.79193,
+      -112.90369,
+      1717.0,
+      1212.57
+    ],
+    [
+      45.79139,
+      -112.90464,
+      1715.3,
+      1212.66
+    ],
+    [
+      45.79085,
+      -112.90559,
+      1713.6,
+      1212.76
+    ],
+    [
+      45.78977,
+      -112.90748,
+      1710.2,
+      1212.95
+    ],
+    [
+      45.78923,
+      -112.90843,
+      1708.5,
+      1213.04
+    ],
+    [
+      45.78868,
+      -112.90938,
+      1706.8,
+      1213.14
+    ],
+    [
+      45.7876,
+      -112.91128,
+      1703.5,
+      1213.33
+    ],
+    [
+      45.78706,
+      -112.91223,
+      1701.8,
+      1213.42
+    ],
+    [
+      45.78652,
+      -112.91318,
+      1700.1,
+      1213.52
+    ],
+    [
+      45.78598,
+      -112.91413,
+      1698.4,
+      1213.61
+    ],
+    [
+      45.78489,
+      -112.91603,
+      1695.0,
+      1213.81
+    ],
+    [
+      45.78526,
+      -112.91701,
+      1696.6,
+      1213.89
+    ],
+    [
+      45.78563,
+      -112.918,
+      1698.1,
+      1213.98
+    ],
+    [
+      45.78637,
+      -112.91997,
+      1701.3,
+      1214.15
+    ],
+    [
+      45.78674,
+      -112.92096,
+      1702.9,
+      1214.24
+    ],
+    [
+      45.7871,
+      -112.92194,
+      1704.4,
+      1214.33
+    ],
+    [
+      45.78747,
+      -112.92293,
+      1706.0,
+      1214.41
+    ],
+    [
+      45.78773,
+      -112.92474,
+      1706.7,
+      1214.56
+    ],
+    [
+      45.78786,
+      -112.92565,
+      1707.0,
+      1214.63
+    ],
+    [
+      45.78826,
+      -112.92675,
+      1708.3,
+      1214.72
+    ],
+    [
+      45.78906,
+      -112.92894,
+      1710.8,
+      1214.91
+    ],
+    [
+      45.78946,
+      -112.93004,
+      1712.1,
+      1215.01
+    ],
+    [
+      45.78986,
+      -112.93113,
+      1713.4,
+      1215.11
+    ],
+    [
+      45.79066,
+      -112.93332,
+      1715.9,
+      1215.3
+    ],
+    [
+      45.79106,
+      -112.93442,
+      1717.2,
+      1215.39
+    ],
+    [
+      45.79146,
+      -112.93552,
+      1718.5,
+      1215.49
+    ],
+    [
+      45.79186,
+      -112.93662,
+      1719.7,
+      1215.59
+    ],
+    [
+      45.79238,
+      -112.93883,
+      1724.5,
+      1215.77
+    ],
+    [
+      45.79251,
+      -112.93996,
+      1728.0,
+      1215.86
+    ],
+    [
+      45.79236,
+      -112.94119,
+      1727.6,
+      1215.96
+    ],
+    [
+      45.79207,
+      -112.94366,
+      1726.7,
+      1216.15
+    ],
+    [
+      45.79192,
+      -112.94489,
+      1726.2,
+      1216.25
+    ],
+    [
+      45.79178,
+      -112.94612,
+      1725.8,
+      1216.34
+    ],
+    [
+      45.79163,
+      -112.94735,
+      1725.3,
+      1216.44
+    ],
+    [
+      45.79133,
+      -112.94982,
+      1724.4,
+      1216.63
+    ],
+    [
+      45.79119,
+      -112.95105,
+      1724.0,
+      1216.73
+    ],
+    [
+      45.79146,
+      -112.9522,
+      1724.2,
+      1216.83
+    ],
+    [
+      45.79202,
+      -112.95451,
+      1724.8,
+      1217.02
+    ],
+    [
+      45.7923,
+      -112.95567,
+      1725.0,
+      1217.11
+    ],
+    [
+      45.79152,
+      -112.95617,
+      1725.8,
+      1217.2
+    ],
+    [
+      45.78997,
+      -112.95717,
+      1727.3,
+      1217.39
+    ],
+    [
+      45.78919,
+      -112.95767,
+      1728.1,
+      1217.49
+    ],
+    [
+      45.78842,
+      -112.95817,
+      1728.9,
+      1217.58
+    ],
+    [
+      45.78764,
+      -112.95866,
+      1729.7,
+      1217.68
+    ],
+    [
+      45.78609,
+      -112.95966,
+      1731.2,
+      1217.87
+    ],
+    [
+      45.78531,
+      -112.96016,
+      1732.0,
+      1217.96
+    ],
+    [
+      45.78443,
+      -112.96042,
+      1733.1,
+      1218.06
+    ],
+    [
+      45.78267,
+      -112.96094,
+      1735.2,
+      1218.26
+    ],
+    [
+      45.7818,
+      -112.9612,
+      1736.3,
+      1218.36
+    ],
+    [
+      45.78092,
+      -112.96146,
+      1737.4,
+      1218.46
+    ],
+    [
+      45.78003,
+      -112.96172,
+      1738.5,
+      1218.56
+    ],
+    [
+      45.77828,
+      -112.96224,
+      1740.6,
+      1218.76
+    ],
+    [
+      45.77739,
+      -112.9625,
+      1741.7,
+      1218.86
+    ],
+    [
+      45.77652,
+      -112.96276,
+      1742.8,
+      1218.96
+    ],
+    [
+      45.77476,
+      -112.96328,
+      1744.9,
+      1219.16
+    ],
+    [
+      45.77388,
+      -112.96353,
+      1746.0,
+      1219.26
+    ],
+    [
+      45.77322,
+      -112.96426,
+      1748.3,
+      1219.35
+    ],
+    [
+      45.77189,
+      -112.96571,
+      1753.0,
+      1219.54
+    ],
+    [
+      45.77157,
+      -112.96688,
+      1755.0,
+      1219.63
+    ],
+    [
+      45.77125,
+      -112.96806,
+      1757.0,
+      1219.73
+    ],
+    [
+      45.77123,
+      -112.96922,
+      1757.9,
+      1219.82
+    ],
+    [
+      45.7712,
+      -112.97155,
+      1759.6,
+      1220.0
+    ],
+    [
+      45.77118,
+      -112.97271,
+      1760.4,
+      1220.09
+    ],
+    [
+      45.77116,
+      -112.97388,
+      1761.3,
+      1220.18
+    ],
+    [
+      45.77112,
+      -112.9762,
+      1763.0,
+      1220.37
+    ],
+    [
+      45.77076,
+      -112.97709,
+      1764.0,
+      1220.44
+    ],
+    [
+      45.77039,
+      -112.97798,
+      1765.0,
+      1220.53
+    ],
+    [
+      45.77003,
+      -112.97887,
+      1766.0,
+      1220.6
+    ],
+    [
+      45.76895,
+      -112.98052,
+      1768.0,
+      1220.78
+    ],
+    [
+      45.76823,
+      -112.98129,
+      1769.0,
+      1220.88
+    ],
+    [
+      45.76752,
+      -112.98205,
+      1770.0,
+      1220.98
+    ],
+    [
+      45.76608,
+      -112.98358,
+      1772.0,
+      1221.18
+    ],
+    [
+      45.76537,
+      -112.98434,
+      1773.0,
+      1221.28
+    ],
+    [
+      45.76465,
+      -112.98511,
+      1774.0,
+      1221.38
+    ],
+    [
+      45.76393,
+      -112.98587,
+      1775.0,
+      1221.48
+    ],
+    [
+      45.7625,
+      -112.9874,
+      1777.0,
+      1221.68
+    ],
+    [
+      45.76178,
+      -112.98816,
+      1778.0,
+      1221.78
+    ],
+    [
+      45.76107,
+      -112.98893,
+      1779.0,
+      1221.88
+    ],
+    [
+      45.75963,
+      -112.99045,
+      1781.0,
+      1222.08
+    ],
+    [
+      45.75891,
+      -112.99122,
+      1782.0,
+      1222.17
+    ],
+    [
+      45.7582,
+      -112.99198,
+      1783.0,
+      1222.27
+    ],
+    [
+      45.75676,
+      -112.99351,
+      1785.0,
+      1222.47
+    ],
+    [
+      45.75605,
+      -112.99428,
+      1786.0,
+      1222.57
+    ],
+    [
+      45.75533,
+      -112.99504,
+      1787.0,
+      1222.67
+    ],
+    [
+      45.75461,
+      -112.9958,
+      1788.0,
+      1222.77
+    ],
+    [
+      45.75318,
+      -112.99733,
+      1790.0,
+      1222.97
+    ],
+    [
+      45.75246,
+      -112.9981,
+      1791.0,
+      1223.07
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJa5uV6PbMW1MRUXW7WjmCm1E",
+      "name": "Rustic Cabin Getaway near Wise River – The Tommy James Place. Pet-Friendly!",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 45.749462,
+      "lon": -113.000908,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1223.5,
+      "address": "Montana 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.749462,-113.000908"
+    },
+    {
+      "id": "ChIJfT1vDSXLW1MRCmGoaPbnkTg",
+      "name": "The Big He Pizza Company",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 45.791473,
+      "lon": -112.950525,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 1216.7,
+      "address": "P.O. Box 111, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 11:30 AM – 10:30 PM",
+        "Tuesday: 11:30 AM – 10:30 PM",
+        "Wednesday: 11:30 AM – 10:30 PM",
+        "Thursday: 11:30 AM – 10:30 PM",
+        "Friday: 11:30 AM – 10:30 PM",
+        "Saturday: 11:30 AM – 10:30 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791473,-112.950525"
+    },
+    {
+      "id": "ChIJFXxDeMXLW1MR46EmZAb1dvg",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 45.791473,
+      "lon": -112.950525,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 1216.7,
+      "address": "65209 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM",
+        "Tuesday: 8:00 AM – 12:00 PM",
+        "Wednesday: 8:00 AM – 12:00 PM",
+        "Thursday: 8:00 AM – 12:00 PM",
+        "Friday: 8:00 AM – 12:00 PM",
+        "Saturday: 9:00 – 11:00 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791473,-112.950525"
+    },
+    {
+      "id": "ChIJVVVVVVViWVMR8GBeDzpr7LQ",
+      "name": "Wise River Mercantile",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "general_store",
+      "lat": 45.79137,
+      "lon": -112.950314,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 1216.7,
+      "address": "65221 Mountain Hwy 43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 6:00 PM",
+        "Tuesday: 7:00 AM – 6:00 PM",
+        "Wednesday: 7:00 AM – 6:00 PM",
+        "Thursday: 7:00 AM – 6:00 PM",
+        "Friday: 7:00 AM – 6:00 PM",
+        "Saturday: 7:00 AM – 6:00 PM",
+        "Sunday: 7:00 AM – 6:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791370,-112.950314"
+    },
+    {
+      "id": "ChIJ__9jfsXLW1MRLIbjbYIARug",
+      "name": "Big Hole River Cabins",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 45.791433,
+      "lon": -112.950249,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 1216.7,
+      "address": "65221 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791433,-112.950249"
+    },
+    {
+      "id": "ChIJC4ycIcXLW1MRBFVnaQA3Whw",
+      "name": "Wise River Club",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.792249,
+      "lon": -112.954419,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 1217.1,
+      "address": "65013 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 11:00 AM – 8:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 9:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.792249,-112.954419"
+    },
+    {
+      "id": "ChIJd7Ypz3DNW1MR-W5oEQFp5bI",
+      "name": "Flying Cloud Ranch",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.69965,
+      "lon": -113.043394,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 1230.3,
+      "address": "36680 Pioneer Mountains Scenic By-Way, Wise River, MT 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.699650,-113.043394"
+    },
+    {
+      "id": "ChIJsbBjEDXKW1MRcEtiSZI8ONw",
+      "name": "US Forest Services Ranger Station",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 45.791646,
+      "lon": -112.940855,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 1215.9,
+      "address": "65600 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791646,-112.940855"
+    },
+    {
+      "id": "ChIJKbVBOWfLW1MRBVHDvZ67BlI",
+      "name": "The Rod Shop",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.792498,
+      "lon": -112.957373,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 1217.1,
+      "address": "64800 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 8:00 – 10:00 AM",
+        "Tuesday: 8:00 AM – 2:00 PM",
+        "Wednesday: 8:00 AM – 2:00 PM",
+        "Thursday: 8:00 AM – 2:00 PM",
+        "Friday: 8:00 AM – 2:00 PM",
+        "Saturday: 8:00 AM – 2:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.792498,-112.957373"
+    },
+    {
+      "id": "ChIJxQYZSKoyWlMRCb7S764H-AU",
+      "name": "Big Hole Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "lodge",
+      "lat": 45.701443,
+      "lon": -113.038072,
+      "distanceToTrailKm": 0.14,
+      "routeKm": 1230.1,
+      "address": "36894 Pioneer Mountains Scenic, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: 12:00 – 10:00 AM",
+        "Sunday: 12:00 PM – 12:00 AM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.701443,-113.038072"
+    },
+    {
+      "id": "ChIJbQbpADjLW1MR7PZaBMPE41M",
+      "name": "H Bar J Saloon and Cafe",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 45.792842,
+      "lon": -112.958086,
+      "distanceToTrailKm": 0.2,
+      "routeKm": 1217.1,
+      "address": "18098734301030000, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: Closed",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.792842,-112.958086"
+    },
+    {
+      "id": "ChIJe7I7Kx3aW1MRj1dKiMwb-ew",
+      "name": "Wise River Campgrounds",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 45.790332,
+      "lon": -112.954286,
+      "distanceToTrailKm": 0.24,
+      "routeKm": 1217.1,
+      "address": "MT-43, Wise River, MT 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.790332,-112.954286"
+    },
+    {
+      "id": "ChIJmeCPmmrLW1MRoYwg0rqmdGo",
+      "name": "Happy Camper Coffee Shop",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 45.791035,
+      "lon": -112.94789,
+      "distanceToTrailKm": 0.25,
+      "routeKm": 1216.7,
+      "address": "65270 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 4:00 PM",
+        "Tuesday: 7:00 AM – 4:00 PM",
+        "Wednesday: 7:00 AM – 4:00 PM",
+        "Thursday: 7:00 AM – 4:00 PM",
+        "Friday: 7:00 AM – 4:00 PM",
+        "Saturday: 7:00 AM – 4:00 PM",
+        "Sunday: 7:00 AM – 4:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791035,-112.947890"
+    },
+    {
+      "id": "ChIJqYRGOU_KW1MRaarTnZNq6Zo",
+      "name": "Complete Fly Fisher",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.786925,
+      "lon": -112.917607,
+      "distanceToTrailKm": 0.26,
+      "routeKm": 1213.8,
+      "address": "66771 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.786925,-112.917607"
+    },
+    {
+      "id": "ChIJ-1ewAcCema0R-J_aO6S64Tg",
+      "name": "Family Recipe",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 45.791923,
+      "lon": -112.947623,
+      "distanceToTrailKm": 0.28,
+      "routeKm": 1216.7,
+      "address": "65317 MT-43, Wise River, MT 59762, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 10:00 AM – 3:00 PM",
+        "Thursday: 10:00 AM – 3:00 PM",
+        "Friday: 10:00 AM – 3:00 PM",
+        "Saturday: 10:00 AM – 3:00 PM",
+        "Sunday: 10:00 AM – 3:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.791923,-112.947623"
+    },
+    {
+      "id": "ChIJj4EGk_XMW1MRreQlCBtQrk8",
+      "name": "Welcome to Wise River - The Tommy James Place",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 45.752628,
+      "lon": -112.998734,
+      "distanceToTrailKm": 0.39,
+      "routeKm": 1223.5,
+      "address": "Montana 59762, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=45.752628,-112.998734"
+    }
+  ],
+  "prevTown": {
+    "slug": "butte",
+    "name": "Butte",
+    "routeKm": 1132.4
+  },
+  "nextTown": {
+    "slug": "polaris",
+    "name": "Polaris",
+    "routeKm": 1272.3
+  }
+}

@@ -1,13 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
+import { vi } from 'vitest';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { SettingsService } from '../../framework/settings/settings.service';
 import { WeatherService } from '../../framework/weather/weather.service';
+import { FileIoService } from '../../system/hardware/file-io.service';
 import { ElevationProfileViewModel } from './elevation-profile.viewmodel';
 
 describe('ElevationProfileViewModel', () => {
-  const createVm = (trackPoints: [number, number, number, number, number][], totalMiles = 10) => {
+  let downloadSpy: ReturnType<typeof vi.fn>;
+
+  const createVm = (
+    trackPoints: [number, number, number, number, number][],
+    totalMiles = 10,
+    surfaceIntervals: any[] = [],
+    climbs: any[] = [],
+  ) => {
+    downloadSpy = vi.fn(() => true);
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
@@ -15,9 +25,10 @@ describe('ElevationProfileViewModel', () => {
         {
           provide: RouteDataService,
           useValue: {
+            activeRouteId: signal('test-route'),
             trackPoints: signal(trackPoints),
             passes: signal([]),
-            climbs: signal([]),
+            climbs: signal(climbs),
             totalDistanceMiles: totalMiles,
           },
         },
@@ -25,14 +36,17 @@ describe('ElevationProfileViewModel', () => {
           provide: SettingsService,
           useValue: {
             paceMode: signal('power'),
-            riderPowerWatts: signal(150),
+            riderPowerWatts: signal(180),
             avgSpeedMph: signal(10),
+            totalSystemMassKg: signal(90),
           },
         },
         {
           provide: EtaPhysicsService,
           useValue: {
             cacheVersion: signal(0),
+            surfaceIntervals: signal(surfaceIntervals),
+            calculateEtaSeconds: () => 3600,
             getClimbPhysicsStats: () => ({
               estimatedSeconds: 600,
               hikeBikeDistanceKm: 0,
@@ -45,6 +59,10 @@ describe('ElevationProfileViewModel', () => {
         {
           provide: WeatherService,
           useValue: { getClimbForecast: () => null },
+        },
+        {
+          provide: FileIoService,
+          useValue: { downloadTextFile: downloadSpy },
         },
       ],
     });
@@ -105,5 +123,70 @@ describe('ElevationProfileViewModel', () => {
     vm.handleScrubRatio(0.5, true);
     expect(vm.scrubData()).toBeTruthy();
     expect(vm.isPinned()).toBe(true);
+  });
+
+  it('should map surface strip segments, zoom to climb window, compute summitClockTimeFormatted, and export Zwift .zwo', () => {
+    const climb = {
+      id: 'c1',
+      name: 'Cottonwood Pass',
+      state: 'CO',
+      startMile: 2,
+      endMile: 6,
+      startKm: 3.22,
+      endKm: 9.66,
+      lengthMiles: 4,
+      lengthKm: 6.44,
+      startElevationMeters: 2500,
+      summitElevationMeters: 3000,
+      startElevationFeet: 8202,
+      summitElevationFeet: 9842,
+      elevationGainMeters: 500,
+      elevationGainFeet: 1640,
+      avgGradePercent: 7.7,
+      maxGradePercent: 11.2,
+      isIconic: true,
+      category: 'Cat 1',
+      fiets_score: 5.4,
+      surface_summary: '80% gravel, 20% paved',
+    };
+    const vm = createVm(
+      [
+        [38.8, -106.4, 2400, 0, 0],
+        [38.8, -106.45, 2500, 3.22, 2],
+        [38.8, -106.5, 3000, 9.66, 6],
+        [38.8, -106.55, 2800, 16.09, 10],
+      ],
+      10,
+      [
+        [0, 5, 'primary', 'asphalt', 'grade1'],
+        [5, 16, 'track', 'gravel', 'grade2'],
+      ],
+      [climb],
+    );
+
+    vm.zoomMode.set('full');
+    const strips = vm.surfaceStripSegments();
+    expect(strips.length).toBeGreaterThanOrEqual(2);
+    expect(strips[0].label).toBe('Paved');
+    expect(strips[1].label).toBe('Gravel');
+
+    vm.zoomToClimb(climb);
+    expect(vm.customWindow()?.label).toBe('Cottonwood Pass');
+    expect(vm.activeWindow().start).toBeLessThanOrEqual(2);
+    expect(vm.activeWindow().end).toBeGreaterThanOrEqual(6);
+
+    vm.clearCustomWindow();
+    expect(vm.customWindow()).toBeNull();
+
+    const withStatus = vm.climbsWithStatus();
+    expect(withStatus[0].summitClockTimeFormatted).toBeTruthy();
+
+    const ergXml = vm.exportClimbZwift(climb, 'erg');
+    expect(ergXml).toContain('<workout_file>');
+    expect(ergXml).toContain('<SteadyState');
+    expect(downloadSpy).toHaveBeenCalledWith('cottonwood-pass-erg.zwo', ergXml, 'application/xml');
+
+    const freeXml = vm.exportClimbZwift(climb, 'freeride');
+    expect(freeXml).toContain('<FreeRide');
   });
 });

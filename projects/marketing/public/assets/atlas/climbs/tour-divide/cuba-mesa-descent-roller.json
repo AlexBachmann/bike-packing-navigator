@@ -1,0 +1,295 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-142",
+    "slug": "cuba-mesa-descent-roller",
+    "name": "Cuba Mesa Descent Roller",
+    "category": "Cat 4",
+    "startKm": 3485.98,
+    "endKm": 3486.55,
+    "lengthKm": 0.57,
+    "elevationGainM": 32,
+    "avgGradePct": 5.5,
+    "maxGradePct": 8.0,
+    "startEleM": 2630,
+    "summitEleM": 2662,
+    "isIconic": false,
+    "surfaceSummary": "paved (grade2)",
+    "parkName": "Santa Fe National Forest",
+    "trailName": "Forest Road 103",
+    "landmark": "Cuba Valley",
+    "state": "",
+    "notes": "Final rocky doubletrack roller before plunging into Cuba, NM. Fast gravel descent dropping into the arid Chaco plateau.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 3485.5,
+      "ele": 2635.0,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 3485.59,
+      "ele": 2631.0,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 3485.65,
+      "ele": 2633.0,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 3485.71,
+      "ele": 2635.0,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 3485.8,
+      "ele": 2632.7,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 3485.89,
+      "ele": 2630.3,
+      "gradePct": -2.7,
+      "hab": false
+    },
+    {
+      "km": 3485.98,
+      "ele": 2628.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 3486.03,
+      "ele": 2632.5,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 3486.09,
+      "ele": 2637.0,
+      "gradePct": 7.8,
+      "hab": false
+    },
+    {
+      "km": 3486.17,
+      "ele": 2641.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3486.26,
+      "ele": 2645.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3486.34,
+      "ele": 2649.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3486.41,
+      "ele": 2654.7,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 3486.48,
+      "ele": 2660.3,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 3486.55,
+      "ele": 2666.0,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 3486.63,
+      "ele": 2659.0,
+      "gradePct": -9.0,
+      "hab": false
+    },
+    {
+      "km": 3486.7,
+      "ele": 2652.0,
+      "gradePct": -9.1,
+      "hab": false
+    },
+    {
+      "km": 3486.8,
+      "ele": 2645.3,
+      "gradePct": -7.4,
+      "hab": false
+    },
+    {
+      "km": 3486.88,
+      "ele": 2638.7,
+      "gradePct": -7.4,
+      "hab": false
+    },
+    {
+      "km": 3486.97,
+      "ele": 2632.0,
+      "gradePct": -7.5,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      36.00234,
+      -106.83896,
+      2635.0,
+      3485.5
+    ],
+    [
+      36.00194,
+      -106.83814,
+      2631.0,
+      3485.59
+    ],
+    [
+      36.00139,
+      -106.83824,
+      2633.0,
+      3485.65
+    ],
+    [
+      36.00084,
+      -106.83834,
+      2635.0,
+      3485.71
+    ],
+    [
+      36.00018,
+      -106.8389,
+      2632.7,
+      3485.8
+    ],
+    [
+      35.99952,
+      -106.83947,
+      2630.3,
+      3485.89
+    ],
+    [
+      35.99887,
+      -106.84003,
+      2628.0,
+      3485.98
+    ],
+    [
+      35.99874,
+      -106.84066,
+      2632.5,
+      3486.03
+    ],
+    [
+      35.99863,
+      -106.84129,
+      2637.0,
+      3486.09
+    ],
+    [
+      35.99802,
+      -106.84179,
+      2641.0,
+      3486.17
+    ],
+    [
+      35.99741,
+      -106.84229,
+      2645.0,
+      3486.26
+    ],
+    [
+      35.99681,
+      -106.8428,
+      2649.0,
+      3486.34
+    ],
+    [
+      35.99619,
+      -106.84299,
+      2654.7,
+      3486.41
+    ],
+    [
+      35.99557,
+      -106.84319,
+      2660.3,
+      3486.48
+    ],
+    [
+      35.99495,
+      -106.84338,
+      2666.0,
+      3486.55
+    ],
+    [
+      35.99459,
+      -106.84413,
+      2659.0,
+      3486.63
+    ],
+    [
+      35.99423,
+      -106.84487,
+      2652.0,
+      3486.7
+    ],
+    [
+      35.9943,
+      -106.84585,
+      2645.3,
+      3486.8
+    ],
+    [
+      35.99438,
+      -106.84684,
+      2638.7,
+      3486.88
+    ],
+    [
+      35.99446,
+      -106.84783,
+      2632.0,
+      3486.97
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "nacimiento-mountains-crest",
+    "name": "Nacimiento Mountains Crest",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "chaco-mesa-divide",
+    "name": "Chaco Mesa Divide",
+    "category": "Cat 4"
+  }
+}

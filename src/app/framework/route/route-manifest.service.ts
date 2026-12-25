@@ -2,10 +2,14 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, from, of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
-import { RouteSummary, RouteManifest } from '../../data/models/route.model';
+import { RouteSummary, RouteManifest, RouteDataPackage } from '../../data/models/route.model';
 import { SettingsService } from '../settings/settings.service';
 import { NetworkStatusService } from '../../system/network/network-status.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
+import { LocalStorageAdapter } from '../../system/storage/local-storage.adapter';
+import { PmtilesMetadataService } from '../../system/pmtiles/pmtiles-metadata.service';
+
+export const CUSTOM_ROUTES_STORAGE_KEY = 'bpn_custom_routes_v1';
 
 export interface RouteSelectResult {
   ok: boolean;
@@ -43,7 +47,12 @@ export class RouteManifestService {
   private readonly settings = inject(SettingsService);
   private readonly networkStatus = inject(NetworkStatusService);
   private readonly offlineDb = inject(OfflineRouteDbService);
+  private readonly localStorageAdapter = inject(LocalStorageAdapter);
+  private readonly pmtilesMeta = inject(PmtilesMetadataService);
 
+  private staticRoutes: RouteSummary[] = [];
+
+  readonly customRoutes = signal<RouteSummary[]>([]);
   readonly availableRoutes = signal<RouteSummary[]>([]);
   readonly activeRouteId = signal<string | null>(null);
   readonly isLoading = signal<boolean>(false);
@@ -62,23 +71,91 @@ export class RouteManifestService {
   loadManifest(): Observable<RouteSummary[]> {
     this.isLoading.set(true);
     this.error.set(null);
+    const loadedCustom = this.loadCustomRoutes();
 
     return this.http.get<RouteManifest | RouteSummary[]>('/data/routes.json').pipe(
       map((res) => (Array.isArray(res) ? res : (res?.routes ?? []))),
       tap((routes) => {
-        this.availableRoutes.set(routes);
+        this.staticRoutes = routes;
+        this.pmtilesMeta.registerRouteSizes(routes);
+        const merged = this.mergeRoutes(routes, loadedCustom);
+        this.availableRoutes.set(merged);
         this.isLoading.set(false);
       }),
-      switchMap((routes) =>
-        from(this.initializeActiveRoute(routes)).pipe(map(() => routes))
+      map((routes) => this.mergeRoutes(routes, this.customRoutes())),
+      switchMap((mergedRoutes) =>
+        from(this.initializeActiveRoute(mergedRoutes)).pipe(map(() => mergedRoutes))
       ),
       catchError((err) => {
         console.error('Failed to load route manifest:', err);
         this.error.set('Failed to load available routes manifest.');
+        this.availableRoutes.set([...this.customRoutes()]);
         this.isLoading.set(false);
-        return of([]);
+        return of([...this.customRoutes()]);
       })
     );
+  }
+
+  /**
+   * Loads persisted custom GPX route summaries and merges them into `availableRoutes`.
+   */
+  loadCustomRoutes(): RouteSummary[] {
+    const stored = this.localStorageAdapter.getJson<RouteSummary[]>(CUSTOM_ROUTES_STORAGE_KEY);
+    const valid = Array.isArray(stored)
+      ? stored
+          .filter((r) => r && typeof r.id === 'string' && r.id.length > 0)
+          .map((r) => ({ ...r, isCustom: true }))
+      : [];
+    this.customRoutes.set(valid);
+    this.availableRoutes.set(this.mergeRoutes(this.staticRoutes, valid));
+    return valid;
+  }
+
+  /**
+   * Persists a custom GPX route package into IndexedDB and registers its summary
+   * alongside the static manifest.
+   */
+  async registerCustomRoute(summary: RouteSummary, pkg: RouteDataPackage): Promise<void> {
+    const customSummary: RouteSummary = {
+      ...summary,
+      isCustom: true
+    };
+    const customPkg: RouteDataPackage = {
+      ...pkg,
+      routeId: customSummary.id
+    };
+
+    await this.offlineDb.saveRoutePackage(customPkg);
+
+    const nextCustom = [
+      ...this.customRoutes().filter((r) => r.id !== customSummary.id),
+      customSummary
+    ];
+    this.customRoutes.set(nextCustom);
+    this.localStorageAdapter.setJson(CUSTOM_ROUTES_STORAGE_KEY, nextCustom);
+    this.availableRoutes.set(this.mergeRoutes(this.staticRoutes, nextCustom));
+  }
+
+  /**
+   * Removes a custom GPX route from IndexedDB and the manifest list.
+   */
+  async deleteCustomRoute(routeId: string): Promise<void> {
+    await this.offlineDb.removeRoutePackage(routeId);
+
+    const nextCustom = this.customRoutes().filter((r) => r.id !== routeId);
+    this.customRoutes.set(nextCustom);
+    this.localStorageAdapter.setJson(CUSTOM_ROUTES_STORAGE_KEY, nextCustom);
+    this.availableRoutes.set(this.mergeRoutes(this.staticRoutes, nextCustom));
+
+    if (this.activeRouteId() === routeId) {
+      await this.selectRoute(null);
+    }
+  }
+
+  private mergeRoutes(staticList: RouteSummary[], customList: RouteSummary[]): RouteSummary[] {
+    const staticIds = new Set(staticList.map((r) => r.id));
+    const uniqueCustom = customList.filter((r) => !staticIds.has(r.id));
+    return [...staticList, ...uniqueCustom];
   }
 
   private async initializeActiveRoute(routes: RouteSummary[]): Promise<void> {
@@ -127,7 +204,7 @@ export class RouteManifestService {
       return { ok: false, reason: 'not-found', message };
     }
 
-    if (!this.networkStatus.isOnline()) {
+    if (!this.networkStatus.isOnline() && !summary?.isCustom) {
       const isCached = await this.offlineDb.isRouteCached(routeId);
       if (!isCached) {
         const routeName = summary?.name || routeId;

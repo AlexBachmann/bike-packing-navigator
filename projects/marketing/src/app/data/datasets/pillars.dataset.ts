@@ -10,12 +10,12 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     formula:
       'Know your exact arrival time at remote towns before the single grocery store closes at 7 PM.',
     description:
-      'Calculates real travel velocity over 50m microsegments using Newtonian power equilibrium, surface rolling resistance, loaded rig weight, aerodynamic drag, and exponential rider fatigue.',
+      'Calculates real travel velocity over 500m-smoothed gradients using Newtonian power equilibrium, wind vectors, barometric air density ρ(h), wet-mud Crr, dynamic consumable mass depletion, heat derating, and multi-day fatigue drift.',
     deepDiveSpecs: [
-      'Mountain power balance accounts for 40kg bike, gear, and water weight',
-      'Rolling resistance calibrated for chunky gravel, loose scree, and deep sand',
-      'Automatic transition to hike-a-bike pacing on steep alpine pitches >14%',
-      'Fatigue modeling factors multi-day exhaustion and headwinds into ETA',
+      'Power equilibrium models your custom rider, loaded bike, gear, and depleting water/food mass',
+      'Barometric air density ρ(h) & wet-mud Crr multipliers calibrate speed across altitude and rain',
+      '500m smoothed gradients prevent false hike-a-bike triggers and integrate wind vector drag',
+      'Multi-day fatigue drift & heat derating sharpen ETAs against real store closing hours',
     ],
     route: '/features/eta-modeling',
     iconSvg: 'M13 10V3L4 14h7v7l9-11h-7z',
@@ -29,12 +29,12 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     formula:
       'Get warned of opposing 30 km/h headwinds and derailleur-snapping bentonite mud before you ride into them.',
     description:
-      'Matches your projected arrival time at upcoming trail miles to localized hourly atmospheric forecasts. Decomposes wind into true headwind resistance and warns of afternoon alpine storm windows.',
+      'Matches 7-day Open-Meteo forecasts along your projected trajectory with elevation lapse-rate correction and offline NOAA solar sunrise/sunset times for pass storms, soil-moisture mud, freezing levels, and gusts.',
     deepDiveSpecs: [
-      'Forward-trajectory matching forecasts conditions where you will be tomorrow, not where you stand today',
-      '5-tier hazard hierarchy: Severe Thunderstorms > Heavy Mud > Headwinds > Crosswinds > Clear',
-      'Unpaved clay warnings alert to impassable bentonite peanut-butter mud during rain',
-      'High-pass temperature modeling guides critical bivvy vs push-through decisions',
+      '7-day trajectory matching forecasts wind gusts, apparent temp, humidity, and precip probability',
+      'Soil-moisture clay mud alerts, freezing-level / snowfall warnings, and UV index exposure cues',
+      'Elevation lapse-rate correction adjusts coarse valley forecasts to true summit altitude',
+      'Offline NOAA solar ephemeris computes sunrise, sunset, and daylight remaining with zero signal',
     ],
     route: '/features/weather-hazards',
     iconSvg:
@@ -49,12 +49,12 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     formula:
       'Eliminate backcountry bonking with calorie targets tuned to your loaded rig weight and climbing meters.',
     description:
-      'Eliminates remote bonking by translating mechanical pedaling work and elevation gain into real calorie burn, active hydration requirements, and aisle-by-aisle grocery checklists.',
+      'Eliminates remote bonking with personalized BMR demographics, weather-scaled hydration and sodium rates, GI carb-oxidation gauges, dietary-tagged recipes, and multi-stop resupply itineraries.',
     deepDiveSpecs: [
-      'Power-based active burn calculation converts mechanical wattage directly into calories needed',
-      'Department-organized grocery lists (Produce, Bakery, Canned, Snacks) for 5-minute town resupply',
-      'Consumable weight tracking helps you avoid hauling redundant food over high passes',
-      'Field-tested backcountry recipe catalog with optimized carb, protein, and sodium ratios',
+      'Personalized BMR (height, age, sex, body weight only) paired with heat-scaled fluid & sodium rates',
+      'GI carb-oxidation gauge (g/hr) keeps fueling within gut tolerance during ultra-distance pushes',
+      'Multi-stop itinerary chaining plus dietary tags (vegan, gluten-free, nut-free, dairy-free)',
+      'Aisle-grouped grocery checklists with ETA opening_hours & CLOSED_TEMPORARILY checks',
     ],
     route: '/features/resupply-nutrition',
     iconSvg:
@@ -69,12 +69,12 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     formula:
       'Clear 4-tier water reliability and automatic alarms when dry stretches exceed 30 kilometers.',
     description:
-      'Protects against life-threatening dehydration in arid expanses like the Great Divide Basin through 4-tier reliability classification, spatial deduplication, and proximity countdown alerts.',
+      'Protects against dehydration and closed resupply stops through 4-tier water safety badges, opening_hours ETA checks, CLOSED_TEMPORARILY alerts, bailout town lookup, and proximity countdown chimes.',
     deepDiveSpecs: [
-      'Tier 1: Potable Tap, Tier 2: Artesian Spring, Tier 3: Filtered Creek, Tier 4: Emergency Tank',
-      '30 km dry stretch alarm prompts carrying 4-6L of water before entering arid basins',
-      'Glanceable heads-up countdown alerts (1k, 500m, 250m, 50m, HERE) in top cockpit corner',
-      'Spatial deduplication merges duplicate markers so rough descents remain decluttered',
+      'Water treatment, reliability & seasonal badges (Tier 1 tap through Tier 4 emergency tank)',
+      'opening_hours ETA checks and CLOSED_TEMPORARILY warnings prevent riding to shuttered stores',
+      'Nearest bailout / escape town lookup plus audio turn and proximity chimes with mute controls',
+      'Spatial deduplication merges duplicate pins within 200m to keep descents decluttered',
     ],
     route: '/features/waypoint-water',
     iconSvg:
@@ -92,9 +92,9 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
       'Replaces drifting barometric sensors with satellite digital elevation contours. Displays slope gradient color spectrums, real-time vertical ascent metrics, and summit storm arrival windows.',
     deepDiveSpecs: [
       'Color-coded gradient bands: <4% rolling green, 4-8% yellow, 8-12% orange, >12% crimson hike-a-bike',
-      'Daylight pass arrival calculations help you crest exposed passes before afternoon lightning',
-      'Hike-a-bike fatigue modeling accounts for walking loaded rigs on brutal gradients',
-      'Glanceable vertical climbing meters, current grade %, and distance to pass crest',
+      'Client-side Zwift .zwo climb workout export (ERG & FreeRide modes) for race-specific prep',
+      'Hike-a-bike fatigue modeling on 500m-smoothed grades with daylight summit arrival windows',
+      'Glanceable vertical climbing meters, current grade %, FIETS score, and distance to crest',
     ],
     route: '/features/climb-analytics',
     iconSvg: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
@@ -110,10 +110,10 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     description:
       'Zero fragile image tiles. Delivers compact single-file vector packages saved to your device in seconds. Features full 18km trail corridor contours, 60fps dead-reckoning, and off-course alerts.',
     deepDiveSpecs: [
-      'Entire 4,300 km trail corridor downloads in seconds and takes minimal device storage',
-      'Smooth 60fps vector navigation with high-contrast topographic styling for bright sunlight',
-      'Canyon dead-reckoning keeps route guidance moving during deep mountain GPS blackouts',
-      'Off-course vibration and sound alarms trigger immediately if you take a wrong fork at night',
+      'Entire 4,300 km trail corridor downloads in seconds and stores in IndexedDB on-device',
+      'Night HUD mode (auto/on/off), audio turn & proximity chimes, and live GPS breadcrumb recording',
+      'Custom GPX route import, one-tap GPX track export, and cross-device JSON backup/restore',
+      'Off-course audio alerts and canyon dead-reckoning keep guidance reliable with zero cell service',
     ],
     route: '/features/offline-mapping',
     iconSvg:
@@ -123,17 +123,17 @@ export const FEATURE_PILLARS: readonly FeaturePillarItem[] = [
     id: 'open-source',
     pillarNumber: 7,
     title: 'Open-Source Philosophy & Community Trust',
-    badge: '100% Free MIT · 0 Telemetry',
+    badge: '100% Free MIT · Privacy-First',
     badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-950/40',
     formula:
-      '100% free under MIT with zero subscriptions, zero accounts, and zero telemetry tracking.',
+      '100% free under MIT with zero subscriptions, zero accounts, and opt-out privacy-preserving analytics.',
     description:
-      'Built for endurance athletes, not venture capitalists. 100% Free and Open Source under MIT License. All data lives on your device with zero telemetry and zero corporate paywalls.',
+      'Built for endurance athletes, not venture capitalists. 100% Free and Open Source under MIT License. Routes, maps, and GPX tracks stay on your device; optional broad-area analytics never send exact GPS coordinates and can be disabled in one tap.',
     deepDiveSpecs: [
       'Permissive MIT License guarantees the platform remains permanently free and open to everyone',
       'Zero accounts, zero passwords, zero credit cards, and zero $80/year subscription paywalls',
-      'Complete data sovereignty: zero GPS tracks, health stats, or coordinates ever leave your phone',
-      'Community-driven: inspect all calculations, contribute verified water points, or add custom GPX routes',
+      'No exact GPS coordinates ever uploaded — privacy-preserving analytics are opt-out in Settings',
+      'Full data portability: custom GPX import/export, Zwift .zwo export, and JSON backup/restore',
     ],
     route: '/features/open-source',
     iconSvg:

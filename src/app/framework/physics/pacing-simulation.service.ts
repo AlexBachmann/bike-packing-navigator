@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { SettingsService } from '../settings/settings.service';
-import { CyclingPhysicsEngine, STEP_METERS } from './cycling-physics.engine';
+import { CyclingPhysicsEngine, STEP_METERS, barometricAirDensity } from './cycling-physics.engine';
 import { TerrainProfileService, TrackPointTuple } from './terrain-profile.service';
 import {
   RouteSegment,
@@ -9,11 +9,52 @@ import {
   ClimbPhysicsStats,
   SimulationContext
 } from '../../data/models/physics.model';
+import {
+  EmpiricalPhysicsModel,
+  EmpiricalSegmentTuple
+} from '../../data/models/empirical.model';
+import {
+  getEmpiricalSegmentWithCursor,
+  interpolateAltitudeMultiplier,
+  interpolateEffortMultiplier,
+  interpolateFatigueMultiplier
+} from '../../data/math/empirical-math';
+import { WET_MUD_CRR_MULTIPLIER } from '../../data/math/physics-constants';
+import { isMudSusceptibleSurface } from './terrain-profile.service';
 import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
+import { calculateBearing } from '../../data/math/geo-math';
+
+export interface WeatherPhysicsConditions {
+  headwindMs?: number;       // positive = opposing headwind (m/s)
+  rainMmH?: number;          // precipitation mm/h
+  soilMoisture?: number;     // 0..1 volumetric fraction
+  apparentTempC?: number;    // apparent temperature C
+}
+
+export type WeatherPhysicsLookup = (
+  routeKm: number,
+  etaSeconds: number,
+  travelBearingDeg: number
+) => WeatherPhysicsConditions | null;
+
+export interface EmpiricalSimulationConfig {
+  physicsModel: EmpiricalPhysicsModel;
+  segments: EmpiricalSegmentTuple[];
+  startRideDay?: number;
+}
+
+export interface PacingSimulationOptions {
+  weatherLookup?: WeatherPhysicsLookup | null;
+  fatigueDriftEnabled?: boolean;
+  consumableMassDepletionKg?: number;
+  paceCalibrationFactor?: number;
+  empirical?: EmpiricalSimulationConfig | null;
+}
 
 interface SimulationStepState {
   eleCursor: number;
   surfCursor: number;
+  empiricalCursor: number;
   prevEle: number;
   climbSurgeElapsedSec: number;
   inCooloff: boolean;
@@ -46,7 +87,8 @@ export class PacingSimulationService {
   simulateSegments(
     startKm: number,
     maxDistanceKm: number,
-    customContext?: Partial<SimulationContext>
+    customContext?: Partial<SimulationContext>,
+    options?: PacingSimulationOptions
   ): RouteSegment[] {
     const pts = this.terrain.trackPoints();
     if (!pts.length) {
@@ -70,6 +112,10 @@ export class PacingSimulationService {
     const maxSurgePower = Math.round(ctx.powerWatts * (1 + ctx.climbSurgePercent / 100));
     const maxSurgeDurationSec = ctx.climbSurgeDurationMinutes * 60;
     const cooloffLimitSec = 15 * 60;
+    const rawCalibration = options?.paceCalibrationFactor ?? this.settings.paceCalibrationFactor();
+    const calibration = Number.isFinite(rawCalibration)
+      ? Math.max(0.6, Math.min(1.5, rawCalibration))
+      : 1.0;
 
     for (let i = 0; i < totalSteps; i++) {
       segments.push(
@@ -77,13 +123,16 @@ export class PacingSimulationService {
           i,
           startKm,
           stepKm,
+          maxRouteKm,
           state,
           ctx,
           pts,
           intervals,
           maxSurgePower,
           maxSurgeDurationSec,
-          cooloffLimitSec
+          cooloffLimitSec,
+          calibration,
+          options
         )
       );
     }
@@ -96,7 +145,8 @@ export class PacingSimulationService {
     maxDistanceKm: number,
     cancelToken: { cancelled: boolean },
     chunkSize: number = 10000,
-    customContext?: Partial<SimulationContext>
+    customContext?: Partial<SimulationContext>,
+    options?: PacingSimulationOptions
   ): Promise<RouteSegment[]> {
     const pts = this.terrain.trackPoints();
     if (!pts.length) {
@@ -120,6 +170,10 @@ export class PacingSimulationService {
     const maxSurgePower = Math.round(ctx.powerWatts * (1 + ctx.climbSurgePercent / 100));
     const maxSurgeDurationSec = ctx.climbSurgeDurationMinutes * 60;
     const cooloffLimitSec = 15 * 60;
+    const rawCalibration = options?.paceCalibrationFactor ?? this.settings.paceCalibrationFactor();
+    const calibration = Number.isFinite(rawCalibration)
+      ? Math.max(0.6, Math.min(1.5, rawCalibration))
+      : 1.0;
 
     for (let i = 0; i < totalSteps; i++) {
       if (i > 0 && i % chunkSize === 0) {
@@ -132,13 +186,16 @@ export class PacingSimulationService {
           i,
           startKm,
           stepKm,
+          maxRouteKm,
           state,
           ctx,
           pts,
           intervals,
           maxSurgePower,
           maxSurgeDurationSec,
-          cooloffLimitSec
+          cooloffLimitSec,
+          calibration,
+          options
         )
       );
     }
@@ -150,7 +207,8 @@ export class PacingSimulationService {
     return {
       eleCursor: 0,
       surfCursor: 0,
-      prevEle: pts.length ? this.terrain.getElevationAtKm(startKm) : 0,
+      empiricalCursor: 0,
+      prevEle: pts.length ? this.terrain.getSmoothedElevationAtKm(startKm) : 0,
       climbSurgeElapsedSec: 0,
       inCooloff: false,
       cooloffElapsedSec: 0,
@@ -163,24 +221,33 @@ export class PacingSimulationService {
     i: number,
     startKm: number,
     stepKm: number,
+    maxRouteKm: number,
     state: SimulationStepState,
     ctx: SimulationContext,
     pts: TrackPointTuple[],
     intervals: SurfaceInterval[],
     maxSurgePower: number,
     maxSurgeDurationSec: number,
-    cooloffLimitSec: number
+    cooloffLimitSec: number,
+    calibration: number,
+    options?: PacingSimulationOptions
   ): RouteSegment {
     const segStartKm = startKm + i * stepKm;
     const segEndKm = segStartKm + stepKm;
 
-    const { ele: endEle, nextIdx: nextEleIdx } = this.terrain.getElevationWithCursor(pts, segEndKm, state.eleCursor);
+    const { ele: endEle, nextIdx: nextEleIdx } = this.terrain.getSmoothedElevationWithCursor(
+      pts,
+      segEndKm,
+      state.eleCursor
+    );
     state.eleCursor = nextEleIdx;
     const startEle = state.prevEle;
     state.prevEle = endEle;
 
     const eleDelta = endEle - startEle;
     const grade = eleDelta / STEP_METERS;
+    const avgEleM = 0.5 * (startEle + endEle);
+    const rho = barometricAirDensity(avgEleM);
 
     const { roadClass, surface, tracktype, nextIdx: nextSurfIdx } = this.terrain.getSurfaceWithCursor(
       intervals,
@@ -188,11 +255,73 @@ export class PacingSimulationService {
       state.surfCursor
     );
     state.surfCursor = nextSurfIdx;
-    const crr = this.terrain.getCrr(surface, tracktype, roadClass);
+
+    let headwindMs = 0;
+    let rainMmH = 0;
+    let soilMoisture = 0;
+    let apparentTempC: number | undefined;
+
+    if (options?.weatherLookup) {
+      const idxA = Math.max(0, Math.min(pts.length - 1, nextEleIdx));
+      const idxB = Math.min(pts.length - 1, idxA + 1);
+      const bearing =
+        idxB > idxA
+          ? calculateBearing(pts[idxA][0], pts[idxA][1], pts[idxB][0], pts[idxB][1])
+          : 0;
+      const cond = options.weatherLookup(segStartKm, state.cumulativeSeconds, bearing);
+      if (cond) {
+        headwindMs = Number.isFinite(cond.headwindMs) ? cond.headwindMs! : 0;
+        rainMmH = Number.isFinite(cond.rainMmH) ? cond.rainMmH! : 0;
+        soilMoisture = Number.isFinite(cond.soilMoisture) ? cond.soilMoisture! : 0;
+        apparentTempC = cond.apparentTempC;
+      }
+    }
+
+    const empCfg = options?.empirical && ctx.paceMode === 'power' ? options.empirical : null;
+    let empSeg: EmpiricalSegmentTuple | null = null;
+    if (empCfg && empCfg.segments.length > 0) {
+      const empRes = getEmpiricalSegmentWithCursor(empCfg.segments, segStartKm, state.empiricalCursor);
+      state.empiricalCursor = empRes.nextIdx;
+      empSeg = empRes.segment;
+    }
+
+    let crr = this.terrain.getWetAdjustedCrr(surface, tracktype, roadClass, rainMmH, soilMoisture);
+    if (empSeg && empSeg[10] >= 10) {
+      const baseEmpCrr = empSeg[2];
+      const isWet =
+        (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
+        (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
+      if (isWet && (isMudSusceptibleSurface(surface) || empSeg[8] >= 0.25)) {
+        const vuln = empSeg[8];
+        const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * Math.max(0.25, Math.min(1.5, vuln > 0 ? vuln * 2.0 : 1.0));
+        crr = Math.round(baseEmpCrr * wetMult * 10000) / 10000;
+      } else {
+        crr = baseEmpCrr;
+      }
+    }
+
+    let effectiveMassKg = ctx.totalSystemMassKg;
+    if (options?.consumableMassDepletionKg && options.consumableMassDepletionKg > 0 && maxRouteKm > 0) {
+      const progress = Math.max(0, Math.min(1, segStartKm / maxRouteKm));
+      effectiveMassKg = Math.max(40, ctx.totalSystemMassKg - options.consumableMassDepletionKg * progress);
+    }
+
+    const rideDay = (empCfg?.startRideDay ?? 1) + state.cumulativeSeconds / 3600 / 14;
+    let baseWatts = this.physics.applyHeatDerating(ctx.powerWatts, apparentTempC);
+    if (empCfg) {
+      baseWatts *= interpolateEffortMultiplier(empCfg.physicsModel, grade * 100);
+      baseWatts *= interpolateAltitudeMultiplier(empCfg.physicsModel, avgEleM, rideDay);
+    }
+    if (options?.fatigueDriftEnabled) {
+      baseWatts = empCfg
+        ? baseWatts * interpolateFatigueMultiplier(empCfg.physicsModel, state.cumulativeSeconds / 3600)
+        : this.physics.applyFatigueDrift(baseWatts, state.cumulativeSeconds / 3600);
+    }
+    const effectiveMaxSurgeWatts = this.physics.applyHeatDerating(maxSurgePower, apparentTempC);
 
     let mode: SimulationMode = 'riding';
     let speedKmh = ctx.flatSpeedKmh;
-    let effectivePowerWatts = ctx.powerWatts;
+    let effectivePowerWatts = baseWatts;
 
     if (ctx.paceMode === 'speed') {
       speedKmh = Math.max(1.0, ctx.flatSpeedKmh);
@@ -208,7 +337,7 @@ export class PacingSimulationService {
       if (state.inCooloff) {
         mode = 'hike_a_bike';
         effectivePowerWatts = 0;
-        speedKmh = this.physics.calculateHikeSpeed(grade, tracktype, ctx.totalSystemMassKg, ctx.hikeBikeBaseSpeedKmh);
+        speedKmh = this.physics.calculateHikeSpeed(grade, tracktype, effectiveMassKg, ctx.hikeBikeBaseSpeedKmh);
         const duration = STEP_METERS / (speedKmh / 3.6);
         state.cooloffElapsedSec += duration;
 
@@ -218,11 +347,20 @@ export class PacingSimulationService {
           state.climbSurgeElapsedSec = 0;
         }
       } else {
-        const normalSpeed = this.physics.solveRidingSpeed(ctx.powerWatts, grade, crr, ctx.totalSystemMassKg);
+        const normalSpeed = this.physics.solveRidingSpeed(
+          baseWatts,
+          grade,
+          crr,
+          effectiveMassKg,
+          undefined,
+          rho,
+          undefined,
+          headwindMs
+        );
 
         if (normalSpeed >= ctx.hikeBikeThresholdKmh) {
           mode = 'riding';
-          effectivePowerWatts = ctx.powerWatts;
+          effectivePowerWatts = Math.round(baseWatts);
           speedKmh = normalSpeed;
 
           if (grade <= 0.02 && state.climbSurgeElapsedSec > 0) {
@@ -230,11 +368,20 @@ export class PacingSimulationService {
             state.climbSurgeElapsedSec = Math.max(0, state.climbSurgeElapsedSec - segDur * 0.5);
           }
         } else {
-          const neededPower = this.physics.powerNeededForSpeed(ctx.hikeBikeThresholdKmh, grade, crr, ctx.totalSystemMassKg);
+          const neededPower = this.physics.powerNeededForSpeed(
+            ctx.hikeBikeThresholdKmh,
+            grade,
+            crr,
+            effectiveMassKg,
+            undefined,
+            rho,
+            undefined,
+            headwindMs
+          );
 
-          if (neededPower <= maxSurgePower && state.climbSurgeElapsedSec < maxSurgeDurationSec) {
+          if (neededPower <= effectiveMaxSurgeWatts && state.climbSurgeElapsedSec < maxSurgeDurationSec) {
             mode = 'climb_surge';
-            effectivePowerWatts = Math.min(maxSurgePower, neededPower);
+            effectivePowerWatts = Math.round(Math.min(effectiveMaxSurgeWatts, neededPower));
             speedKmh = ctx.hikeBikeThresholdKmh;
 
             const segDur = STEP_METERS / (speedKmh / 3.6);
@@ -247,7 +394,7 @@ export class PacingSimulationService {
           } else {
             mode = 'hike_a_bike';
             effectivePowerWatts = 0;
-            speedKmh = this.physics.calculateHikeSpeed(grade, tracktype, ctx.totalSystemMassKg, ctx.hikeBikeBaseSpeedKmh);
+            speedKmh = this.physics.calculateHikeSpeed(grade, tracktype, effectiveMassKg, ctx.hikeBikeBaseSpeedKmh);
 
             if (state.climbSurgeElapsedSec >= maxSurgeDurationSec) {
               state.inCooloff = true;
@@ -256,6 +403,25 @@ export class PacingSimulationService {
           }
         }
       }
+    }
+
+    if (empSeg && ctx.paceMode === 'power') {
+      const habProbAll = empSeg[4];
+      const habProbFast = empSeg[5];
+      const habFloorKmh = empSeg[6];
+      const descentCapKmh = empSeg[7];
+
+      if (grade > 0.03 && habFloorKmh !== null && (habProbAll >= 0.7 || habProbFast >= 0.55)) {
+        mode = 'hike_a_bike';
+        effectivePowerWatts = 0;
+        speedKmh = Math.min(speedKmh, Math.max(0.8, habFloorKmh));
+      } else if (grade < -0.025 && descentCapKmh !== null && speedKmh > descentCapKmh) {
+        speedKmh = Math.max(5.0, descentCapKmh);
+      }
+    }
+
+    if (calibration !== 1.0) {
+      speedKmh = Math.max(0.5, speedKmh * calibration);
     }
 
     const durationSeconds = STEP_METERS / Math.max(0.1, speedKmh / 3.6);

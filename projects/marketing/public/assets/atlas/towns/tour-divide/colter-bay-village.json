@@ -1,0 +1,912 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Colter Bay Village",
+    "slug": "colter-bay-village",
+    "routeKm": 1732.5,
+    "lat": 43.90573,
+    "lon": -110.63934,
+    "poiCount": 13,
+    "categoryCounts": {
+      "campground": 4,
+      "lodging": 2,
+      "grocery": 3,
+      "dining": 2,
+      "services": 2
+    },
+    "townTax": {
+      "placeName": "Colter Bay Village",
+      "routeKm": 1732.5,
+      "stopRatePct": 28.3,
+      "dwellMinutesP25": 26,
+      "dwellMinutesP50": 39,
+      "dwellMinutesP75": 60,
+      "overnightTrapByArrivalHour": [
+        0.8,
+        0.0,
+        0.667,
+        0.667,
+        0.0,
+        0.222,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.111,
+        0.0,
+        0.071,
+        0.125,
+        0.2,
+        0.211,
+        0.481,
+        0.395,
+        0.65,
+        0.615,
+        0.787,
+        0.889,
+        0.889
+      ]
+    }
+  },
+  "track": [
+    [
+      43.95837,
+      -110.63648,
+      2096.0,
+      1726.5
+    ],
+    [
+      43.95748,
+      -110.63663,
+      2096.0,
+      1726.6
+    ],
+    [
+      43.95619,
+      -110.63586,
+      2098.0,
+      1726.76
+    ],
+    [
+      43.95554,
+      -110.63547,
+      2099.0,
+      1726.84
+    ],
+    [
+      43.95488,
+      -110.63546,
+      2095.0,
+      1726.91
+    ],
+    [
+      43.95355,
+      -110.63545,
+      2087.0,
+      1727.06
+    ],
+    [
+      43.95299,
+      -110.63581,
+      2087.0,
+      1727.13
+    ],
+    [
+      43.95243,
+      -110.63617,
+      2087.0,
+      1727.19
+    ],
+    [
+      43.9512,
+      -110.6362,
+      2083.7,
+      1727.33
+    ],
+    [
+      43.95058,
+      -110.63622,
+      2082.0,
+      1727.4
+    ],
+    [
+      43.94906,
+      -110.6356,
+      2089.2,
+      1727.58
+    ],
+    [
+      43.9483,
+      -110.63529,
+      2092.8,
+      1727.66
+    ],
+    [
+      43.94754,
+      -110.63498,
+      2096.4,
+      1727.75
+    ],
+    [
+      43.94625,
+      -110.63376,
+      2100.5,
+      1727.93
+    ],
+    [
+      43.94571,
+      -110.63285,
+      2101.0,
+      1728.03
+    ],
+    [
+      43.94518,
+      -110.63194,
+      2101.5,
+      1728.12
+    ],
+    [
+      43.94409,
+      -110.63048,
+      2098.5,
+      1728.29
+    ],
+    [
+      43.94352,
+      -110.62994,
+      2095.0,
+      1728.37
+    ],
+    [
+      43.94264,
+      -110.62983,
+      2099.5,
+      1728.47
+    ],
+    [
+      43.94088,
+      -110.6296,
+      2108.5,
+      1728.66
+    ],
+    [
+      43.94,
+      -110.62949,
+      2113.0,
+      1728.76
+    ],
+    [
+      43.93912,
+      -110.62937,
+      2117.5,
+      1728.86
+    ],
+    [
+      43.93753,
+      -110.62973,
+      2122.8,
+      1729.05
+    ],
+    [
+      43.93682,
+      -110.6302,
+      2123.6,
+      1729.13
+    ],
+    [
+      43.93611,
+      -110.63067,
+      2124.4,
+      1729.22
+    ],
+    [
+      43.93469,
+      -110.63161,
+      2126.0,
+      1729.4
+    ],
+    [
+      43.9339,
+      -110.63163,
+      2122.2,
+      1729.48
+    ],
+    [
+      43.93232,
+      -110.63166,
+      2114.8,
+      1729.66
+    ],
+    [
+      43.93153,
+      -110.63168,
+      2111.0,
+      1729.75
+    ],
+    [
+      43.93069,
+      -110.63185,
+      2109.4,
+      1729.84
+    ],
+    [
+      43.92902,
+      -110.63218,
+      2106.3,
+      1730.03
+    ],
+    [
+      43.92819,
+      -110.63235,
+      2104.8,
+      1730.12
+    ],
+    [
+      43.92735,
+      -110.63252,
+      2103.2,
+      1730.22
+    ],
+    [
+      43.92568,
+      -110.63285,
+      2100.1,
+      1730.4
+    ],
+    [
+      43.92485,
+      -110.63302,
+      2098.6,
+      1730.5
+    ],
+    [
+      43.92401,
+      -110.63319,
+      2097.0,
+      1730.59
+    ],
+    [
+      43.92243,
+      -110.63433,
+      2092.7,
+      1730.79
+    ],
+    [
+      43.92163,
+      -110.63491,
+      2090.5,
+      1730.89
+    ],
+    [
+      43.92084,
+      -110.63548,
+      2088.3,
+      1730.99
+    ],
+    [
+      43.91925,
+      -110.63663,
+      2084.0,
+      1731.19
+    ],
+    [
+      43.91857,
+      -110.63632,
+      2084.2,
+      1731.27
+    ],
+    [
+      43.9179,
+      -110.63602,
+      2084.5,
+      1731.35
+    ],
+    [
+      43.91654,
+      -110.6354,
+      2085.0,
+      1731.51
+    ],
+    [
+      43.91588,
+      -110.63468,
+      2085.9,
+      1731.6
+    ],
+    [
+      43.91456,
+      -110.63325,
+      2087.7,
+      1731.79
+    ],
+    [
+      43.9139,
+      -110.63253,
+      2088.6,
+      1731.88
+    ],
+    [
+      43.91324,
+      -110.63181,
+      2089.5,
+      1731.97
+    ],
+    [
+      43.91192,
+      -110.63037,
+      2091.4,
+      1732.16
+    ],
+    [
+      43.91126,
+      -110.62965,
+      2092.3,
+      1732.25
+    ],
+    [
+      43.9106,
+      -110.62893,
+      2093.2,
+      1732.35
+    ],
+    [
+      43.90928,
+      -110.62749,
+      2095.0,
+      1732.53
+    ],
+    [
+      43.90855,
+      -110.62693,
+      2094.5,
+      1732.62
+    ],
+    [
+      43.90783,
+      -110.62636,
+      2094.0,
+      1732.72
+    ],
+    [
+      43.90637,
+      -110.62523,
+      2093.0,
+      1732.9
+    ],
+    [
+      43.90594,
+      -110.62461,
+      2090.7,
+      1732.97
+    ],
+    [
+      43.90551,
+      -110.62399,
+      2088.3,
+      1733.04
+    ],
+    [
+      43.90485,
+      -110.62248,
+      2086.0,
+      1733.19
+    ],
+    [
+      43.90462,
+      -110.6216,
+      2086.0,
+      1733.26
+    ],
+    [
+      43.90451,
+      -110.61925,
+      2088.0,
+      1733.45
+    ],
+    [
+      43.90445,
+      -110.61808,
+      2089.0,
+      1733.54
+    ],
+    [
+      43.9044,
+      -110.61691,
+      2090.0,
+      1733.64
+    ],
+    [
+      43.90428,
+      -110.61456,
+      2092.0,
+      1733.83
+    ],
+    [
+      43.90396,
+      -110.61348,
+      2091.0,
+      1733.92
+    ],
+    [
+      43.90364,
+      -110.61239,
+      2090.0,
+      1734.01
+    ],
+    [
+      43.90301,
+      -110.61022,
+      2088.0,
+      1734.2
+    ],
+    [
+      43.9029,
+      -110.60906,
+      2089.0,
+      1734.3
+    ],
+    [
+      43.90279,
+      -110.6079,
+      2090.0,
+      1734.39
+    ],
+    [
+      43.90324,
+      -110.60572,
+      2091.1,
+      1734.57
+    ],
+    [
+      43.90347,
+      -110.60462,
+      2091.7,
+      1734.66
+    ],
+    [
+      43.90369,
+      -110.60353,
+      2092.3,
+      1734.75
+    ],
+    [
+      43.90414,
+      -110.60135,
+      2093.4,
+      1734.93
+    ],
+    [
+      43.90437,
+      -110.60026,
+      2094.0,
+      1735.03
+    ],
+    [
+      43.90444,
+      -110.59904,
+      2095.0,
+      1735.12
+    ],
+    [
+      43.90458,
+      -110.59661,
+      2097.0,
+      1735.32
+    ],
+    [
+      43.90465,
+      -110.59539,
+      2098.0,
+      1735.42
+    ],
+    [
+      43.90479,
+      -110.59296,
+      2100.0,
+      1735.61
+    ],
+    [
+      43.90457,
+      -110.59189,
+      2100.2,
+      1735.7
+    ],
+    [
+      43.90434,
+      -110.59081,
+      2100.5,
+      1735.79
+    ],
+    [
+      43.90389,
+      -110.58866,
+      2101.0,
+      1735.97
+    ],
+    [
+      43.90366,
+      -110.58759,
+      2101.2,
+      1736.06
+    ],
+    [
+      43.90343,
+      -110.58651,
+      2101.5,
+      1736.15
+    ],
+    [
+      43.90298,
+      -110.58437,
+      2102.0,
+      1736.33
+    ],
+    [
+      43.90257,
+      -110.58346,
+      2101.8,
+      1736.42
+    ],
+    [
+      43.90215,
+      -110.58256,
+      2101.7,
+      1736.5
+    ],
+    [
+      43.90132,
+      -110.58075,
+      2101.3,
+      1736.67
+    ],
+    [
+      43.90091,
+      -110.57985,
+      2101.2,
+      1736.76
+    ],
+    [
+      43.90049,
+      -110.57895,
+      2101.0,
+      1736.85
+    ],
+    [
+      43.89932,
+      -110.57729,
+      2100.0,
+      1737.03
+    ],
+    [
+      43.89874,
+      -110.57646,
+      2099.5,
+      1737.12
+    ],
+    [
+      43.89815,
+      -110.57563,
+      2099.0,
+      1737.22
+    ],
+    [
+      43.89673,
+      -110.57421,
+      2097.5,
+      1737.41
+    ],
+    [
+      43.89602,
+      -110.57349,
+      2096.8,
+      1737.51
+    ],
+    [
+      43.89461,
+      -110.57243,
+      2095.2,
+      1737.69
+    ],
+    [
+      43.89391,
+      -110.57207,
+      2094.5,
+      1737.77
+    ],
+    [
+      43.89321,
+      -110.57172,
+      2093.8,
+      1737.86
+    ],
+    [
+      43.89165,
+      -110.57137,
+      2097.7,
+      1738.03
+    ],
+    [
+      43.89079,
+      -110.57137,
+      2102.3,
+      1738.13
+    ],
+    [
+      43.88993,
+      -110.57138,
+      2107.0,
+      1738.22
+    ],
+    [
+      43.88849,
+      -110.57179,
+      2105.0,
+      1738.39
+    ],
+    [
+      43.88777,
+      -110.572,
+      2104.0,
+      1738.47
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJ78DlLchFUlMRUQHtimzWgeU",
+      "name": "Colter Bay Village Convenience Store",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 43.911291,
+      "lon": -110.63018,
+      "distanceToTrailKm": 0.31,
+      "routeKm": 1732.5,
+      "address": "1 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 8:30 PM",
+        "Tuesday: 8:00 AM – 8:30 PM",
+        "Wednesday: 8:00 AM – 8:30 PM",
+        "Thursday: 8:00 AM – 8:30 PM",
+        "Friday: 8:00 AM – 8:30 PM",
+        "Saturday: 8:00 AM – 8:30 PM",
+        "Sunday: 8:00 AM – 8:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.911291,-110.630180"
+    },
+    {
+      "id": "ChIJE38nbS1dUlMRnF0NuyAXb9E",
+      "name": "Phillips 66",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 43.911285,
+      "lon": -110.630159,
+      "distanceToTrailKm": 0.31,
+      "routeKm": 1732.5,
+      "address": "1 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 8:00 PM",
+        "Tuesday: 7:00 AM – 8:00 PM",
+        "Wednesday: 7:00 AM – 8:00 PM",
+        "Thursday: 7:00 AM – 8:00 PM",
+        "Friday: 7:00 AM – 8:00 PM",
+        "Saturday: 7:00 AM – 8:00 PM",
+        "Sunday: 7:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.911285,-110.630159"
+    },
+    {
+      "id": "ChIJZe8SBLxFUlMRyA8pqvvv6EQ",
+      "name": "Tent Village",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 43.904146,
+      "lon": -110.634963,
+      "distanceToTrailKm": 0.82,
+      "routeKm": 1732.9,
+      "address": "Colter Bay, Tent Village Rd, Moran, WY 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.904146,-110.634963"
+    },
+    {
+      "id": "ChIJ7-BV_75FUlMRERoZcRMx9yM",
+      "name": "Colter Bay Village",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 43.906269,
+      "lon": -110.639877,
+      "distanceToTrailKm": 1.05,
+      "routeKm": 1732.5,
+      "address": "Wyoming 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.906269,-110.639877"
+    },
+    {
+      "id": "ChIJYz8x271FUlMRQvK-acWseXI",
+      "name": "Colter Bay Village",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 43.9037,
+      "lon": -110.639147,
+      "distanceToTrailKm": 1.12,
+      "routeKm": 1732.5,
+      "address": "Moran, WY 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.903700,-110.639147"
+    },
+    {
+      "id": "ChIJ6bbtmL9FUlMRvgAA5T8SCdU",
+      "name": "Colter Bay Campground",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 43.907597,
+      "lon": -110.642097,
+      "distanceToTrailKm": 1.13,
+      "routeKm": 1731.5,
+      "address": "Colter Bay Campground, 100 Colter Bay Campground Rd, Moran, WY 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.907597,-110.642097"
+    },
+    {
+      "id": "ChIJ949sYgBFUlMRZaR-76jmokg",
+      "name": "Colter Bay RV Park Office",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 43.905759,
+      "lon": -110.641125,
+      "distanceToTrailKm": 1.16,
+      "routeKm": 1732.5,
+      "address": "Colter Bay Campground Rd, Moran, WY 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.905759,-110.641125"
+    },
+    {
+      "id": "ChIJRYTiLvZFUlMRUdpi6Ql30Yw",
+      "name": "Colter Bay Grocery Store",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 43.905024,
+      "lon": -110.641287,
+      "distanceToTrailKm": 1.2,
+      "routeKm": 1732.5,
+      "address": "652, Lakeshore Trl, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 8:00 PM",
+        "Tuesday: 8:00 AM – 8:00 PM",
+        "Wednesday: 8:00 AM – 8:00 PM",
+        "Thursday: 8:00 AM – 8:00 PM",
+        "Friday: 8:00 AM – 8:00 PM",
+        "Saturday: 8:00 AM – 8:00 PM",
+        "Sunday: 8:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.905024,-110.641287"
+    },
+    {
+      "id": "ChIJUwF6HL5FUlMRC4B8XeSGwqg",
+      "name": "Launderette and Showers",
+      "group": "services",
+      "rawCategory": "laundromat",
+      "type": "laundromat",
+      "lat": 43.904614,
+      "lon": -110.641616,
+      "distanceToTrailKm": 1.24,
+      "routeKm": 1732.5,
+      "address": "Launderette and Showers, 100 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 9:00 PM",
+        "Tuesday: 7:00 AM – 9:00 PM",
+        "Wednesday: 7:00 AM – 9:00 PM",
+        "Thursday: 7:00 AM – 9:00 PM",
+        "Friday: 7:00 AM – 9:00 PM",
+        "Saturday: 7:00 AM – 9:00 PM",
+        "Sunday: 7:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.904614,-110.641616"
+    },
+    {
+      "id": "ChIJCTVd_rdFUlMRWi29SPHUdvg",
+      "name": "Café Court Pizzeria",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 43.903104,
+      "lon": -110.641556,
+      "distanceToTrailKm": 1.32,
+      "routeKm": 1732.5,
+      "address": "100 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 10:00 PM",
+        "Tuesday: 11:00 AM – 10:00 PM",
+        "Wednesday: 11:00 AM – 10:00 PM",
+        "Thursday: 11:00 AM – 10:00 PM",
+        "Friday: 11:00 AM – 10:00 PM",
+        "Saturday: 11:00 AM – 10:00 PM",
+        "Sunday: 11:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.903104,-110.641556"
+    },
+    {
+      "id": "ChIJg-YJCL9FUlMR6ELqA9TDaOA",
+      "name": "John Colter's Ranch House",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 43.90293,
+      "lon": -110.641725,
+      "distanceToTrailKm": 1.34,
+      "routeKm": 1732.5,
+      "address": "Ranch House Restaurant, 100 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Tuesday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Wednesday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Thursday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Friday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Saturday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM",
+        "Sunday: 6:30 – 10:30 AM, 11:30 AM – 1:30 PM, 5:00 – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.902930,-110.641725"
+    },
+    {
+      "id": "ChIJiVRtSL5FUlMRRMmBibWUVwk",
+      "name": "Colter Bay RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 43.905653,
+      "lon": -110.644056,
+      "distanceToTrailKm": 1.39,
+      "routeKm": 1732.5,
+      "address": "100 Colter Bay Campground Road, Colter Bay RV Park, 100 Colter Bay Village Rd, Moran, WY 83013, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.905653,-110.644056"
+    },
+    {
+      "id": "ChIJA5SLCEVFUlMRIke_sIyKNQ8",
+      "name": "Bear Spray Shack",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 43.903168,
+      "lon": -110.643689,
+      "distanceToTrailKm": 1.46,
+      "routeKm": 1732.5,
+      "address": "640 Cottonwood Way, Moran, WY 83013, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=43.903168,-110.643689"
+    }
+  ],
+  "prevTown": {
+    "slug": "flagg-ranch",
+    "name": "Flagg Ranch",
+    "routeKm": 1707.1
+  },
+  "nextTown": {
+    "slug": "moran",
+    "name": "Moran",
+    "routeKm": 1747.6
+  }
+}

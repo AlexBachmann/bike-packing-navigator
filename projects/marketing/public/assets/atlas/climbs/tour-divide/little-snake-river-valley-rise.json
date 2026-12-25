@@ -1,0 +1,307 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-86",
+    "slug": "little-snake-river-valley-rise",
+    "name": "Little Snake River Valley Rise",
+    "category": "Cat 4",
+    "startKm": 2367.09,
+    "endKm": 2367.78,
+    "lengthKm": 0.69,
+    "elevationGainM": 46,
+    "avgGradePct": 6.7,
+    "maxGradePct": 10.6,
+    "startEleM": 2179,
+    "summitEleM": 2225,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Routt National Forest",
+    "trailName": "Battle Mountain Road",
+    "landmark": "Battle Mountain",
+    "state": "",
+    "notes": "Punchy gravel riser above the willow-lined Little Snake River. Beautiful transition from Wyoming high desert into the Colorado Rockies.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 2.9,
+      "maxHabProbFast": 1.9,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2366.64,
+      "ele": 2179.7,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2366.73,
+      "ele": 2179.6,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2366.82,
+      "ele": 2179.4,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 2366.91,
+      "ele": 2179.3,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2367.0,
+      "ele": 2179.2,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2367.09,
+      "ele": 2179.1,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2367.18,
+      "ele": 2179.0,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 2367.28,
+      "ele": 2189.0,
+      "gradePct": 10.5,
+      "hab": false
+    },
+    {
+      "km": 2367.37,
+      "ele": 2199.0,
+      "gradePct": 10.6,
+      "hab": false
+    },
+    {
+      "km": 2367.47,
+      "ele": 2209.0,
+      "gradePct": 10.6,
+      "hab": false
+    },
+    {
+      "km": 2367.55,
+      "ele": 2215.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2367.62,
+      "ele": 2221.0,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 2367.7,
+      "ele": 2227.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2367.78,
+      "ele": 2225.0,
+      "gradePct": -2.7,
+      "hab": false
+    },
+    {
+      "km": 2367.85,
+      "ele": 2223.0,
+      "gradePct": -2.7,
+      "hab": false
+    },
+    {
+      "km": 2367.91,
+      "ele": 2220.0,
+      "gradePct": -5.7,
+      "hab": false
+    },
+    {
+      "km": 2367.96,
+      "ele": 2217.0,
+      "gradePct": -5.7,
+      "hab": false
+    },
+    {
+      "km": 2368.03,
+      "ele": 2213.7,
+      "gradePct": -4.5,
+      "hab": false
+    },
+    {
+      "km": 2368.1,
+      "ele": 2210.3,
+      "gradePct": -4.7,
+      "hab": false
+    },
+    {
+      "km": 2368.18,
+      "ele": 2207.0,
+      "gradePct": -4.5,
+      "hab": false
+    },
+    {
+      "km": 2368.22,
+      "ele": 2208.0,
+      "gradePct": 2.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.899,
+      -107.33395,
+      2179.7,
+      2366.64
+    ],
+    [
+      40.89833,
+      -107.33333,
+      2179.6,
+      2366.73
+    ],
+    [
+      40.89766,
+      -107.33271,
+      2179.4,
+      2366.82
+    ],
+    [
+      40.89698,
+      -107.33209,
+      2179.3,
+      2366.91
+    ],
+    [
+      40.89631,
+      -107.33147,
+      2179.2,
+      2367.0
+    ],
+    [
+      40.89563,
+      -107.33086,
+      2179.1,
+      2367.09
+    ],
+    [
+      40.89496,
+      -107.33024,
+      2179.0,
+      2367.18
+    ],
+    [
+      40.89466,
+      -107.32919,
+      2189.0,
+      2367.28
+    ],
+    [
+      40.89436,
+      -107.32814,
+      2199.0,
+      2367.37
+    ],
+    [
+      40.89405,
+      -107.32709,
+      2209.0,
+      2367.47
+    ],
+    [
+      40.89348,
+      -107.32653,
+      2215.0,
+      2367.55
+    ],
+    [
+      40.8929,
+      -107.32597,
+      2221.0,
+      2367.62
+    ],
+    [
+      40.89232,
+      -107.32542,
+      2227.0,
+      2367.7
+    ],
+    [
+      40.89166,
+      -107.32549,
+      2225.0,
+      2367.78
+    ],
+    [
+      40.891,
+      -107.32556,
+      2223.0,
+      2367.85
+    ],
+    [
+      40.89066,
+      -107.32512,
+      2220.0,
+      2367.91
+    ],
+    [
+      40.89031,
+      -107.32468,
+      2217.0,
+      2367.96
+    ],
+    [
+      40.88967,
+      -107.32482,
+      2213.7,
+      2368.03
+    ],
+    [
+      40.88903,
+      -107.32497,
+      2210.3,
+      2368.1
+    ],
+    [
+      40.88838,
+      -107.32512,
+      2207.0,
+      2368.18
+    ],
+    [
+      40.88803,
+      -107.32478,
+      2208.0,
+      2368.22
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "savery-creek-divide",
+    "name": "Savery Creek Divide",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "battle-creek-canyon",
+    "name": "Battle Creek Canyon",
+    "category": "Cat 3"
+  }
+}

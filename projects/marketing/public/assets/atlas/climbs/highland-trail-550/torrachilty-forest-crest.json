@@ -1,0 +1,235 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-11",
+    "slug": "torrachilty-forest-crest",
+    "name": "Torrachilty Forest Crest",
+    "category": "Uncategorized",
+    "startKm": 239.0,
+    "endKm": 242.7,
+    "lengthKm": 3.6,
+    "elevationGainM": 94,
+    "avgGradePct": 2.6,
+    "maxGradePct": 4.7,
+    "startEleM": 17,
+    "summitEleM": 111,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Torrachilty Woods",
+    "trailName": "Contin Forest Trail",
+    "landmark": "Black Water / Rogie Falls",
+    "state": "Highlands",
+    "notes": "Woodland singletrack and fire road climb arriving into Contin resupply.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 239.02,
+      "ele": 16.7,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 239.56,
+      "ele": 20.5,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 240.35,
+      "ele": 23.6,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 240.59,
+      "ele": 23.5,
+      "gradePct": -0.0,
+      "hab": false
+    },
+    {
+      "km": 240.78,
+      "ele": 26.5,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 240.87,
+      "ele": 29.8,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 240.93,
+      "ele": 29.9,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 241.11,
+      "ele": 32.4,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 241.25,
+      "ele": 37.3,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 241.86,
+      "ele": 67.7,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 242.33,
+      "ele": 97.4,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 242.4,
+      "ele": 96.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 242.66,
+      "ele": 110.9,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 242.83,
+      "ele": 95.5,
+      "gradePct": -8.8,
+      "hab": false
+    },
+    {
+      "km": 243.15,
+      "ele": 91.4,
+      "gradePct": -1.3,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      57.56076,
+      -4.55419,
+      16.7,
+      239.02
+    ],
+    [
+      57.5612,
+      -4.56311,
+      20.5,
+      239.56
+    ],
+    [
+      57.56349,
+      -4.57571,
+      23.6,
+      240.35
+    ],
+    [
+      57.56524,
+      -4.57822,
+      23.5,
+      240.59
+    ],
+    [
+      57.56681,
+      -4.57908,
+      26.5,
+      240.78
+    ],
+    [
+      57.56763,
+      -4.57861,
+      29.8,
+      240.87
+    ],
+    [
+      57.56804,
+      -4.57911,
+      29.9,
+      240.93
+    ],
+    [
+      57.56942,
+      -4.58077,
+      32.4,
+      241.11
+    ],
+    [
+      57.57047,
+      -4.58204,
+      37.3,
+      241.25
+    ],
+    [
+      57.57579,
+      -4.5845,
+      67.7,
+      241.86
+    ],
+    [
+      57.57986,
+      -4.58704,
+      97.4,
+      242.33
+    ],
+    [
+      57.58022,
+      -4.58786,
+      96.0,
+      242.4
+    ],
+    [
+      57.58233,
+      -4.58976,
+      110.9,
+      242.66
+    ],
+    [
+      57.58291,
+      -4.5925,
+      95.5,
+      242.83
+    ],
+    [
+      57.58512,
+      -4.59572,
+      91.4,
+      243.15
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "strathconon-divide",
+    "name": "Strathconon Divide",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "strath-vaich-high-pass",
+    "name": "Strath Vaich High Pass",
+    "category": "Uncategorized"
+  }
+}

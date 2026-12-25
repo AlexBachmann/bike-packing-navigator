@@ -1,0 +1,307 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-33",
+    "slug": "glen-nevis-foothills",
+    "name": "Glen Nevis Foothills",
+    "category": "Uncategorized",
+    "startKm": 826.1,
+    "endKm": 832.3,
+    "lengthKm": 6.2,
+    "elevationGainM": 144,
+    "avgGradePct": 2.3,
+    "maxGradePct": 4.1,
+    "startEleM": 188,
+    "summitEleM": 331,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Ben Nevis & Glen Coe National Scenic Area",
+    "trailName": "West Highland Way Footpath",
+    "landmark": "Ben Nevis (1,345m) Massif",
+    "state": "Highlands",
+    "notes": "Climbs the southern shoulders of Glen Nevis out of Fort William with views of Britain's highest peak.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 825.78,
+      "ele": 208.1,
+      "gradePct": -2.4,
+      "hab": false
+    },
+    {
+      "km": 825.97,
+      "ele": 203.7,
+      "gradePct": -2.4,
+      "hab": false
+    },
+    {
+      "km": 826.1,
+      "ele": 187.7,
+      "gradePct": -11.9,
+      "hab": false
+    },
+    {
+      "km": 826.6,
+      "ele": 189.9,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 826.79,
+      "ele": 195.6,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 827.02,
+      "ele": 216.1,
+      "gradePct": 8.8,
+      "hab": false
+    },
+    {
+      "km": 827.32,
+      "ele": 219.3,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 827.69,
+      "ele": 227.5,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 828.32,
+      "ele": 262.3,
+      "gradePct": 5.5,
+      "hab": false
+    },
+    {
+      "km": 828.63,
+      "ele": 275.5,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 828.74,
+      "ele": 269.3,
+      "gradePct": -5.6,
+      "hab": false
+    },
+    {
+      "km": 829.01,
+      "ele": 280.2,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 829.21,
+      "ele": 277.5,
+      "gradePct": -1.4,
+      "hab": false
+    },
+    {
+      "km": 830.14,
+      "ele": 275.7,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 830.5,
+      "ele": 270.8,
+      "gradePct": -1.4,
+      "hab": false
+    },
+    {
+      "km": 830.71,
+      "ele": 288.2,
+      "gradePct": 8.2,
+      "hab": false
+    },
+    {
+      "km": 831.19,
+      "ele": 299.1,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 832.09,
+      "ele": 329.8,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 832.22,
+      "ele": 330.8,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 832.34,
+      "ele": 331.3,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 832.71,
+      "ele": 319.6,
+      "gradePct": -3.2,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      56.7542,
+      -5.10731,
+      208.1,
+      825.78
+    ],
+    [
+      56.75253,
+      -5.10724,
+      203.7,
+      825.97
+    ],
+    [
+      56.75154,
+      -5.10853,
+      187.7,
+      826.1
+    ],
+    [
+      56.74722,
+      -5.11019,
+      189.9,
+      826.6
+    ],
+    [
+      56.7455,
+      -5.11026,
+      195.6,
+      826.79
+    ],
+    [
+      56.74357,
+      -5.10876,
+      216.1,
+      827.02
+    ],
+    [
+      56.74086,
+      -5.1082,
+      219.3,
+      827.32
+    ],
+    [
+      56.73769,
+      -5.10679,
+      227.5,
+      827.69
+    ],
+    [
+      56.73331,
+      -5.10006,
+      262.3,
+      828.32
+    ],
+    [
+      56.7309,
+      -5.09759,
+      275.5,
+      828.63
+    ],
+    [
+      56.72995,
+      -5.09708,
+      269.3,
+      828.74
+    ],
+    [
+      56.72812,
+      -5.09412,
+      280.2,
+      829.01
+    ],
+    [
+      56.72741,
+      -5.09117,
+      277.5,
+      829.21
+    ],
+    [
+      56.73007,
+      -5.07667,
+      275.7,
+      830.14
+    ],
+    [
+      56.73006,
+      -5.07085,
+      270.8,
+      830.5
+    ],
+    [
+      56.73116,
+      -5.06801,
+      288.2,
+      830.71
+    ],
+    [
+      56.73246,
+      -5.06048,
+      299.1,
+      831.19
+    ],
+    [
+      56.73303,
+      -5.04577,
+      329.8,
+      832.09
+    ],
+    [
+      56.73272,
+      -5.04373,
+      330.8,
+      832.22
+    ],
+    [
+      56.73196,
+      -5.04223,
+      331.3,
+      832.34
+    ],
+    [
+      56.73172,
+      -5.03627,
+      319.6,
+      832.71
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "lairig-leacach-ascent",
+    "name": "Lairig Leacach Ascent",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "devil-s-staircase-ascent",
+    "name": "Devil's Staircase Ascent",
+    "category": "Cat 3"
+  }
+}

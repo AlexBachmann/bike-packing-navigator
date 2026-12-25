@@ -1,12 +1,18 @@
-import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Injectable, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { interpolateTrackPointAtMile } from '../../data/math/geo-math';
+import { serializeRouteToGpx } from '../../data/math/gpx-io';
+import { RouteColorMode } from '../../data/models/ride-cockpit.model';
 import { MapStyle } from '../../data/models/settings.model';
 import { GpsState, Place } from '../../data/models/waypoint.model';
+import { FileIoService } from '../../system/hardware/file-io.service';
 import { filterPlaces } from '../../system/map/map-dom-elements.factory';
 import { getRasterBaselineStyle, getVectorStyleSpec } from '../../system/map/map-styles.factory';
 import { PmtilesStorageService } from '../../system/pmtiles/pmtiles-storage.service';
+import { RideRecordingService } from '../../framework/navigation/ride-recording.service';
 import { ToastService } from '../../framework/notifications/toast.service';
+import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
+import { RouteManifestService } from '../../framework/route/route-manifest.service';
 import { SettingsService } from '../../framework/settings/settings.service';
 
 export type MapRenderMode = 'vector' | 'raster';
@@ -20,14 +26,19 @@ export interface ResolvedMapStyleState {
 
 /**
  * Component-scoped ViewModel for the 2D Route Map view.
- * Coordinates PMTiles cache resolution (awaiting `pmtilesStorage.ready`) and single-shot
- * renderer/style decisions so the map component avoids double `setStyle()` calls on init.
+ * Coordinates PMTiles cache resolution (awaiting `pmtilesStorage.ready`), persisted POI filter,
+ * corridor coverage overlay, route surface/grade color mode, live breadcrumb trail,
+ * GPX export, and single-shot renderer/style decisions.
  */
 @Injectable()
 export class RouteMapViewModel implements OnDestroy {
   readonly routeService = inject(RouteDataService);
+  readonly routeManifest = inject(RouteManifestService, { optional: true });
+  readonly etaPhysics = inject(EtaPhysicsService);
   readonly settings = inject(SettingsService);
   readonly pmtilesStorage = inject(PmtilesStorageService);
+  readonly rideRecording = inject(RideRecordingService);
+  readonly fileIo = inject(FileIoService);
   readonly toast = inject(ToastService, { optional: true });
 
   readonly currentMile = signal<number>(0);
@@ -37,7 +48,10 @@ export class RouteMapViewModel implements OnDestroy {
   readonly mapStyle = this.settings.mapStyle;
   readonly activeMapMode = signal<MapRenderMode>('raster');
   readonly isVectorCached = signal<boolean>(false);
-  readonly activePoiFilter = signal<string>('all');
+  readonly activePoiFilter = signal<string>(this.settings.persistedMapPoiFilter() || 'all');
+  readonly showCorridor = signal<boolean>(false);
+  readonly routeColorMode = signal<RouteColorMode>('standard');
+  readonly recordedPoints = this.rideRecording.points;
 
   private destroyed = false;
   private resolutionSeq = 0;
@@ -76,6 +90,17 @@ export class RouteMapViewModel implements OnDestroy {
     return filterPlaces(this.routeService.places(), this.activePoiFilter());
   });
 
+  constructor() {
+    effect(() => {
+      const routeId = this.activeRouteId();
+      if (routeId) {
+        untracked(() => {
+          void this.rideRecording.loadRoute(routeId);
+        });
+      }
+    });
+  }
+
   ngOnDestroy(): void {
     this.destroyed = true;
   }
@@ -87,7 +112,43 @@ export class RouteMapViewModel implements OnDestroy {
   }
 
   setPoiFilter(category: string): void {
-    this.activePoiFilter.set(category);
+    const next = category || 'all';
+    this.activePoiFilter.set(next);
+    this.settings.setPersistedMapPoiFilter(next);
+  }
+
+  toggleCorridor(): void {
+    this.showCorridor.update((v) => !v);
+  }
+
+  setRouteColorMode(mode: RouteColorMode): void {
+    this.routeColorMode.set(mode);
+  }
+
+  cycleRouteColorMode(): RouteColorMode {
+    const cur = this.routeColorMode();
+    const next: RouteColorMode =
+      cur === 'standard' ? 'surface' : cur === 'surface' ? 'grade' : 'standard';
+    this.routeColorMode.set(next);
+    return next;
+  }
+
+  exportActiveRouteGpx(): boolean {
+    const guidance = this.routeService.guidanceTrackPoints();
+    const raw = this.routeService.trackPoints();
+    const pts = guidance.length >= 2 ? guidance : raw;
+    if (!pts.length) {
+      this.toast?.showWarning('No route track loaded to export.');
+      return false;
+    }
+    const routeName = this.routeManifest?.activeRouteSummary()?.name || this.activeRouteId() || 'Route';
+    const gpx = serializeRouteToGpx(routeName, pts);
+    const slug = (this.activeRouteId() || 'route').replace(/[^a-z0-9-_]+/gi, '-').toLowerCase();
+    const ok = this.fileIo.downloadTextFile(`${slug}.gpx`, gpx, 'application/gpx+xml');
+    if (ok) {
+      this.toast?.showSuccess(`Exported ${routeName} GPX`);
+    }
+    return ok;
   }
 
   async resolveStyleSpec(mode: MapRenderMode, style: MapStyle, routeId: string | null, isCached: boolean) {

@@ -2,6 +2,14 @@ import { Place, Milestone } from './waypoint.model';
 import { Climb, MountainPass } from './elevation.model';
 import { SurfaceInterval } from './physics.model';
 import { OsmTurnDefinition } from './ride-cockpit.model';
+import { RouteEmpiricalBundle } from './empirical.model';
+
+export interface PmtilesSectionSummary {
+  sectionId: string;
+  name: string;
+  filename: string;
+  sizeBytes: number;
+}
 
 export interface RouteSummary {
   id: string; // e.g. 'tour-divide-2025', 'colorado-trail'
@@ -29,6 +37,11 @@ export interface RouteSummary {
   startCoordinates: [number, number]; // [lat, lng]
   bounds: [[number, number], [number, number]]; // [[south, west], [north, east]]
   dataPath?: string;
+  pmtilesSizeBytes?: number;
+  pmtilesSections?: PmtilesSectionSummary[];
+  isCustom?: boolean;
+  elevationLossMeters?: number;
+  lowestElevationMeters?: number;
 }
 
 export interface RouteManifest {
@@ -53,5 +66,7 @@ export interface RouteDataPackage {
   passes: MountainPass[];
   milestones: Milestone[];
   turns?: OsmTurnDefinition[];
+  corridorGeoJson?: unknown;
+  empirical?: RouteEmpiricalBundle;
   cachedAt: number;
 }

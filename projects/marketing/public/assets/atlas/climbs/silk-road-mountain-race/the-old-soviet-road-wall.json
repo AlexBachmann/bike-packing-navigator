@@ -1,0 +1,175 @@
+{
+  "route": {
+    "routeSlug": "silk-road-mountain-race",
+    "routeId": "silk-road-mountain-race-2026",
+    "name": "Silk Road Mountain Race",
+    "shortName": "SRMR",
+    "badge": "SRMR",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/silk-road-mountain-race.gpx"
+  },
+  "climb": {
+    "id": "climb-28",
+    "slug": "the-old-soviet-road-wall",
+    "name": "The Old Soviet Road Wall",
+    "category": "HC",
+    "startKm": 1044.6,
+    "endKm": 1046.3,
+    "lengthKm": 1.7,
+    "elevationGainM": 358,
+    "avgGradePct": 21.6,
+    "maxGradePct": 18.0,
+    "startEleM": 3310,
+    "summitEleM": 3668,
+    "isIconic": true,
+    "surfaceSummary": "Alpine Scree & Gravel (grade2)",
+    "parkName": "Kokshaal-Too Wilderness Range",
+    "trailName": "Abandoned Soviet Military Border Road",
+    "landmark": "Soviet Military Border Fences",
+    "state": "KG",
+    "notes": "Extreme 21.6% hike-a-bike pitch along the decommissioned Soviet border road strewn with rusted wire and forgotten outposts at 3,668m.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 1044.63,
+      "ele": 3310.2,
+      "gradePct": 26.1,
+      "hab": false
+    },
+    {
+      "km": 1045.26,
+      "ele": 3473.6,
+      "gradePct": 26.1,
+      "hab": false
+    },
+    {
+      "km": 1045.57,
+      "ele": 3540.0,
+      "gradePct": 21.1,
+      "hab": false
+    },
+    {
+      "km": 1045.7,
+      "ele": 3590.2,
+      "gradePct": 35.0,
+      "hab": false
+    },
+    {
+      "km": 1045.93,
+      "ele": 3644.3,
+      "gradePct": 23.5,
+      "hab": false
+    },
+    {
+      "km": 1046.07,
+      "ele": 3659.6,
+      "gradePct": 10.7,
+      "hab": false
+    },
+    {
+      "km": 1046.29,
+      "ele": 3668.1,
+      "gradePct": 3.9,
+      "hab": false
+    },
+    {
+      "km": 1046.37,
+      "ele": 3666.7,
+      "gradePct": -1.7,
+      "hab": false
+    },
+    {
+      "km": 1046.58,
+      "ele": 3627.6,
+      "gradePct": -18.9,
+      "hab": false
+    },
+    {
+      "km": 1046.72,
+      "ele": 3621.7,
+      "gradePct": -4.2,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.77911,
+      76.38943,
+      3310.2,
+      1044.63
+    ],
+    [
+      40.77986,
+      76.38205,
+      3473.6,
+      1045.26
+    ],
+    [
+      40.77836,
+      76.37888,
+      3540.0,
+      1045.57
+    ],
+    [
+      40.77924,
+      76.37793,
+      3590.2,
+      1045.7
+    ],
+    [
+      40.78129,
+      76.37832,
+      3644.3,
+      1045.93
+    ],
+    [
+      40.78229,
+      76.37939,
+      3659.6,
+      1046.07
+    ],
+    [
+      40.78354,
+      76.37743,
+      3668.1,
+      1046.29
+    ],
+    [
+      40.78401,
+      76.37669,
+      3666.7,
+      1046.37
+    ],
+    [
+      40.78587,
+      76.37656,
+      3627.6,
+      1046.58
+    ],
+    [
+      40.78661,
+      76.37523,
+      3621.7,
+      1046.72
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "climb-to-summit-at-mile-644-2",
+    "name": "Climb to Summit at Mile 644.2",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "climb-to-summit-at-mile-653-7",
+    "name": "Climb to Summit at Mile 653.7",
+    "category": "Cat 3"
+  }
+}

@@ -1,6 +1,11 @@
 import { Injectable, inject } from '@angular/core';
-import { WaypointViewModel, isSelfServiceWaschsalon } from '../../data/models/waypoint.model';
-import { formatDurationHours, KM_PER_MILE } from '../../data/math/units';
+import {
+  BailoutTownInfo,
+  WaypointViewModel,
+  isSelfServiceWaschsalon
+} from '../../data/models/waypoint.model';
+import { formatDurationHours, KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
+import { evaluatePlaceOpenStatus } from '../../data/math/opening-hours';
 import { RouteLoaderService } from './route-loader.service';
 import { SettingsService } from '../settings/settings.service';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
@@ -24,6 +29,7 @@ export class WaypointQueryService {
 
     const isPowerMode = this.settings.paceMode() === 'power';
     const effectiveSpeed = Math.max(1.0, avgSpeedMph);
+    const nowMs = Date.now();
 
     if (isPowerMode) {
       this.etaPhysics.cacheVersion();
@@ -62,13 +68,70 @@ export class WaypointQueryService {
         ? this.etaPhysics.calculateEtaSeconds(currentMile, p.route_mile) / 3600
         : distanceAheadMiles / effectiveSpeed;
 
+      const arrivalDate = new Date(nowMs + estimatedHours * 3600_000);
+      const openStatus = evaluatePlaceOpenStatus(p, arrivalDate);
+
+      const isWater = p.category === 'water';
+      const isWaterTreatmentRequired = isWater ? p.treatment_required === true : false;
+      const isWaterSeasonal = isWater ? (p.reliability || '').toLowerCase() === 'seasonal' : false;
+      let waterSafetyLabel: string | undefined;
+      if (isWaterTreatmentRequired && isWaterSeasonal) {
+        waterSafetyLabel = 'Seasonal · Filter/Boil';
+      } else if (isWaterTreatmentRequired) {
+        waterSafetyLabel = 'Filter/Boil';
+      } else if (isWaterSeasonal) {
+        waterSafetyLabel = 'Seasonal';
+      }
+
       return {
         ...p,
         distanceAheadMiles,
         distanceAheadKm,
         estimatedHours,
-        estimatedTimeFormatted: formatDurationHours(estimatedHours)
+        estimatedTimeFormatted: formatDurationHours(estimatedHours),
+        openStatus,
+        waterSafetyLabel,
+        isWaterTreatmentRequired,
+        isWaterSeasonal
       };
     });
+  }
+
+  /**
+   * Finds the nearest bailout town searching BOTH ahead and behind the current mile marker.
+   * Ranks candidates by total estimated travel distance (along-route delta + off-route spur).
+   */
+  findNearestBailoutTown(currentMile: number): BailoutTownInfo | null {
+    const towns = this.loader.places().filter((p) => p.category === 'town');
+    if (towns.length === 0) return null;
+
+    let best: BailoutTownInfo | null = null;
+    for (const place of towns) {
+      const townMile = place.route_mile ?? 0;
+      const signedDeltaMiles = townMile - currentMile;
+      const routeDeltaMiles = Math.abs(signedDeltaMiles);
+      const routeDeltaKm = routeDeltaMiles * KM_PER_MILE;
+      const offRouteKm = Math.max(0, place.distance_to_trail_km || 0);
+      const offRouteMiles = offRouteKm * MILES_PER_KM;
+      const estimatedDetourKm = routeDeltaKm + offRouteKm;
+      const estimatedDetourMiles = routeDeltaMiles + offRouteMiles;
+      const direction: BailoutTownInfo['direction'] =
+        Math.abs(signedDeltaMiles) < 0.05 ? 'at' : signedDeltaMiles > 0 ? 'ahead' : 'behind';
+
+      if (!best || estimatedDetourKm < best.estimatedDetourKm) {
+        best = {
+          place,
+          routeDeltaKm,
+          routeDeltaMiles,
+          direction,
+          offRouteKm,
+          offRouteMiles,
+          estimatedDetourKm,
+          estimatedDetourMiles
+        };
+      }
+    }
+
+    return best;
   }
 }

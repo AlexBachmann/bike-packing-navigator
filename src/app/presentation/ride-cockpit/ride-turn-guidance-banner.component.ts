@@ -28,6 +28,14 @@ export function getTurnIcon(direction: TurnDirection): string {
           {{ getTurnIcon(cue.direction) }}
         </span>
         <span class="truncate">{{ cue.displayText }}</span>
+        @if (cue.branchCount !== undefined && cue.branchCount >= 3) {
+          <span
+            data-testid="turn-branch-badge"
+            class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-mono font-bold shrink-0"
+          >
+            {{ cue.branchCount }}-way
+          </span>
+        }
       </div>
     }
   `,

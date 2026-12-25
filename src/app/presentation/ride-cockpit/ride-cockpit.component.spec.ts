@@ -3,6 +3,8 @@ import { RideSpeedometerComponent } from './ride-speedometer.component';
 import { RideSimulatorModalComponent } from './ride-simulator-modal.component';
 import { RideOffCourseBannerComponent } from './ride-off-course-banner.component';
 import { RideClimbMiniWidgetComponent } from './ride-climb-mini-widget.component';
+import { RideTurnGuidanceBannerComponent } from './ride-turn-guidance-banner.component';
+import { RouteMapControlsComponent } from '../route-map/route-map-controls.component';
 
 describe('presentation ride-cockpit child components', () => {
   it('emits toggleSimulator once on click without redundant keydown handlers', () => {
@@ -88,5 +90,53 @@ describe('presentation ride-cockpit child components', () => {
     });
     climbFixture.detectChanges();
     expect(climbFixture.nativeElement.querySelector('svg').getAttribute('preserveAspectRatio')).not.toBe('none');
+  });
+
+  it('renders branchCount junction badge when branchCount >= 3 and hides otherwise', () => {
+    TestBed.configureTestingModule({ imports: [RideTurnGuidanceBannerComponent] });
+    const fixture = TestBed.createComponent(RideTurnGuidanceBannerComponent);
+
+    fixture.componentRef.setInput('turnCue', {
+      direction: 'right',
+      distanceMeters: 200,
+      displayText: 'Right in 200 m',
+      branchCount: 4
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-testid="turn-branch-badge"]')?.textContent).toContain('4-way');
+
+    fixture.componentRef.setInput('turnCue', {
+      direction: 'left',
+      distanceMeters: 150,
+      displayText: 'Left in 150 m',
+      branchCount: 2
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-testid="turn-branch-badge"]')).toBeNull();
+  });
+
+  it('emits corridor, color mode, and GPX export events from RouteMapControlsComponent', () => {
+    TestBed.configureTestingModule({ imports: [RouteMapControlsComponent] });
+    const fixture = TestBed.createComponent(RouteMapControlsComponent);
+    fixture.componentRef.setInput('showCorridor', true);
+    fixture.componentRef.setInput('routeColorMode', 'surface');
+    fixture.detectChanges();
+
+    const corridorSpy = vi.fn();
+    const colorSpy = vi.fn();
+    const exportSpy = vi.fn();
+    fixture.componentInstance.toggleCorridor.subscribe(corridorSpy);
+    fixture.componentInstance.cycleColorMode.subscribe(colorSpy);
+    fixture.componentInstance.exportGpx.subscribe(exportSpy);
+
+    const el = fixture.nativeElement as HTMLElement;
+    (el.querySelector('[data-testid="toggle-corridor-btn"]') as HTMLButtonElement).click();
+    (el.querySelector('[data-testid="route-color-mode-btn"]') as HTMLButtonElement).click();
+    (el.querySelector('[data-testid="export-route-gpx-btn"]') as HTMLButtonElement).click();
+
+    expect(el.querySelector('[data-testid="route-color-mode-btn"]')?.textContent?.trim()).toBe('SRF');
+    expect(corridorSpy).toHaveBeenCalledTimes(1);
+    expect(colorSpy).toHaveBeenCalledTimes(1);
+    expect(exportSpy).toHaveBeenCalledTimes(1);
   });
 });

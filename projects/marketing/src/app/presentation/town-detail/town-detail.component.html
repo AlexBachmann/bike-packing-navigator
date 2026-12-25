@@ -1,0 +1,244 @@
+<div class="topo-grid-bg min-h-[60vh]">
+  @if (vm.loading()) {
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 text-center font-mono text-sm text-slate-400">
+      Loading town resupply directory…
+    </div>
+  } @else if (vm.notFound() || !vm.data()) {
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-24 text-center space-y-4">
+      <h1 class="text-3xl font-extrabold text-white">Town Not Found</h1>
+      <a
+        routerLink="/routes/tour-divide"
+        fragment="towns"
+        class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 min-h-[44px]"
+      >
+        ← Explore Tour Divide Towns
+      </a>
+    </div>
+  } @else {
+    @let d = vm.data()!;
+    @let t = d.town;
+    @let r = d.route;
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-7">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+        <a routerLink="/" class="hover:text-emerald-400 transition-colors">Home</a>
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/routes', r.routeSlug]" class="hover:text-emerald-400 transition-colors">{{ r.shortName }}</a>
+        <span aria-hidden="true">/</span>
+        <a [routerLink]="['/routes', r.routeSlug]" fragment="towns" class="hover:text-emerald-400 transition-colors">Towns</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-200">{{ t.name }}</span>
+      </nav>
+
+      <!-- Hero + Mini Map -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-3xl border border-slate-800 bg-slate-900/75 backdrop-blur-xl p-6 sm:p-8 shadow-2xl">
+        <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded-full border border-cyan-500/40 bg-cyan-950/50 px-3 py-1 text-[11px] font-mono font-bold text-cyan-300">
+                KM {{ t.routeKm.toFixed(1) }}
+              </span>
+              <span class="inline-flex items-center rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1 text-[11px] font-mono text-slate-300">
+                {{ r.name }}
+              </span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+              {{ t.name }}
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Curated resupply &amp; lodging hub along {{ r.name }} with verified Google Maps links,
+              off-route distances, and available opening hours.
+            </p>
+          </div>
+
+          <!-- 6-KPI Empirical Town Tax Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Total POIs</div>
+              <div class="mt-1 text-xl font-mono font-bold text-white">{{ t.poiCount }}</div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Stop Rate</div>
+              <div class="mt-1 text-xl font-mono font-bold text-cyan-400">
+                {{ t.townTax ? t.townTax.stopRatePct + '%' : '—' }}
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Median Dwell</div>
+              <div class="mt-1 text-xl font-mono font-bold text-emerald-400">
+                {{ t.townTax ? t.townTax.dwellMinutesP50 + 'm' : '—' }}
+              </div>
+              @if (t.townTax) {
+                <div class="text-[10px] font-mono text-slate-400">IQR {{ t.townTax.dwellMinutesP25 }}–{{ t.townTax.dwellMinutesP75 }}m</div>
+              }
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Grocery</div>
+              <div class="mt-1 text-xl font-mono font-bold text-emerald-300">{{ t.categoryCounts['grocery'] || 0 }}</div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Lodging / Camp</div>
+              <div class="mt-1 text-xl font-mono font-bold text-sky-300">
+                {{ (t.categoryCounts['lodging'] || 0) + (t.categoryCounts['campground'] || 0) }}
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-800 bg-slate-950/80 p-3.5">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Bike Shops</div>
+              <div class="mt-1 text-xl font-mono font-bold text-amber-300">{{ t.categoryCounts['bike_shop'] || 0 }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col justify-center">
+          <app-atlas-map
+            [track]="d.track"
+            [markers]="vm.mapMarkers()"
+            [heightPx]="260"
+            [badge]="t.poiCount + ' POIs mapped'"
+            [ariaLabel]="t.name + ' resupply map'"
+          />
+        </div>
+      </div>
+
+      <!-- Paginated Resupply & Lodging Directory -->
+      <section class="rounded-3xl border border-slate-800 bg-slate-900/75 p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-wider text-emerald-400">Google Maps Verified</div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Resupply &amp; Lodging Directory
+            </h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              type="search"
+              [value]="vm.searchQuery()"
+              (input)="vm.setSearch($any($event.target).value)"
+              [placeholder]="'Search places in ' + t.name + '...'"
+              aria-label="Search places in town"
+              class="w-full sm:w-64 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+            />
+            <select
+              aria-label="Sort places"
+              [value]="vm.sortBy()"
+              (change)="vm.setSort($any($event.target).value)"
+              class="min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3 text-xs font-mono text-slate-200 focus:border-emerald-500 focus:outline-none"
+            >
+              <option value="distance">Sort: Nearest to Trail</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          @for (pill of vm.filterPills(); track pill.key) {
+            <button
+              type="button"
+              (click)="vm.setGroup(pill.key)"
+              class="shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-mono font-medium cursor-pointer transition-colors"
+              [class]="
+                vm.selectedGroup() === pill.key
+                  ? 'bg-emerald-500 text-slate-950 font-bold'
+                  : 'border border-slate-700 bg-slate-950/70 text-slate-300 hover:border-emerald-500/50'
+              "
+            >
+              {{ pill.label }} ({{ pill.count }})
+            </button>
+          }
+        </div>
+
+        <!-- Place Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          @for (p of vm.paginatedPlaces(); track p.id) {
+            <article class="rounded-2xl border border-slate-800 bg-slate-950/80 p-4 flex flex-col justify-between gap-3 hover:border-slate-600 transition-colors">
+              <div class="space-y-2">
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-bold text-white text-sm sm:text-base leading-snug">{{ p.name }}</h3>
+                  <span class="shrink-0 inline-flex rounded border px-2 py-0.5 text-[10px] font-mono uppercase font-semibold" [class]="groupBadgeClass(p.group)">
+                    {{ vm.groupLabel(p.group) }}
+                  </span>
+                </div>
+
+                <div class="text-xs font-mono text-cyan-400">
+                  {{ p.distanceToTrailKm.toFixed(2) }} km off route
+                  <span class="text-slate-500"> • {{ p.type.replace('_', ' ') }}</span>
+                </div>
+
+                @if (p.address) {
+                  <div class="text-xs text-slate-400">{{ p.address }}</div>
+                }
+
+                @if (p.openingHours.length > 0) {
+                  <div class="text-[11px] font-mono text-slate-300 bg-slate-900/90 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
+                    {{ p.openingHours[0] }}
+                  </div>
+                }
+              </div>
+
+              <div class="flex items-center justify-end pt-2 border-t border-slate-800/70">
+                <a
+                  [href]="p.mapsUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-emerald-400 hover:text-emerald-300 min-h-[36px]"
+                >
+                  Open in Maps →
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (d.places.length === 0) {
+          <div class="rounded-2xl border border-dashed border-slate-700 bg-slate-950/60 p-8 text-center space-y-2">
+            <div class="font-mono text-sm text-slate-300 font-semibold">
+              No individual resupply venues listed for {{ t.name }} yet.
+            </div>
+            <p class="text-xs text-slate-400">
+              {{ t.name }} is a mapped corridor waypoint at KM {{ t.routeKm.toFixed(1) }}. Check the map above or download the route GPX.
+            </p>
+          </div>
+        } @else if (vm.filteredPlaces().length === 0) {
+          <div class="py-8 text-center text-xs font-mono text-slate-400">
+            No resupply or lodging places match your current filter.
+          </div>
+        }
+
+        <app-pagination
+          [currentPage]="vm.currentPage()"
+          [totalItems]="vm.filteredPlaces().length"
+          [pageSize]="vm.pageSize"
+          ariaLabel="Town places pagination"
+          (pageChange)="vm.currentPage.set($event)"
+        />
+      </section>
+
+      <!-- Prev / Next Town Navigation -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        @if (d.prevTown; as prev) {
+          <a
+            [routerLink]="['/routes', r.routeSlug, 'towns', prev.slug]"
+            class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 hover:border-cyan-500/50 transition-colors"
+          >
+            <div class="text-[10px] font-mono uppercase text-slate-400">← Previous Town</div>
+            <div class="mt-1 font-bold text-white text-sm">{{ prev.name }} <span class="text-xs font-mono text-cyan-400">(KM {{ prev.routeKm.toFixed(1) }})</span></div>
+          </a>
+        } @else {
+          <div></div>
+        }
+        @if (d.nextTown; as next) {
+          <a
+            [routerLink]="['/routes', r.routeSlug, 'towns', next.slug]"
+            class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 hover:border-cyan-500/50 transition-colors text-right"
+          >
+            <div class="text-[10px] font-mono uppercase text-slate-400">Next Town →</div>
+            <div class="mt-1 font-bold text-white text-sm">{{ next.name }} <span class="text-xs font-mono text-cyan-400">(KM {{ next.routeKm.toFixed(1) }})</span></div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+</div>

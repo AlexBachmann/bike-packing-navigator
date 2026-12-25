@@ -7,8 +7,12 @@ import {
   getCategoryBadge
 } from '../../data/models/waypoint.model';
 import { NavigationTab } from '../../data/models/settings.model';
-import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
+import { KM_PER_MILE, MILES_PER_KM, FEET_PER_METER } from '../../data/math/units';
+import { parseGpxXml } from '../../data/math/gpx-io';
+import { RouteDataPackage, RouteSummary } from '../../data/models/route.model';
+import { BailoutTownInfo } from '../../data/models/waypoint.model';
 import { ClipboardHapticsService } from '../../system/hardware/clipboard-haptics.service';
+import { FileIoService } from '../../system/hardware/file-io.service';
 import { NetworkStatusService } from '../../system/network/network-status.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
 import { AnalyticsService } from '../../framework/analytics/analytics.service';
@@ -45,12 +49,14 @@ export class AppShellViewModel implements OnDestroy {
   readonly geolocation = inject(GeolocationService);
   readonly gpsSimulator = inject(GpsSimulatorService);
   private readonly haptics = inject(ClipboardHapticsService);
+  private readonly fileIo = inject(FileIoService);
 
   readonly activeRouteId = this.manifestService.activeRouteId;
   readonly activeRouteSummary = this.manifestService.activeRouteSummary;
 
   readonly showWeatherModal = signal<boolean>(false);
   readonly showRouteModal = signal<boolean>(false);
+  readonly showMilestonesDrawer = signal<boolean>(false);
 
   readonly currentMile = signal<number>(
     this.settings.getLocationForRoute(this.manifestService.activeRouteId())
@@ -77,12 +83,16 @@ export class AppShellViewModel implements OnDestroy {
 
   readonly availableCategories: CategoryItem[] = AVAILABLE_CATEGORIES;
   readonly selectedCategories = signal<Set<string>>(
-    new Set(AVAILABLE_CATEGORIES.map((c) => c.key))
+    this.resolveInitialCategories()
   );
 
   readonly majorMilestones = computed<Milestone[]>(() => {
     const list = this.routeService.milestones();
     return list.length ? list : MAJOR_MILESTONES;
+  });
+
+  readonly nearestBailoutTown = computed<BailoutTownInfo | null>(() => {
+    return this.routeService.findNearestBailoutTown(this.currentMile());
   });
 
   readonly waypointsAhead = computed(() => {
@@ -206,6 +216,10 @@ export class AppShellViewModel implements OnDestroy {
     this.isHeaderCollapsed.update((v) => !v);
   }
 
+  toggleMilestonesDrawer(): void {
+    this.showMilestonesDrawer.update((v) => !v);
+  }
+
   switchTab(tab: NavigationTab): void {
     this.settings.setActiveTab(tab);
     this.analytics.trackTabChanged(tab);
@@ -325,8 +339,82 @@ export class AppShellViewModel implements OnDestroy {
     this.setMile(mile);
   }
 
+  async importCustomGpxFile(file: File): Promise<string | null> {
+    try {
+      const xml = await this.fileIo.readTextFile(file);
+      const fallbackName = file.name.replace(/\.gpx$/i, '').trim() || 'Custom GPX Route';
+      const parsed = parseGpxXml(xml);
+      if (!parsed.trackPoints || parsed.trackPoints.length < 2) {
+        this.toastService.showError('GPX file must contain at least 2 track points.');
+        return null;
+      }
+
+      const routeName = (parsed.name && parsed.name.trim()) ? parsed.name.trim() : fallbackName;
+      const slug = routeName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 32) || 'custom';
+      const routeId = `custom-${slug}-${Date.now().toString(36)}`;
+      const badge = routeName
+        .split(/\s+/)
+        .map((w) => w[0] || '')
+        .join('')
+        .toUpperCase()
+        .slice(0, 3) || 'GPX';
+      const firstPt = parsed.trackPoints[0];
+
+      const summary: RouteSummary = {
+        id: routeId,
+        name: routeName,
+        shortName: badge,
+        badge,
+        startLocation: 'Custom GPX Start',
+        endLocation: 'Custom GPX Finish',
+        totalDistanceMiles: Math.round(parsed.totalMiles * 10) / 10,
+        totalDistanceKm: Math.round(parsed.totalKm * 10) / 10,
+        elevationGainFt: Math.round(parsed.elevationGainM * FEET_PER_METER),
+        elevationGainM: Math.round(parsed.elevationGainM),
+        elevationLossMeters: Math.round(parsed.elevationLossM),
+        lowestElevationMeters: Math.round(parsed.lowestEleM),
+        highestElevationMeters: Math.round(parsed.highestEleM),
+        highestElevationFeet: Math.round(parsed.highestEleM * FEET_PER_METER),
+        iconicCheckpoints: parsed.milestones.slice(0, 4).map((m) => m.name),
+        description: `Imported custom GPX route (${parsed.trackPoints.length.toLocaleString()} track points).`,
+        startCoordinates: [firstPt[0], firstPt[1]],
+        bounds: parsed.bounds,
+        isCustom: true
+      };
+
+      const pkg: RouteDataPackage = {
+        routeId,
+        track: {
+          total_km: parsed.totalKm,
+          total_miles: parsed.totalMiles,
+          points: parsed.trackPoints
+        },
+        places: [],
+        surfaces: [],
+        climbs: parsed.climbs,
+        passes: parsed.passes,
+        milestones: parsed.milestones,
+        cachedAt: Date.now()
+      };
+
+      await this.manifestService.registerCustomRoute(summary, pkg);
+      this.toastService.showSuccess(`Imported "${routeName}" (${summary.totalDistanceMiles} mi).`);
+      await this.selectRoute(routeId);
+      return routeId;
+    } catch (err: any) {
+      this.toastService.showError(`GPX import failed: ${err?.message || err}`);
+      return null;
+    }
+  }
+
   selectOnlyCategory(category: string): void {
-    this.selectedCategories.set(new Set([category]));
+    const next = new Set([category]);
+    this.selectedCategories.set(next);
+    this.settings.setPersistedCategories(Array.from(next));
   }
 
   handleCategoryPointerDown(category: string, event: PointerEvent): void {
@@ -382,6 +470,7 @@ export class AppShellViewModel implements OnDestroy {
       current.add(category);
     }
     this.selectedCategories.set(current);
+    this.settings.setPersistedCategories(Array.from(current));
     this.analytics.trackCategoryFiltered(category, current.size);
     this.haptics.vibrate(50);
   }
@@ -393,13 +482,18 @@ export class AppShellViewModel implements OnDestroy {
   toggleAllCategories(): void {
     if (this.selectedCategories().size === this.availableCategories.length) {
       this.selectedCategories.set(new Set());
+      this.settings.setPersistedCategories([]);
     } else {
-      this.selectedCategories.set(new Set(this.availableCategories.map((c) => c.key)));
+      const all = this.availableCategories.map((c) => c.key);
+      this.selectedCategories.set(new Set(all));
+      this.settings.setPersistedCategories(all);
     }
   }
 
   selectAllCategories(): void {
-    this.selectedCategories.set(new Set(this.availableCategories.map((c) => c.key)));
+    const all = this.availableCategories.map((c) => c.key);
+    this.selectedCategories.set(new Set(all));
+    this.settings.setPersistedCategories(all);
   }
 
   getCategoryBadge(category: string): { icon: string; label: string; badgeClass: string } {
@@ -439,6 +533,15 @@ export class AppShellViewModel implements OnDestroy {
       clearTimeout(this.longPressTimer);
       this.longPressTimer = null;
     }
+  }
+
+  private resolveInitialCategories(): Set<string> {
+    const persisted = this.settings.persistedCategories();
+    if (Array.isArray(persisted)) {
+      const allowed = new Set<string>(AVAILABLE_CATEGORIES.map((c) => c.key));
+      return new Set(persisted.filter((c) => allowed.has(c)));
+    }
+    return new Set(AVAILABLE_CATEGORIES.map((c) => c.key));
   }
 
   updateBroadLocation(): void {

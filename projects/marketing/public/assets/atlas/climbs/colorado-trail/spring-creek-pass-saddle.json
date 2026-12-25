@@ -1,0 +1,271 @@
+{
+  "route": {
+    "routeSlug": "colorado-trail",
+    "routeId": "colorado-trail",
+    "name": "The Colorado Trail",
+    "shortName": "Colorado Trail",
+    "badge": "CT",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/colorado-trail.gpx"
+  },
+  "climb": {
+    "id": "climb-17",
+    "slug": "spring-creek-pass-saddle",
+    "name": "Spring Creek Pass Saddle",
+    "category": "Cat 3",
+    "startKm": 635.3,
+    "endKm": 635.5,
+    "lengthKm": 1.0,
+    "elevationGainM": 50,
+    "avgGradePct": 5.0,
+    "maxGradePct": 5.0,
+    "startEleM": 3413,
+    "summitEleM": 3440,
+    "isIconic": false,
+    "surfaceSummary": "Gravel (grade2)",
+    "parkName": "Gunnison National Forest / Rio Grande National Forest",
+    "trailName": "Colorado Trail Segment 22",
+    "landmark": "Slumgullion Earthflow / Snow Mesa",
+    "state": "CO",
+    "notes": "A punchy, steep gravel rise crossing Colorado Highway 149 at 11,286 feet before launching into the formidable high alpine wilderness of the San Juan Mountains. Spring Creek Pass serves as a critical resupply and bailout access point near historic Lake City and the legendary Slumgullion Earthflow. From this wind-whipped saddle, travelers leave motorized corridors behind to begin the monumental, high-altitude climb toward Snow Mesa and Coney Summit.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 634.89,
+      "ele": 3417.0,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 635.01,
+      "ele": 3419.0,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 635.06,
+      "ele": 3419.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 635.11,
+      "ele": 3420.0,
+      "gradePct": 2.2,
+      "hab": false
+    },
+    {
+      "km": 635.15,
+      "ele": 3423.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 635.18,
+      "ele": 3421.0,
+      "gradePct": -6.7,
+      "hab": false
+    },
+    {
+      "km": 635.3,
+      "ele": 3413.0,
+      "gradePct": -6.3,
+      "hab": false
+    },
+    {
+      "km": 635.32,
+      "ele": 3415.0,
+      "gradePct": 11.8,
+      "hab": false
+    },
+    {
+      "km": 635.35,
+      "ele": 3419.0,
+      "gradePct": 14.8,
+      "hab": false
+    },
+    {
+      "km": 635.42,
+      "ele": 3424.0,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 635.52,
+      "ele": 3440.0,
+      "gradePct": 17.2,
+      "hab": false
+    },
+    {
+      "km": 635.63,
+      "ele": 3459.0,
+      "gradePct": 16.5,
+      "hab": false
+    },
+    {
+      "km": 635.67,
+      "ele": 3464.0,
+      "gradePct": 14.3,
+      "hab": false
+    },
+    {
+      "km": 635.7,
+      "ele": 3468.0,
+      "gradePct": 13.3,
+      "hab": false
+    },
+    {
+      "km": 635.76,
+      "ele": 3476.0,
+      "gradePct": 12.1,
+      "hab": false
+    },
+    {
+      "km": 635.84,
+      "ele": 3484.0,
+      "gradePct": 9.8,
+      "hab": false
+    },
+    {
+      "km": 635.9,
+      "ele": 3484.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 635.94,
+      "ele": 3483.0,
+      "gradePct": -2.3,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      37.97518,
+      -107.19583,
+      3417.0,
+      634.89
+    ],
+    [
+      37.97464,
+      -107.19704,
+      3419.0,
+      635.01
+    ],
+    [
+      37.97433,
+      -107.19743,
+      3419.0,
+      635.06
+    ],
+    [
+      37.97394,
+      -107.19755,
+      3420.0,
+      635.11
+    ],
+    [
+      37.97361,
+      -107.19738,
+      3423.0,
+      635.15
+    ],
+    [
+      37.97346,
+      -107.19709,
+      3421.0,
+      635.18
+    ],
+    [
+      37.97327,
+      -107.19567,
+      3413.0,
+      635.3
+    ],
+    [
+      37.97329,
+      -107.19586,
+      3415.0,
+      635.32
+    ],
+    [
+      37.97304,
+      -107.1959,
+      3419.0,
+      635.35
+    ],
+    [
+      37.97244,
+      -107.19552,
+      3424.0,
+      635.42
+    ],
+    [
+      37.97185,
+      -107.19627,
+      3440.0,
+      635.52
+    ],
+    [
+      37.97127,
+      -107.19736,
+      3459.0,
+      635.63
+    ],
+    [
+      37.97098,
+      -107.19752,
+      3464.0,
+      635.67
+    ],
+    [
+      37.97089,
+      -107.19783,
+      3468.0,
+      635.7
+    ],
+    [
+      37.97049,
+      -107.1984,
+      3476.0,
+      635.76
+    ],
+    [
+      37.97033,
+      -107.1993,
+      3484.0,
+      635.84
+    ],
+    [
+      37.97065,
+      -107.19977,
+      3484.0,
+      635.9
+    ],
+    [
+      37.97097,
+      -107.20002,
+      3483.0,
+      635.94
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "los-pinos-divide",
+    "name": "Los Pinos Divide",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "coney-summit-colorado-trail-high-point",
+    "name": "Coney Summit (Colorado Trail High Point)",
+    "category": "Cat 1"
+  }
+}

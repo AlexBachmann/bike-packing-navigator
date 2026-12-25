@@ -1,8 +1,14 @@
 import { Injectable, inject, signal, effect } from '@angular/core';
 import { SettingsService } from '../settings/settings.service';
+import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { CyclingPhysicsEngine } from './cycling-physics.engine';
 import { TerrainProfileService, TrackPointTuple } from './terrain-profile.service';
-import { PacingSimulationService } from './pacing-simulation.service';
+import {
+  PacingSimulationService,
+  EmpiricalSimulationConfig,
+  WeatherPhysicsConditions,
+  WeatherPhysicsLookup
+} from './pacing-simulation.service';
 import {
   RouteSegment,
   SimulationMode,
@@ -12,13 +18,22 @@ import {
 } from '../../data/models/physics.model';
 import { KM_PER_MILE } from '../../data/math/units';
 
-export type { SimulationMode, RouteSegment, SurfaceInterval, ClimbPhysicsStats, SimulationContext };
+export type {
+  SimulationMode,
+  RouteSegment,
+  SurfaceInterval,
+  ClimbPhysicsStats,
+  SimulationContext,
+  WeatherPhysicsConditions,
+  WeatherPhysicsLookup
+};
 
 @Injectable({
   providedIn: 'root'
 })
 export class EtaPhysicsService {
   private readonly settings = inject(SettingsService);
+  private readonly empirical = inject(EmpiricalDataService);
   private readonly physics = inject(CyclingPhysicsEngine);
   private readonly terrain = inject(TerrainProfileService);
   private readonly pacing = inject(PacingSimulationService);
@@ -36,6 +51,8 @@ export class EtaPhysicsService {
   private cachedStartKm = 0;
   private activeCancelToken: { cancelled: boolean } | null = null;
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
+  private weatherLookup: WeatherPhysicsLookup | null = null;
+  private weatherLookupRevision = 0;
 
   constructor() {
     effect(() => {
@@ -46,6 +63,9 @@ export class EtaPhysicsService {
       this.settings.hikeBikeThresholdKmh();
       this.settings.hikeBikeBaseSpeedKmh();
       this.settings.totalSystemMassKg();
+      this.settings.paceCalibrationFactor();
+      this.settings.useEmpiricalCalibration();
+      this.empirical.revision();
       const ptsLen = this.trackPoints().length;
       const surfLen = this.surfaceIntervals().length;
 
@@ -53,6 +73,17 @@ export class EtaPhysicsService {
         this.scheduleRecalculation(0, this.totalDistanceKm(), 40);
       }
     });
+  }
+
+  /**
+   * Registers a weather lookup callback (one-way dependency: weather -> physics).
+   * Invalidates the simulation cache whenever the registered provider changes.
+   */
+  registerWeatherLookup(fn: WeatherPhysicsLookup | null): void {
+    if (this.weatherLookup === fn) return;
+    this.weatherLookup = fn;
+    this.weatherLookupRevision++;
+    this.invalidateCache();
   }
 
   getCachedStartKm(): number {
@@ -95,9 +126,11 @@ export class EtaPhysicsService {
     massKg: number,
     cda?: number,
     rho?: number,
-    eta?: number
+    eta?: number,
+    headwindMs?: number,
+    elevationMeters?: number
   ): number {
-    return this.physics.solveRidingSpeed(powerWatts, grade, crr, massKg, cda, rho, eta);
+    return this.physics.solveRidingSpeed(powerWatts, grade, crr, massKg, cda, rho, eta, headwindMs, elevationMeters);
   }
 
   powerNeededForSpeed(
@@ -107,9 +140,11 @@ export class EtaPhysicsService {
     massKg: number,
     cda?: number,
     rho?: number,
-    eta?: number
+    eta?: number,
+    headwindMs?: number,
+    elevationMeters?: number
   ): number {
-    return this.physics.powerNeededForSpeed(targetKmh, grade, crr, massKg, cda, rho, eta);
+    return this.physics.powerNeededForSpeed(targetKmh, grade, crr, massKg, cda, rho, eta, headwindMs, elevationMeters);
   }
 
   calculateHikeSpeed(
@@ -155,7 +190,11 @@ export class EtaPhysicsService {
       }
     }
 
-    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm);
+    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm, undefined, {
+      weatherLookup: this.weatherLookup,
+      paceCalibrationFactor: this.settings.paceCalibrationFactor(),
+      empirical: this.getActiveEmpiricalConfig()
+    });
     this.cacheKey = currentKey;
     this.cachedStartKm = startKm;
     this.cachedSegments = segments;
@@ -201,7 +240,18 @@ export class EtaPhysicsService {
     if (cancelToken.cancelled) return;
 
     const currentKey = this.buildCacheKey(startKm);
-    const segments = await this.pacing.runSimulationAsync(startKm, maxDistanceKm, cancelToken, chunkSize);
+    const segments = await this.pacing.runSimulationAsync(
+      startKm,
+      maxDistanceKm,
+      cancelToken,
+      chunkSize,
+      undefined,
+      {
+        weatherLookup: this.weatherLookup,
+        paceCalibrationFactor: this.settings.paceCalibrationFactor(),
+        empirical: this.getActiveEmpiricalConfig()
+      }
+    );
     if (cancelToken.cancelled) return;
 
     this.cacheKey = currentKey;
@@ -211,18 +261,21 @@ export class EtaPhysicsService {
   }
 
   /**
-   * Ensures the segment cache actually covers `[startKm, startKm + neededDistanceKm]`.
+   * Ensures the segment cache actually covers `[startKm, startKm + neededDistanceKm]`
+   * for the current physics settings and weather provider revision.
    */
   ensureCacheCovered(startKm: number, neededDistanceKm: number): void {
     const segments = this.cachedSegments;
     const requestedEndKm = startKm + Math.max(0, neededDistanceKm);
-    const startsBefore = segments.length > 0 && segments[0].startKm <= startKm + 0.1;
-    const coversEnd = segments.length > 0 && segments[segments.length - 1].endKm >= requestedEndKm - 0.1;
+    const cacheValid =
+      segments.length > 0 && this.cacheKey === this.buildCacheKey(this.cachedStartKm);
+    const startsBefore = cacheValid && segments[0].startKm <= startKm + 0.1;
+    const coversEnd = cacheValid && segments[segments.length - 1].endKm >= requestedEndKm - 0.1;
     if (startsBefore && coversEnd) {
       return;
     }
 
-    const simStartKm = segments.length > 0 ? Math.min(0, startKm) : 0;
+    const simStartKm = cacheValid ? Math.min(0, startKm) : 0;
     const targetEnd = Math.max(requestedEndKm + 10, 100);
     this.simulateSegments(simStartKm, Math.max(0, targetEnd - simStartKm));
   }
@@ -241,7 +294,9 @@ export class EtaPhysicsService {
     const targetKm = targetMile * KM_PER_MILE;
 
     const segments = this.cachedSegments;
-    if (segments.length > 0) {
+    const cacheValid =
+      segments.length > 0 && this.cacheKey === this.buildCacheKey(this.cachedStartKm);
+    if (cacheValid) {
       const startsBefore = segments[0].startKm <= startKm + 0.1;
       const coversEnd = segments[segments.length - 1].endKm >= targetKm - 0.1;
       if (startsBefore && coversEnd) {
@@ -296,8 +351,10 @@ export class EtaPhysicsService {
     const endKm = endMile * KM_PER_MILE;
 
     let segments = this.cachedSegments;
-    const startsBefore = segments.length > 0 && segments[0].startKm <= startKm + 0.1;
-    const coversEnd = segments.length > 0 && segments[segments.length - 1].endKm >= endKm - 0.1;
+    const cacheValid =
+      segments.length > 0 && this.cacheKey === this.buildCacheKey(this.cachedStartKm);
+    const startsBefore = cacheValid && segments[0].startKm <= startKm + 0.1;
+    const coversEnd = cacheValid && segments[segments.length - 1].endKm >= endKm - 0.1;
     if (!startsBefore || !coversEnd) {
       segments = this.simulateSegments(0, Math.max(endKm + 10.0, 100.0));
     }
@@ -317,6 +374,14 @@ export class EtaPhysicsService {
     return this.pacing.getClimbPhysicsStats(startMile, endMile, segments, paceMode, this.settings.avgSpeedMph());
   }
 
+  private getActiveEmpiricalConfig(): EmpiricalSimulationConfig | null {
+    if (!this.settings.useEmpiricalCalibration()) return null;
+    const model = this.empirical.physicsModel();
+    const segs = this.empirical.segments()?.segments;
+    if (!model || !segs || !segs.length) return null;
+    return { physicsModel: model, segments: segs };
+  }
+
   private buildCacheKey(startKm: number): string {
     const power = this.settings.riderPowerWatts();
     const paceMode = this.settings.paceMode();
@@ -326,6 +391,10 @@ export class EtaPhysicsService {
     const hikeBaseKmh = this.settings.hikeBikeBaseSpeedKmh();
     const massKg = this.settings.totalSystemMassKg();
     const flatSpeedKmh = this.settings.avgSpeedMph() * KM_PER_MILE;
-    return `${startKm.toFixed(2)}_${paceMode}_${power}_${surgePct}_${surgeDurMin}_${hikeThreshKmh}_${hikeBaseKmh}_${massKg.toFixed(1)}_${flatSpeedKmh.toFixed(1)}`;
+    const cal = this.settings.paceCalibrationFactor();
+    const empKey = this.settings.useEmpiricalCalibration() && this.empirical.hasEmpiricalData()
+      ? `_e${this.empirical.revision()}`
+      : '_e0';
+    return `${startKm.toFixed(2)}_${paceMode}_${power}_${surgePct}_${surgeDurMin}_${hikeThreshKmh}_${hikeBaseKmh}_${massKg.toFixed(1)}_${flatSpeedKmh.toFixed(1)}_${cal.toFixed(3)}_w${this.weatherLookupRevision}${empKey}`;
   }
 }

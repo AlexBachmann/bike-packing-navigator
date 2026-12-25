@@ -1,7 +1,8 @@
 import { Injectable, inject, OnDestroy } from '@angular/core';
-import { WaypointViewModel, ProjectionResult } from '../../data/models/waypoint.model';
+import { BailoutTownInfo, WaypointViewModel, ProjectionResult } from '../../data/models/waypoint.model';
 import { RouteTrack } from '../../data/models/route.model';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
+import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { RouteManifestService } from './route-manifest.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
@@ -21,6 +22,7 @@ export class RouteDataService implements OnDestroy {
   private readonly waypointQuery = inject(WaypointQueryService);
 
   readonly etaPhysics = inject(EtaPhysicsService);
+  readonly empirical = inject(EmpiricalDataService);
   readonly settings = inject(SettingsService);
   readonly manifestService = inject(RouteManifestService);
   readonly offlineStorage = inject(OfflineRouteDbService);
@@ -34,6 +36,9 @@ export class RouteDataService implements OnDestroy {
   readonly passes = this.loader.passes;
   readonly milestones = this.loader.milestones;
   readonly turns = this.loader.turns;
+  readonly corridorGeoJson = this.loader.corridorGeoJson;
+  readonly elevationLossMeters = this.loader.elevationLossMeters;
+  readonly lowestElevationMeters = this.loader.lowestElevationMeters;
 
   readonly activeRouteId = this.loader.activeRouteId;
   readonly totalMilesSignal = this.loader.totalMilesSignal;
@@ -85,5 +90,9 @@ export class RouteDataService implements OnDestroy {
     limit: number = 50
   ): WaypointViewModel[] {
     return this.waypointQuery.calculateWaypointsAhead(currentMile, avgSpeedMph, filterCategories, limit);
+  }
+
+  findNearestBailoutTown(currentMile: number): BailoutTownInfo | null {
+    return this.waypointQuery.findNearestBailoutTown(currentMile);
   }
 }

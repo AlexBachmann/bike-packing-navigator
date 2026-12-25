@@ -1,0 +1,1388 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Kremmling",
+    "slug": "kremmling",
+    "routeKm": 2591.7,
+    "lat": 40.05781,
+    "lon": -106.38612,
+    "poiCount": 39,
+    "categoryCounts": {
+      "services": 5,
+      "lodging": 17,
+      "grocery": 6,
+      "campground": 3,
+      "dining": 8
+    },
+    "townTax": {
+      "placeName": "Kremmling",
+      "routeKm": 2591.7,
+      "stopRatePct": 40.4,
+      "dwellMinutesP25": 30,
+      "dwellMinutesP50": 55,
+      "dwellMinutesP75": 76,
+      "overnightTrapByArrivalHour": [
+        0.636,
+        1.0,
+        0.0,
+        0.0,
+        0.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.048,
+        0.031,
+        0.143,
+        0.111,
+        0.217,
+        0.192,
+        0.359,
+        0.386,
+        0.61,
+        0.611,
+        0.688,
+        0.818,
+        0.926,
+        0.722
+      ]
+    }
+  },
+  "track": [
+    [
+      39.99896,
+      -106.4052,
+      2444.0,
+      2585.7
+    ],
+    [
+      39.99979,
+      -106.40538,
+      2440.2,
+      2585.8
+    ],
+    [
+      40.00144,
+      -106.40574,
+      2432.5,
+      2585.98
+    ],
+    [
+      40.00227,
+      -106.40591,
+      2428.7,
+      2586.08
+    ],
+    [
+      40.0031,
+      -106.40609,
+      2424.8,
+      2586.17
+    ],
+    [
+      40.00472,
+      -106.40593,
+      2413.0,
+      2586.36
+    ],
+    [
+      40.00551,
+      -106.4056,
+      2405.0,
+      2586.45
+    ],
+    [
+      40.00618,
+      -106.40494,
+      2398.8,
+      2586.54
+    ],
+    [
+      40.00753,
+      -106.40361,
+      2386.4,
+      2586.73
+    ],
+    [
+      40.00821,
+      -106.40295,
+      2380.2,
+      2586.82
+    ],
+    [
+      40.00889,
+      -106.40228,
+      2374.0,
+      2586.92
+    ],
+    [
+      40.01024,
+      -106.40096,
+      2361.6,
+      2587.11
+    ],
+    [
+      40.01091,
+      -106.40029,
+      2355.4,
+      2587.2
+    ],
+    [
+      40.01159,
+      -106.39963,
+      2349.2,
+      2587.29
+    ],
+    [
+      40.01273,
+      -106.39798,
+      2336.2,
+      2587.49
+    ],
+    [
+      40.01319,
+      -106.397,
+      2329.4,
+      2587.58
+    ],
+    [
+      40.01365,
+      -106.39601,
+      2322.6,
+      2587.68
+    ],
+    [
+      40.01458,
+      -106.39405,
+      2309.0,
+      2587.88
+    ],
+    [
+      40.01519,
+      -106.39321,
+      2303.5,
+      2587.98
+    ],
+    [
+      40.0158,
+      -106.39237,
+      2298.0,
+      2588.08
+    ],
+    [
+      40.01702,
+      -106.3907,
+      2287.0,
+      2588.27
+    ],
+    [
+      40.01764,
+      -106.38986,
+      2281.5,
+      2588.37
+    ],
+    [
+      40.01825,
+      -106.38902,
+      2276.0,
+      2588.47
+    ],
+    [
+      40.0196,
+      -106.38864,
+      2271.0,
+      2588.62
+    ],
+    [
+      40.02046,
+      -106.38884,
+      2269.0,
+      2588.72
+    ],
+    [
+      40.02133,
+      -106.38903,
+      2267.0,
+      2588.82
+    ],
+    [
+      40.02306,
+      -106.38941,
+      2263.0,
+      2589.01
+    ],
+    [
+      40.02393,
+      -106.38961,
+      2261.0,
+      2589.11
+    ],
+    [
+      40.02479,
+      -106.3898,
+      2259.0,
+      2589.21
+    ],
+    [
+      40.02629,
+      -106.38964,
+      2254.0,
+      2589.38
+    ],
+    [
+      40.02692,
+      -106.38929,
+      2251.0,
+      2589.46
+    ],
+    [
+      40.02756,
+      -106.38894,
+      2248.0,
+      2589.54
+    ],
+    [
+      40.02864,
+      -106.38728,
+      2251.9,
+      2589.72
+    ],
+    [
+      40.02918,
+      -106.38644,
+      2253.8,
+      2589.82
+    ],
+    [
+      40.02972,
+      -106.38561,
+      2255.7,
+      2589.91
+    ],
+    [
+      40.03079,
+      -106.38394,
+      2259.6,
+      2590.09
+    ],
+    [
+      40.03133,
+      -106.38311,
+      2261.5,
+      2590.19
+    ],
+    [
+      40.03187,
+      -106.38228,
+      2263.4,
+      2590.28
+    ],
+    [
+      40.03295,
+      -106.38061,
+      2267.3,
+      2590.47
+    ],
+    [
+      40.03349,
+      -106.37978,
+      2269.2,
+      2590.56
+    ],
+    [
+      40.03403,
+      -106.37895,
+      2271.1,
+      2590.65
+    ],
+    [
+      40.03511,
+      -106.37728,
+      2275.0,
+      2590.84
+    ],
+    [
+      40.03548,
+      -106.37654,
+      2276.8,
+      2590.91
+    ],
+    [
+      40.03586,
+      -106.3758,
+      2278.5,
+      2590.99
+    ],
+    [
+      40.03661,
+      -106.37431,
+      2282.0,
+      2591.14
+    ],
+    [
+      40.03733,
+      -106.37435,
+      2278.0,
+      2591.22
+    ],
+    [
+      40.03805,
+      -106.37439,
+      2274.0,
+      2591.3
+    ],
+    [
+      40.03942,
+      -106.37413,
+      2264.0,
+      2591.46
+    ],
+    [
+      40.04007,
+      -106.37383,
+      2258.0,
+      2591.53
+    ],
+    [
+      40.04072,
+      -106.37354,
+      2252.0,
+      2591.61
+    ],
+    [
+      40.04152,
+      -106.37221,
+      2245.3,
+      2591.78
+    ],
+    [
+      40.04168,
+      -106.37118,
+      2244.7,
+      2591.86
+    ],
+    [
+      40.04183,
+      -106.37014,
+      2244.0,
+      2591.95
+    ],
+    [
+      40.04167,
+      -106.36837,
+      2242.0,
+      2592.11
+    ],
+    [
+      40.0416,
+      -106.36748,
+      2241.0,
+      2592.18
+    ],
+    [
+      40.04152,
+      -106.36659,
+      2240.0,
+      2592.26
+    ],
+    [
+      40.04178,
+      -106.36453,
+      2240.8,
+      2592.44
+    ],
+    [
+      40.0419,
+      -106.36349,
+      2241.2,
+      2592.53
+    ],
+    [
+      40.04203,
+      -106.36246,
+      2241.6,
+      2592.62
+    ],
+    [
+      40.04259,
+      -106.36058,
+      2244.0,
+      2592.79
+    ],
+    [
+      40.04301,
+      -106.35974,
+      2246.0,
+      2592.88
+    ],
+    [
+      40.04344,
+      -106.3589,
+      2248.0,
+      2592.96
+    ],
+    [
+      40.04318,
+      -106.35712,
+      2248.5,
+      2593.12
+    ],
+    [
+      40.04306,
+      -106.35623,
+      2248.8,
+      2593.19
+    ],
+    [
+      40.04293,
+      -106.35534,
+      2249.0,
+      2593.27
+    ],
+    [
+      40.04347,
+      -106.35316,
+      2252.6,
+      2593.47
+    ],
+    [
+      40.04374,
+      -106.35208,
+      2254.4,
+      2593.56
+    ],
+    [
+      40.044,
+      -106.35099,
+      2256.2,
+      2593.66
+    ],
+    [
+      40.0444,
+      -106.34879,
+      2257.2,
+      2593.85
+    ],
+    [
+      40.04452,
+      -106.34768,
+      2256.3,
+      2593.95
+    ],
+    [
+      40.04464,
+      -106.34656,
+      2255.5,
+      2594.04
+    ],
+    [
+      40.04488,
+      -106.34434,
+      2253.8,
+      2594.24
+    ],
+    [
+      40.04501,
+      -106.34323,
+      2253.0,
+      2594.33
+    ],
+    [
+      40.04457,
+      -106.34225,
+      2250.7,
+      2594.43
+    ],
+    [
+      40.04369,
+      -106.34031,
+      2246.0,
+      2594.62
+    ],
+    [
+      40.0437,
+      -106.33935,
+      2246.5,
+      2594.7
+    ],
+    [
+      40.04371,
+      -106.33839,
+      2247.0,
+      2594.78
+    ],
+    [
+      40.04372,
+      -106.33646,
+      2248.0,
+      2594.95
+    ],
+    [
+      40.04336,
+      -106.33562,
+      2248.7,
+      2595.03
+    ],
+    [
+      40.04301,
+      -106.33477,
+      2249.3,
+      2595.11
+    ],
+    [
+      40.04266,
+      -106.33277,
+      2250.7,
+      2595.29
+    ],
+    [
+      40.04265,
+      -106.3316,
+      2251.4,
+      2595.39
+    ],
+    [
+      40.04265,
+      -106.33044,
+      2252.1,
+      2595.49
+    ],
+    [
+      40.04265,
+      -106.32811,
+      2253.5,
+      2595.69
+    ],
+    [
+      40.04265,
+      -106.32694,
+      2254.2,
+      2595.79
+    ],
+    [
+      40.04265,
+      -106.32578,
+      2254.8,
+      2595.89
+    ],
+    [
+      40.04264,
+      -106.32345,
+      2256.2,
+      2596.08
+    ],
+    [
+      40.04264,
+      -106.32229,
+      2256.9,
+      2596.18
+    ],
+    [
+      40.04264,
+      -106.32112,
+      2257.6,
+      2596.28
+    ],
+    [
+      40.04263,
+      -106.31879,
+      2259.0,
+      2596.48
+    ],
+    [
+      40.04299,
+      -106.31779,
+      2255.7,
+      2596.57
+    ],
+    [
+      40.04334,
+      -106.31678,
+      2252.3,
+      2596.67
+    ],
+    [
+      40.04369,
+      -106.31478,
+      2249.0,
+      2596.85
+    ],
+    [
+      40.04369,
+      -106.31379,
+      2249.0,
+      2596.93
+    ],
+    [
+      40.04369,
+      -106.3128,
+      2249.0,
+      2597.02
+    ],
+    [
+      40.04427,
+      -106.31131,
+      2247.8,
+      2597.18
+    ],
+    [
+      40.04485,
+      -106.3108,
+      2246.5,
+      2597.26
+    ],
+    [
+      40.04542,
+      -106.31029,
+      2245.2,
+      2597.33
+    ],
+    [
+      40.04646,
+      -106.30879,
+      2246.6,
+      2597.51
+    ],
+    [
+      40.04692,
+      -106.30778,
+      2249.1,
+      2597.61
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJ7yeVz2kDaocRRsOAxBKGIiA",
+      "name": "A little cabin getaway nestled on the Colorado River just 90 minutes from the fr",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.041836,
+      "lon": -106.370758,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 2592.0,
+      "address": "Colorado 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.041836,-106.370758"
+    },
+    {
+      "id": "ChIJO6MPbEMDaocRZAXZ3icAKhI",
+      "name": "A little cabin getaway nestled on the Colorado River just 90 minutes from the fr",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.04118,
+      "lon": -106.365196,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 2592.3,
+      "address": "Colorado 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.041180,-106.365196"
+    },
+    {
+      "id": "ChIJX1df9i0DaocRCuy5lXXeexc",
+      "name": "River Ranch Mobile Home Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 40.052633,
+      "lon": -106.37965,
+      "distanceToTrailKm": 1.37,
+      "routeKm": 2591.7,
+      "address": "601 County Rd 396, Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.052633,-106.379650"
+    },
+    {
+      "id": "ChIJ32xxOw4DaocRzuGDVmcSVTs",
+      "name": "Spacious 4BD 3BA Mountain Retreat with Deck Views.",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.053665,
+      "lon": -106.382591,
+      "distanceToTrailKm": 1.58,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.053665,-106.382591"
+    },
+    {
+      "id": "ChIJQVahOw4DaocRdH90OWSfFJc",
+      "name": "Spacious Mountain Retreat with Deck Views",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.054642,
+      "lon": -106.380966,
+      "distanceToTrailKm": 1.62,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.054642,-106.380966"
+    },
+    {
+      "id": "ChIJ3VaFFD0DaocRy4yK8ljgIp8",
+      "name": "Red Mountain RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 40.058184,
+      "lon": -106.367167,
+      "distanceToTrailKm": 1.78,
+      "routeKm": 2593.0,
+      "address": "2201 Central Ave, Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058184,-106.367167"
+    },
+    {
+      "id": "ChIJl9zCARoDaocRuqvVhpQN4PE",
+      "name": "Grand Fuel Depot",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 40.057601,
+      "lon": -106.375214,
+      "distanceToTrailKm": 1.81,
+      "routeKm": 2592.0,
+      "address": "1520 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.057601,-106.375214"
+    },
+    {
+      "id": "ChIJ-WVDUBcDaocR5mWfzEMK7Is",
+      "name": "Mountain Retreat Condo",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.057602,
+      "lon": -106.375191,
+      "distanceToTrailKm": 1.81,
+      "routeKm": 2592.0,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.057602,-106.375191"
+    },
+    {
+      "id": "ChIJLUVFUBcDaocR_YuK31eMz48",
+      "name": "Mountain Retreat perfectly located in Sportsman's Paradise A",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.057602,
+      "lon": -106.375214,
+      "distanceToTrailKm": 1.81,
+      "routeKm": 2592.0,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.057602,-106.375214"
+    },
+    {
+      "id": "ChIJH4vch6kDaocRo9jE7FCehb4",
+      "name": "Alpine Motor Sports - Vohk",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.053991,
+      "lon": -106.38805,
+      "distanceToTrailKm": 1.89,
+      "routeKm": 2591.7,
+      "address": "720 Tyler Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 6:00 PM",
+        "Tuesday: 9:00 AM – 6:00 PM",
+        "Wednesday: 9:00 AM – 6:00 PM",
+        "Thursday: 9:00 AM – 6:00 PM",
+        "Friday: 9:00 AM – 6:00 PM",
+        "Saturday: 9:00 AM – 5:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.053991,-106.388050"
+    },
+    {
+      "id": "ChIJTVopFBoDaocRyNTFr8bPxT4",
+      "name": "Kremmling Base Camp Apt. 2 Clean and Cozy apartment to base out of",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.058933,
+      "lon": -106.376938,
+      "distanceToTrailKm": 1.98,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058933,-106.376938"
+    },
+    {
+      "id": "ChIJ8ZMxPhoDaocRzsZMRzKu168",
+      "name": "Quiet, 2 bedroom Apartment \"Cabin\"",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.059135,
+      "lon": -106.377075,
+      "distanceToTrailKm": 2.0,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059135,-106.377075"
+    },
+    {
+      "id": "ChIJ8ZMxPhoDaocR0p_qZ_XDQTo",
+      "name": "Quiet, 2 bedroom Apartment \\\"Cabin\\\"",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.059132,
+      "lon": -106.377068,
+      "distanceToTrailKm": 2.0,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059132,-106.377068"
+    },
+    {
+      "id": "ChIJl9OGFSQDaocRSy6SbIE9KDo",
+      "name": "Dollar General",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.058492,
+      "lon": -106.382909,
+      "distanceToTrailKm": 2.07,
+      "routeKm": 2591.7,
+      "address": "1002 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 10:00 PM",
+        "Tuesday: 8:00 AM – 10:00 PM",
+        "Wednesday: 8:00 AM – 10:00 PM",
+        "Thursday: 8:00 AM – 10:00 PM",
+        "Friday: 8:00 AM – 10:00 PM",
+        "Saturday: 8:00 AM – 10:00 PM",
+        "Sunday: 8:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058492,-106.382909"
+    },
+    {
+      "id": "ChIJm3njbQUDaocRRtBBDIAlKKI",
+      "name": "Holiday Laundromat",
+      "group": "services",
+      "rawCategory": "laundromat",
+      "type": "laundromat",
+      "lat": 40.057976,
+      "lon": -106.384105,
+      "distanceToTrailKm": 2.07,
+      "routeKm": 2591.7,
+      "address": "113 10th St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 5:00 AM – 10:00 PM",
+        "Tuesday: 5:00 AM – 10:00 PM",
+        "Wednesday: 5:00 AM – 10:00 PM",
+        "Thursday: 5:00 AM – 10:00 PM",
+        "Friday: 5:00 AM – 10:00 PM",
+        "Saturday: 5:00 AM – 10:00 PM",
+        "Sunday: 5:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.057976,-106.384105"
+    },
+    {
+      "id": "ChIJod72KQQDaocRkJyqVEKHJRU",
+      "name": "Kremmling Post Office",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 40.059305,
+      "lon": -106.387176,
+      "distanceToTrailKm": 2.32,
+      "routeKm": 2591.7,
+      "address": "701 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 5:00 PM",
+        "Tuesday: 8:30 AM – 5:00 PM",
+        "Wednesday: 8:30 AM – 5:00 PM",
+        "Thursday: 8:30 AM – 5:00 PM",
+        "Friday: 8:30 AM – 5:00 PM",
+        "Saturday: 8:00 AM – 12:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059305,-106.387176"
+    },
+    {
+      "id": "ChIJ0xPJLgQDaocRhpfhg3RHZvI",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 40.05927,
+      "lon": -106.387156,
+      "distanceToTrailKm": 2.32,
+      "routeKm": 2591.7,
+      "address": "701 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 8:30 AM – 5:00 PM",
+        "Tuesday: 8:30 AM – 5:00 PM",
+        "Wednesday: 8:30 AM – 5:00 PM",
+        "Thursday: 8:30 AM – 5:00 PM",
+        "Friday: 8:30 AM – 5:00 PM",
+        "Saturday: 8:00 AM – 12:00 PM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059270,-106.387156"
+    },
+    {
+      "id": "ChIJsQL7igYDaocR_0CyCkf72UQ",
+      "name": "Los Amigos Mexican Restaurant",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.05857,
+      "lon": -106.388982,
+      "distanceToTrailKm": 2.34,
+      "routeKm": 2591.7,
+      "address": "109 6th St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: 11:00 AM – 9:00 PM",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058570,-106.388982"
+    },
+    {
+      "id": "ChIJi8RtiwYDaocR84GQZrZ58iA",
+      "name": "Elk Trout Cabins",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 40.058872,
+      "lon": -106.388931,
+      "distanceToTrailKm": 2.36,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058872,-106.388931"
+    },
+    {
+      "id": "ChIJf6i_gwYDaocRyNfojLsyp2g",
+      "name": "Maverik",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.059368,
+      "lon": -106.387961,
+      "distanceToTrailKm": 2.36,
+      "routeKm": 2591.7,
+      "address": "605 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059368,-106.387961"
+    },
+    {
+      "id": "ChIJC0eCXKcDaocRWBnxaizen6A",
+      "name": "Kremmling House of Pizza",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 40.059396,
+      "lon": -106.388374,
+      "distanceToTrailKm": 2.38,
+      "routeKm": 2591.7,
+      "address": "104 6th St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 4:00 – 8:00 PM",
+        "Thursday: 4:00 – 8:00 PM",
+        "Friday: 12:00 – 8:00 PM",
+        "Saturday: 12:00 – 8:00 PM",
+        "Sunday: 12:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059396,-106.388374"
+    },
+    {
+      "id": "ChIJSTG2kwYDaocRgeirNAbcMxM",
+      "name": "Super 8 by Wyndham Kremmling",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.059622,
+      "lon": -106.389292,
+      "distanceToTrailKm": 2.45,
+      "routeKm": 2591.7,
+      "address": "113 6th St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059622,-106.389292"
+    },
+    {
+      "id": "ChIJ5zwPxtkDaocR-_kcp63D11E",
+      "name": "Estates at the Bluff",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 40.062891,
+      "lon": -106.379989,
+      "distanceToTrailKm": 2.46,
+      "routeKm": 2591.7,
+      "address": "500 12th St, Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.062891,-106.379989"
+    },
+    {
+      "id": "ChIJe9CsDwcDaocRIGK2AU7Uyeo",
+      "name": "Subway",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 40.058648,
+      "lon": -106.391397,
+      "distanceToTrailKm": 2.47,
+      "routeKm": 2591.7,
+      "address": "310 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 7:30 AM – 8:30 PM",
+        "Tuesday: 7:30 AM – 8:30 PM",
+        "Wednesday: 7:30 AM – 8:30 PM",
+        "Thursday: 7:30 AM – 8:30 PM",
+        "Friday: 7:30 AM – 8:30 PM",
+        "Saturday: 7:30 AM – 8:30 PM",
+        "Sunday: 7:30 AM – 8:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058648,-106.391397"
+    },
+    {
+      "id": "ChIJrZQqGwcDaocRPoYwqLlPFAg",
+      "name": "Big Shooter Coffee",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 40.059261,
+      "lon": -106.391633,
+      "distanceToTrailKm": 2.53,
+      "routeKm": 2591.7,
+      "address": "311 Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 4:30 PM",
+        "Tuesday: 7:00 AM – 4:30 PM",
+        "Wednesday: 7:00 AM – 4:30 PM",
+        "Thursday: 7:00 AM – 4:30 PM",
+        "Friday: 7:00 AM – 4:30 PM",
+        "Saturday: 7:00 AM – 4:30 PM",
+        "Sunday: 7:00 AM – 4:30 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059261,-106.391633"
+    },
+    {
+      "id": "ChIJ42jdSwADaocRhOTU9gdWyqo",
+      "name": "La Tiendita de Kremmling",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.058629,
+      "lon": -106.39265,
+      "distanceToTrailKm": 2.53,
+      "routeKm": 2591.7,
+      "address": "214 US-40, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 9:00 AM – 8:00 PM",
+        "Tuesday: 9:00 AM – 8:00 PM",
+        "Wednesday: 9:00 AM – 8:00 PM",
+        "Thursday: 9:00 AM – 8:00 PM",
+        "Friday: 9:00 AM – 8:00 PM",
+        "Saturday: 9:00 AM – 8:00 PM",
+        "Sunday: 10:00 AM – 5:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058629,-106.392650"
+    },
+    {
+      "id": "ChIJM4Vh2QYDaocRJtohhWI6rw4",
+      "name": "Marvelous 3-bedroom house in charming Kremmling perfect for getaway",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.060097,
+      "lon": -106.390175,
+      "distanceToTrailKm": 2.53,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060097,-106.390175"
+    },
+    {
+      "id": "ChIJ8ztczgYDaocRmTUW5Sk46Gc",
+      "name": "Near Colorado River Kremmling Home with Mtn Views! - Vacation Home",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.0606,
+      "lon": -106.389641,
+      "distanceToTrailKm": 2.55,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060600,-106.389641"
+    },
+    {
+      "id": "ChIJ325ZzgYDaocRGX3ZRF3n7co",
+      "name": "Near Colorado River: Kremmling Home w / Mtn Views!",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.0606,
+      "lon": -106.389633,
+      "distanceToTrailKm": 2.55,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060600,-106.389633"
+    },
+    {
+      "id": "ChIJf7FezgYDaocRMmxYifO6Ky8",
+      "name": "Near Colorado River: Kremmling Home w/ Mtn Views!",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.060608,
+      "lon": -106.389633,
+      "distanceToTrailKm": 2.55,
+      "routeKm": 2591.7,
+      "address": "Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060608,-106.389633"
+    },
+    {
+      "id": "ChIJj4enYwcDaocRC_w45tYx5Sw",
+      "name": "Hotel Eastin",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.058688,
+      "lon": -106.393335,
+      "distanceToTrailKm": 2.58,
+      "routeKm": 2591.7,
+      "address": "105 2nd St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 9:00 PM",
+        "Tuesday: 8:00 AM – 9:00 PM",
+        "Wednesday: 8:00 AM – 9:00 PM",
+        "Thursday: 8:00 AM – 9:00 PM",
+        "Friday: 8:00 AM – 9:00 PM",
+        "Saturday: 8:00 AM – 9:00 PM",
+        "Sunday: 8:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058688,-106.393335"
+    },
+    {
+      "id": "ChIJnXyv3KkDaocRCNGy_0xJF-4",
+      "name": "Grand Old West",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.058826,
+      "lon": -106.394169,
+      "distanceToTrailKm": 2.63,
+      "routeKm": 2591.7,
+      "address": "104 US-40, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 9:00 PM",
+        "Tuesday: 11:00 AM – 9:00 PM",
+        "Wednesday: Closed",
+        "Thursday: 11:00 AM – 9:00 PM",
+        "Friday: 11:00 AM – 9:00 PM",
+        "Saturday: 11:00 AM – 9:00 PM",
+        "Sunday: 11:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.058826,-106.394169"
+    },
+    {
+      "id": "ChIJPwXAOQADaocR2Y49ew-VhPw",
+      "name": "Blacksmith Tavern and Grill",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.060146,
+      "lon": -106.393035,
+      "distanceToTrailKm": 2.68,
+      "routeKm": 2591.7,
+      "address": "207 Central Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 10:00 PM",
+        "Tuesday: 11:00 AM – 10:00 PM",
+        "Wednesday: 11:00 AM – 10:00 PM",
+        "Thursday: 11:00 AM – 12:00 AM",
+        "Friday: 11:00 AM – 12:00 AM",
+        "Saturday: 11:00 AM – 12:00 AM",
+        "Sunday: 11:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060146,-106.393035"
+    },
+    {
+      "id": "ChIJc1n1kKkDaocRzGdwRpeqytU",
+      "name": "Moose Cafe",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.059266,
+      "lon": -106.395647,
+      "distanceToTrailKm": 2.76,
+      "routeKm": 2591.7,
+      "address": "115 W Park Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 6:00 AM – 2:00 PM",
+        "Tuesday: 6:00 AM – 2:00 PM",
+        "Wednesday: 6:00 AM – 2:00 PM",
+        "Thursday: 6:00 AM – 2:00 PM",
+        "Friday: 6:00 AM – 2:00 PM",
+        "Saturday: 6:00 AM – 2:00 PM",
+        "Sunday: 6:00 AM – 2:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059266,-106.395647"
+    },
+    {
+      "id": "ChIJiXjOKaoDaocRkH9lqMibjU4",
+      "name": "Allington Inn & Suites",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "motel",
+      "lat": 40.060212,
+      "lon": -106.397003,
+      "distanceToTrailKm": 2.91,
+      "routeKm": 2591.7,
+      "address": "215 Central Ave, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: Open 24 hours",
+        "Wednesday: Open 24 hours",
+        "Thursday: Open 24 hours",
+        "Friday: Open 24 hours",
+        "Saturday: Open 24 hours",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.060212,-106.397003"
+    },
+    {
+      "id": "ChIJhT8va-MDaocRS6lUQD7B7dI",
+      "name": "BurgerBarn",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "fast_food",
+      "lat": 40.059823,
+      "lon": -106.397501,
+      "distanceToTrailKm": 2.91,
+      "routeKm": 2591.7,
+      "address": "113 Spruce St, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 11:00 AM – 3:00 PM",
+        "Tuesday: Closed",
+        "Wednesday: Closed",
+        "Thursday: 11:00 AM – 8:00 PM",
+        "Friday: 11:00 AM – 8:00 PM",
+        "Saturday: 11:00 AM – 8:00 PM",
+        "Sunday: 11:00 AM – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059823,-106.397501"
+    },
+    {
+      "id": "ChIJwxZAaqkDaocRd0_Kcdf26yE",
+      "name": "Kremmling Mercantile",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "general_store",
+      "lat": 40.059649,
+      "lon": -106.398998,
+      "distanceToTrailKm": 2.99,
+      "routeKm": 2591.7,
+      "address": "101 Martin Wy, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 9:00 PM",
+        "Tuesday: 7:00 AM – 9:00 PM",
+        "Wednesday: 7:00 AM – 9:00 PM",
+        "Thursday: 7:00 AM – 9:00 PM",
+        "Friday: 7:00 AM – 9:00 PM",
+        "Saturday: 7:00 AM – 9:00 PM",
+        "Sunday: 7:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059649,-106.398998"
+    },
+    {
+      "id": "ChIJTYmKQQUDaocRjb3TbA6e6B4",
+      "name": "Kremmling Mercantile Gas Station",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 40.059724,
+      "lon": -106.39909,
+      "distanceToTrailKm": 3.0,
+      "routeKm": 2591.7,
+      "address": "101 Martin Wy, Kremmling, CO 80459, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059724,-106.399090"
+    },
+    {
+      "id": "ChIJAT0VIbUDaocRv9ezj-sP_Uk",
+      "name": "Sinclair Gas Station",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "supermarket",
+      "lat": 40.059721,
+      "lon": -106.399145,
+      "distanceToTrailKm": 3.0,
+      "routeKm": 2591.7,
+      "address": "101 Martin Wy, Kremmling, CO 80459, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 9:00 PM",
+        "Tuesday: 7:00 AM – 9:00 PM",
+        "Wednesday: 7:00 AM – 9:00 PM",
+        "Thursday: 7:00 AM – 9:00 PM",
+        "Friday: 7:00 AM – 9:00 PM",
+        "Saturday: 7:00 AM – 9:00 PM",
+        "Sunday: 7:00 AM – 9:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.059721,-106.399145"
+    }
+  ],
+  "prevTown": {
+    "slug": "radium",
+    "name": "Radium",
+    "routeKm": 2555.9
+  },
+  "nextTown": {
+    "slug": "silverthorne",
+    "name": "Silverthorne",
+    "routeKm": 2673.0
+  }
+}

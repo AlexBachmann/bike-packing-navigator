@@ -1,0 +1,403 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "town": {
+    "name": "Bridge of Orchy",
+    "slug": "bridge-of-orchy",
+    "routeKm": 871.9,
+    "lat": 56.52501,
+    "lon": -4.78803,
+    "poiCount": 10,
+    "categoryCounts": {
+      "campground": 1,
+      "lodging": 8,
+      "grocery": 1
+    },
+    "townTax": null
+  },
+  "track": [
+    [
+      56.54072,
+      -4.81386,
+      179.6,
+      865.97
+    ],
+    [
+      56.53762,
+      -4.81278,
+      174.1,
+      866.32
+    ],
+    [
+      56.53677,
+      -4.81346,
+      172.3,
+      866.42
+    ],
+    [
+      56.53599,
+      -4.81348,
+      170.7,
+      866.51
+    ],
+    [
+      56.53498,
+      -4.81266,
+      169.0,
+      866.63
+    ],
+    [
+      56.53243,
+      -4.81351,
+      171.2,
+      866.92
+    ],
+    [
+      56.53205,
+      -4.81287,
+      172.9,
+      866.98
+    ],
+    [
+      56.53199,
+      -4.81074,
+      176.9,
+      867.11
+    ],
+    [
+      56.53316,
+      -4.80553,
+      178.1,
+      867.45
+    ],
+    [
+      56.53707,
+      -4.79593,
+      174.4,
+      868.18
+    ],
+    [
+      56.53844,
+      -4.79068,
+      180.1,
+      868.54
+    ],
+    [
+      56.53944,
+      -4.7839,
+      185.8,
+      868.97
+    ],
+    [
+      56.539,
+      -4.78085,
+      182.0,
+      869.16
+    ],
+    [
+      56.53741,
+      -4.77824,
+      178.1,
+      869.4
+    ],
+    [
+      56.53572,
+      -4.77634,
+      172.3,
+      869.62
+    ],
+    [
+      56.53365,
+      -4.77498,
+      168.6,
+      869.87
+    ],
+    [
+      56.53193,
+      -4.77494,
+      169.2,
+      870.06
+    ],
+    [
+      56.52804,
+      -4.77179,
+      167.7,
+      870.53
+    ],
+    [
+      56.51812,
+      -4.77121,
+      158.3,
+      871.64
+    ],
+    [
+      56.51778,
+      -4.76734,
+      170.0,
+      871.88
+    ],
+    [
+      56.51764,
+      -4.76572,
+      180.5,
+      871.98
+    ],
+    [
+      56.51669,
+      -4.7645,
+      187.1,
+      872.11
+    ],
+    [
+      56.51656,
+      -4.7637,
+      191.5,
+      872.16
+    ],
+    [
+      56.51182,
+      -4.75842,
+      214.6,
+      872.78
+    ],
+    [
+      56.5067,
+      -4.75577,
+      219.8,
+      873.37
+    ],
+    [
+      56.50209,
+      -4.75171,
+      214.3,
+      873.94
+    ],
+    [
+      56.4973,
+      -4.74488,
+      219.0,
+      874.62
+    ],
+    [
+      56.49612,
+      -4.74376,
+      214.2,
+      874.77
+    ],
+    [
+      56.49243,
+      -4.73691,
+      210.6,
+      875.35
+    ],
+    [
+      56.49048,
+      -4.73477,
+      199.5,
+      875.61
+    ],
+    [
+      56.48647,
+      -4.72459,
+      201.7,
+      876.38
+    ],
+    [
+      56.48506,
+      -4.72241,
+      198.6,
+      876.58
+    ],
+    [
+      56.48448,
+      -4.72086,
+      199.7,
+      876.7
+    ],
+    [
+      56.4842,
+      -4.71835,
+      201.1,
+      876.85
+    ],
+    [
+      56.48062,
+      -4.71793,
+      212.0,
+      877.25
+    ],
+    [
+      56.47987,
+      -4.71929,
+      214.1,
+      877.37
+    ],
+    [
+      56.47928,
+      -4.71929,
+      221.0,
+      877.44
+    ],
+    [
+      56.47752,
+      -4.72058,
+      220.7,
+      877.65
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJ8wOvOgAhiUgR3nNeoWeuKJo",
+      "name": "60 MILE INN - Luxury Pods with Hot Tubs",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.517767,
+      "lon": -4.765445,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 872.0,
+      "address": "Station Brae, Bridge of Orchy PA36 4AD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.517767,-4.765445"
+    },
+    {
+      "id": "ChIJIyJdbQAhiUgROmWmcXo1thA",
+      "name": "Iveroran Picnic Grounds Wildcamp",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 56.532476,
+      "lon": -4.813207,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 866.9,
+      "address": "Bridge of Orchy PA35 1JU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.532476,-4.813207"
+    },
+    {
+      "id": "ChIJg8A6CQchiUgRhidZnEkzlMk",
+      "name": "Bridge of Orchy Pods",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.517377,
+      "lon": -4.765472,
+      "distanceToTrailKm": 0.03,
+      "routeKm": 872.0,
+      "address": "Station house, Bridge of Orchy PA36 4AD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.517377,-4.765472"
+    },
+    {
+      "id": "ChIJKT1jy94hiUgRn-0VtLrnXXw",
+      "name": "Inveroran Cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.532252,
+      "lon": -4.810618,
+      "distanceToTrailKm": 0.03,
+      "routeKm": 867.1,
+      "address": "Inveroran Cottage, Bridge of Orchy PA36 4AQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.532252,-4.810618"
+    },
+    {
+      "id": "ChIJU8lcXAchiUgRs6PyWztgpHo",
+      "name": "West Highland Way Sleeper",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.516194,
+      "lon": -4.764166,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 872.2,
+      "address": "Station, Bridge of Orchy PA36 4AD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.516194,-4.764166"
+    },
+    {
+      "id": "ChIJ75qj4NMhiUgRkE7xTBAFTPg",
+      "name": "Greenstone Lodge B&B",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.518001,
+      "lon": -4.768738,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 871.9,
+      "address": "Greenstone Lodge, Bridge of Orchy PA36 4AD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.518001,-4.768738"
+    },
+    {
+      "id": "ChIJizf2tgchiUgRe4gF0Ujd3wU",
+      "name": "Bridge of Orchy Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.517724,
+      "lon": -4.768959,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 871.9,
+      "address": "Bridge of Orchy PA36 4AD, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.517724,-4.768959"
+    },
+    {
+      "id": "ChIJW7VU-2YhiUgRAQjGuos-Yac",
+      "name": "Inveroran Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.532943,
+      "lon": -4.807487,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 867.5,
+      "address": "Bridge of Orchy PA36 4AQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.532943,-4.807487"
+    },
+    {
+      "id": "ChIJAa78qjkhiUgRBouHtomjpQQ",
+      "name": "Buth Bheag - The Wee Shop",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 56.532707,
+      "lon": -4.807928,
+      "distanceToTrailKm": 0.16,
+      "routeKm": 867.5,
+      "address": "Inveroran Cottage, Bridge of Orchy PA36 4AQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.532707,-4.807928"
+    },
+    {
+      "id": "ChIJKRm4AAAhiUgRBh5eM_YQzYs",
+      "name": "Inverveigh Cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 56.532685,
+      "lon": -4.808315,
+      "distanceToTrailKm": 0.17,
+      "routeKm": 867.1,
+      "address": "Inverveigh Cottage, Inverveigh Road, Bridge of Orchy PA36 4AQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=56.532685,-4.808315"
+    }
+  ],
+  "prevTown": {
+    "slug": "kingshouse-glencoe",
+    "name": "Kingshouse (Glencoe)",
+    "routeKm": 851.8
+  },
+  "nextTown": null
+}

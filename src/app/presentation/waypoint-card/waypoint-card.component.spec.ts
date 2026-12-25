@@ -29,4 +29,42 @@ describe('WaypointCardComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain('1.0 mi off route');
   });
+
+  it('renders openStatus CLOSED_TEMPORARILY, address, description, and water safety badges', async () => {
+    await TestBed.configureTestingModule({
+      imports: [WaypointCardComponent]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(WaypointCardComponent);
+    fixture.componentRef.setInput('waypoint', {
+      id: 'w2',
+      name: 'Canyon Spring',
+      category: 'water',
+      type: 'water',
+      is_in_town: false,
+      location: { lat: 31.5, lon: -110.5 },
+      distance_to_trail_km: 0.02,
+      route_km: 12,
+      route_mile: 7.5,
+      distanceAheadMiles: 1.3,
+      distanceAheadKm: 2.1,
+      estimatedHours: 0.1,
+      estimatedTimeFormatted: '6m',
+      address: 'Forest Road 163',
+      description: 'Seasonal spring; filter before drinking.',
+      source_type: 'spring',
+      isWaterTreatmentRequired: true,
+      isWaterSeasonal: true,
+      openStatus: { status: 'closed_temporarily', label: 'Closed temporarily' }
+    });
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('CLOSED_TEMPORARILY');
+    expect(text).toContain('Forest Road 163');
+    expect(text).toContain('Seasonal spring; filter before drinking.');
+    expect(text).toContain('Spring');
+    expect(text).toContain('Filter/Boil');
+    expect(text).toContain('Seasonal');
+  });
 });

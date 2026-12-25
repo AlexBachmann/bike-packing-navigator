@@ -2,12 +2,23 @@
 
   <!-- Card Header: Category Badge + Distance & ETE -->
   <div class="flex items-center justify-between gap-2">
-    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border flex items-center gap-1 {{ categoryBadge().badgeClass }}">
-      <span aria-hidden="true">{{ categoryBadge().icon }}</span>
-      <span>{{ categoryBadge().label }}</span>
-    </span>
+    <div class="flex items-center flex-wrap gap-1.5 min-w-0">
+      <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border flex items-center gap-1 {{ categoryBadge().badgeClass }}">
+        <span aria-hidden="true">{{ categoryBadge().icon }}</span>
+        <span>{{ categoryBadge().label }}</span>
+      </span>
 
-    <div class="text-right">
+      @if (openStatusBadge(); as os) {
+        <span
+          class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold border {{ os.badgeClass }}"
+          [title]="waypoint().openStatus?.todayHours || os.label"
+        >
+          {{ os.label }}
+        </span>
+      }
+    </div>
+
+    <div class="text-right shrink-0">
       <div class="font-mono font-bold text-white text-sm">
         @if (unit() === 'miles') {
           +{{ waypoint().distanceAheadMiles.toFixed(1) }} mi
@@ -32,7 +43,39 @@
         }
       </p>
     }
+    @if (waypoint().address) {
+      <p class="text-[11px] text-slate-500 mt-0.5 truncate" [title]="waypoint().address">{{ waypoint().address }}</p>
+    }
+    @if (waypoint().description) {
+      <p class="text-[11px] text-slate-400 mt-1 leading-relaxed line-clamp-2">{{ waypoint().description }}</p>
+    }
   </div>
+
+  <!-- Water Safety Badges -->
+  @if (showWaterBadges() && (waypoint().isWaterTreatmentRequired || waypoint().isWaterSeasonal || waypoint().waterSafetyLabel || sourceTypeLabel())) {
+    <div class="flex flex-wrap items-center gap-1.5">
+      @if (sourceTypeLabel(); as st) {
+        <span class="px-1.5 py-0.5 rounded bg-cyan-950/60 border border-cyan-800/50 text-[10px] font-mono text-cyan-300">
+          {{ st }}
+        </span>
+      }
+      @if (waypoint().isWaterTreatmentRequired) {
+        <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-[10px] font-mono font-semibold text-amber-300">
+          Filter/Boil
+        </span>
+      }
+      @if (waypoint().isWaterSeasonal) {
+        <span class="px-1.5 py-0.5 rounded bg-orange-500/15 border border-orange-500/40 text-[10px] font-mono font-semibold text-orange-300">
+          Seasonal
+        </span>
+      }
+      @if (!waypoint().isWaterTreatmentRequired && !waypoint().isWaterSeasonal && waypoint().waterSafetyLabel) {
+        <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-[10px] font-mono text-cyan-200">
+          {{ waypoint().waterSafetyLabel }}
+        </span>
+      }
+    </div>
+  }
 
   <!-- Footer Info: Off-trail Distance & External Link -->
   <div class="flex items-center justify-between pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">

@@ -4,6 +4,8 @@ export type PaceMode = 'power' | 'speed';
 export type MapStyle = 'dark' | 'topo';
 export type MapRendererMode = 'auto' | 'raster';
 export type NavigationTab = 'ride' | 'waypoints' | 'profile' | 'map' | 'resupply' | 'settings';
+export type RiderSex = 'male' | 'female';
+export type IngredientUnitSystem = 'metric' | 'imperial';
 
 /**
  * Gracefully normalizes legacy navigation tab preferences (migrates 'jump' to 'resupply').
@@ -43,6 +45,22 @@ export interface UserSettings {
   keepScreenAwake?: boolean;           // Persisted screen wake lock toggle (default true)
   anonymousTelemetryEnabled?: boolean; // Anonymous telemetry toggle (default true)
   mapRenderer?: MapRendererMode;       // Persisted map renderer toggle ('auto' | 'raster')
+  riderHeightCm?: number | null;       // Rider height in cm for personalized BMR
+  riderAgeYears?: number | null;       // Rider age in years for personalized BMR
+  riderSex?: RiderSex;                 // Biological sex constant for Mifflin-St Jeor BMR
+  audioMuted?: boolean;                // Global mute toggle for cockpit audio alerts
+  audioVolume?: number;                // 0.0 - 1.0 volume multiplier
+  audioTurnChimesEnabled?: boolean;    // Upcoming turn audio chime toggle
+  audioProximityChimesEnabled?: boolean; // Proximity water/town audio chime toggle
+  nightHudMode?: 'auto' | 'on' | 'off'; // Cockpit night palette mode
+  batterySaverGps?: boolean;           // Adaptive GPS polling when stopped
+  persistedCategories?: string[];      // Persisted waypoint category filter keys
+  persistedMapPoiFilter?: string;      // Persisted 2D map POI filter key
+  packWeightFeedbackEnabled?: boolean; // Feed packed food weight into cycling mass
+  dietaryFilters?: string[];           // Active dietary tag filters in resupply planner
+  ingredientUnitSystem?: IngredientUnitSystem; // Display system for grocery quantities
+  paceCalibrationFactor?: number;      // Optional EMA actual/predicted speed ratio
+  useEmpiricalCalibration?: boolean;   // Toggle historical telemetry physics calibration
 }
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -66,5 +84,6 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   routeLocations: {},
   keepScreenAwake: true,
   anonymousTelemetryEnabled: true,
-  mapRenderer: 'auto'
+  mapRenderer: 'auto',
+  useEmpiricalCalibration: true
 };

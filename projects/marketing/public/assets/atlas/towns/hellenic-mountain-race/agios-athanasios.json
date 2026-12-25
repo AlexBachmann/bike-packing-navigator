@@ -1,0 +1,984 @@
+{
+  "route": {
+    "routeSlug": "hellenic-mountain-race",
+    "routeId": "hellenic-mountain-race-2026",
+    "name": "Hellenic Mountain Race",
+    "shortName": "HMR",
+    "badge": "HMR",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/hellenic-mountain-race.gpx"
+  },
+  "town": {
+    "name": "Agios Athanasios",
+    "slug": "agios-athanasios",
+    "routeKm": 0.2,
+    "lat": 40.84052,
+    "lon": 21.76939,
+    "poiCount": 25,
+    "categoryCounts": {
+      "lodging": 19,
+      "dining": 6
+    },
+    "townTax": null
+  },
+  "track": [
+    [
+      40.83975,
+      21.76728,
+      1210.9,
+      0.0
+    ],
+    [
+      40.84001,
+      21.76763,
+      1211.1,
+      0.04
+    ],
+    [
+      40.84025,
+      21.76802,
+      1210.2,
+      0.08
+    ],
+    [
+      40.84061,
+      21.76882,
+      1207.0,
+      0.16
+    ],
+    [
+      40.84094,
+      21.76914,
+      1206.6,
+      0.21
+    ],
+    [
+      40.841,
+      21.76915,
+      1206.7,
+      0.22
+    ],
+    [
+      40.84155,
+      21.76947,
+      1205.2,
+      0.29
+    ],
+    [
+      40.84178,
+      21.76956,
+      1204.1,
+      0.31
+    ],
+    [
+      40.84251,
+      21.76969,
+      1201.6,
+      0.4
+    ],
+    [
+      40.84273,
+      21.76985,
+      1197.9,
+      0.42
+    ],
+    [
+      40.84315,
+      21.77003,
+      1191.2,
+      0.48
+    ],
+    [
+      40.84305,
+      21.77037,
+      1186.1,
+      0.52
+    ],
+    [
+      40.84275,
+      21.77061,
+      1186.2,
+      0.56
+    ],
+    [
+      40.84271,
+      21.77079,
+      1184.1,
+      0.58
+    ],
+    [
+      40.84283,
+      21.77077,
+      1182.5,
+      0.59
+    ],
+    [
+      40.84343,
+      21.77053,
+      1177.2,
+      0.67
+    ],
+    [
+      40.84409,
+      21.77045,
+      1165.3,
+      0.74
+    ],
+    [
+      40.84529,
+      21.76979,
+      1159.9,
+      0.89
+    ],
+    [
+      40.84544,
+      21.76977,
+      1160.3,
+      0.9
+    ],
+    [
+      40.84552,
+      21.76989,
+      1156.2,
+      0.92
+    ],
+    [
+      40.84556,
+      21.77033,
+      1146.1,
+      0.95
+    ],
+    [
+      40.84569,
+      21.77081,
+      1136.5,
+      1.0
+    ],
+    [
+      40.84595,
+      21.77115,
+      1131.6,
+      1.04
+    ],
+    [
+      40.84617,
+      21.77122,
+      1126.1,
+      1.06
+    ],
+    [
+      40.84686,
+      21.77113,
+      1110.8,
+      1.14
+    ],
+    [
+      40.84704,
+      21.77096,
+      1108.7,
+      1.17
+    ],
+    [
+      40.84744,
+      21.77054,
+      1108.9,
+      1.22
+    ],
+    [
+      40.84785,
+      21.77059,
+      1102.4,
+      1.27
+    ],
+    [
+      40.84833,
+      21.77067,
+      1095.1,
+      1.32
+    ],
+    [
+      40.84918,
+      21.77101,
+      1077.7,
+      1.42
+    ],
+    [
+      40.84964,
+      21.77108,
+      1075.5,
+      1.48
+    ],
+    [
+      40.84972,
+      21.77121,
+      1071.2,
+      1.49
+    ],
+    [
+      40.84967,
+      21.77127,
+      1069.2,
+      1.5
+    ],
+    [
+      40.8492,
+      21.77136,
+      1067.1,
+      1.55
+    ],
+    [
+      40.84908,
+      21.77144,
+      1065.6,
+      1.56
+    ],
+    [
+      40.8491,
+      21.7716,
+      1060.7,
+      1.58
+    ],
+    [
+      40.85004,
+      21.77211,
+      1044.4,
+      1.69
+    ],
+    [
+      40.85062,
+      21.77231,
+      1039.7,
+      1.76
+    ],
+    [
+      40.85118,
+      21.7724,
+      1037.1,
+      1.82
+    ],
+    [
+      40.85123,
+      21.77247,
+      1034.9,
+      1.83
+    ],
+    [
+      40.85232,
+      21.77244,
+      1041.7,
+      1.96
+    ],
+    [
+      40.85345,
+      21.77252,
+      1053.0,
+      2.08
+    ],
+    [
+      40.85367,
+      21.77259,
+      1056.1,
+      2.11
+    ],
+    [
+      40.85398,
+      21.77288,
+      1056.3,
+      2.15
+    ],
+    [
+      40.85417,
+      21.77291,
+      1059.2,
+      2.17
+    ],
+    [
+      40.85432,
+      21.77278,
+      1062.2,
+      2.19
+    ],
+    [
+      40.85486,
+      21.77208,
+      1081.0,
+      2.28
+    ],
+    [
+      40.85543,
+      21.77177,
+      1087.1,
+      2.35
+    ],
+    [
+      40.85591,
+      21.77158,
+      1088.8,
+      2.4
+    ],
+    [
+      40.8562,
+      21.77164,
+      1095.5,
+      2.44
+    ],
+    [
+      40.85626,
+      21.77181,
+      1097.9,
+      2.45
+    ],
+    [
+      40.85619,
+      21.77268,
+      1100.6,
+      2.53
+    ],
+    [
+      40.85618,
+      21.77344,
+      1103.2,
+      2.59
+    ],
+    [
+      40.85598,
+      21.77432,
+      1103.5,
+      2.67
+    ],
+    [
+      40.85589,
+      21.77505,
+      1107.3,
+      2.73
+    ],
+    [
+      40.8559,
+      21.77543,
+      1106.8,
+      2.76
+    ],
+    [
+      40.85626,
+      21.77651,
+      1118.2,
+      2.86
+    ],
+    [
+      40.85647,
+      21.77746,
+      1129.5,
+      2.95
+    ],
+    [
+      40.85636,
+      21.77897,
+      1131.2,
+      3.08
+    ],
+    [
+      40.85658,
+      21.77928,
+      1136.8,
+      3.11
+    ],
+    [
+      40.85755,
+      21.77991,
+      1158.1,
+      3.23
+    ],
+    [
+      40.85787,
+      21.78049,
+      1156.6,
+      3.29
+    ],
+    [
+      40.85889,
+      21.78071,
+      1182.7,
+      3.41
+    ],
+    [
+      40.85913,
+      21.78086,
+      1184.4,
+      3.44
+    ],
+    [
+      40.85994,
+      21.7821,
+      1192.6,
+      3.58
+    ],
+    [
+      40.86072,
+      21.78302,
+      1199.7,
+      3.7
+    ],
+    [
+      40.86208,
+      21.78378,
+      1213.7,
+      3.86
+    ],
+    [
+      40.86352,
+      21.78467,
+      1231.9,
+      4.04
+    ],
+    [
+      40.86377,
+      21.78572,
+      1225.1,
+      4.13
+    ],
+    [
+      40.86395,
+      21.78584,
+      1228.1,
+      4.16
+    ],
+    [
+      40.86403,
+      21.78573,
+      1232.3,
+      4.17
+    ],
+    [
+      40.86382,
+      21.7843,
+      1253.0,
+      4.29
+    ],
+    [
+      40.86314,
+      21.78333,
+      1260.6,
+      4.4
+    ],
+    [
+      40.86272,
+      21.78285,
+      1266.7,
+      4.46
+    ],
+    [
+      40.86173,
+      21.7823,
+      1258.5,
+      4.58
+    ],
+    [
+      40.86154,
+      21.78193,
+      1264.6,
+      4.62
+    ],
+    [
+      40.86131,
+      21.78052,
+      1284.2,
+      4.74
+    ],
+    [
+      40.8609,
+      21.77977,
+      1290.6,
+      4.82
+    ],
+    [
+      40.86047,
+      21.77826,
+      1306.0,
+      4.96
+    ],
+    [
+      40.86033,
+      21.77734,
+      1314.7,
+      5.04
+    ],
+    [
+      40.86053,
+      21.77738,
+      1319.8,
+      5.07
+    ],
+    [
+      40.86165,
+      21.77893,
+      1331.1,
+      5.25
+    ],
+    [
+      40.86215,
+      21.77922,
+      1337.0,
+      5.31
+    ],
+    [
+      40.86335,
+      21.7803,
+      1348.4,
+      5.47
+    ],
+    [
+      40.86356,
+      21.78066,
+      1350.9,
+      5.51
+    ],
+    [
+      40.86373,
+      21.7812,
+      1348.5,
+      5.56
+    ],
+    [
+      40.86384,
+      21.78156,
+      1346.5,
+      5.59
+    ],
+    [
+      40.86414,
+      21.78203,
+      1345.0,
+      5.65
+    ],
+    [
+      40.86476,
+      21.7823,
+      1354.5,
+      5.72
+    ],
+    [
+      40.86519,
+      21.78245,
+      1362.9,
+      5.77
+    ],
+    [
+      40.86529,
+      21.78262,
+      1361.6,
+      5.79
+    ],
+    [
+      40.86536,
+      21.78297,
+      1355.0,
+      5.82
+    ],
+    [
+      40.86561,
+      21.78332,
+      1356.2,
+      5.86
+    ],
+    [
+      40.8658,
+      21.78366,
+      1356.5,
+      5.9
+    ],
+    [
+      40.86606,
+      21.78448,
+      1355.9,
+      5.97
+    ],
+    [
+      40.8661,
+      21.78495,
+      1353.3,
+      6.01
+    ],
+    [
+      40.86624,
+      21.78552,
+      1347.8,
+      6.06
+    ],
+    [
+      40.8664,
+      21.78568,
+      1352.2,
+      6.08
+    ],
+    [
+      40.86703,
+      21.78631,
+      1370.9,
+      6.17
+    ],
+    [
+      40.86705,
+      21.78647,
+      1369.6,
+      6.19
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJQ1vuSVEJVxMR2Ww7Qj-GV_4",
+      "name": "HOSTEL NOSTOS",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840459,
+      "lon": 21.769032,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 0.2,
+      "address": "Παλιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840459,21.769032"
+    },
+    {
+      "id": "ChIJsbseFlEJVxMRE7M63OGXZmg",
+      "name": "Tsegani",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.841611,
+      "lon": 21.7693,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 0.3,
+      "address": "Παλαιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841611,21.769300"
+    },
+    {
+      "id": "ChIJc85RN1EJVxMRmCEyyWi2XLo",
+      "name": "Ξενώνας Ελάτη-πέλλα",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840054,
+      "lon": 21.768001,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 0.1,
+      "address": "Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840054,21.768001"
+    },
+    {
+      "id": "ChIJrQB4TVEJVxMRdiqLZYpxfEw",
+      "name": "Ξενώνας Εξοχικό",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840426,
+      "lon": 21.768132,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 0.1,
+      "address": "Παλαιός Άγιος Αθανάσιος, Ag. Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840426,21.768132"
+    },
+    {
+      "id": "ChIJU3ZLAFQJVxMRnwlFpMsDcRE",
+      "name": "Ξενωνας Πιπεριτσα",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840163,
+      "lon": 21.767353,
+      "distanceToTrailKm": 0.03,
+      "routeKm": 0.2,
+      "address": "Παλιός Αγιος Αθανάσιος, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840163,21.767353"
+    },
+    {
+      "id": "ChIJBTB7a1EJVxMRUBRvyd5A36k",
+      "name": "Gioras Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.841614,
+      "lon": 21.768876,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 0.3,
+      "address": "Unnamed Road,Agios Athanasios 580 02 Παλαιός, Ag. Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841614,21.768876"
+    },
+    {
+      "id": "ChIJtT2tcwAJVxMRHFM0GQWu7rU",
+      "name": "Palaios Agios Athanasios Luxury Μaisonette",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.842144,
+      "lon": 21.769011,
+      "distanceToTrailKm": 0.05,
+      "routeKm": 0.3,
+      "address": "Παλαιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.842144,21.769011"
+    },
+    {
+      "id": "ChIJk2Jsp8ukVxMRGh0rWwWKbw8",
+      "name": "Katafygio Tavern",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.840857,
+      "lon": 21.769828,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 0.2,
+      "address": "ΠΑΛΑΙΟΣ, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840857,21.769828"
+    },
+    {
+      "id": "ChIJVy92iVMJVxMRFNGL7AqtWfE",
+      "name": "Ξενώνας Νεφέλη",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.841052,
+      "lon": 21.768476,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 0.2,
+      "address": "Π, Ag. Athanasios 582 00, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841052,21.768476"
+    },
+    {
+      "id": "ChIJe8mbNFEJVxMRjMqLh9eU-CM",
+      "name": "GUEST HOUSE TOITOS - ΞΕΝΩΝΑΣ ΤΟΙΤΟΣ",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.840099,
+      "lon": 21.769216,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 0.2,
+      "address": "ΠΑΛΙΟΣ, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840099,21.769216"
+    },
+    {
+      "id": "ChIJi_hw9toJVxMRBcOPXk9Ij5E",
+      "name": "Kaimak luxury chalet",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840424,
+      "lon": 21.769798,
+      "distanceToTrailKm": 0.07,
+      "routeKm": 0.2,
+      "address": "0 Παλαιός, Παλαιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840424,21.769798"
+    },
+    {
+      "id": "ChIJGWWolVYJVxMR13MGWddcKy4",
+      "name": "Enastron Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.839053,
+      "lon": 21.767813,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 0.2,
+      "address": "Palaios Ayios Athanasios, Παλαιός Αγιος Αθανάσιος, Palaios Agios Athanassios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.839053,21.767813"
+    },
+    {
+      "id": "ChIJJ363H1EJVxMRw1aAEBzSOf0",
+      "name": "Kalýva",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.841146,
+      "lon": 21.770444,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 0.3,
+      "address": "Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841146,21.770444"
+    },
+    {
+      "id": "ChIJWzZZI1EJVxMRKtXT3iQCdf4",
+      "name": "Ασάγκα Παλιά Ιστορία",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.841546,
+      "lon": 21.770646,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 0.3,
+      "address": "Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841546,21.770646"
+    },
+    {
+      "id": "ChIJbXJVS1EJVxMRpmZeplVu9FA",
+      "name": "Arolithos - Kaimaktsalan",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840772,
+      "lon": 21.770466,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 0.2,
+      "address": "Παλαιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840772,21.770466"
+    },
+    {
+      "id": "ChIJkSheddAJVxMREKs-jGBnDiY",
+      "name": "Himones Chalet Experience",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 40.840494,
+      "lon": 21.770497,
+      "distanceToTrailKm": 0.12,
+      "routeKm": 0.2,
+      "address": "Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840494,21.770497"
+    },
+    {
+      "id": "ChIJreQYMlEJVxMRQym4gGIv588",
+      "name": "Hotels Voras",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.839943,
+      "lon": 21.770178,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 0.2,
+      "address": "Παλαιος Άγιος Αθανάσιος Παλαιος, Ag. Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.839943,21.770178"
+    },
+    {
+      "id": "ChIJ1VUp01YJVxMRcIDRlYzETLI",
+      "name": "Metohi Inn Guesthouse",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.839779,
+      "lon": 21.770005,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 0.2,
+      "address": "Παλαιός, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.839779,21.770005"
+    },
+    {
+      "id": "ChIJgewm0lYJVxMRh_y0NlEItbo",
+      "name": "Patriko Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.839649,
+      "lon": 21.76981,
+      "distanceToTrailKm": 0.14,
+      "routeKm": 0.2,
+      "address": "Palaios, Αγ. Αθανάσιος 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.839649,21.769810"
+    },
+    {
+      "id": "ChIJowJqlFAJVxMRXc_zw5Rh3N8",
+      "name": "Chalet Sapin Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.840461,
+      "lon": 21.77097,
+      "distanceToTrailKm": 0.16,
+      "routeKm": 0.2,
+      "address": "Agios Athanasios, Palaios Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.840461,21.770970"
+    },
+    {
+      "id": "ChIJs1jxUlAJVxMROm6YBEIilHQ",
+      "name": "Chalet Αστέρας του Βορρά",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.84143,
+      "lon": 21.771749,
+      "distanceToTrailKm": 0.16,
+      "routeKm": 0.6,
+      "address": "Agios Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841430,21.771749"
+    },
+    {
+      "id": "ChIJzTo-g1YJVxMRHQP1hWz8EjA",
+      "name": "Miramonte Chalet Hotel Spa",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.838257,
+      "lon": 21.767724,
+      "distanceToTrailKm": 0.17,
+      "routeKm": 0.2,
+      "address": "Παλαιός Άγιος Αθανάσιος, Ag. Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.838257,21.767724"
+    },
+    {
+      "id": "ChIJs9cx31AJVxMRU9KgDSgieiU",
+      "name": "4 Seasons Premium Chalet & Massage Treatments",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.839198,
+      "lon": 21.770019,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 0.2,
+      "address": "Παλαιος, Ag. Athanasios 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.839198,21.770019"
+    },
+    {
+      "id": "ChIJgUhz7VAJVxMRJMf_e3fUd5Y",
+      "name": "Lithos Hotel and Spa",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.841172,
+      "lon": 21.771806,
+      "distanceToTrailKm": 0.19,
+      "routeKm": 0.6,
+      "address": "Παλιός, Ag. Athanasios 582 00, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841172,21.771806"
+    },
+    {
+      "id": "ChIJPa-r3VAJVxMRf_uNgEvQ8cA",
+      "name": "Domotel Neve Mountain Resort & Spa",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 40.841118,
+      "lon": 21.765548,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 0.2,
+      "address": "Palaios Agios Athanasios Παλαιός Άγιος Αθανάσιος, Pella / Makedonien 580 02, Greece",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.841118,21.765548"
+    }
+  ],
+  "prevTown": null,
+  "nextTown": {
+    "slug": "kastoria",
+    "name": "Kastoria",
+    "routeKm": 137.1
+  }
+}

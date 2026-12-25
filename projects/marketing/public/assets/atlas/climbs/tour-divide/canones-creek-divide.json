@@ -1,0 +1,307 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-136",
+    "slug": "canones-creek-divide",
+    "name": "Cañones Creek Divide",
+    "category": "Cat 3",
+    "startKm": 3428.14,
+    "endKm": 3428.96,
+    "lengthKm": 0.82,
+    "elevationGainM": 53,
+    "avgGradePct": 6.4,
+    "maxGradePct": 8.7,
+    "startEleM": 2996,
+    "summitEleM": 3049,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Santa Fe National Forest",
+    "trailName": "Forest Road 100",
+    "landmark": "Jemez Mountains",
+    "state": "",
+    "notes": "Steep doubletrack roller traversing the high northern slopes of the Jemez volcanic field. Shaded pine forest and rocky volcanic ruts.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 7.9,
+      "maxHabProbFast": 3.7,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 3427.7,
+      "ele": 3019.0,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 3427.79,
+      "ele": 3018.5,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 3427.89,
+      "ele": 3018.0,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 3427.97,
+      "ele": 3006.0,
+      "gradePct": -13.3,
+      "hab": false
+    },
+    {
+      "km": 3428.06,
+      "ele": 2994.0,
+      "gradePct": -13.5,
+      "hab": false
+    },
+    {
+      "km": 3428.14,
+      "ele": 2995.7,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 3428.21,
+      "ele": 2997.3,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 3428.28,
+      "ele": 2999.0,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 3428.37,
+      "ele": 3006.0,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 3428.45,
+      "ele": 3013.0,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 3428.53,
+      "ele": 3019.5,
+      "gradePct": 8.7,
+      "hab": false
+    },
+    {
+      "km": 3428.61,
+      "ele": 3026.0,
+      "gradePct": 8.7,
+      "hab": false
+    },
+    {
+      "km": 3428.69,
+      "ele": 3032.8,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 3428.78,
+      "ele": 3039.5,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 3428.87,
+      "ele": 3046.2,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 3428.96,
+      "ele": 3053.0,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 3429.05,
+      "ele": 3047.2,
+      "gradePct": -6.0,
+      "hab": false
+    },
+    {
+      "km": 3429.15,
+      "ele": 3041.5,
+      "gradePct": -5.9,
+      "hab": false
+    },
+    {
+      "km": 3429.25,
+      "ele": 3035.8,
+      "gradePct": -5.9,
+      "hab": false
+    },
+    {
+      "km": 3429.34,
+      "ele": 3030.0,
+      "gradePct": -6.0,
+      "hab": false
+    },
+    {
+      "km": 3429.44,
+      "ele": 3034.5,
+      "gradePct": 4.9,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      36.01478,
+      -106.48657,
+      3019.0,
+      3427.7
+    ],
+    [
+      36.01399,
+      -106.48617,
+      3018.5,
+      3427.79
+    ],
+    [
+      36.0132,
+      -106.48577,
+      3018.0,
+      3427.89
+    ],
+    [
+      36.01248,
+      -106.48622,
+      3006.0,
+      3427.97
+    ],
+    [
+      36.01177,
+      -106.48667,
+      2994.0,
+      3428.06
+    ],
+    [
+      36.01217,
+      -106.48728,
+      2995.7,
+      3428.14
+    ],
+    [
+      36.01257,
+      -106.48789,
+      2997.3,
+      3428.21
+    ],
+    [
+      36.01298,
+      -106.48851,
+      2999.0,
+      3428.28
+    ],
+    [
+      36.01293,
+      -106.48949,
+      3006.0,
+      3428.37
+    ],
+    [
+      36.01288,
+      -106.49048,
+      3013.0,
+      3428.45
+    ],
+    [
+      36.01221,
+      -106.49056,
+      3019.5,
+      3428.53
+    ],
+    [
+      36.01153,
+      -106.49063,
+      3026.0,
+      3428.61
+    ],
+    [
+      36.01089,
+      -106.49006,
+      3032.8,
+      3428.69
+    ],
+    [
+      36.01024,
+      -106.48949,
+      3039.5,
+      3428.78
+    ],
+    [
+      36.00959,
+      -106.48892,
+      3046.2,
+      3428.87
+    ],
+    [
+      36.00894,
+      -106.48835,
+      3053.0,
+      3428.96
+    ],
+    [
+      36.00833,
+      -106.48911,
+      3047.2,
+      3429.05
+    ],
+    [
+      36.00772,
+      -106.48987,
+      3041.5,
+      3429.15
+    ],
+    [
+      36.00711,
+      -106.49062,
+      3035.8,
+      3429.25
+    ],
+    [
+      36.00649,
+      -106.49138,
+      3030.0,
+      3429.34
+    ],
+    [
+      36.00727,
+      -106.49174,
+      3034.5,
+      3429.44
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "polvadera-mesa-summit",
+    "name": "Polvadera Mesa Summit",
+    "category": "Cat 1"
+  },
+  "nextClimb": {
+    "slug": "canones-creek-divide-2",
+    "name": "Cañones Creek Divide",
+    "category": "Cat 3"
+  }
+}

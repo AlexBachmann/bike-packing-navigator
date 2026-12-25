@@ -1,0 +1,415 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-97",
+    "slug": "morrison-creek-bench",
+    "name": "Morrison Creek Bench",
+    "category": "Cat 4",
+    "startKm": 2548.95,
+    "endKm": 2549.67,
+    "lengthKm": 0.72,
+    "elevationGainM": 46,
+    "avgGradePct": 6.3,
+    "maxGradePct": 10.2,
+    "startEleM": 2644,
+    "summitEleM": 2690,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Routt National Forest",
+    "trailName": "Radium Road (CR 11)",
+    "landmark": "Morrison Creek",
+    "state": "",
+    "notes": "Short counter-climb on the rugged dirt descent towards Radium. Rough washboard and loose shale requiring attentive descending.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 5.7,
+      "maxHabProbFast": 2.9,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2548.46,
+      "ele": 2670.0,
+      "gradePct": -2.8,
+      "hab": false
+    },
+    {
+      "km": 2548.5,
+      "ele": 2669.0,
+      "gradePct": -2.8,
+      "hab": false
+    },
+    {
+      "km": 2548.54,
+      "ele": 2666.0,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 2548.57,
+      "ele": 2667.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 2548.59,
+      "ele": 2669.0,
+      "gradePct": 11.1,
+      "hab": false
+    },
+    {
+      "km": 2548.62,
+      "ele": 2669.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2548.67,
+      "ele": 2662.0,
+      "gradePct": -12.5,
+      "hab": false
+    },
+    {
+      "km": 2548.73,
+      "ele": 2655.0,
+      "gradePct": -12.7,
+      "hab": false
+    },
+    {
+      "km": 2548.76,
+      "ele": 2653.0,
+      "gradePct": -6.2,
+      "hab": false
+    },
+    {
+      "km": 2548.81,
+      "ele": 2655.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 2548.84,
+      "ele": 2652.0,
+      "gradePct": -12.0,
+      "hab": false
+    },
+    {
+      "km": 2548.86,
+      "ele": 2648.0,
+      "gradePct": -16.0,
+      "hab": false
+    },
+    {
+      "km": 2548.89,
+      "ele": 2645.0,
+      "gradePct": -10.0,
+      "hab": false
+    },
+    {
+      "km": 2548.91,
+      "ele": 2645.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2548.95,
+      "ele": 2644.0,
+      "gradePct": -2.8,
+      "hab": false
+    },
+    {
+      "km": 2549.02,
+      "ele": 2644.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2549.05,
+      "ele": 2646.0,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 2549.13,
+      "ele": 2655.0,
+      "gradePct": 10.2,
+      "hab": false
+    },
+    {
+      "km": 2549.22,
+      "ele": 2664.0,
+      "gradePct": 10.2,
+      "hab": false
+    },
+    {
+      "km": 2549.32,
+      "ele": 2671.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2549.41,
+      "ele": 2678.0,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 2549.5,
+      "ele": 2685.0,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 2549.59,
+      "ele": 2692.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2549.67,
+      "ele": 2690.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 2549.74,
+      "ele": 2688.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 2549.82,
+      "ele": 2686.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 2549.89,
+      "ele": 2685.5,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 2549.96,
+      "ele": 2685.0,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 2550.06,
+      "ele": 2681.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2550.16,
+      "ele": 2677.0,
+      "gradePct": -4.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.03291,
+      -106.57824,
+      2670.0,
+      2548.46
+    ],
+    [
+      40.03259,
+      -106.57829,
+      2669.0,
+      2548.5
+    ],
+    [
+      40.03223,
+      -106.57846,
+      2666.0,
+      2548.54
+    ],
+    [
+      40.03194,
+      -106.57841,
+      2667.0,
+      2548.57
+    ],
+    [
+      40.0318,
+      -106.5783,
+      2669.0,
+      2548.59
+    ],
+    [
+      40.03171,
+      -106.57803,
+      2669.0,
+      2548.62
+    ],
+    [
+      40.03167,
+      -106.57738,
+      2662.0,
+      2548.67
+    ],
+    [
+      40.03162,
+      -106.57673,
+      2655.0,
+      2548.73
+    ],
+    [
+      40.03175,
+      -106.57639,
+      2653.0,
+      2548.76
+    ],
+    [
+      40.03223,
+      -106.57643,
+      2655.0,
+      2548.81
+    ],
+    [
+      40.03243,
+      -106.57629,
+      2652.0,
+      2548.84
+    ],
+    [
+      40.03254,
+      -106.57603,
+      2648.0,
+      2548.86
+    ],
+    [
+      40.03253,
+      -106.57568,
+      2645.0,
+      2548.89
+    ],
+    [
+      40.03239,
+      -106.57558,
+      2645.0,
+      2548.91
+    ],
+    [
+      40.03218,
+      -106.57525,
+      2644.0,
+      2548.95
+    ],
+    [
+      40.03207,
+      -106.5744,
+      2644.0,
+      2549.02
+    ],
+    [
+      40.03216,
+      -106.57413,
+      2646.0,
+      2549.05
+    ],
+    [
+      40.03213,
+      -106.57309,
+      2655.0,
+      2549.13
+    ],
+    [
+      40.03211,
+      -106.57205,
+      2664.0,
+      2549.22
+    ],
+    [
+      40.03185,
+      -106.57103,
+      2671.0,
+      2549.32
+    ],
+    [
+      40.03158,
+      -106.57,
+      2678.0,
+      2549.41
+    ],
+    [
+      40.03132,
+      -106.56897,
+      2685.0,
+      2549.5
+    ],
+    [
+      40.03105,
+      -106.56794,
+      2692.0,
+      2549.59
+    ],
+    [
+      40.03062,
+      -106.56725,
+      2690.0,
+      2549.67
+    ],
+    [
+      40.03018,
+      -106.56656,
+      2688.0,
+      2549.74
+    ],
+    [
+      40.02975,
+      -106.56586,
+      2686.0,
+      2549.82
+    ],
+    [
+      40.02913,
+      -106.56568,
+      2685.5,
+      2549.89
+    ],
+    [
+      40.02852,
+      -106.56549,
+      2685.0,
+      2549.96
+    ],
+    [
+      40.02784,
+      -106.56476,
+      2681.0,
+      2550.06
+    ],
+    [
+      40.02715,
+      -106.56403,
+      2677.0,
+      2550.16
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "lynx-pass-summit-ramp",
+    "name": "Lynx Pass Summit Ramp",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "blacktail-creek-rise",
+    "name": "Blacktail Creek Rise",
+    "category": "Cat 4"
+  }
+}

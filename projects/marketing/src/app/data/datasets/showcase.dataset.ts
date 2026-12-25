@@ -7,7 +7,7 @@ export const SHOWCASE_VIEWS: readonly ShowcaseView[] = [
     tag: 'High-Contrast 60fps HUD',
     title: 'Glanceable Heads-Up Cockpit with Proximity Intelligence',
     description:
-      'Continuous speed, gradient-colored climb profiles, turn cues, and 4-tier water proximity countdown alerts. Tested at 24 km/h across Tour Divide Mile 150 near Fernie, BC.',
+      'Continuous speed, gradient-colored climb profiles, audio turn chimes, night HUD mode, live GPS breadcrumb recording, and 4-tier water safety alerts. Tested at 24 km/h across Tour Divide Mile 150 near Fernie, BC.',
     hasVideo: true,
     videoWebm: 'assets/videos/cockpit-loop.webm',
     videoMp4: 'assets/videos/cockpit-loop.mp4',
@@ -45,14 +45,14 @@ export const SHOWCASE_VIEWS: readonly ShowcaseView[] = [
     tag: 'Metabolic Resupply & Nutrition',
     title: 'Metabolic Caloric Planner & Department-Grouped Shopping Lists',
     description:
-      'Calculates active energy expenditure from pedal wattage and vertical climbing alongside baseline resting burn. Simulates multi-day sleep schedules and generates aisle-by-aisle grocery checklists.',
+      'Calculates active energy expenditure using personalized BMR demographics, weather-scaled hydration/sodium, and GI carb oxidation targets. Chains multi-stop itineraries and flags closing hours before you roll in.',
     hasVideo: false,
     desktopImg: 'assets/images/screenshot-resupply-desktop.webp',
     mobileImg: 'assets/images/screenshot-resupply-mobile.webp',
     telemetryPills: [
       { label: 'Daily Burn', value: '5,840 kcal', color: 'text-amber-400' },
       { label: 'Fueling Target', value: '60g Carbs/Hour', color: 'text-emerald-400' },
-      { label: 'Recipes Loaded', value: '18 Field-Tested', color: 'text-cyan-400' },
+      { label: 'Recipes Loaded', value: '18 Dietary-Tagged', color: 'text-cyan-400' },
       { label: 'Carrying Schedule', value: '3.2 Days to Town', color: 'text-emerald-400' },
     ],
   },
@@ -81,7 +81,7 @@ export const SHOWCASE_VIEWS: readonly ShowcaseView[] = [
     tag: '4-Tier Water Verification',
     title: 'Curated Water Reliability & Spatial Deduplication',
     description:
-      'Deduplicates overlapping water features within 200m, applies density buffering to eliminate screen clutter, and triggers immediate alarms when entering dry stretches longer than 30 kilometers.',
+      'Deduplicates overlapping water features within 200m, surfaces treatment/reliability safety badges, checks opening_hours against ETA, and pinpoints the nearest bailout town.',
     hasVideo: false,
     desktopImg: 'assets/images/screenshot-waypoints-desktop.webp',
     mobileImg: 'assets/images/screenshot-waypoints-mobile.webp',

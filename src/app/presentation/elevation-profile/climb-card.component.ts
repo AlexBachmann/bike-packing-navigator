@@ -50,6 +50,24 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
             {{ climb().state }}
           </span>
 
+          @if (climb().category) {
+            <span
+              class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-950/90 text-indigo-200 border border-indigo-500/60"
+              data-testid="climb-category-badge"
+            >
+              {{ climb().category }}
+            </span>
+          }
+
+          @if (climb().fiets_score !== undefined && climb().fiets_score !== null) {
+            <span
+              class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800/90 text-cyan-300 border border-slate-700"
+              data-testid="climb-fiets-badge"
+            >
+              FIETS {{ climb().fiets_score!.toFixed(1) }}
+            </span>
+          }
+
           @if (climb().difficulty) {
             <span
               class="px-1.5 py-0.5 rounded text-[10px] font-mono uppercase"
@@ -330,15 +348,26 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
         }
       }
 
-      @if (climb().firmness) {
+      @if (climb().firmness || climb().surface_summary) {
         <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-          <span
-            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] border font-mono"
-            [class]="firmnessClass()"
-          >
-            <span aria-hidden="true">🧱</span>
-            <span>{{ climb().firmness }}</span>
-          </span>
+          @if (climb().firmness) {
+            <span
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] border font-mono"
+              [class]="firmnessClass()"
+            >
+              <span aria-hidden="true">🧱</span>
+              <span>{{ climb().firmness }}</span>
+            </span>
+          }
+          @if (climb().surface_summary) {
+            <span
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] border border-slate-700 bg-slate-950/70 text-slate-300 font-mono"
+              data-testid="climb-surface-summary"
+            >
+              <span aria-hidden="true">🛣️</span>
+              <span>{{ climb().surface_summary }}</span>
+            </span>
+          }
         </div>
       }
 
@@ -352,6 +381,16 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
           </span>
           <span class="font-bold text-amber-400">~{{ climb().estimatedTimeFormatted }}</span>
         </span>
+
+        @if (climb().summitClockTimeFormatted; as etaClock) {
+          <span
+            class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-cyan-950/50 border border-cyan-800/60 text-cyan-200 text-[10px]"
+            data-testid="summit-eta-clock"
+          >
+            <span aria-hidden="true">🕐</span>
+            <span>Summit ETA ~{{ etaClock }}</span>
+          </span>
+        }
 
         @if (isPowerMode()) {
           <span
@@ -493,7 +532,34 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
           }
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+          <button
+            type="button"
+            (click)="onZoomClimb($event)"
+            title="Zoom elevation chart to this climb"
+            class="px-2 py-1 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-700/70 font-mono text-[10px] text-cyan-200 hover:text-white transition cursor-pointer"
+            data-testid="zoom-climb-btn"
+          >
+            Zoom
+          </button>
+          <button
+            type="button"
+            (click)="onExportZwo('erg', $event)"
+            title="Export Zwift ERG workout (.zwo)"
+            class="px-2 py-1 rounded-lg bg-orange-950/60 hover:bg-orange-900/80 border border-orange-700/70 font-mono text-[10px] text-orange-200 hover:text-white transition cursor-pointer"
+            data-testid="export-zwo-erg-btn"
+          >
+            .zwo
+          </button>
+          <button
+            type="button"
+            (click)="onExportZwo('freeride', $event)"
+            title="Export Zwift FreeRide gradient simulation (.zwo)"
+            class="px-1.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-mono text-[9.5px] text-slate-300 hover:text-white transition cursor-pointer"
+            data-testid="export-zwo-freeride-btn"
+          >
+            SIM
+          </button>
           <button
             type="button"
             (click)="onJumpBase($event)"
@@ -525,6 +591,8 @@ export class ClimbCardComponent {
 
   readonly jumpToMile = output<number>();
   readonly toggleWeatherBreakdown = output<string>();
+  readonly zoomClimb = output<UpcomingClimb>();
+  readonly exportZwo = output<{ climb: UpcomingClimb; mode: 'erg' | 'freeride' }>();
 
   cardBorderClass(): string {
     const status = this.climb().status;
@@ -585,5 +653,15 @@ export class ClimbCardComponent {
   onJumpSummit(event: Event): void {
     event.stopPropagation();
     this.jumpToMile.emit(this.climb().endMile);
+  }
+
+  onZoomClimb(event: Event): void {
+    event.stopPropagation();
+    this.zoomClimb.emit(this.climb());
+  }
+
+  onExportZwo(mode: 'erg' | 'freeride', event: Event): void {
+    event.stopPropagation();
+    this.exportZwo.emit({ climb: this.climb(), mode });
   }
 }

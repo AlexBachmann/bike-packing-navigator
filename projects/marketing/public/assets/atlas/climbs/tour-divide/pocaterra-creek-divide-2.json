@@ -1,0 +1,571 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-8",
+    "slug": "pocaterra-creek-divide-2",
+    "name": "Pocaterra Creek Divide",
+    "category": "Cat 4",
+    "startKm": 80.1,
+    "endKm": 80.85,
+    "lengthKm": 0.75,
+    "elevationGainM": 47,
+    "avgGradePct": 6.3,
+    "maxGradePct": 23.7,
+    "startEleM": 1656,
+    "summitEleM": 1703,
+    "isIconic": false,
+    "surfaceSummary": "paved (grade2)",
+    "parkName": "Peter Lougheed Provincial Park",
+    "trailName": "Smith-Dorrien / Spray Trail",
+    "landmark": "Highwood Pass Ridge",
+    "state": "",
+    "notes": "Moderate ascent through subalpine pine forests approaching Lower Kananaskis Lake. Rolling grades on packed gravel road with crisp mountain air and frequent grizzly bear signage.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.4,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 79.64,
+      "ele": 1701.0,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 79.69,
+      "ele": 1702.0,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 79.74,
+      "ele": 1704.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 79.79,
+      "ele": 1707.0,
+      "gradePct": 6.4,
+      "hab": false
+    },
+    {
+      "km": 79.83,
+      "ele": 1710.0,
+      "gradePct": 6.5,
+      "hab": false
+    },
+    {
+      "km": 79.88,
+      "ele": 1703.0,
+      "gradePct": -16.3,
+      "hab": false
+    },
+    {
+      "km": 79.94,
+      "ele": 1678.0,
+      "gradePct": -35.0,
+      "hab": false
+    },
+    {
+      "km": 80.02,
+      "ele": 1659.0,
+      "gradePct": -25.0,
+      "hab": false
+    },
+    {
+      "km": 80.1,
+      "ele": 1655.0,
+      "gradePct": -4.9,
+      "hab": false
+    },
+    {
+      "km": 80.13,
+      "ele": 1655.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 80.17,
+      "ele": 1664.0,
+      "gradePct": 25.0,
+      "hab": false
+    },
+    {
+      "km": 80.2,
+      "ele": 1673.0,
+      "gradePct": 25.7,
+      "hab": false
+    },
+    {
+      "km": 80.26,
+      "ele": 1686.0,
+      "gradePct": 21.7,
+      "hab": false
+    },
+    {
+      "km": 80.3,
+      "ele": 1690.0,
+      "gradePct": 10.8,
+      "hab": false
+    },
+    {
+      "km": 80.34,
+      "ele": 1694.0,
+      "gradePct": 10.0,
+      "hab": false
+    },
+    {
+      "km": 80.37,
+      "ele": 1696.0,
+      "gradePct": 6.1,
+      "hab": false
+    },
+    {
+      "km": 80.4,
+      "ele": 1697.0,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 80.43,
+      "ele": 1700.0,
+      "gradePct": 11.1,
+      "hab": false
+    },
+    {
+      "km": 80.46,
+      "ele": 1703.0,
+      "gradePct": 9.1,
+      "hab": false
+    },
+    {
+      "km": 80.53,
+      "ele": 1703.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 80.59,
+      "ele": 1690.0,
+      "gradePct": -20.3,
+      "hab": false
+    },
+    {
+      "km": 80.67,
+      "ele": 1692.0,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 80.7,
+      "ele": 1696.0,
+      "gradePct": 12.9,
+      "hab": false
+    },
+    {
+      "km": 80.73,
+      "ele": 1700.0,
+      "gradePct": 12.5,
+      "hab": false
+    },
+    {
+      "km": 80.76,
+      "ele": 1703.0,
+      "gradePct": 10.0,
+      "hab": false
+    },
+    {
+      "km": 80.81,
+      "ele": 1703.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 80.85,
+      "ele": 1703.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 80.88,
+      "ele": 1704.0,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 80.92,
+      "ele": 1702.0,
+      "gradePct": -5.9,
+      "hab": false
+    },
+    {
+      "km": 80.95,
+      "ele": 1699.0,
+      "gradePct": -10.0,
+      "hab": false
+    },
+    {
+      "km": 80.99,
+      "ele": 1695.0,
+      "gradePct": -10.3,
+      "hab": false
+    },
+    {
+      "km": 81.02,
+      "ele": 1696.0,
+      "gradePct": 3.4,
+      "hab": false
+    },
+    {
+      "km": 81.05,
+      "ele": 1695.0,
+      "gradePct": -3.3,
+      "hab": false
+    },
+    {
+      "km": 81.08,
+      "ele": 1687.0,
+      "gradePct": -22.9,
+      "hab": false
+    },
+    {
+      "km": 81.12,
+      "ele": 1675.0,
+      "gradePct": -33.3,
+      "hab": false
+    },
+    {
+      "km": 81.15,
+      "ele": 1675.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 81.18,
+      "ele": 1675.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 81.21,
+      "ele": 1671.0,
+      "gradePct": -16.0,
+      "hab": false
+    },
+    {
+      "km": 81.24,
+      "ele": 1672.0,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 81.27,
+      "ele": 1672.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 81.3,
+      "ele": 1670.0,
+      "gradePct": -8.3,
+      "hab": false
+    },
+    {
+      "km": 81.32,
+      "ele": 1671.0,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 81.35,
+      "ele": 1672.0,
+      "gradePct": 3.6,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      50.67441,
+      -115.11755,
+      1701.0,
+      79.64
+    ],
+    [
+      50.67394,
+      -115.1176,
+      1702.0,
+      79.69
+    ],
+    [
+      50.67352,
+      -115.11766,
+      1704.0,
+      79.74
+    ],
+    [
+      50.6731,
+      -115.11767,
+      1707.0,
+      79.79
+    ],
+    [
+      50.67268,
+      -115.11768,
+      1710.0,
+      79.83
+    ],
+    [
+      50.67229,
+      -115.11773,
+      1703.0,
+      79.88
+    ],
+    [
+      50.67173,
+      -115.1177,
+      1678.0,
+      79.94
+    ],
+    [
+      50.67105,
+      -115.11771,
+      1659.0,
+      80.02
+    ],
+    [
+      50.67031,
+      -115.11776,
+      1655.0,
+      80.1
+    ],
+    [
+      50.67003,
+      -115.11777,
+      1655.0,
+      80.13
+    ],
+    [
+      50.66971,
+      -115.11773,
+      1664.0,
+      80.17
+    ],
+    [
+      50.66939,
+      -115.11771,
+      1673.0,
+      80.2
+    ],
+    [
+      50.66886,
+      -115.11778,
+      1686.0,
+      80.26
+    ],
+    [
+      50.66853,
+      -115.11774,
+      1690.0,
+      80.3
+    ],
+    [
+      50.66817,
+      -115.11765,
+      1694.0,
+      80.34
+    ],
+    [
+      50.66788,
+      -115.11756,
+      1696.0,
+      80.37
+    ],
+    [
+      50.66762,
+      -115.1175,
+      1697.0,
+      80.4
+    ],
+    [
+      50.66737,
+      -115.1175,
+      1700.0,
+      80.43
+    ],
+    [
+      50.66708,
+      -115.11757,
+      1703.0,
+      80.46
+    ],
+    [
+      50.66649,
+      -115.11767,
+      1703.0,
+      80.53
+    ],
+    [
+      50.66592,
+      -115.11779,
+      1690.0,
+      80.59
+    ],
+    [
+      50.66524,
+      -115.11789,
+      1692.0,
+      80.67
+    ],
+    [
+      50.66495,
+      -115.11793,
+      1696.0,
+      80.7
+    ],
+    [
+      50.66468,
+      -115.11803,
+      1700.0,
+      80.73
+    ],
+    [
+      50.66443,
+      -115.11822,
+      1703.0,
+      80.76
+    ],
+    [
+      50.66408,
+      -115.1186,
+      1703.0,
+      80.81
+    ],
+    [
+      50.66379,
+      -115.11894,
+      1703.0,
+      80.85
+    ],
+    [
+      50.66358,
+      -115.11935,
+      1704.0,
+      80.88
+    ],
+    [
+      50.66343,
+      -115.11977,
+      1702.0,
+      80.92
+    ],
+    [
+      50.66336,
+      -115.12019,
+      1699.0,
+      80.95
+    ],
+    [
+      50.6633,
+      -115.12072,
+      1695.0,
+      80.99
+    ],
+    [
+      50.66322,
+      -115.12112,
+      1696.0,
+      81.02
+    ],
+    [
+      50.66307,
+      -115.12146,
+      1695.0,
+      81.05
+    ],
+    [
+      50.66283,
+      -115.1218,
+      1687.0,
+      81.08
+    ],
+    [
+      50.66255,
+      -115.12205,
+      1675.0,
+      81.12
+    ],
+    [
+      50.66224,
+      -115.12207,
+      1675.0,
+      81.15
+    ],
+    [
+      50.66198,
+      -115.1219,
+      1675.0,
+      81.18
+    ],
+    [
+      50.66182,
+      -115.12166,
+      1671.0,
+      81.21
+    ],
+    [
+      50.66164,
+      -115.12127,
+      1672.0,
+      81.24
+    ],
+    [
+      50.66143,
+      -115.12095,
+      1672.0,
+      81.27
+    ],
+    [
+      50.66125,
+      -115.1208,
+      1670.0,
+      81.3
+    ],
+    [
+      50.66103,
+      -115.12068,
+      1671.0,
+      81.32
+    ],
+    [
+      50.66078,
+      -115.12063,
+      1672.0,
+      81.35
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "pocaterra-creek-divide",
+    "name": "Pocaterra Creek Divide",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "lower-elk-pass-hydroline",
+    "name": "Lower Elk Pass Hydroline",
+    "category": "Cat 4"
+  }
+}

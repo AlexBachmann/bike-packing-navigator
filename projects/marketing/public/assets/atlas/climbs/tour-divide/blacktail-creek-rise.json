@@ -1,0 +1,295 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-98",
+    "slug": "blacktail-creek-rise",
+    "name": "Blacktail Creek Rise",
+    "category": "Cat 4",
+    "startKm": 2551.34,
+    "endKm": 2551.93,
+    "lengthKm": 0.6,
+    "elevationGainM": 31,
+    "avgGradePct": 5.2,
+    "maxGradePct": 9.1,
+    "startEleM": 2607,
+    "summitEleM": 2638,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Routt National Forest",
+    "trailName": "Radium Road (CR 11)",
+    "landmark": "Gore Canyon",
+    "state": "",
+    "notes": "Quick rocky roller descending through remote piñon-juniper canyons. Arid desert transition zone approaching the Colorado River.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2550.85,
+      "ele": 2653.4,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 2550.94,
+      "ele": 2649.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 2551.01,
+      "ele": 2638.0,
+      "gradePct": -15.1,
+      "hab": false
+    },
+    {
+      "km": 2551.08,
+      "ele": 2630.0,
+      "gradePct": -11.6,
+      "hab": false
+    },
+    {
+      "km": 2551.15,
+      "ele": 2622.0,
+      "gradePct": -11.4,
+      "hab": false
+    },
+    {
+      "km": 2551.21,
+      "ele": 2617.0,
+      "gradePct": -8.8,
+      "hab": false
+    },
+    {
+      "km": 2551.27,
+      "ele": 2612.0,
+      "gradePct": -8.6,
+      "hab": false
+    },
+    {
+      "km": 2551.34,
+      "ele": 2602.0,
+      "gradePct": -14.1,
+      "hab": false
+    },
+    {
+      "km": 2551.44,
+      "ele": 2607.8,
+      "gradePct": 5.9,
+      "hab": false
+    },
+    {
+      "km": 2551.54,
+      "ele": 2613.5,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 2551.64,
+      "ele": 2619.2,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 2551.74,
+      "ele": 2625.0,
+      "gradePct": 5.8,
+      "hab": false
+    },
+    {
+      "km": 2551.84,
+      "ele": 2634.0,
+      "gradePct": 9.1,
+      "hab": false
+    },
+    {
+      "km": 2551.93,
+      "ele": 2643.0,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 2552.01,
+      "ele": 2638.0,
+      "gradePct": -6.8,
+      "hab": false
+    },
+    {
+      "km": 2552.08,
+      "ele": 2633.0,
+      "gradePct": -6.8,
+      "hab": false
+    },
+    {
+      "km": 2552.16,
+      "ele": 2627.5,
+      "gradePct": -6.9,
+      "hab": false
+    },
+    {
+      "km": 2552.24,
+      "ele": 2622.0,
+      "gradePct": -6.9,
+      "hab": false
+    },
+    {
+      "km": 2552.33,
+      "ele": 2610.5,
+      "gradePct": -12.5,
+      "hab": false
+    },
+    {
+      "km": 2552.43,
+      "ele": 2599.0,
+      "gradePct": -12.6,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.02144,
+      -106.56139,
+      2653.4,
+      2550.85
+    ],
+    [
+      40.02069,
+      -106.56117,
+      2649.0,
+      2550.94
+    ],
+    [
+      40.02014,
+      -106.56164,
+      2638.0,
+      2551.01
+    ],
+    [
+      40.0199,
+      -106.56088,
+      2630.0,
+      2551.08
+    ],
+    [
+      40.01966,
+      -106.56013,
+      2622.0,
+      2551.15
+    ],
+    [
+      40.01998,
+      -106.5596,
+      2617.0,
+      2551.21
+    ],
+    [
+      40.02029,
+      -106.55907,
+      2612.0,
+      2551.27
+    ],
+    [
+      40.02004,
+      -106.5583,
+      2602.0,
+      2551.34
+    ],
+    [
+      40.0201,
+      -106.55713,
+      2607.8,
+      2551.44
+    ],
+    [
+      40.02015,
+      -106.55596,
+      2613.5,
+      2551.54
+    ],
+    [
+      40.0202,
+      -106.55479,
+      2619.2,
+      2551.64
+    ],
+    [
+      40.02026,
+      -106.55362,
+      2625.0,
+      2551.74
+    ],
+    [
+      40.0195,
+      -106.55301,
+      2634.0,
+      2551.84
+    ],
+    [
+      40.01875,
+      -106.55241,
+      2643.0,
+      2551.93
+    ],
+    [
+      40.0181,
+      -106.55257,
+      2638.0,
+      2552.01
+    ],
+    [
+      40.01744,
+      -106.55274,
+      2633.0,
+      2552.08
+    ],
+    [
+      40.01679,
+      -106.55235,
+      2627.5,
+      2552.16
+    ],
+    [
+      40.01613,
+      -106.55197,
+      2622.0,
+      2552.24
+    ],
+    [
+      40.01531,
+      -106.55192,
+      2610.5,
+      2552.33
+    ],
+    [
+      40.01448,
+      -106.55188,
+      2599.0,
+      2552.43
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "morrison-creek-bench",
+    "name": "Morrison Creek Bench",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "red-dirt-creek-saddle",
+    "name": "Red Dirt Creek Saddle",
+    "category": "Cat 4"
+  }
+}

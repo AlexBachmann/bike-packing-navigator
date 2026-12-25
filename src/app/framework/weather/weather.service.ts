@@ -1,10 +1,20 @@
-import { Injectable, Signal, WritableSignal, effect, inject, signal, untracked } from '@angular/core';
-import { getCoordinateAtKm } from '../../data/math/geo-math';
+import {
+  Injectable,
+  OnDestroy,
+  Signal,
+  WritableSignal,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
+import { calculateRelativeWind, getCoordinateAtKm } from '../../data/math/geo-math';
 import { KM_PER_MILE } from '../../data/math/units';
 import { Climb } from '../../data/models/elevation.model';
 import {
   CachedRouteWeather,
   ClimbWeatherForecast,
+  DailySunTimes,
   RawClimbForecastData,
   RawClimbPointForecast,
   TwoHourWeatherOutlook,
@@ -19,23 +29,28 @@ import {
   WEATHER_SEGMENT_STEP_KM,
   WeatherApiClientService,
 } from '../../system/weather/weather-api-client.service';
+import { EtaPhysicsService } from '../physics/eta-physics.service';
 import { RouteDataService } from '../route/route-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { ClimbWeatherService } from './climb-weather.service';
-import { TrailWeatherOutlookService } from './trail-weather-outlook.service';
+import {
+  TrailWeatherOutlookService,
+  WeatherConditionsSnapshot,
+} from './trail-weather-outlook.service';
 
 export { WEATHER_THROTTLE_MS, WEATHER_SEGMENT_STEP_KM };
-export type { OpenMeteoHourlyResponse, OpenMeteoPointResponse };
+export type { OpenMeteoHourlyResponse, OpenMeteoPointResponse, WeatherConditionsSnapshot };
 
 export const WEATHER_CACHE_MAX_DISTANCE_KM = 50;
 
 @Injectable({
   providedIn: 'root',
 })
-export class WeatherService {
+export class WeatherService implements OnDestroy {
   private readonly networkStatus = inject(NetworkStatusService);
   private readonly routeData = inject(RouteDataService);
   private readonly settings = inject(SettingsService);
+  private readonly etaPhysics = inject(EtaPhysicsService);
 
   readonly apiClient = inject(WeatherApiClientService);
   readonly cacheService = inject(WeatherCacheService);
@@ -57,7 +72,34 @@ export class WeatherService {
     this.climbWeather.climbWeatherForecasts;
   readonly twoHourOutlook: Signal<TwoHourWeatherOutlook> = this.trailOutlook.twoHourOutlook;
 
+  private readonly weatherPhysicsLookup = (
+    routeKm: number,
+    etaSeconds: number,
+    travelBearingDeg: number,
+  ) => {
+    if (this.segmentForecasts().length === 0 && !this.currentWeather()) {
+      return null;
+    }
+    const arrivalUnix = Math.floor(Date.now() / 1000 + Math.max(0, etaSeconds));
+    const cond = this.trailOutlook.getConditionsAtKmAndTimestamp(routeKm, arrivalUnix);
+    const rel = calculateRelativeWind(
+      travelBearingDeg,
+      cond.windDirectionDeg,
+      cond.windSpeedKmh,
+    );
+    return {
+      headwindMs: rel.headwindKmh / 3.6,
+      rainMmH: cond.precipitationMm,
+      soilMoisture: cond.soilMoisture,
+      apparentTempC: cond.apparentTempC ?? cond.tempC,
+    };
+  };
+
   constructor() {
+    if (typeof this.etaPhysics?.registerWeatherLookup === 'function') {
+      this.etaPhysics.registerWeatherLookup(this.weatherPhysicsLookup);
+    }
+
     effect(() => {
       const routeId =
         typeof this.routeData.activeRouteId === 'function' ? this.routeData.activeRouteId() : null;
@@ -68,8 +110,6 @@ export class WeatherService {
         return;
       }
 
-      // Run cache reads and auto-fetch untracked so moving along the trail never re-triggers
-      // this route-change effect or re-reads localStorage on every tick.
       untracked(() => {
         const cacheFreshForLocation = this.loadCachedWeather(routeId);
         this.autoFetchIfEligible(routeId, !cacheFreshForLocation);
@@ -77,14 +117,16 @@ export class WeatherService {
     });
   }
 
+  ngOnDestroy(): void {
+    if (typeof this.etaPhysics?.registerWeatherLookup === 'function') {
+      this.etaPhysics.registerWeatherLookup(null);
+    }
+  }
+
   getClimbForecast(climbId: string): ClimbWeatherForecast | null {
     return this.climbWeather.getClimbForecast(climbId);
   }
 
-  /**
-   * Loads cached weather for `routeId`. Returns `true` if a valid cache within
-   * `WEATHER_CACHE_MAX_DISTANCE_KM` of the rider's current position was loaded.
-   */
   loadCachedWeather(routeId: string): boolean {
     const cached = this.cacheService.loadCachedWeather(routeId);
     if (!cached || cached.routeId !== routeId) {
@@ -125,6 +167,14 @@ export class WeatherService {
 
   getWeatherAtKmAndTimestamp(routeKm: number, arrivalUnix: number) {
     return this.trailOutlook.getWeatherAtKmAndTimestamp(routeKm, arrivalUnix);
+  }
+
+  getConditionsAtKmAndTimestamp(routeKm: number, arrivalUnix: number): WeatherConditionsSnapshot {
+    return this.trailOutlook.getConditionsAtKmAndTimestamp(routeKm, arrivalUnix);
+  }
+
+  getDailySunForKm(routeKm: number, date?: Date): DailySunTimes | null {
+    return this.trailOutlook.getDailySunForKm(routeKm, date);
   }
 
   async refreshWeather(force = false): Promise<boolean> {
@@ -170,7 +220,10 @@ export class WeatherService {
     const corridorCoordinates = sampleKms.map((km) => this.getCoordinateAtKm(km, pts));
 
     const upcomingClimbs = this.getUpcomingClimbsIn24h();
-    const climbSampleMap = new Map<string, ReturnType<ClimbWeatherService['generateClimbSamplePoints']>>();
+    const climbSampleMap = new Map<
+      string,
+      ReturnType<ClimbWeatherService['generateClimbSamplePoints']>
+    >();
     const allClimbPoints: ReturnType<ClimbWeatherService['generateClimbSamplePoints']> = [];
 
     for (const climb of upcomingClimbs) {
@@ -190,7 +243,6 @@ export class WeatherService {
     try {
       const pointResponses = await this.apiClient.fetchPointsBatch(allCoordsToFetch);
 
-      // Stale-route guard: discard response if user switched routes while fetch was in flight
       const activeAfterFetch =
         typeof this.routeData.activeRouteId === 'function' ? this.routeData.activeRouteId() : null;
       if (activeAfterFetch !== routeId) {

@@ -4,8 +4,10 @@ import { vi } from 'vitest';
 import { WakeLockService } from '../../framework/hardware/wake-lock.service';
 import { ToastService } from '../../framework/notifications/toast.service';
 import { ResupplyCatalogService } from '../../framework/resupply/resupply-catalog.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
 import { RouteManifestService } from '../../framework/route/route-manifest.service';
 import { SettingsService } from '../../framework/settings/settings.service';
+import { FileIoService } from '../../system/hardware/file-io.service';
 import { PwaInstallService } from '../../system/hardware/pwa-install.service';
 import { PmtilesStorageService } from '../../system/pmtiles/pmtiles-storage.service';
 import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
@@ -38,6 +40,7 @@ describe('SettingsViewModel', () => {
             displaySpeed: signal(10),
             speedUnit: signal('mph'),
             mapRenderer: signal<'auto' | 'raster'>('auto'),
+            paceCalibrationFactor: signal(1.12),
             registerResetHandler: (fn: () => void) => {
               registeredHook = fn;
               return () => {
@@ -46,6 +49,9 @@ describe('SettingsViewModel', () => {
             },
             clearAllLocalStorage: clearAllLocalStorageMock,
             setMapRenderer: setMapRendererMock,
+            setPaceCalibrationFactor: vi.fn(),
+            exportBackupJson: vi.fn(() => '{"version":1}'),
+            importBackupJson: vi.fn(() => ({ ok: true })),
           },
         },
         {
@@ -79,7 +85,28 @@ describe('SettingsViewModel', () => {
         },
         {
           provide: RouteManifestService,
-          useValue: { availableRoutes: signal([]) },
+          useValue: {
+            availableRoutes: signal([]),
+            activeRouteId: signal('test-route'),
+            activeRouteSummary: signal({ name: 'Test Route' }),
+            registerCustomRoute: vi.fn().mockResolvedValue(undefined),
+          },
+        },
+        {
+          provide: RouteDataService,
+          useValue: {
+            trackPoints: signal([
+              [40.0, -105.0, 1600, 0, 0],
+              [40.01, -105.01, 1650, 1.4, 0.87],
+            ]),
+          },
+        },
+        {
+          provide: FileIoService,
+          useValue: {
+            downloadTextFile: vi.fn(() => true),
+            readTextFile: vi.fn().mockResolvedValue('{"version":1}'),
+          },
         },
         { provide: WakeLockService, useValue: {} },
         { provide: PwaInstallService, useValue: {} },
@@ -109,5 +136,31 @@ describe('SettingsViewModel', () => {
 
     vm.setMapRenderer('raster');
     expect(setMapRendererMock).toHaveBeenCalledWith('raster');
+  });
+
+  it('resets pace calibration, exports backup JSON, and exports active route GPX', async () => {
+    const settings = TestBed.inject(SettingsService);
+    const fileIo = TestBed.inject(FileIoService);
+
+    vm.resetPaceCalibration();
+    expect(settings.setPaceCalibrationFactor).toHaveBeenCalledWith(1.0);
+
+    expect(vm.exportBackupJson()).toBe(true);
+    expect(fileIo.downloadTextFile).toHaveBeenCalledWith(
+      expect.stringContaining('bikepack-navigator-backup-'),
+      '{"version":1}',
+      'application/json'
+    );
+
+    const backupFile = new File(['{"version":1}'], 'backup.json', { type: 'application/json' });
+    expect(await vm.importBackupJsonFile(backupFile)).toBe(true);
+    expect(settings.importBackupJson).toHaveBeenCalledWith('{"version":1}');
+
+    expect(vm.exportActiveRouteGpx()).toBe(true);
+    expect(fileIo.downloadTextFile).toHaveBeenCalledWith(
+      'test-route.gpx',
+      expect.stringContaining('<gpx'),
+      'application/gpx+xml'
+    );
   });
 });

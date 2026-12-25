@@ -1,0 +1,499 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-89",
+    "slug": "slater-creek-lower-canyon",
+    "name": "Slater Creek Lower Canyon",
+    "category": "Cat 4",
+    "startKm": 2417.15,
+    "endKm": 2418.39,
+    "lengthKm": 1.25,
+    "elevationGainM": 79,
+    "avgGradePct": 6.3,
+    "maxGradePct": 12.8,
+    "startEleM": 2193,
+    "summitEleM": 2272,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Routt National Forest",
+    "trailName": "Slater Creek Road (CR 82)",
+    "landmark": "Brush Mountain Lodge",
+    "state": "",
+    "notes": "Rolling doubletrack climb climbing past legendary Brush Mountain Lodge, a famous trail angel haven for Tour Divide racers.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 7.9,
+      "maxHabProbFast": 3.2,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2416.68,
+      "ele": 2226.0,
+      "gradePct": -7.7,
+      "hab": false
+    },
+    {
+      "km": 2416.76,
+      "ele": 2220.0,
+      "gradePct": -7.7,
+      "hab": false
+    },
+    {
+      "km": 2416.83,
+      "ele": 2213.5,
+      "gradePct": -9.4,
+      "hab": false
+    },
+    {
+      "km": 2416.9,
+      "ele": 2207.0,
+      "gradePct": -9.6,
+      "hab": false
+    },
+    {
+      "km": 2416.94,
+      "ele": 2201.0,
+      "gradePct": -15.8,
+      "hab": false
+    },
+    {
+      "km": 2417.01,
+      "ele": 2199.0,
+      "gradePct": -2.6,
+      "hab": false
+    },
+    {
+      "km": 2417.08,
+      "ele": 2196.0,
+      "gradePct": -4.5,
+      "hab": false
+    },
+    {
+      "km": 2417.15,
+      "ele": 2193.0,
+      "gradePct": -4.5,
+      "hab": false
+    },
+    {
+      "km": 2417.2,
+      "ele": 2191.0,
+      "gradePct": -3.6,
+      "hab": false
+    },
+    {
+      "km": 2417.3,
+      "ele": 2200.0,
+      "gradePct": 9.7,
+      "hab": false
+    },
+    {
+      "km": 2417.36,
+      "ele": 2207.0,
+      "gradePct": 10.3,
+      "hab": false
+    },
+    {
+      "km": 2417.43,
+      "ele": 2214.0,
+      "gradePct": 10.4,
+      "hab": false
+    },
+    {
+      "km": 2417.49,
+      "ele": 2222.0,
+      "gradePct": 12.7,
+      "hab": false
+    },
+    {
+      "km": 2417.56,
+      "ele": 2230.0,
+      "gradePct": 12.9,
+      "hab": false
+    },
+    {
+      "km": 2417.6,
+      "ele": 2230.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2417.62,
+      "ele": 2231.0,
+      "gradePct": 3.8,
+      "hab": false
+    },
+    {
+      "km": 2417.69,
+      "ele": 2238.0,
+      "gradePct": 10.1,
+      "hab": false
+    },
+    {
+      "km": 2417.72,
+      "ele": 2240.0,
+      "gradePct": 8.3,
+      "hab": false
+    },
+    {
+      "km": 2417.79,
+      "ele": 2245.5,
+      "gradePct": 7.4,
+      "hab": false
+    },
+    {
+      "km": 2417.86,
+      "ele": 2251.0,
+      "gradePct": 7.5,
+      "hab": false
+    },
+    {
+      "km": 2417.92,
+      "ele": 2255.5,
+      "gradePct": 8.7,
+      "hab": false
+    },
+    {
+      "km": 2417.97,
+      "ele": 2260.0,
+      "gradePct": 8.8,
+      "hab": false
+    },
+    {
+      "km": 2418.02,
+      "ele": 2261.5,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 2418.07,
+      "ele": 2263.0,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 2418.12,
+      "ele": 2266.0,
+      "gradePct": 5.9,
+      "hab": false
+    },
+    {
+      "km": 2418.17,
+      "ele": 2269.0,
+      "gradePct": 5.9,
+      "hab": false
+    },
+    {
+      "km": 2418.24,
+      "ele": 2271.0,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 2418.29,
+      "ele": 2271.5,
+      "gradePct": 1.0,
+      "hab": false
+    },
+    {
+      "km": 2418.34,
+      "ele": 2272.0,
+      "gradePct": 1.0,
+      "hab": false
+    },
+    {
+      "km": 2418.39,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.45,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.53,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.61,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.68,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.76,
+      "ele": 2272.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 2418.81,
+      "ele": 2271.0,
+      "gradePct": -2.2,
+      "hab": false
+    },
+    {
+      "km": 2418.86,
+      "ele": 2265.5,
+      "gradePct": -10.6,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.6375,
+      -107.16993,
+      2226.0,
+      2416.68
+    ],
+    [
+      40.63688,
+      -107.16949,
+      2220.0,
+      2416.76
+    ],
+    [
+      40.63638,
+      -107.16902,
+      2213.5,
+      2416.83
+    ],
+    [
+      40.63588,
+      -107.16855,
+      2207.0,
+      2416.9
+    ],
+    [
+      40.63554,
+      -107.16854,
+      2201.0,
+      2416.94
+    ],
+    [
+      40.63497,
+      -107.16908,
+      2199.0,
+      2417.01
+    ],
+    [
+      40.63439,
+      -107.16926,
+      2196.0,
+      2417.08
+    ],
+    [
+      40.63381,
+      -107.16945,
+      2193.0,
+      2417.15
+    ],
+    [
+      40.63331,
+      -107.16936,
+      2191.0,
+      2417.2
+    ],
+    [
+      40.63255,
+      -107.16983,
+      2200.0,
+      2417.3
+    ],
+    [
+      40.63211,
+      -107.16928,
+      2207.0,
+      2417.36
+    ],
+    [
+      40.63167,
+      -107.16873,
+      2214.0,
+      2417.43
+    ],
+    [
+      40.63141,
+      -107.16807,
+      2222.0,
+      2417.49
+    ],
+    [
+      40.63115,
+      -107.16741,
+      2230.0,
+      2417.56
+    ],
+    [
+      40.63083,
+      -107.16718,
+      2230.0,
+      2417.6
+    ],
+    [
+      40.6306,
+      -107.16725,
+      2231.0,
+      2417.62
+    ],
+    [
+      40.63014,
+      -107.16779,
+      2238.0,
+      2417.69
+    ],
+    [
+      40.62992,
+      -107.16781,
+      2240.0,
+      2417.72
+    ],
+    [
+      40.62929,
+      -107.16755,
+      2245.5,
+      2417.79
+    ],
+    [
+      40.62866,
+      -107.16728,
+      2251.0,
+      2417.86
+    ],
+    [
+      40.62821,
+      -107.16742,
+      2255.5,
+      2417.92
+    ],
+    [
+      40.62776,
+      -107.16755,
+      2260.0,
+      2417.97
+    ],
+    [
+      40.62738,
+      -107.1672,
+      2261.5,
+      2418.02
+    ],
+    [
+      40.62699,
+      -107.16684,
+      2263.0,
+      2418.07
+    ],
+    [
+      40.62676,
+      -107.16631,
+      2266.0,
+      2418.12
+    ],
+    [
+      40.62654,
+      -107.16579,
+      2269.0,
+      2418.17
+    ],
+    [
+      40.626,
+      -107.16545,
+      2271.0,
+      2418.24
+    ],
+    [
+      40.62555,
+      -107.1654,
+      2271.5,
+      2418.29
+    ],
+    [
+      40.62509,
+      -107.16535,
+      2272.0,
+      2418.34
+    ],
+    [
+      40.62468,
+      -107.16567,
+      2272.0,
+      2418.39
+    ],
+    [
+      40.62426,
+      -107.16599,
+      2272.0,
+      2418.45
+    ],
+    [
+      40.62377,
+      -107.16663,
+      2272.0,
+      2418.53
+    ],
+    [
+      40.62317,
+      -107.16715,
+      2272.0,
+      2418.61
+    ],
+    [
+      40.62256,
+      -107.16767,
+      2272.0,
+      2418.68
+    ],
+    [
+      40.62196,
+      -107.16819,
+      2272.0,
+      2418.76
+    ],
+    [
+      40.62176,
+      -107.16865,
+      2271.0,
+      2418.81
+    ],
+    [
+      40.62129,
+      -107.16866,
+      2265.5,
+      2418.86
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "battle-pass-sierra-madre-crest",
+    "name": "Battle Pass / Sierra Madre Crest",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "sandstone-little-snake-rim",
+    "name": "Sandstone / Little Snake Rim",
+    "category": "Cat 2"
+  }
+}

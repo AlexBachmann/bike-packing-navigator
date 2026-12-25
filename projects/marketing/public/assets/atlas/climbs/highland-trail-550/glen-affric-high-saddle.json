@@ -1,0 +1,259 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-29",
+    "slug": "glen-affric-high-saddle",
+    "name": "Glen Affric High Saddle",
+    "category": "Uncategorized",
+    "startKm": 726.4,
+    "endKm": 729.6,
+    "lengthKm": 3.2,
+    "elevationGainM": 79,
+    "avgGradePct": 2.5,
+    "maxGradePct": 4.5,
+    "startEleM": 236,
+    "summitEleM": 316,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Glen Affric National Nature Reserve",
+    "trailName": "Affric Kintail Way",
+    "landmark": "Camban Bothy / Loch Affric",
+    "state": "Highlands",
+    "notes": "Wild mountain saddle crossing the watershed into the Caledonian pine forests of Glen Affric.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 726.14,
+      "ele": 238.8,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 726.43,
+      "ele": 236.3,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 726.74,
+      "ele": 244.2,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 726.98,
+      "ele": 247.6,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 727.42,
+      "ele": 248.5,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 727.63,
+      "ele": 250.9,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 727.8,
+      "ele": 257.0,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 728.07,
+      "ele": 253.3,
+      "gradePct": -1.4,
+      "hab": false
+    },
+    {
+      "km": 728.65,
+      "ele": 251.0,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 729.08,
+      "ele": 287.2,
+      "gradePct": 8.6,
+      "hab": false
+    },
+    {
+      "km": 729.23,
+      "ele": 301.5,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 729.36,
+      "ele": 307.2,
+      "gradePct": 4.6,
+      "hab": false
+    },
+    {
+      "km": 729.41,
+      "ele": 310.8,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 729.5,
+      "ele": 314.5,
+      "gradePct": 3.9,
+      "hab": false
+    },
+    {
+      "km": 729.54,
+      "ele": 314.1,
+      "gradePct": -1.1,
+      "hab": false
+    },
+    {
+      "km": 729.59,
+      "ele": 315.5,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 729.99,
+      "ele": 307.0,
+      "gradePct": -2.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      57.2748,
+      -4.92757,
+      238.8,
+      726.14
+    ],
+    [
+      57.27587,
+      -4.92314,
+      236.3,
+      726.43
+    ],
+    [
+      57.27746,
+      -4.91894,
+      244.2,
+      726.74
+    ],
+    [
+      57.27915,
+      -4.91636,
+      247.6,
+      726.98
+    ],
+    [
+      57.28293,
+      -4.91422,
+      248.5,
+      727.42
+    ],
+    [
+      57.28458,
+      -4.91242,
+      250.9,
+      727.63
+    ],
+    [
+      57.28548,
+      -4.91012,
+      257.0,
+      727.8
+    ],
+    [
+      57.28738,
+      -4.9074,
+      253.3,
+      728.07
+    ],
+    [
+      57.29102,
+      -4.90043,
+      251.0,
+      728.65
+    ],
+    [
+      57.29247,
+      -4.89395,
+      287.2,
+      729.08
+    ],
+    [
+      57.29231,
+      -4.89137,
+      301.5,
+      729.23
+    ],
+    [
+      57.29271,
+      -4.88945,
+      307.2,
+      729.36
+    ],
+    [
+      57.29255,
+      -4.8886,
+      310.8,
+      729.41
+    ],
+    [
+      57.29178,
+      -4.88792,
+      314.5,
+      729.5
+    ],
+    [
+      57.29145,
+      -4.88811,
+      314.1,
+      729.54
+    ],
+    [
+      57.29122,
+      -4.88748,
+      315.5,
+      729.59
+    ],
+    [
+      57.28996,
+      -4.88128,
+      307.0,
+      729.99
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "bealach-an-sgairne-kintail-divide",
+    "name": "Bealach an Sgairne (Kintail Divide)",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "gleann-lichd-camban-pass",
+    "name": "Gleann Lichd / Camban Pass",
+    "category": "Cat 4"
+  }
+}

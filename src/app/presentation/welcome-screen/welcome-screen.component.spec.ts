@@ -21,4 +21,18 @@ describe('WelcomeScreenComponent', () => {
     expect(emitted).toEqual(['colorado-trail']);
     expect(selectSpy).not.toHaveBeenCalled();
   });
+
+  it('renders onboarding tip and Import Custom GPX button', async () => {
+    await TestBed.configureTestingModule({
+      imports: [WelcomeScreenComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(WelcomeScreenComponent);
+    fixture.detectChanges();
+
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Offline tip:');
+    expect(text).toContain('Import Custom GPX');
+  });
 });

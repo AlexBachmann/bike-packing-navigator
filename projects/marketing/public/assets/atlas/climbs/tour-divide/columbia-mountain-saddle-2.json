@@ -1,0 +1,367 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-33",
+    "slug": "columbia-mountain-saddle-2",
+    "name": "Columbia Mountain Saddle",
+    "category": "Cat 4",
+    "startKm": 666.07,
+    "endKm": 667.32,
+    "lengthKm": 1.25,
+    "elevationGainM": 50,
+    "avgGradePct": 4.0,
+    "maxGradePct": 7.7,
+    "startEleM": 1454,
+    "summitEleM": 1505,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Flathead National Forest",
+    "trailName": "North Fork Road",
+    "landmark": "Columbia Mountain",
+    "state": "",
+    "notes": "Steady gravel climb over the wooded divide separating Columbia Falls from the Swan River valley. Solid hardpack road with moderate grades and distant views of Glacier National Park.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 9.1,
+      "maxHabProbFast": 3.9,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 665.57,
+      "ele": 1480.3,
+      "gradePct": 7.0,
+      "hab": false
+    },
+    {
+      "km": 665.64,
+      "ele": 1485.0,
+      "gradePct": 7.0,
+      "hab": false
+    },
+    {
+      "km": 665.71,
+      "ele": 1479.0,
+      "gradePct": -8.7,
+      "hab": false
+    },
+    {
+      "km": 665.8,
+      "ele": 1470.7,
+      "gradePct": -9.2,
+      "hab": false
+    },
+    {
+      "km": 665.89,
+      "ele": 1462.3,
+      "gradePct": -9.4,
+      "hab": false
+    },
+    {
+      "km": 665.98,
+      "ele": 1454.0,
+      "gradePct": -9.3,
+      "hab": false
+    },
+    {
+      "km": 666.07,
+      "ele": 1454.5,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 666.16,
+      "ele": 1455.0,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 666.25,
+      "ele": 1455.5,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 666.34,
+      "ele": 1456.0,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 666.42,
+      "ele": 1461.0,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 666.49,
+      "ele": 1466.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 666.57,
+      "ele": 1471.0,
+      "gradePct": 6.7,
+      "hab": false
+    },
+    {
+      "km": 666.66,
+      "ele": 1475.7,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 666.76,
+      "ele": 1480.3,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 666.86,
+      "ele": 1485.0,
+      "gradePct": 4.8,
+      "hab": false
+    },
+    {
+      "km": 666.95,
+      "ele": 1489.7,
+      "gradePct": 5.2,
+      "hab": false
+    },
+    {
+      "km": 667.04,
+      "ele": 1494.3,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 667.13,
+      "ele": 1499.0,
+      "gradePct": 5.2,
+      "hab": false
+    },
+    {
+      "km": 667.23,
+      "ele": 1509.0,
+      "gradePct": 10.0,
+      "hab": false
+    },
+    {
+      "km": 667.32,
+      "ele": 1506.0,
+      "gradePct": -3.3,
+      "hab": false
+    },
+    {
+      "km": 667.41,
+      "ele": 1499.3,
+      "gradePct": -7.3,
+      "hab": false
+    },
+    {
+      "km": 667.5,
+      "ele": 1492.7,
+      "gradePct": -7.1,
+      "hab": false
+    },
+    {
+      "km": 667.6,
+      "ele": 1486.0,
+      "gradePct": -7.3,
+      "hab": false
+    },
+    {
+      "km": 667.68,
+      "ele": 1483.8,
+      "gradePct": -2.7,
+      "hab": false
+    },
+    {
+      "km": 667.76,
+      "ele": 1481.5,
+      "gradePct": -2.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      47.9522,
+      -113.95183,
+      1480.3,
+      665.57
+    ],
+    [
+      47.95169,
+      -113.95134,
+      1485.0,
+      665.64
+    ],
+    [
+      47.95145,
+      -113.95048,
+      1479.0,
+      665.71
+    ],
+    [
+      47.95197,
+      -113.94956,
+      1470.7,
+      665.8
+    ],
+    [
+      47.95248,
+      -113.94863,
+      1462.3,
+      665.89
+    ],
+    [
+      47.95299,
+      -113.94771,
+      1454.0,
+      665.98
+    ],
+    [
+      47.95282,
+      -113.9465,
+      1454.5,
+      666.07
+    ],
+    [
+      47.95266,
+      -113.9453,
+      1455.0,
+      666.16
+    ],
+    [
+      47.95249,
+      -113.94409,
+      1455.5,
+      666.25
+    ],
+    [
+      47.95232,
+      -113.94289,
+      1456.0,
+      666.34
+    ],
+    [
+      47.95182,
+      -113.94222,
+      1461.0,
+      666.42
+    ],
+    [
+      47.95131,
+      -113.94156,
+      1466.0,
+      666.49
+    ],
+    [
+      47.95081,
+      -113.9409,
+      1471.0,
+      666.57
+    ],
+    [
+      47.94994,
+      -113.9408,
+      1475.7,
+      666.66
+    ],
+    [
+      47.94907,
+      -113.9407,
+      1480.3,
+      666.76
+    ],
+    [
+      47.94821,
+      -113.9406,
+      1485.0,
+      666.86
+    ],
+    [
+      47.94744,
+      -113.941,
+      1489.7,
+      666.95
+    ],
+    [
+      47.94668,
+      -113.94141,
+      1494.3,
+      667.04
+    ],
+    [
+      47.94591,
+      -113.94181,
+      1499.0,
+      667.13
+    ],
+    [
+      47.94541,
+      -113.94291,
+      1509.0,
+      667.23
+    ],
+    [
+      47.94459,
+      -113.94308,
+      1506.0,
+      667.32
+    ],
+    [
+      47.94385,
+      -113.94252,
+      1499.3,
+      667.41
+    ],
+    [
+      47.94311,
+      -113.94195,
+      1492.7,
+      667.5
+    ],
+    [
+      47.94237,
+      -113.94138,
+      1486.0,
+      667.6
+    ],
+    [
+      47.94186,
+      -113.9406,
+      1483.8,
+      667.68
+    ],
+    [
+      47.94135,
+      -113.93982,
+      1481.5,
+      667.76
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "columbia-mountain-saddle",
+    "name": "Columbia Mountain Saddle",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "swan-river-valley-bench",
+    "name": "Swan River Valley Bench",
+    "category": "Cat 4"
+  }
+}

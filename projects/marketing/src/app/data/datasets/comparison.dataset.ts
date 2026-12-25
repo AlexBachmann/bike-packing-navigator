@@ -3,7 +3,7 @@ import { ComparisonRow } from '../marketing.models';
 export const COMPARISON_ROWS: readonly ComparisonRow[] = [
   {
     feature: 'Physics-Based Wattage & Mass ETAs',
-    navigator: '✅ Loaded bike physics & fatigue model',
+    navigator: '✅ Wind, ρ(h), wet-mud Crr & fatigue drift',
     navigatorCheck: true,
     strava: '❌ Flat average speed only',
     komoot: '❌ Flat average speed only',
@@ -12,7 +12,7 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
   },
   {
     feature: 'Chronological Trajectory Trail Weather',
-    navigator: '✅ Hourly forecast at arrival time',
+    navigator: '✅ 7-day forecast + lapse-rate + NOAA solar',
     navigatorCheck: true,
     strava: '❌ Current weather only',
     komoot: '⚠️ Basic forecast (Paywalled)',
@@ -20,8 +20,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
     garmin: '⚠️ Requires cellular phone link',
   },
   {
-    feature: 'Unpaved Road Mud Hazard Alerts',
-    navigator: '✅ Rain + bentonite clay detection',
+    feature: 'Soil-Moisture Mud & Freezing-Level Alerts',
+    navigator: '✅ Soil moisture, rain, snow & gust warnings',
     navigatorCheck: true,
     strava: '❌ None',
     komoot: '❌ None',
@@ -29,8 +29,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
     garmin: '❌ None',
   },
   {
-    feature: '4-Tier Water & >30km Carry Warnings',
-    navigator: '✅ 4 tiers + 30km dry alarm',
+    feature: 'Water Safety, Hours & Bailout Town Lookup',
+    navigator: '✅ Treatment badges, opening_hours & bailout',
     navigatorCheck: true,
     strava: '❌ None',
     komoot: '⚠️ Generic unverified POIs',
@@ -38,8 +38,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
     garmin: '⚠️ Basic waypoint dots',
   },
   {
-    feature: 'Metabolic Resupply & Grocery Lists',
-    navigator: '✅ Power-based calories + 18 recipes',
+    feature: 'Metabolic Resupply, Dietary & Multi-Stop',
+    navigator: '✅ Custom BMR, GI carbs, 18 recipes, JSON backup',
     navigatorCheck: true,
     strava: '❌ None',
     komoot: '❌ None',
@@ -47,8 +47,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
     garmin: '❌ None',
   },
   {
-    feature: 'Full Vector Offline Maps',
-    navigator: '✅ Single-file offline corridor (Free)',
+    feature: 'Offline Maps, GPX Import & Zwift .zwo',
+    navigator: '✅ IndexedDB corridor + GPX + .zwo (Free)',
     navigatorCheck: true,
     strava: '⚠️ Subscription required',
     komoot: '⚠️ Regional paywalls ($30+)',
@@ -65,8 +65,8 @@ export const COMPARISON_ROWS: readonly ComparisonRow[] = [
     garmin: '❌ $400–$700 dedicated hardware',
   },
   {
-    feature: 'User Privacy & Telemetry',
-    navigator: '✅ Zero Tracking / Zero Accounts',
+    feature: 'User Privacy & Accounts',
+    navigator: '✅ No Accounts / Opt-Out Broad Analytics',
     navigatorCheck: true,
     strava: '❌ Mandatory account & tracking',
     komoot: '❌ Mandatory account & tracking',

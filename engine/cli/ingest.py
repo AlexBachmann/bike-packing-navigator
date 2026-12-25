@@ -311,8 +311,6 @@ def run_ingest(config: IngestConfig) -> IngestResult:
     else:
         target_dir = project_root / "public" / "data" / "routes" / route_id
 
-    ensure_directory(target_dir)
-
     print(f"\n================================================================================")
     print(f"Bikepack Navigator Master Ingestion: {name} [{badge}]")
     print(f"Target Directory: {target_dir}")
@@ -349,6 +347,8 @@ def run_ingest(config: IngestConfig) -> IngestResult:
             stages=stages,
             error=err_msg,
         )
+
+    ensure_directory(target_dir)
 
     # Write route-track.json and .stats.json
     track_json = track.to_route_track_json()

@@ -1,0 +1,691 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-12",
+    "slug": "strath-vaich-high-pass",
+    "name": "Strath Vaich High Pass",
+    "category": "Uncategorized",
+    "startKm": 259.1,
+    "endKm": 268.7,
+    "lengthKm": 9.6,
+    "elevationGainM": 191,
+    "avgGradePct": 2.0,
+    "maxGradePct": 3.6,
+    "startEleM": 160,
+    "summitEleM": 351,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Easter Ross Highlands",
+    "trailName": "Alladale Wilderness Estate Track",
+    "landmark": "Beinn Dearg (1,084m) Massif",
+    "state": "Highlands",
+    "notes": "Remote estate doubletrack gaining 191m into the lonely glens of central Ross-shire.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 258.87,
+      "ele": 172.0,
+      "gradePct": -6.4,
+      "hab": false
+    },
+    {
+      "km": 258.95,
+      "ele": 166.9,
+      "gradePct": -6.4,
+      "hab": false
+    },
+    {
+      "km": 259.09,
+      "ele": 159.7,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 259.61,
+      "ele": 165.5,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 259.87,
+      "ele": 167.5,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 260.02,
+      "ele": 170.0,
+      "gradePct": 1.6,
+      "hab": false
+    },
+    {
+      "km": 260.13,
+      "ele": 177.4,
+      "gradePct": 7.0,
+      "hab": false
+    },
+    {
+      "km": 260.38,
+      "ele": 189.4,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 260.56,
+      "ele": 200.4,
+      "gradePct": 6.3,
+      "hab": false
+    },
+    {
+      "km": 260.84,
+      "ele": 211.9,
+      "gradePct": 4.1,
+      "hab": false
+    },
+    {
+      "km": 261.13,
+      "ele": 231.7,
+      "gradePct": 6.9,
+      "hab": false
+    },
+    {
+      "km": 261.31,
+      "ele": 230.8,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 261.49,
+      "ele": 232.5,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 261.61,
+      "ele": 234.3,
+      "gradePct": 1.5,
+      "hab": false
+    },
+    {
+      "km": 261.91,
+      "ele": 238.0,
+      "gradePct": 1.2,
+      "hab": false
+    },
+    {
+      "km": 262.16,
+      "ele": 242.5,
+      "gradePct": 1.8,
+      "hab": false
+    },
+    {
+      "km": 262.42,
+      "ele": 242.7,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 262.53,
+      "ele": 244.0,
+      "gradePct": 1.3,
+      "hab": false
+    },
+    {
+      "km": 262.74,
+      "ele": 247.0,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 262.85,
+      "ele": 250.9,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 263.07,
+      "ele": 250.2,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 263.19,
+      "ele": 251.5,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 263.38,
+      "ele": 261.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 263.47,
+      "ele": 264.7,
+      "gradePct": 4.1,
+      "hab": false
+    },
+    {
+      "km": 263.65,
+      "ele": 267.1,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 263.78,
+      "ele": 266.0,
+      "gradePct": -0.8,
+      "hab": false
+    },
+    {
+      "km": 263.95,
+      "ele": 270.3,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 264.23,
+      "ele": 271.5,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 264.52,
+      "ele": 279.2,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 264.87,
+      "ele": 276.1,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 264.93,
+      "ele": 273.6,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 265.07,
+      "ele": 275.3,
+      "gradePct": 1.2,
+      "hab": false
+    },
+    {
+      "km": 265.18,
+      "ele": 274.7,
+      "gradePct": -0.6,
+      "hab": false
+    },
+    {
+      "km": 265.38,
+      "ele": 285.1,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 265.51,
+      "ele": 283.8,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 265.62,
+      "ele": 291.9,
+      "gradePct": 7.4,
+      "hab": false
+    },
+    {
+      "km": 266.11,
+      "ele": 288.2,
+      "gradePct": -0.8,
+      "hab": false
+    },
+    {
+      "km": 266.36,
+      "ele": 287.2,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 266.88,
+      "ele": 289.5,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 266.99,
+      "ele": 286.2,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 267.06,
+      "ele": 288.6,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 267.11,
+      "ele": 290.0,
+      "gradePct": 3.1,
+      "hab": false
+    },
+    {
+      "km": 267.33,
+      "ele": 288.2,
+      "gradePct": -0.8,
+      "hab": false
+    },
+    {
+      "km": 267.54,
+      "ele": 300.2,
+      "gradePct": 5.8,
+      "hab": false
+    },
+    {
+      "km": 267.65,
+      "ele": 310.4,
+      "gradePct": 9.1,
+      "hab": false
+    },
+    {
+      "km": 267.98,
+      "ele": 328.4,
+      "gradePct": 5.4,
+      "hab": false
+    },
+    {
+      "km": 268.09,
+      "ele": 332.1,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 268.19,
+      "ele": 332.8,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 268.3,
+      "ele": 332.2,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 268.42,
+      "ele": 338.1,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 268.67,
+      "ele": 350.6,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 268.81,
+      "ele": 346.4,
+      "gradePct": -2.9,
+      "hab": false
+    },
+    {
+      "km": 268.89,
+      "ele": 342.6,
+      "gradePct": -5.3,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      57.68128,
+      -4.67696,
+      172.0,
+      258.87
+    ],
+    [
+      57.68102,
+      -4.6757,
+      166.9,
+      258.95
+    ],
+    [
+      57.68183,
+      -4.67401,
+      159.7,
+      259.09
+    ],
+    [
+      57.68497,
+      -4.68053,
+      165.5,
+      259.61
+    ],
+    [
+      57.68596,
+      -4.68448,
+      167.5,
+      259.87
+    ],
+    [
+      57.68655,
+      -4.68682,
+      170.0,
+      260.02
+    ],
+    [
+      57.68748,
+      -4.68717,
+      177.4,
+      260.13
+    ],
+    [
+      57.68978,
+      -4.68682,
+      189.4,
+      260.38
+    ],
+    [
+      57.69131,
+      -4.68752,
+      200.4,
+      260.56
+    ],
+    [
+      57.69384,
+      -4.68783,
+      211.9,
+      260.84
+    ],
+    [
+      57.6964,
+      -4.68719,
+      231.7,
+      261.13
+    ],
+    [
+      57.69794,
+      -4.68799,
+      230.8,
+      261.31
+    ],
+    [
+      57.69957,
+      -4.68811,
+      232.5,
+      261.49
+    ],
+    [
+      57.70059,
+      -4.68881,
+      234.3,
+      261.61
+    ],
+    [
+      57.70286,
+      -4.6916,
+      238.0,
+      261.91
+    ],
+    [
+      57.70495,
+      -4.69313,
+      242.5,
+      262.16
+    ],
+    [
+      57.7064,
+      -4.69665,
+      242.7,
+      262.42
+    ],
+    [
+      57.70723,
+      -4.6974,
+      244.0,
+      262.53
+    ],
+    [
+      57.70911,
+      -4.69801,
+      247.0,
+      262.74
+    ],
+    [
+      57.71011,
+      -4.69768,
+      250.9,
+      262.85
+    ],
+    [
+      57.7118,
+      -4.69963,
+      250.2,
+      263.07
+    ],
+    [
+      57.71244,
+      -4.7012,
+      251.5,
+      263.19
+    ],
+    [
+      57.71418,
+      -4.70127,
+      261.0,
+      263.38
+    ],
+    [
+      57.71497,
+      -4.70092,
+      264.7,
+      263.47
+    ],
+    [
+      57.71651,
+      -4.70136,
+      267.1,
+      263.65
+    ],
+    [
+      57.71756,
+      -4.70256,
+      266.0,
+      263.78
+    ],
+    [
+      57.71904,
+      -4.70216,
+      270.3,
+      263.95
+    ],
+    [
+      57.72148,
+      -4.70329,
+      271.5,
+      264.23
+    ],
+    [
+      57.7241,
+      -4.7035,
+      279.2,
+      264.52
+    ],
+    [
+      57.72671,
+      -4.70669,
+      276.1,
+      264.87
+    ],
+    [
+      57.72706,
+      -4.70758,
+      273.6,
+      264.93
+    ],
+    [
+      57.72827,
+      -4.70791,
+      275.3,
+      265.07
+    ],
+    [
+      57.72902,
+      -4.70906,
+      274.7,
+      265.18
+    ],
+    [
+      57.73086,
+      -4.70892,
+      285.1,
+      265.38
+    ],
+    [
+      57.73157,
+      -4.7107,
+      283.8,
+      265.51
+    ],
+    [
+      57.73251,
+      -4.71018,
+      291.9,
+      265.62
+    ],
+    [
+      57.73343,
+      -4.71825,
+      288.2,
+      266.11
+    ],
+    [
+      57.73438,
+      -4.72198,
+      287.2,
+      266.36
+    ],
+    [
+      57.73766,
+      -4.72827,
+      289.5,
+      266.88
+    ],
+    [
+      57.7378,
+      -4.73008,
+      286.2,
+      266.99
+    ],
+    [
+      57.73846,
+      -4.73001,
+      288.6,
+      267.06
+    ],
+    [
+      57.73875,
+      -4.73055,
+      290.0,
+      267.11
+    ],
+    [
+      57.73752,
+      -4.73346,
+      288.2,
+      267.33
+    ],
+    [
+      57.73798,
+      -4.73686,
+      300.2,
+      267.54
+    ],
+    [
+      57.73778,
+      -4.73871,
+      310.4,
+      267.65
+    ],
+    [
+      57.73607,
+      -4.74329,
+      328.4,
+      267.98
+    ],
+    [
+      57.73522,
+      -4.74411,
+      332.1,
+      268.09
+    ],
+    [
+      57.73427,
+      -4.74423,
+      332.8,
+      268.19
+    ],
+    [
+      57.7333,
+      -4.74385,
+      332.2,
+      268.3
+    ],
+    [
+      57.7323,
+      -4.74458,
+      338.1,
+      268.42
+    ],
+    [
+      57.73079,
+      -4.74772,
+      350.6,
+      268.67
+    ],
+    [
+      57.7306,
+      -4.75009,
+      346.4,
+      268.81
+    ],
+    [
+      57.73092,
+      -4.75115,
+      342.6,
+      268.89
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "torrachilty-forest-crest",
+    "name": "Torrachilty Forest Crest",
+    "category": "Uncategorized"
+  },
+  "nextClimb": {
+    "slug": "glenbeg-stalker-crossing",
+    "name": "Glenbeg Stalker Crossing",
+    "category": "Uncategorized"
+  }
+}

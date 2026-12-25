@@ -36,6 +36,20 @@
   .recenter-button {
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px 0 rgba(16, 185, 129, 0.2);
   }
+
+  &.night-hud {
+    border-color: rgba(153, 27, 27, 0.7);
+
+    .maplibre-3d-canvas {
+      filter: brightness(0.62) sepia(0.35) hue-rotate(-35deg) saturate(1.2);
+    }
+
+    .hud-top-left,
+    .hud-top-bar,
+    .hud-bottom-bar {
+      filter: sepia(0.4) hue-rotate(-30deg) brightness(0.88);
+    }
+  }
 }
 
 ::ng-deep .dark-maplibre-popup .maplibregl-popup-content {

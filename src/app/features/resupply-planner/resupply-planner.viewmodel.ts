@@ -1,10 +1,13 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { DEFAULT_RESUPPLY_RECIPES } from '../../data/datasets/resupply-recipes.data';
+import { PlaceOpenStatus, evaluatePlaceOpenStatus } from '../../data/math/opening-hours';
 import { KM_PER_MILE, MILES_PER_KM, formatDurationHours } from '../../data/math/units';
 import {
   DayScheduleSummary,
+  DietaryTag,
   GroceryDepartment,
   Ingredient,
+  MultiStopItinerarySummary,
   NutrientFulfillment,
   NutrientTargets,
   Recipe,
@@ -15,7 +18,13 @@ import { Place } from '../../data/models/waypoint.model';
 import { ToastService } from '../../framework/notifications/toast.service';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { ResupplyCatalogService } from '../../framework/resupply/resupply-catalog.service';
-import { ResupplyPhysicsService } from '../../framework/resupply/resupply-physics.service';
+import {
+  MultiStopLegInput,
+  ResupplyPhysicsService,
+  RiderDemographics,
+  SolarScheduleBounds,
+  WeatherHydrationConditions,
+} from '../../framework/resupply/resupply-physics.service';
 import {
   DEPARTMENT_ICONS,
   DEPARTMENT_ORDER,
@@ -23,6 +32,7 @@ import {
 } from '../../framework/resupply/resupply-shopping-list.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { SettingsService } from '../../framework/settings/settings.service';
+import { WeatherService } from '../../framework/weather/weather.service';
 import { ClipboardHapticsService } from '../../system/hardware/clipboard-haptics.service';
 import { PwaInstallService } from '../../system/hardware/pwa-install.service';
 
@@ -40,6 +50,26 @@ export interface ResupplyStopItem {
   timeFormatted: string;
   badgeIcon: string;
   badgeLabel: string;
+  openStatus?: PlaceOpenStatus;
+  isClosedTemporarily?: boolean;
+  isClosedAtEta?: boolean;
+}
+
+export const ALL_DIETARY_TAGS: readonly { tag: DietaryTag; label: string }[] = [
+  { tag: 'vegan', label: 'Vegan' },
+  { tag: 'gluten_free', label: 'Gluten-Free' },
+  { tag: 'nut_free', label: 'Nut-Free' },
+  { tag: 'dairy_free', label: 'Dairy-Free' },
+];
+
+function parseIsoClockToFractionalHour(iso: string | undefined): number | undefined {
+  if (!iso) return undefined;
+  const timePart = iso.includes('T') ? iso.split('T')[1] : iso;
+  const [hStr, mStr] = timePart.split(':');
+  const h = Number(hStr);
+  const m = Number(mStr);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return undefined;
+  return h + m / 60;
 }
 
 export interface ResupplyRecipeFormPayload {
@@ -79,7 +109,31 @@ export class ResupplyPlannerViewModel {
   readonly pwaInstall = inject(PwaInstallService);
   readonly toastService = inject(ToastService);
   readonly etaPhysics = inject(EtaPhysicsService);
+  readonly weatherService = inject(WeatherService);
   private readonly clipboard = inject(ClipboardHapticsService);
+
+  readonly allDietaryTags = ALL_DIETARY_TAGS;
+  private readonly localDietaryFilters = signal<DietaryTag[]>([]);
+  private readonly localUnitSystem = signal<'imperial' | 'metric'>('imperial');
+  private readonly localPackWeightEnabled = signal<boolean>(false);
+
+  // Multi-stop chained itinerary builder state
+  readonly itineraryExpanded = signal<boolean>(false);
+  readonly itineraryLegs = signal<MultiStopLegInput[]>([
+    { id: 'leg-1', name: 'Leg 1', distanceMiles: 50, ridingHours: 5.0 },
+  ]);
+
+  constructor() {
+    effect(() => {
+      const enabled = this.packWeightFeedbackEnabled();
+      const massKg = this.estimatedConsumableMassKg();
+      if (enabled && typeof this.settings.setPlannedConsumableMassKg === 'function') {
+        this.settings.setPlannedConsumableMassKg(massKg);
+      } else if (!enabled && typeof this.settings.setPlannedConsumableMassKg === 'function') {
+        this.settings.setPlannedConsumableMassKg(0);
+      }
+    });
+  }
 
   // Synced inputs from host component
   readonly currentMile = signal<number>(0);
@@ -172,6 +226,7 @@ export class ResupplyPlannerViewModel {
       .filter((p) => (p.route_mile - current) * KM_PER_MILE > MIN_RESUPPLY_DISTANCE_KM && isResupply(p))
       .slice(0, 25);
 
+    const nowMs = Date.now();
     return stopsAhead.map((p) => {
       const distMiles = Math.max(0, p.route_mile - current);
       const distKm = distMiles * KM_PER_MILE;
@@ -181,6 +236,12 @@ export class ResupplyPlannerViewModel {
       if (hours <= 0) {
         hours = distMiles / speed;
       }
+
+      const arrivalDate = new Date(nowMs + hours * 3600 * 1000);
+      const openStatus = evaluatePlaceOpenStatus(p, arrivalDate);
+      const isClosedTemporarily =
+        p.business_status === 'CLOSED_TEMPORARILY' || p.business_status === 'CLOSED_PERMANENTLY';
+      const isClosedAtEta = openStatus.status === 'closed';
 
       let badgeIcon = '🛒';
       let badgeLabel = 'Grocery';
@@ -209,6 +270,9 @@ export class ResupplyPlannerViewModel {
         timeFormatted: formatDurationHours(hours),
         badgeIcon,
         badgeLabel,
+        openStatus,
+        isClosedTemporarily,
+        isClosedAtEta,
       };
     });
   });
@@ -230,20 +294,101 @@ export class ResupplyPlannerViewModel {
     return Math.max(0.01, hours);
   });
 
+  readonly riderDemographics = computed<RiderDemographics | undefined>(() => {
+    const hasHeight = typeof this.settings.riderHeightCm === 'function';
+    const hasAge = typeof this.settings.riderAgeYears === 'function';
+    const hasSex = typeof this.settings.riderSex === 'function';
+    if (!hasHeight && !hasAge && !hasSex) return undefined;
+    return {
+      heightCm: hasHeight ? (this.settings.riderHeightCm() ?? undefined) : 175,
+      ageYears: hasAge ? (this.settings.riderAgeYears() ?? undefined) : 35,
+      isMale: hasSex ? this.settings.riderSex() === 'male' : true,
+    };
+  });
+
+  readonly activeWeatherConditions = computed<WeatherHydrationConditions | undefined>(() => {
+    if (
+      typeof this.weatherService.currentWeather !== 'function' ||
+      typeof this.weatherService.getConditionsAtKmAndTimestamp !== 'function'
+    ) {
+      return undefined;
+    }
+    const curr = this.weatherService.currentWeather();
+    const segs =
+      typeof this.weatherService.segmentForecasts === 'function'
+        ? this.weatherService.segmentForecasts()
+        : [];
+    if (!curr && segs.length === 0) {
+      return undefined;
+    }
+    const midKm = (this.currentMile() + this.targetDistanceMiles() / 2) * KM_PER_MILE;
+    const midArrivalUnix = Math.floor(Date.now() / 1000 + (this.estimatedRidingHours() * 3600) / 2);
+    const snap = this.weatherService.getConditionsAtKmAndTimestamp(midKm, midArrivalUnix);
+    return {
+      apparentTempC: snap.apparentTempC ?? snap.tempC,
+      relativeHumidity: snap.relativeHumidity,
+    };
+  });
+
+  readonly activeSolarBounds = computed<SolarScheduleBounds | undefined>(() => {
+    if (typeof this.weatherService.getDailySunForKm !== 'function') return undefined;
+    const sun = this.weatherService.getDailySunForKm(this.currentMile() * KM_PER_MILE);
+    if (!sun) return undefined;
+    return {
+      sunriseHour: parseIsoClockToFractionalHour(sun.sunrise),
+      sunsetHour: parseIsoClockToFractionalHour(sun.sunset),
+    };
+  });
+
+  readonly dietaryFilters = computed<DietaryTag[]>(() =>
+    typeof this.settings.dietaryFilters === 'function'
+      ? this.settings.dietaryFilters()
+      : this.localDietaryFilters(),
+  );
+
+  readonly ingredientUnitSystem = computed<'imperial' | 'metric'>(() =>
+    typeof this.settings.ingredientUnitSystem === 'function'
+      ? this.settings.ingredientUnitSystem()
+      : this.localUnitSystem(),
+  );
+
+  readonly packWeightFeedbackEnabled = computed<boolean>(() =>
+    typeof this.settings.packWeightFeedbackEnabled === 'function'
+      ? this.settings.packWeightFeedbackEnabled()
+      : this.localPackWeightEnabled(),
+  );
+
+  readonly estimatedConsumableMassKg = computed<number>(() => {
+    const items = this.catalogService.selectedItems();
+    let totalGrams = 0;
+    for (const item of items) {
+      if (!item.enabled || item.quantity <= 0) continue;
+      const foodG = item.recipe.weightGrams ?? Math.round((item.recipe.nutrients.calories || 0) / 4.2);
+      const fluidG = item.recipe.nutrients.fluids || 0;
+      totalGrams += (foodG + fluidG) * item.quantity;
+    }
+    return Math.round((totalGrams / 1000) * 100) / 100;
+  });
+
   readonly dayScheduleSummary = computed<DayScheduleSummary>(() => {
-    return this.physicsService.simulateDaySchedule(this.estimatedRidingHours(), {
-      dailyRidingPercent: this.dailyRidingPercent() / 100.0,
-      targetSleepHours: this.targetSleepHours(),
-      prepWakeHours: 1.0,
-      departureHour: 8.0,
-      nightfallHour: 21.0,
-    });
+    return this.physicsService.simulateDaySchedule(
+      this.estimatedRidingHours(),
+      {
+        dailyRidingPercent: this.dailyRidingPercent() / 100.0,
+        targetSleepHours: this.targetSleepHours(),
+        prepWakeHours: 1.0,
+        departureHour: 8.0,
+        nightfallHour: 21.0,
+      },
+      this.activeSolarBounds(),
+    );
   });
 
   readonly safetyBufferPercent = computed(() => this.catalogService.safetyBufferPercent());
 
   /**
-   * Passes rider BODY weight ONLY (excluding bike & water) to BMR/nutrient calculation.
+   * Passes rider BODY weight ONLY (excluding bike & water), plus optional demographics
+   * and weather conditions, to BMR/nutrient calculation.
    */
   readonly nutrientTargets = computed<NutrientTargets>(() => {
     return this.physicsService.calculateNutrientTargets(
@@ -254,6 +399,22 @@ export class ResupplyPlannerViewModel {
       this.settings.riderPowerWatts(),
       this.catalogService.userCalorieAdjustment(),
       this.catalogService.safetyBufferPercent(),
+      this.riderDemographics(),
+      this.activeWeatherConditions(),
+    );
+  });
+
+  readonly multiStopItinerary = computed<MultiStopItinerarySummary>(() => {
+    return this.physicsService.simulateMultiStopItinerary(
+      this.itineraryLegs(),
+      {
+        dailyRidingPercent: this.dailyRidingPercent() / 100.0,
+        targetSleepHours: this.targetSleepHours(),
+      },
+      this.settings.riderBodyWeightKg(),
+      this.settings.riderPowerWatts(),
+      this.riderDemographics(),
+      this.activeWeatherConditions(),
     );
   });
 
@@ -269,12 +430,18 @@ export class ResupplyPlannerViewModel {
     const filter = this.recipeFilter();
     const search = this.recipeSearch().toLowerCase().trim();
 
+    const activeDietary = this.dietaryFilters();
     const filtered = all.filter((r) => {
       if (filter === 'favorite' && !this.catalogService.isFavorite(r.id)) return false;
       if (filter === 'custom' && !r.isCustom) return false;
       if (filter === 'meal' && r.category !== 'meal' && r.category !== 'quick_bite') return false;
       if (filter === 'snack' && r.category !== 'snack') return false;
       if (filter === 'drink' && r.category !== 'drink') return false;
+
+      if (activeDietary.length > 0) {
+        const tags = r.dietaryTags || [];
+        if (!activeDietary.every((tag) => tags.includes(tag))) return false;
+      }
 
       if (search) {
         const matchName = r.name.toLowerCase().includes(search);
@@ -628,8 +795,55 @@ export class ResupplyPlannerViewModel {
     this.checkedItemIds.set(new Set());
   }
 
+  toggleDietaryFilter(tag: DietaryTag): void {
+    const current = this.dietaryFilters();
+    const next = current.includes(tag) ? current.filter((t) => t !== tag) : [...current, tag];
+    if (typeof this.settings.setDietaryFilters === 'function') {
+      this.settings.setDietaryFilters(next);
+    } else {
+      this.localDietaryFilters.set(next);
+    }
+  }
+
+  setIngredientUnitSystem(system: 'imperial' | 'metric'): void {
+    if (typeof this.settings.setIngredientUnitSystem === 'function') {
+      this.settings.setIngredientUnitSystem(system);
+    } else {
+      this.localUnitSystem.set(system);
+    }
+  }
+
+  setPackWeightFeedbackEnabled(enabled: boolean): void {
+    if (typeof this.settings.setPackWeightFeedbackEnabled === 'function') {
+      this.settings.setPackWeightFeedbackEnabled(enabled);
+    } else {
+      this.localPackWeightEnabled.set(enabled);
+    }
+  }
+
+  addItineraryLeg(): void {
+    this.itineraryLegs.update((legs) => {
+      const idx = legs.length + 1;
+      return [
+        ...legs,
+        { id: `leg-${Date.now()}-${idx}`, name: `Leg ${idx}`, distanceMiles: 50, ridingHours: 5.0 },
+      ];
+    });
+  }
+
+  removeItineraryLeg(id: string): void {
+    this.itineraryLegs.update((legs) => (legs.length <= 1 ? legs : legs.filter((l) => l.id !== id)));
+  }
+
+  updateItineraryLeg(id: string, patch: Partial<MultiStopLegInput>): void {
+    this.itineraryLegs.update((legs) => legs.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+  }
+
   async copyShoppingList(): Promise<boolean> {
-    const text = this.shoppingListService.formatPlainText(this.departmentGroups());
+    const text = this.shoppingListService.formatPlainText(
+      this.departmentGroups(),
+      this.ingredientUnitSystem(),
+    );
     const copied = await this.clipboard.copyText(text);
     if (copied) {
       this.toastService.showSuccess('Shopping list copied to clipboard!');

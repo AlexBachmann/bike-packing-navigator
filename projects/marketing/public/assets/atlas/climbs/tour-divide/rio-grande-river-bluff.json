@@ -1,0 +1,271 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-116",
+    "slug": "rio-grande-river-bluff",
+    "name": "Rio Grande River Bluff",
+    "category": "Cat 4",
+    "startKm": 3101.77,
+    "endKm": 3102.29,
+    "lengthKm": 0.52,
+    "elevationGainM": 29,
+    "avgGradePct": 5.7,
+    "maxGradePct": 18.9,
+    "startEleM": 2409,
+    "summitEleM": 2438,
+    "isIconic": false,
+    "surfaceSummary": "Gravel (grade2)",
+    "parkName": "Rio Grande County",
+    "trailName": "Pinos Creek Road",
+    "landmark": "Rio Grande River",
+    "state": "",
+    "notes": "Punchy kicker departing Del Norte into the San Juan Mountains foothills. Smooth paved surface transitioning into national forest gravel.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 3101.28,
+      "ele": 2404.8,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3101.38,
+      "ele": 2405.6,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3101.48,
+      "ele": 2406.3,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 3101.57,
+      "ele": 2407.1,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3101.67,
+      "ele": 2407.9,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3101.77,
+      "ele": 2408.7,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3101.87,
+      "ele": 2409.4,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 3101.96,
+      "ele": 2410.2,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3102.06,
+      "ele": 2411.0,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3102.14,
+      "ele": 2426.5,
+      "gradePct": 18.9,
+      "hab": false
+    },
+    {
+      "km": 3102.22,
+      "ele": 2442.0,
+      "gradePct": 18.9,
+      "hab": false
+    },
+    {
+      "km": 3102.29,
+      "ele": 2438.0,
+      "gradePct": -6.5,
+      "hab": false
+    },
+    {
+      "km": 3102.35,
+      "ele": 2434.0,
+      "gradePct": -6.5,
+      "hab": false
+    },
+    {
+      "km": 3102.41,
+      "ele": 2425.5,
+      "gradePct": -13.5,
+      "hab": false
+    },
+    {
+      "km": 3102.47,
+      "ele": 2417.0,
+      "gradePct": -13.7,
+      "hab": false
+    },
+    {
+      "km": 3102.56,
+      "ele": 2416.7,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 3102.65,
+      "ele": 2416.4,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 3102.73,
+      "ele": 2416.1,
+      "gradePct": -0.3,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      37.67879,
+      -106.3527,
+      2404.8,
+      3101.28
+    ],
+    [
+      37.67886,
+      -106.35381,
+      2405.6,
+      3101.38
+    ],
+    [
+      37.67892,
+      -106.35491,
+      2406.3,
+      3101.48
+    ],
+    [
+      37.67898,
+      -106.35601,
+      2407.1,
+      3101.57
+    ],
+    [
+      37.67904,
+      -106.35711,
+      2407.9,
+      3101.67
+    ],
+    [
+      37.6791,
+      -106.35822,
+      2408.7,
+      3101.77
+    ],
+    [
+      37.67916,
+      -106.35932,
+      2409.4,
+      3101.87
+    ],
+    [
+      37.67922,
+      -106.36042,
+      2410.2,
+      3101.96
+    ],
+    [
+      37.67929,
+      -106.36153,
+      2411.0,
+      3102.06
+    ],
+    [
+      37.67861,
+      -106.36189,
+      2426.5,
+      3102.14
+    ],
+    [
+      37.67793,
+      -106.36226,
+      2442.0,
+      3102.22
+    ],
+    [
+      37.67737,
+      -106.36225,
+      2438.0,
+      3102.29
+    ],
+    [
+      37.67682,
+      -106.36225,
+      2434.0,
+      3102.35
+    ],
+    [
+      37.67632,
+      -106.36258,
+      2425.5,
+      3102.41
+    ],
+    [
+      37.67582,
+      -106.36291,
+      2417.0,
+      3102.47
+    ],
+    [
+      37.6753,
+      -106.36364,
+      2416.7,
+      3102.56
+    ],
+    [
+      37.67478,
+      -106.36438,
+      2416.4,
+      3102.65
+    ],
+    [
+      37.67427,
+      -106.36511,
+      2416.1,
+      3102.73
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "del-norte-canal-ridge",
+    "name": "Del Norte Canal Ridge",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "indiana-pass-course-high-point",
+    "name": "Indiana Pass (Course High Point)",
+    "category": "HC"
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-115",
+    "slug": "del-norte-canal-ridge",
+    "name": "Del Norte Canal Ridge",
+    "category": "Cat 4",
+    "startKm": 3090.48,
+    "endKm": 3091.05,
+    "lengthKm": 0.57,
+    "elevationGainM": 30,
+    "avgGradePct": 5.3,
+    "maxGradePct": 11.9,
+    "startEleM": 2492,
+    "summitEleM": 2522,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Rio Grande County",
+    "trailName": "Old Del Norte Road",
+    "landmark": "San Luis Valley",
+    "state": "",
+    "notes": "Short doubletrack rise traversing volcanic benchlands north of Del Norte. Arid high-desert terrain with prickly pear cactus and piñon.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 2.6,
+      "maxHabProbFast": 1.1,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 3090.04,
+      "ele": 2493.7,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 3090.13,
+      "ele": 2492.8,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 3090.22,
+      "ele": 2491.9,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 3090.31,
+      "ele": 2491.0,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 3090.39,
+      "ele": 2491.3,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 3090.48,
+      "ele": 2491.7,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 3090.56,
+      "ele": 2492.0,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 3090.64,
+      "ele": 2496.0,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 3090.72,
+      "ele": 2500.0,
+      "gradePct": 5.0,
+      "hab": false
+    },
+    {
+      "km": 3090.82,
+      "ele": 2505.5,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 3090.91,
+      "ele": 2511.0,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 3090.98,
+      "ele": 2519.0,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 3091.05,
+      "ele": 2527.0,
+      "gradePct": 11.9,
+      "hab": false
+    },
+    {
+      "km": 3091.11,
+      "ele": 2519.0,
+      "gradePct": -12.9,
+      "hab": false
+    },
+    {
+      "km": 3091.2,
+      "ele": 2513.0,
+      "gradePct": -7.0,
+      "hab": false
+    },
+    {
+      "km": 3091.28,
+      "ele": 2507.0,
+      "gradePct": -6.9,
+      "hab": false
+    },
+    {
+      "km": 3091.37,
+      "ele": 2501.0,
+      "gradePct": -7.0,
+      "hab": false
+    },
+    {
+      "km": 3091.46,
+      "ele": 2498.5,
+      "gradePct": -2.8,
+      "hab": false
+    },
+    {
+      "km": 3091.55,
+      "ele": 2496.0,
+      "gradePct": -2.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      37.75115,
+      -106.35609,
+      2493.7,
+      3090.04
+    ],
+    [
+      37.75035,
+      -106.35587,
+      2492.8,
+      3090.13
+    ],
+    [
+      37.74954,
+      -106.35565,
+      2491.9,
+      3090.22
+    ],
+    [
+      37.74874,
+      -106.35543,
+      2491.0,
+      3090.31
+    ],
+    [
+      37.74801,
+      -106.35542,
+      2491.3,
+      3090.39
+    ],
+    [
+      37.74727,
+      -106.35542,
+      2491.7,
+      3090.48
+    ],
+    [
+      37.74653,
+      -106.35541,
+      2492.0,
+      3090.56
+    ],
+    [
+      37.74584,
+      -106.35565,
+      2496.0,
+      3090.64
+    ],
+    [
+      37.74515,
+      -106.3559,
+      2500.0,
+      3090.72
+    ],
+    [
+      37.74428,
+      -106.35573,
+      2505.5,
+      3090.82
+    ],
+    [
+      37.74341,
+      -106.35557,
+      2511.0,
+      3090.91
+    ],
+    [
+      37.74289,
+      -106.35517,
+      2519.0,
+      3090.98
+    ],
+    [
+      37.74238,
+      -106.35478,
+      2527.0,
+      3091.05
+    ],
+    [
+      37.74186,
+      -106.35504,
+      2519.0,
+      3091.11
+    ],
+    [
+      37.74113,
+      -106.35471,
+      2513.0,
+      3091.2
+    ],
+    [
+      37.7404,
+      -106.35438,
+      2507.0,
+      3091.28
+    ],
+    [
+      37.73967,
+      -106.35405,
+      2501.0,
+      3091.37
+    ],
+    [
+      37.73886,
+      -106.35401,
+      2498.5,
+      3091.46
+    ],
+    [
+      37.73806,
+      -106.35395,
+      2496.0,
+      3091.55
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "carnero-pass",
+    "name": "Carnero Pass",
+    "category": "Cat 2"
+  },
+  "nextClimb": {
+    "slug": "rio-grande-river-bluff",
+    "name": "Rio Grande River Bluff",
+    "category": "Cat 4"
+  }
+}

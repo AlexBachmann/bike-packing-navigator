@@ -1,0 +1,2018 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-133",
+    "slug": "piedra-lumbre-basin-rim",
+    "name": "Piedra Lumbre Basin Rim",
+    "category": "Cat 3",
+    "startKm": 3374.03,
+    "endKm": 3391.49,
+    "lengthKm": 17.46,
+    "elevationGainM": 540,
+    "avgGradePct": 3.1,
+    "maxGradePct": 15.3,
+    "startEleM": 1804,
+    "summitEleM": 2344,
+    "isIconic": false,
+    "surfaceSummary": "paved (grade2)",
+    "parkName": "Santa Fe National Forest",
+    "trailName": "US Highway 84 Spur",
+    "landmark": "Ghost Ranch / Cerro Pedernal",
+    "state": "",
+    "notes": "Long 10-mile Cat 3 ascent gaining 1,773 ft past Georgia O'Keeffe's iconic Ghost Ranch. Spectacular red and yellow sandstone cliffs beneath Cerro Pedernal.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 32.5,
+      "maxHabProbFast": 18.4,
+      "habFloorKmh": 4.84,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 3373.57,
+      "ele": 1805.6,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 3373.76,
+      "ele": 1804.8,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 3373.94,
+      "ele": 1804.2,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 3374.03,
+      "ele": 1804.0,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 3374.21,
+      "ele": 1804.4,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3374.38,
+      "ele": 1804.8,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3374.56,
+      "ele": 1805.8,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 3374.75,
+      "ele": 1807.5,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3374.84,
+      "ele": 1808.3,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3375.03,
+      "ele": 1809.9,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3375.22,
+      "ele": 1811.6,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3375.41,
+      "ele": 1813.2,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3375.51,
+      "ele": 1814.1,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3375.7,
+      "ele": 1815.7,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3375.89,
+      "ele": 1817.4,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3376.07,
+      "ele": 1819.0,
+      "gradePct": 0.8,
+      "hab": false
+    },
+    {
+      "km": 3376.26,
+      "ele": 1819.4,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3376.35,
+      "ele": 1819.6,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3376.54,
+      "ele": 1820.0,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3376.74,
+      "ele": 1819.7,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 3376.93,
+      "ele": 1819.4,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 3377.13,
+      "ele": 1819.1,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 3377.22,
+      "ele": 1819.0,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 3377.42,
+      "ele": 1819.7,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 3377.61,
+      "ele": 1820.3,
+      "gradePct": 0.3,
+      "hab": false
+    },
+    {
+      "km": 3377.8,
+      "ele": 1821.0,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 3377.95,
+      "ele": 1813.0,
+      "gradePct": -5.3,
+      "hab": false
+    },
+    {
+      "km": 3378.02,
+      "ele": 1816.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 3378.16,
+      "ele": 1822.0,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 3378.3,
+      "ele": 1824.0,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 3378.45,
+      "ele": 1823.0,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 3378.53,
+      "ele": 1821.0,
+      "gradePct": -2.5,
+      "hab": false
+    },
+    {
+      "km": 3378.7,
+      "ele": 1820.8,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 3378.87,
+      "ele": 1824.5,
+      "gradePct": 2.2,
+      "hab": false
+    },
+    {
+      "km": 3379.04,
+      "ele": 1828.2,
+      "gradePct": 2.2,
+      "hab": false
+    },
+    {
+      "km": 3379.2,
+      "ele": 1829.0,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 3379.28,
+      "ele": 1828.0,
+      "gradePct": -1.3,
+      "hab": false
+    },
+    {
+      "km": 3379.43,
+      "ele": 1830.7,
+      "gradePct": 1.8,
+      "hab": false
+    },
+    {
+      "km": 3379.57,
+      "ele": 1838.0,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 3379.77,
+      "ele": 1849.3,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 3379.97,
+      "ele": 1860.7,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 3380.07,
+      "ele": 1866.3,
+      "gradePct": 5.6,
+      "hab": false
+    },
+    {
+      "km": 3380.27,
+      "ele": 1874.0,
+      "gradePct": 3.9,
+      "hab": false
+    },
+    {
+      "km": 3380.46,
+      "ele": 1878.0,
+      "gradePct": 2.1,
+      "hab": false
+    },
+    {
+      "km": 3380.64,
+      "ele": 1882.3,
+      "gradePct": 2.3,
+      "hab": false
+    },
+    {
+      "km": 3380.82,
+      "ele": 1887.0,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 3380.9,
+      "ele": 1889.3,
+      "gradePct": 2.6,
+      "hab": false
+    },
+    {
+      "km": 3381.08,
+      "ele": 1894.0,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 3381.24,
+      "ele": 1900.7,
+      "gradePct": 4.3,
+      "hab": false
+    },
+    {
+      "km": 3381.41,
+      "ele": 1905.8,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 3381.51,
+      "ele": 1907.7,
+      "gradePct": 2.0,
+      "hab": false
+    },
+    {
+      "km": 3381.7,
+      "ele": 1911.3,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 3381.89,
+      "ele": 1915.0,
+      "gradePct": 1.9,
+      "hab": false
+    },
+    {
+      "km": 3382.05,
+      "ele": 1921.5,
+      "gradePct": 4.2,
+      "hab": false
+    },
+    {
+      "km": 3382.2,
+      "ele": 1928.0,
+      "gradePct": 4.2,
+      "hab": false
+    },
+    {
+      "km": 3382.29,
+      "ele": 1930.7,
+      "gradePct": 3.0,
+      "hab": false
+    },
+    {
+      "km": 3382.47,
+      "ele": 1936.0,
+      "gradePct": 2.9,
+      "hab": false
+    },
+    {
+      "km": 3382.66,
+      "ele": 1942.8,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3382.85,
+      "ele": 1949.5,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 3383.04,
+      "ele": 1956.2,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 3383.14,
+      "ele": 1959.6,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3383.32,
+      "ele": 1966.2,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 3383.49,
+      "ele": 1972.8,
+      "gradePct": 3.9,
+      "hab": false
+    },
+    {
+      "km": 3383.66,
+      "ele": 1982.0,
+      "gradePct": 5.2,
+      "hab": false
+    },
+    {
+      "km": 3383.85,
+      "ele": 1994.0,
+      "gradePct": 6.4,
+      "hab": false
+    },
+    {
+      "km": 3383.93,
+      "ele": 1996.5,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 3384.09,
+      "ele": 2001.5,
+      "gradePct": 3.2,
+      "hab": false
+    },
+    {
+      "km": 3384.24,
+      "ele": 2010.5,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 3384.41,
+      "ele": 2023.5,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 3384.58,
+      "ele": 2037.5,
+      "gradePct": 8.3,
+      "hab": false
+    },
+    {
+      "km": 3384.66,
+      "ele": 2045.0,
+      "gradePct": 8.8,
+      "hab": false
+    },
+    {
+      "km": 3384.83,
+      "ele": 2060.0,
+      "gradePct": 8.8,
+      "hab": false
+    },
+    {
+      "km": 3385.0,
+      "ele": 2075.0,
+      "gradePct": 8.8,
+      "hab": false
+    },
+    {
+      "km": 3385.14,
+      "ele": 2073.0,
+      "gradePct": -1.4,
+      "hab": false
+    },
+    {
+      "km": 3385.21,
+      "ele": 2078.0,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 3385.34,
+      "ele": 2087.0,
+      "gradePct": 6.8,
+      "hab": false
+    },
+    {
+      "km": 3385.48,
+      "ele": 2095.0,
+      "gradePct": 5.7,
+      "hab": false
+    },
+    {
+      "km": 3385.62,
+      "ele": 2109.0,
+      "gradePct": 10.0,
+      "hab": false
+    },
+    {
+      "km": 3385.77,
+      "ele": 2111.0,
+      "gradePct": 1.3,
+      "hab": false
+    },
+    {
+      "km": 3385.87,
+      "ele": 2109.0,
+      "gradePct": -2.1,
+      "hab": false
+    },
+    {
+      "km": 3386.0,
+      "ele": 2130.0,
+      "gradePct": 15.3,
+      "hab": false
+    },
+    {
+      "km": 3386.17,
+      "ele": 2141.0,
+      "gradePct": 6.6,
+      "hab": false
+    },
+    {
+      "km": 3386.3,
+      "ele": 2147.0,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 3386.45,
+      "ele": 2155.0,
+      "gradePct": 5.1,
+      "hab": false
+    },
+    {
+      "km": 3386.5,
+      "ele": 2163.0,
+      "gradePct": 18.2,
+      "hab": false
+    },
+    {
+      "km": 3386.67,
+      "ele": 2173.5,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 3386.84,
+      "ele": 2184.0,
+      "gradePct": 6.2,
+      "hab": false
+    },
+    {
+      "km": 3387.0,
+      "ele": 2190.0,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3387.17,
+      "ele": 2196.0,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3387.25,
+      "ele": 2199.0,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3387.39,
+      "ele": 2209.0,
+      "gradePct": 7.3,
+      "hab": false
+    },
+    {
+      "km": 3387.53,
+      "ele": 2221.5,
+      "gradePct": 9.0,
+      "hab": false
+    },
+    {
+      "km": 3387.69,
+      "ele": 2237.0,
+      "gradePct": 9.7,
+      "hab": false
+    },
+    {
+      "km": 3387.78,
+      "ele": 2245.0,
+      "gradePct": 9.0,
+      "hab": false
+    },
+    {
+      "km": 3387.97,
+      "ele": 2253.7,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 3388.14,
+      "ele": 2263.3,
+      "gradePct": 5.5,
+      "hab": false
+    },
+    {
+      "km": 3388.3,
+      "ele": 2274.0,
+      "gradePct": 6.9,
+      "hab": false
+    },
+    {
+      "km": 3388.48,
+      "ele": 2283.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3388.57,
+      "ele": 2287.5,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3388.76,
+      "ele": 2296.5,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 3388.95,
+      "ele": 2305.3,
+      "gradePct": 4.7,
+      "hab": false
+    },
+    {
+      "km": 3389.14,
+      "ele": 2313.9,
+      "gradePct": 4.4,
+      "hab": false
+    },
+    {
+      "km": 3389.34,
+      "ele": 2322.4,
+      "gradePct": 4.4,
+      "hab": false
+    },
+    {
+      "km": 3389.43,
+      "ele": 2326.7,
+      "gradePct": 4.4,
+      "hab": false
+    },
+    {
+      "km": 3389.59,
+      "ele": 2332.5,
+      "gradePct": 3.6,
+      "hab": false
+    },
+    {
+      "km": 3389.73,
+      "ele": 2335.5,
+      "gradePct": 2.2,
+      "hab": false
+    },
+    {
+      "km": 3389.89,
+      "ele": 2337.6,
+      "gradePct": 1.3,
+      "hab": false
+    },
+    {
+      "km": 3390.07,
+      "ele": 2338.7,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 3390.15,
+      "ele": 2339.3,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 3390.33,
+      "ele": 2340.4,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 3390.51,
+      "ele": 2341.1,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 3390.7,
+      "ele": 2341.4,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3390.79,
+      "ele": 2341.5,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 3390.98,
+      "ele": 2341.8,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 3391.16,
+      "ele": 2342.0,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 3391.33,
+      "ele": 2343.5,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3391.49,
+      "ele": 2345.0,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 3391.59,
+      "ele": 2344.2,
+      "gradePct": -0.8,
+      "hab": false
+    },
+    {
+      "km": 3391.79,
+      "ele": 2342.8,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 3391.98,
+      "ele": 2341.2,
+      "gradePct": -0.8,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      36.21305,
+      -106.26389,
+      1805.6,
+      3373.57
+    ],
+    [
+      36.21363,
+      -106.26587,
+      1804.8,
+      3373.76
+    ],
+    [
+      36.21396,
+      -106.26681,
+      1804.5,
+      3373.85
+    ],
+    [
+      36.21461,
+      -106.26869,
+      1804.0,
+      3374.03
+    ],
+    [
+      36.21469,
+      -106.26965,
+      1804.2,
+      3374.12
+    ],
+    [
+      36.21485,
+      -106.27156,
+      1804.6,
+      3374.29
+    ],
+    [
+      36.21493,
+      -106.27251,
+      1804.8,
+      3374.38
+    ],
+    [
+      36.21468,
+      -106.27444,
+      1805.8,
+      3374.56
+    ],
+    [
+      36.21435,
+      -106.27542,
+      1806.6,
+      3374.65
+    ],
+    [
+      36.2137,
+      -106.27737,
+      1808.3,
+      3374.84
+    ],
+    [
+      36.21337,
+      -106.27834,
+      1809.1,
+      3374.94
+    ],
+    [
+      36.21272,
+      -106.28029,
+      1810.8,
+      3375.13
+    ],
+    [
+      36.2124,
+      -106.28127,
+      1811.6,
+      3375.22
+    ],
+    [
+      36.21174,
+      -106.28321,
+      1813.2,
+      3375.41
+    ],
+    [
+      36.21142,
+      -106.28419,
+      1814.1,
+      3375.51
+    ],
+    [
+      36.21076,
+      -106.28614,
+      1815.7,
+      3375.7
+    ],
+    [
+      36.21011,
+      -106.28809,
+      1817.4,
+      3375.89
+    ],
+    [
+      36.20978,
+      -106.28906,
+      1818.2,
+      3375.98
+    ],
+    [
+      36.20932,
+      -106.29106,
+      1819.2,
+      3376.17
+    ],
+    [
+      36.20919,
+      -106.29208,
+      1819.4,
+      3376.26
+    ],
+    [
+      36.20892,
+      -106.29413,
+      1819.8,
+      3376.45
+    ],
+    [
+      36.20879,
+      -106.29515,
+      1820.0,
+      3376.54
+    ],
+    [
+      36.20884,
+      -106.29733,
+      1819.7,
+      3376.74
+    ],
+    [
+      36.20886,
+      -106.29842,
+      1819.6,
+      3376.83
+    ],
+    [
+      36.20891,
+      -106.30061,
+      1819.3,
+      3377.03
+    ],
+    [
+      36.20894,
+      -106.3017,
+      1819.1,
+      3377.13
+    ],
+    [
+      36.20878,
+      -106.30383,
+      1819.3,
+      3377.32
+    ],
+    [
+      36.2086,
+      -106.30488,
+      1819.7,
+      3377.42
+    ],
+    [
+      36.20824,
+      -106.30697,
+      1820.3,
+      3377.61
+    ],
+    [
+      36.20806,
+      -106.30801,
+      1820.7,
+      3377.7
+    ],
+    [
+      36.20823,
+      -106.30809,
+      1818.0,
+      3377.89
+    ],
+    [
+      36.20841,
+      -106.30868,
+      1816.0,
+      3378.02
+    ],
+    [
+      36.20809,
+      -106.30935,
+      1819.0,
+      3378.09
+    ],
+    [
+      36.20764,
+      -106.31079,
+      1823.0,
+      3378.23
+    ],
+    [
+      36.20753,
+      -106.31157,
+      1824.0,
+      3378.3
+    ],
+    [
+      36.20755,
+      -106.31322,
+      1823.0,
+      3378.45
+    ],
+    [
+      36.2077,
+      -106.3141,
+      1821.0,
+      3378.53
+    ],
+    [
+      36.20813,
+      -106.31587,
+      1820.8,
+      3378.7
+    ],
+    [
+      36.20841,
+      -106.31675,
+      1822.7,
+      3378.78
+    ],
+    [
+      36.20898,
+      -106.31852,
+      1826.3,
+      3378.96
+    ],
+    [
+      36.20927,
+      -106.3194,
+      1828.2,
+      3379.04
+    ],
+    [
+      36.20948,
+      -106.32113,
+      1829.0,
+      3379.2
+    ],
+    [
+      36.20941,
+      -106.32198,
+      1828.0,
+      3379.28
+    ],
+    [
+      36.2087,
+      -106.32274,
+      1830.7,
+      3379.43
+    ],
+    [
+      36.20806,
+      -106.32265,
+      1834.3,
+      3379.5
+    ],
+    [
+      36.20652,
+      -106.32269,
+      1843.7,
+      3379.67
+    ],
+    [
+      36.20563,
+      -106.32282,
+      1849.3,
+      3379.77
+    ],
+    [
+      36.20385,
+      -106.32309,
+      1860.7,
+      3379.97
+    ],
+    [
+      36.20206,
+      -106.32335,
+      1872.0,
+      3380.17
+    ],
+    [
+      36.20121,
+      -106.32332,
+      1874.0,
+      3380.27
+    ],
+    [
+      36.1995,
+      -106.32326,
+      1878.0,
+      3380.46
+    ],
+    [
+      36.19864,
+      -106.32324,
+      1880.0,
+      3380.55
+    ],
+    [
+      36.19713,
+      -106.32383,
+      1884.7,
+      3380.73
+    ],
+    [
+      36.19637,
+      -106.32413,
+      1887.0,
+      3380.82
+    ],
+    [
+      36.19486,
+      -106.32472,
+      1891.7,
+      3380.99
+    ],
+    [
+      36.1941,
+      -106.32501,
+      1894.0,
+      3381.08
+    ],
+    [
+      36.19271,
+      -106.32513,
+      1900.7,
+      3381.24
+    ],
+    [
+      36.19202,
+      -106.32519,
+      1904.0,
+      3381.31
+    ],
+    [
+      36.19035,
+      -106.32576,
+      1907.7,
+      3381.51
+    ],
+    [
+      36.18952,
+      -106.32604,
+      1909.5,
+      3381.6
+    ],
+    [
+      36.18785,
+      -106.32661,
+      1913.2,
+      3381.79
+    ],
+    [
+      36.18702,
+      -106.3269,
+      1915.0,
+      3381.89
+    ],
+    [
+      36.1858,
+      -106.32774,
+      1921.5,
+      3382.05
+    ],
+    [
+      36.18458,
+      -106.32859,
+      1928.0,
+      3382.2
+    ],
+    [
+      36.18408,
+      -106.32938,
+      1930.7,
+      3382.29
+    ],
+    [
+      36.18306,
+      -106.33096,
+      1936.0,
+      3382.47
+    ],
+    [
+      36.18238,
+      -106.33159,
+      1939.4,
+      3382.57
+    ],
+    [
+      36.18101,
+      -106.33286,
+      1946.1,
+      3382.76
+    ],
+    [
+      36.18032,
+      -106.3335,
+      1949.5,
+      3382.85
+    ],
+    [
+      36.17895,
+      -106.33477,
+      1956.2,
+      3383.04
+    ],
+    [
+      36.17827,
+      -106.33541,
+      1959.6,
+      3383.14
+    ],
+    [
+      36.17709,
+      -106.33676,
+      1966.2,
+      3383.32
+    ],
+    [
+      36.17661,
+      -106.33749,
+      1969.5,
+      3383.4
+    ],
+    [
+      36.17563,
+      -106.33893,
+      1976.0,
+      3383.57
+    ],
+    [
+      36.17547,
+      -106.33996,
+      1982.0,
+      3383.66
+    ],
+    [
+      36.17514,
+      -106.34201,
+      1994.0,
+      3383.85
+    ],
+    [
+      36.17482,
+      -106.34277,
+      1996.5,
+      3383.93
+    ],
+    [
+      36.17417,
+      -106.3443,
+      2001.5,
+      3384.09
+    ],
+    [
+      36.17339,
+      -106.34579,
+      2010.5,
+      3384.24
+    ],
+    [
+      36.17293,
+      -106.34651,
+      2017.0,
+      3384.33
+    ],
+    [
+      36.17202,
+      -106.34794,
+      2030.0,
+      3384.49
+    ],
+    [
+      36.17141,
+      -106.34853,
+      2037.5,
+      3384.58
+    ],
+    [
+      36.1702,
+      -106.3497,
+      2052.5,
+      3384.75
+    ],
+    [
+      36.16959,
+      -106.35028,
+      2060.0,
+      3384.83
+    ],
+    [
+      36.16838,
+      -106.35146,
+      2075.0,
+      3385.0
+    ],
+    [
+      36.16821,
+      -106.35221,
+      2074.0,
+      3385.07
+    ],
+    [
+      36.16814,
+      -106.35365,
+      2078.0,
+      3385.21
+    ],
+    [
+      36.16825,
+      -106.35433,
+      2083.0,
+      3385.27
+    ],
+    [
+      36.1671,
+      -106.35498,
+      2091.0,
+      3385.41
+    ],
+    [
+      36.16652,
+      -106.35531,
+      2095.0,
+      3385.48
+    ],
+    [
+      36.16663,
+      -106.35421,
+      2109.0,
+      3385.62
+    ],
+    [
+      36.16668,
+      -106.35341,
+      2106.0,
+      3385.69
+    ],
+    [
+      36.16532,
+      -106.35379,
+      2109.0,
+      3385.87
+    ],
+    [
+      36.16527,
+      -106.35227,
+      2130.0,
+      3386.0
+    ],
+    [
+      36.16579,
+      -106.35161,
+      2135.5,
+      3386.09
+    ],
+    [
+      36.16685,
+      -106.35068,
+      2144.0,
+      3386.23
+    ],
+    [
+      36.16738,
+      -106.35042,
+      2147.0,
+      3386.3
+    ],
+    [
+      36.16831,
+      -106.3491,
+      2155.0,
+      3386.45
+    ],
+    [
+      36.16824,
+      -106.34862,
+      2163.0,
+      3386.5
+    ],
+    [
+      36.16674,
+      -106.34826,
+      2173.5,
+      3386.67
+    ],
+    [
+      36.16599,
+      -106.34809,
+      2178.8,
+      3386.75
+    ],
+    [
+      36.1645,
+      -106.34799,
+      2187.0,
+      3386.92
+    ],
+    [
+      36.16375,
+      -106.34807,
+      2190.0,
+      3387.0
+    ],
+    [
+      36.16226,
+      -106.34824,
+      2196.0,
+      3387.17
+    ],
+    [
+      36.16151,
+      -106.34832,
+      2199.0,
+      3387.25
+    ],
+    [
+      36.16033,
+      -106.34788,
+      2209.0,
+      3387.39
+    ],
+    [
+      36.15974,
+      -106.34767,
+      2214.0,
+      3387.46
+    ],
+    [
+      36.15884,
+      -106.34654,
+      2229.0,
+      3387.6
+    ],
+    [
+      36.1581,
+      -106.34616,
+      2237.0,
+      3387.69
+    ],
+    [
+      36.15674,
+      -106.34508,
+      2249.3,
+      3387.87
+    ],
+    [
+      36.15551,
+      -106.34366,
+      2258.0,
+      3388.06
+    ],
+    [
+      36.15522,
+      -106.34287,
+      2263.3,
+      3388.14
+    ],
+    [
+      36.15463,
+      -106.34127,
+      2274.0,
+      3388.3
+    ],
+    [
+      36.15381,
+      -106.34117,
+      2278.5,
+      3388.39
+    ],
+    [
+      36.15216,
+      -106.34096,
+      2287.5,
+      3388.57
+    ],
+    [
+      36.15133,
+      -106.34086,
+      2292.0,
+      3388.66
+    ],
+    [
+      36.14968,
+      -106.34064,
+      2301.0,
+      3388.85
+    ],
+    [
+      36.14881,
+      -106.34076,
+      2305.3,
+      3388.95
+    ],
+    [
+      36.14707,
+      -106.34099,
+      2313.9,
+      3389.14
+    ],
+    [
+      36.14619,
+      -106.3411,
+      2318.1,
+      3389.24
+    ],
+    [
+      36.14445,
+      -106.34133,
+      2326.7,
+      3389.43
+    ],
+    [
+      36.14358,
+      -106.34145,
+      2331.0,
+      3389.53
+    ],
+    [
+      36.14263,
+      -106.3422,
+      2334.0,
+      3389.66
+    ],
+    [
+      36.14198,
+      -106.34223,
+      2335.5,
+      3389.73
+    ],
+    [
+      36.14055,
+      -106.34207,
+      2337.6,
+      3389.89
+    ],
+    [
+      36.139,
+      -106.3417,
+      2338.7,
+      3390.07
+    ],
+    [
+      36.13823,
+      -106.34151,
+      2339.3,
+      3390.15
+    ],
+    [
+      36.13669,
+      -106.34113,
+      2340.4,
+      3390.33
+    ],
+    [
+      36.13591,
+      -106.34095,
+      2341.0,
+      3390.41
+    ],
+    [
+      36.13423,
+      -106.34099,
+      2341.2,
+      3390.6
+    ],
+    [
+      36.13339,
+      -106.34102,
+      2341.4,
+      3390.7
+    ],
+    [
+      36.13171,
+      -106.34107,
+      2341.6,
+      3390.88
+    ],
+    [
+      36.13087,
+      -106.34109,
+      2341.8,
+      3390.98
+    ],
+    [
+      36.12918,
+      -106.34114,
+      2342.0,
+      3391.16
+    ],
+    [
+      36.12876,
+      -106.34189,
+      2342.8,
+      3391.25
+    ],
+    [
+      36.12792,
+      -106.34338,
+      2344.2,
+      3391.41
+    ],
+    [
+      36.12749,
+      -106.34413,
+      2345.0,
+      3391.49
+    ],
+    [
+      36.12682,
+      -106.34616,
+      2343.5,
+      3391.69
+    ],
+    [
+      36.12649,
+      -106.34717,
+      2342.8,
+      3391.79
+    ],
+    [
+      36.12581,
+      -106.3492,
+      2341.2,
+      3391.98
+    ]
+  ],
+  "empirical": {
+    "validAttempts": 391,
+    "durationSecP10": 9467,
+    "durationSecP50": 15661,
+    "durationSecP90": 54151,
+    "singlespeedP50Sec": 13171,
+    "midClimbStopPct": 91.6,
+    "arrivalHourHistogram": [
+      5,
+      5,
+      1,
+      0,
+      2,
+      6,
+      11,
+      17,
+      23,
+      14,
+      21,
+      15,
+      23,
+      25,
+      18,
+      32,
+      20,
+      26,
+      26,
+      27,
+      27,
+      23,
+      16,
+      8
+    ],
+    "leaderboard": [
+      {
+        "rank": 1,
+        "name": "Scott Petrie",
+        "slug": "Scott_Petrie",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 5743,
+        "avgSpeedKmh": 10.94,
+        "vamMetersPerHour": 339,
+        "uncertaintySec": 604
+      },
+      {
+        "rank": 2,
+        "name": "Isaac Scott",
+        "slug": "Isaac_Scott",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 6075,
+        "avgSpeedKmh": 10.35,
+        "vamMetersPerHour": 320,
+        "uncertaintySec": 578
+      },
+      {
+        "rank": 3,
+        "name": "Ivo Baculik",
+        "slug": "Ivo_Baculik",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 6161,
+        "avgSpeedKmh": 10.2,
+        "vamMetersPerHour": 316,
+        "uncertaintySec": 615
+      },
+      {
+        "rank": 4,
+        "name": "Ulrich Bartholmoes",
+        "slug": "Ulrich_Bartholmoes",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 6198,
+        "avgSpeedKmh": 10.14,
+        "vamMetersPerHour": 314,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 5,
+        "name": "Ian Dusome",
+        "slug": "Ian_Dusome",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 6630,
+        "avgSpeedKmh": 9.48,
+        "vamMetersPerHour": 293,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 6,
+        "name": "Steven Le Hyaric",
+        "slug": "Steven_Le_Hyaric",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 6976,
+        "avgSpeedKmh": 9.01,
+        "vamMetersPerHour": 279,
+        "uncertaintySec": 622
+      },
+      {
+        "rank": 7,
+        "name": "Dries Van Der Kleij",
+        "slug": "Dries_Van_Der_Kleij",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 7298,
+        "avgSpeedKmh": 8.61,
+        "vamMetersPerHour": 267,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 8,
+        "name": "Everett Werner",
+        "slug": "Everett_Werner",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 7651,
+        "avgSpeedKmh": 8.21,
+        "vamMetersPerHour": 254,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 9,
+        "name": "Zane De Decker",
+        "slug": "Zane_De_Decker",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 7945,
+        "avgSpeedKmh": 7.91,
+        "vamMetersPerHour": 245,
+        "uncertaintySec": 595
+      },
+      {
+        "rank": 10,
+        "name": "Bennie Black",
+        "slug": "Bennie_Black",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 8201,
+        "avgSpeedKmh": 7.66,
+        "vamMetersPerHour": 237,
+        "uncertaintySec": 586
+      },
+      {
+        "rank": 11,
+        "name": "William Harvey",
+        "slug": "William_Harvey",
+        "year": 2023,
+        "category": "Grand Depart Men Alternator Southbound Rookie",
+        "durationSec": 8206,
+        "avgSpeedKmh": 7.66,
+        "vamMetersPerHour": 237,
+        "uncertaintySec": 596
+      },
+      {
+        "rank": 12,
+        "name": "Steve Halligan",
+        "slug": "Steve_Halligan",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 8231,
+        "avgSpeedKmh": 7.64,
+        "vamMetersPerHour": 236,
+        "uncertaintySec": 606
+      },
+      {
+        "rank": 13,
+        "name": "Benjamin Hoehn",
+        "slug": "Benjamin_Hoehn",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 8317,
+        "avgSpeedKmh": 7.56,
+        "vamMetersPerHour": 234,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 14,
+        "name": "Karin Pocock",
+        "slug": "Karin_Pocock",
+        "year": 2025,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 8318,
+        "avgSpeedKmh": 7.56,
+        "vamMetersPerHour": 234,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 15,
+        "name": "Joss Ridley",
+        "slug": "Joss_Ridley",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 8330,
+        "avgSpeedKmh": 7.54,
+        "vamMetersPerHour": 233,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 16,
+        "name": "Kieran Hook",
+        "slug": "Kieran_Hook",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 8480,
+        "avgSpeedKmh": 7.41,
+        "vamMetersPerHour": 229,
+        "uncertaintySec": 590
+      },
+      {
+        "rank": 17,
+        "name": "Cyrus Desmarais",
+        "slug": "Cyrus_Desmarais",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 8593,
+        "avgSpeedKmh": 7.31,
+        "vamMetersPerHour": 226,
+        "uncertaintySec": 608
+      },
+      {
+        "rank": 18,
+        "name": "Nathalie Baillon",
+        "slug": "Nathalie_Baillon",
+        "year": 2025,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 8648,
+        "avgSpeedKmh": 7.27,
+        "vamMetersPerHour": 225,
+        "uncertaintySec": 596
+      },
+      {
+        "rank": 19,
+        "name": "Katya Rakhmatulina",
+        "slug": "Katya_Rakhmatulina",
+        "year": 2023,
+        "category": "Grand Depart Women Southbound Rookie",
+        "durationSec": 9298,
+        "avgSpeedKmh": 6.76,
+        "vamMetersPerHour": 209,
+        "uncertaintySec": 945
+      },
+      {
+        "rank": 20,
+        "name": "Noel Mcnamara",
+        "slug": "Noel_Mcnamara",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 9572,
+        "avgSpeedKmh": 6.57,
+        "vamMetersPerHour": 203,
+        "uncertaintySec": 599
+      },
+      {
+        "rank": 21,
+        "name": "Matt Schweiker",
+        "slug": "Matt_Schweiker",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 9603,
+        "avgSpeedKmh": 6.54,
+        "vamMetersPerHour": 203,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 22,
+        "name": "Nic Brown",
+        "slug": "Nic_Brown",
+        "year": 2019,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 9661,
+        "avgSpeedKmh": 6.51,
+        "vamMetersPerHour": 201,
+        "uncertaintySec": 896
+      },
+      {
+        "rank": 23,
+        "name": "Tanja Hacker",
+        "slug": "Tanja_Hacker",
+        "year": 2026,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 9671,
+        "avgSpeedKmh": 6.5,
+        "vamMetersPerHour": 201,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 24,
+        "name": "Elliot Goodrich",
+        "slug": "Elliot_Goodrich",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 9966,
+        "avgSpeedKmh": 6.31,
+        "vamMetersPerHour": 195,
+        "uncertaintySec": 1080
+      },
+      {
+        "rank": 25,
+        "name": "Nathan Mawkes",
+        "slug": "Nathan_Mawkes",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 10239,
+        "avgSpeedKmh": 6.14,
+        "vamMetersPerHour": 190,
+        "uncertaintySec": 596
+      },
+      {
+        "rank": 26,
+        "name": "Kyle Ellis",
+        "slug": "Kyle_Ellis",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 10270,
+        "avgSpeedKmh": 6.12,
+        "vamMetersPerHour": 189,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 27,
+        "name": "Vaclav Waldmann",
+        "slug": "Vaclav_Waldmann",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 10714,
+        "avgSpeedKmh": 5.87,
+        "vamMetersPerHour": 182,
+        "uncertaintySec": 629
+      },
+      {
+        "rank": 28,
+        "name": "Jorne Bluekens",
+        "slug": "Jorne_Bluekens",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 10878,
+        "avgSpeedKmh": 5.78,
+        "vamMetersPerHour": 179,
+        "uncertaintySec": 602
+      },
+      {
+        "rank": 29,
+        "name": "Matteo Gagliardi Alberti",
+        "slug": "Matteo_Gagliardi_Alberti",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Rookie",
+        "durationSec": 11618,
+        "avgSpeedKmh": 5.41,
+        "vamMetersPerHour": 167,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 30,
+        "name": "Bjorn Valla",
+        "slug": "Bjorn_Valla",
+        "year": 2025,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 11746,
+        "avgSpeedKmh": 5.35,
+        "vamMetersPerHour": 166,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 31,
+        "name": "Tim Glover",
+        "slug": "Tim_Glover",
+        "year": 2023,
+        "category": "Grand Depart Men Southbound Veteran",
+        "durationSec": 11842,
+        "avgSpeedKmh": 5.31,
+        "vamMetersPerHour": 164,
+        "uncertaintySec": 498
+      },
+      {
+        "rank": 32,
+        "name": "Richard Brown",
+        "slug": "Richard_Brown",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 12068,
+        "avgSpeedKmh": 5.21,
+        "vamMetersPerHour": 161,
+        "uncertaintySec": 626
+      },
+      {
+        "rank": 33,
+        "name": "Ethan Stewart",
+        "slug": "Ethan_Stewart",
+        "year": 2024,
+        "category": "Grand Depart Men Alternator Southbound",
+        "durationSec": 12513,
+        "avgSpeedKmh": 5.02,
+        "vamMetersPerHour": 155,
+        "uncertaintySec": 587
+      }
+    ],
+    "sampleRiders": 1511,
+    "yearsCovered": [
+      2016,
+      2026
+    ]
+  },
+  "prevClimb": {
+    "slug": "el-rito-divide-summit",
+    "name": "El Rito Divide Summit",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "abiquiu-mesa-ascent",
+    "name": "Abiquiu Mesa Ascent",
+    "category": "Cat 3"
+  }
+}

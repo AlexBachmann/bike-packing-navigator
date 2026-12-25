@@ -1,0 +1,307 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-100",
+    "slug": "radium-springs-rim",
+    "name": "Radium Springs Rim",
+    "category": "Cat 4",
+    "startKm": 2554.31,
+    "endKm": 2554.95,
+    "lengthKm": 0.64,
+    "elevationGainM": 46,
+    "avgGradePct": 7.2,
+    "maxGradePct": 10.8,
+    "startEleM": 2559,
+    "summitEleM": 2604,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "BLM Kremmling District",
+    "trailName": "Trough Road (CR 1)",
+    "landmark": "Colorado River / Radium Hot Springs",
+    "state": "",
+    "notes": "Sharp gravel rise before dropping to the historic Colorado River bridge and natural hot springs at Radium. Steep 9% switchbacks on loose dirt.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 13.0,
+      "maxHabProbFast": 8.6,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 2553.82,
+      "ele": 2573.8,
+      "gradePct": -3.9,
+      "hab": false
+    },
+    {
+      "km": 2553.92,
+      "ele": 2570.0,
+      "gradePct": -3.9,
+      "hab": false
+    },
+    {
+      "km": 2554.02,
+      "ele": 2566.2,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2554.11,
+      "ele": 2562.5,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 2554.21,
+      "ele": 2558.8,
+      "gradePct": -3.8,
+      "hab": false
+    },
+    {
+      "km": 2554.31,
+      "ele": 2555.0,
+      "gradePct": -4.0,
+      "hab": false
+    },
+    {
+      "km": 2554.34,
+      "ele": 2562.0,
+      "gradePct": 19.4,
+      "hab": false
+    },
+    {
+      "km": 2554.43,
+      "ele": 2568.0,
+      "gradePct": 7.1,
+      "hab": false
+    },
+    {
+      "km": 2554.51,
+      "ele": 2574.0,
+      "gradePct": 7.1,
+      "hab": false
+    },
+    {
+      "km": 2554.57,
+      "ele": 2577.0,
+      "gradePct": 4.9,
+      "hab": false
+    },
+    {
+      "km": 2554.64,
+      "ele": 2582.5,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 2554.71,
+      "ele": 2588.0,
+      "gradePct": 7.7,
+      "hab": false
+    },
+    {
+      "km": 2554.79,
+      "ele": 2594.7,
+      "gradePct": 8.6,
+      "hab": false
+    },
+    {
+      "km": 2554.87,
+      "ele": 2601.3,
+      "gradePct": 8.5,
+      "hab": false
+    },
+    {
+      "km": 2554.95,
+      "ele": 2608.0,
+      "gradePct": 8.6,
+      "hab": false
+    },
+    {
+      "km": 2555.01,
+      "ele": 2604.3,
+      "gradePct": -5.5,
+      "hab": false
+    },
+    {
+      "km": 2555.08,
+      "ele": 2600.7,
+      "gradePct": -5.4,
+      "hab": false
+    },
+    {
+      "km": 2555.15,
+      "ele": 2597.0,
+      "gradePct": -5.5,
+      "hab": false
+    },
+    {
+      "km": 2555.24,
+      "ele": 2594.2,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 2555.32,
+      "ele": 2591.5,
+      "gradePct": -3.1,
+      "hab": false
+    },
+    {
+      "km": 2555.41,
+      "ele": 2588.8,
+      "gradePct": -3.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      40.00539,
+      -106.54535,
+      2573.8,
+      2553.82
+    ],
+    [
+      40.00453,
+      -106.54546,
+      2570.0,
+      2553.92
+    ],
+    [
+      40.00366,
+      -106.54556,
+      2566.2,
+      2554.02
+    ],
+    [
+      40.0028,
+      -106.54567,
+      2562.5,
+      2554.11
+    ],
+    [
+      40.00193,
+      -106.54578,
+      2558.8,
+      2554.21
+    ],
+    [
+      40.00107,
+      -106.54589,
+      2555.0,
+      2554.31
+    ],
+    [
+      40.00105,
+      -106.54547,
+      2562.0,
+      2554.34
+    ],
+    [
+      40.00031,
+      -106.54528,
+      2568.0,
+      2554.43
+    ],
+    [
+      39.99957,
+      -106.54508,
+      2574.0,
+      2554.51
+    ],
+    [
+      39.99935,
+      -106.54442,
+      2577.0,
+      2554.57
+    ],
+    [
+      39.99971,
+      -106.54373,
+      2582.5,
+      2554.64
+    ],
+    [
+      40.00007,
+      -106.54304,
+      2588.0,
+      2554.71
+    ],
+    [
+      39.99958,
+      -106.54237,
+      2594.7,
+      2554.79
+    ],
+    [
+      39.9991,
+      -106.54171,
+      2601.3,
+      2554.87
+    ],
+    [
+      39.99862,
+      -106.54105,
+      2608.0,
+      2554.95
+    ],
+    [
+      39.99801,
+      -106.54105,
+      2604.3,
+      2555.01
+    ],
+    [
+      39.99741,
+      -106.54106,
+      2600.7,
+      2555.08
+    ],
+    [
+      39.99681,
+      -106.54107,
+      2597.0,
+      2555.15
+    ],
+    [
+      39.99618,
+      -106.54167,
+      2594.2,
+      2555.24
+    ],
+    [
+      39.99555,
+      -106.54228,
+      2591.5,
+      2555.32
+    ],
+    [
+      39.99493,
+      -106.54288,
+      2588.8,
+      2555.41
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "red-dirt-creek-saddle",
+    "name": "Red Dirt Creek Saddle",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "colorado-river-canyon-rise",
+    "name": "Colorado River Canyon Rise",
+    "category": "Cat 4"
+  }
+}

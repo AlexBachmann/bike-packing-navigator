@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, DeferBlockBehavior, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { App } from './app';
@@ -12,6 +12,7 @@ describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      deferBlockBehavior: DeferBlockBehavior.Playthrough,
       providers: [provideHttpClient(), provideHttpClientTesting()]
     }).compileComponents();
 
@@ -603,8 +604,10 @@ describe('App', () => {
       expect(compiled.textContent).not.toContain('Dashboard');
     }, 15000);
 
-    it('should switch tab to "resupply", persist to localStorage, and render app-resupply-planner', () => {
+    it('should switch tab to "resupply", persist to localStorage, and render app-resupply-planner', async () => {
       app.switchTab('resupply');
+      fixture.detectChanges();
+      await fixture.whenStable();
       fixture.detectChanges();
 
       expect(app.activeTab()).toBe('resupply');

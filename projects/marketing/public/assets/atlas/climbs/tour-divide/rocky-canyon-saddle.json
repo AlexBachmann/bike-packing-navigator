@@ -1,0 +1,355 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "climb": {
+    "id": "climb-155",
+    "slug": "rocky-canyon-saddle",
+    "name": "Rocky Canyon Saddle",
+    "category": "Cat 4",
+    "startKm": 4024.66,
+    "endKm": 4025.69,
+    "lengthKm": 1.03,
+    "elevationGainM": 64,
+    "avgGradePct": 6.2,
+    "maxGradePct": 9.5,
+    "startEleM": 2206,
+    "summitEleM": 2270,
+    "isIconic": false,
+    "surfaceSummary": "unpaved (grade2)",
+    "parkName": "Gila National Forest",
+    "trailName": "Forest Road 150",
+    "landmark": "Rocky Canyon",
+    "state": "",
+    "notes": "Steep gravel climb out of the deeply incised Rocky Canyon drainage. Punchy 6% average grade on loose stones.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 12.5,
+      "maxHabProbFast": 7.6,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 4024.24,
+      "ele": 2226.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 4024.31,
+      "ele": 2222.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 4024.39,
+      "ele": 2218.0,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 4024.48,
+      "ele": 2213.3,
+      "gradePct": -5.2,
+      "hab": false
+    },
+    {
+      "km": 4024.57,
+      "ele": 2208.7,
+      "gradePct": -5.1,
+      "hab": false
+    },
+    {
+      "km": 4024.66,
+      "ele": 2204.0,
+      "gradePct": -5.2,
+      "hab": false
+    },
+    {
+      "km": 4024.75,
+      "ele": 2206.5,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 4024.84,
+      "ele": 2209.0,
+      "gradePct": 2.7,
+      "hab": false
+    },
+    {
+      "km": 4024.91,
+      "ele": 2214.7,
+      "gradePct": 8.1,
+      "hab": false
+    },
+    {
+      "km": 4024.98,
+      "ele": 2220.3,
+      "gradePct": 8.1,
+      "hab": false
+    },
+    {
+      "km": 4025.05,
+      "ele": 2226.0,
+      "gradePct": 8.1,
+      "hab": false
+    },
+    {
+      "km": 4025.12,
+      "ele": 2232.5,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 4025.19,
+      "ele": 2239.0,
+      "gradePct": 9.4,
+      "hab": false
+    },
+    {
+      "km": 4025.26,
+      "ele": 2241.5,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 4025.33,
+      "ele": 2244.0,
+      "gradePct": 3.7,
+      "hab": false
+    },
+    {
+      "km": 4025.42,
+      "ele": 2253.0,
+      "gradePct": 9.5,
+      "hab": false
+    },
+    {
+      "km": 4025.52,
+      "ele": 2262.0,
+      "gradePct": 9.5,
+      "hab": false
+    },
+    {
+      "km": 4025.61,
+      "ele": 2271.0,
+      "gradePct": 9.5,
+      "hab": false
+    },
+    {
+      "km": 4025.69,
+      "ele": 2270.2,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 4025.77,
+      "ele": 2269.5,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 4025.85,
+      "ele": 2268.8,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 4025.93,
+      "ele": 2268.0,
+      "gradePct": -1.0,
+      "hab": false
+    },
+    {
+      "km": 4026.0,
+      "ele": 2261.0,
+      "gradePct": -9.5,
+      "hab": false
+    },
+    {
+      "km": 4026.08,
+      "ele": 2258.5,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 4026.16,
+      "ele": 2256.0,
+      "gradePct": -3.1,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      33.07176,
+      -108.00311,
+      2226.0,
+      4024.24
+    ],
+    [
+      33.07107,
+      -108.00329,
+      2222.0,
+      4024.31
+    ],
+    [
+      33.07039,
+      -108.00347,
+      2218.0,
+      4024.39
+    ],
+    [
+      33.06963,
+      -108.00312,
+      2213.3,
+      4024.48
+    ],
+    [
+      33.06888,
+      -108.00278,
+      2208.7,
+      4024.57
+    ],
+    [
+      33.06812,
+      -108.00243,
+      2204.0,
+      4024.66
+    ],
+    [
+      33.06755,
+      -108.00174,
+      2206.5,
+      4024.75
+    ],
+    [
+      33.06698,
+      -108.00105,
+      2209.0,
+      4024.84
+    ],
+    [
+      33.06646,
+      -108.00147,
+      2214.7,
+      4024.91
+    ],
+    [
+      33.06594,
+      -108.00189,
+      2220.3,
+      4024.98
+    ],
+    [
+      33.06542,
+      -108.00231,
+      2226.0,
+      4025.05
+    ],
+    [
+      33.06518,
+      -108.00162,
+      2232.5,
+      4025.12
+    ],
+    [
+      33.06495,
+      -108.00094,
+      2239.0,
+      4025.19
+    ],
+    [
+      33.06478,
+      -108.00024,
+      2241.5,
+      4025.26
+    ],
+    [
+      33.06461,
+      -107.99953,
+      2244.0,
+      4025.33
+    ],
+    [
+      33.0642,
+      -107.99864,
+      2253.0,
+      4025.42
+    ],
+    [
+      33.0638,
+      -107.99774,
+      2262.0,
+      4025.52
+    ],
+    [
+      33.06339,
+      -107.99684,
+      2271.0,
+      4025.61
+    ],
+    [
+      33.06289,
+      -107.99624,
+      2270.2,
+      4025.69
+    ],
+    [
+      33.06239,
+      -107.99565,
+      2269.5,
+      4025.77
+    ],
+    [
+      33.06189,
+      -107.99505,
+      2268.8,
+      4025.85
+    ],
+    [
+      33.06139,
+      -107.99445,
+      2268.0,
+      4025.93
+    ],
+    [
+      33.06119,
+      -107.9937,
+      2261.0,
+      4026.0
+    ],
+    [
+      33.06165,
+      -107.99304,
+      2258.5,
+      4026.08
+    ],
+    [
+      33.06211,
+      -107.99238,
+      2256.0,
+      4026.16
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "mimbres-river-headwaters-divide",
+    "name": "Mimbres River Headwaters Divide",
+    "category": "Cat 3"
+  },
+  "nextClimb": {
+    "slug": "black-range-gila-crest",
+    "name": "Black Range / Gila Crest",
+    "category": "Cat 3"
+  }
+}

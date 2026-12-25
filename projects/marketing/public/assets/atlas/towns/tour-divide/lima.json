@@ -1,0 +1,954 @@
+{
+  "route": {
+    "routeSlug": "tour-divide",
+    "routeId": "tour-divide-2025",
+    "name": "Tour Divide",
+    "shortName": "Tour Divide",
+    "badge": "TD2",
+    "hasEmpirical": true,
+    "gpxUrl": "assets/atlas/gpx/tour-divide.gpx"
+  },
+  "town": {
+    "name": "Lima",
+    "slug": "lima",
+    "routeKm": 1433.8,
+    "lat": 44.63397,
+    "lon": -112.59158,
+    "poiCount": 16,
+    "categoryCounts": {
+      "services": 4,
+      "lodging": 5,
+      "dining": 5,
+      "grocery": 1,
+      "campground": 1
+    },
+    "townTax": {
+      "placeName": "Lima",
+      "routeKm": 1433.8,
+      "stopRatePct": 79.8,
+      "dwellMinutesP25": 35,
+      "dwellMinutesP50": 60,
+      "dwellMinutesP75": 90,
+      "overnightTrapByArrivalHour": [
+        0.944,
+        0.933,
+        0.75,
+        0.857,
+        0.429,
+        0.167,
+        0.0,
+        0.0,
+        0.0,
+        0.073,
+        0.05,
+        0.122,
+        0.062,
+        0.146,
+        0.187,
+        0.247,
+        0.398,
+        0.557,
+        0.567,
+        0.755,
+        0.818,
+        0.786,
+        0.901,
+        0.872
+      ]
+    }
+  },
+  "track": [
+    [
+      44.67208,
+      -112.6324,
+      1869.5,
+      1427.85
+    ],
+    [
+      44.67147,
+      -112.63148,
+      1870.1,
+      1427.95
+    ],
+    [
+      44.67026,
+      -112.62965,
+      1871.3,
+      1428.15
+    ],
+    [
+      44.66965,
+      -112.62873,
+      1871.9,
+      1428.25
+    ],
+    [
+      44.66904,
+      -112.62781,
+      1872.4,
+      1428.35
+    ],
+    [
+      44.66844,
+      -112.6269,
+      1873.0,
+      1428.45
+    ],
+    [
+      44.66723,
+      -112.62506,
+      1874.2,
+      1428.64
+    ],
+    [
+      44.66662,
+      -112.62414,
+      1874.7,
+      1428.74
+    ],
+    [
+      44.66601,
+      -112.62323,
+      1875.3,
+      1428.84
+    ],
+    [
+      44.6648,
+      -112.62139,
+      1876.5,
+      1429.04
+    ],
+    [
+      44.66419,
+      -112.62047,
+      1877.1,
+      1429.14
+    ],
+    [
+      44.66358,
+      -112.61956,
+      1877.6,
+      1429.24
+    ],
+    [
+      44.66298,
+      -112.61864,
+      1878.2,
+      1429.34
+    ],
+    [
+      44.66177,
+      -112.6168,
+      1879.4,
+      1429.54
+    ],
+    [
+      44.66116,
+      -112.61588,
+      1880.0,
+      1429.64
+    ],
+    [
+      44.66055,
+      -112.61497,
+      1880.5,
+      1429.73
+    ],
+    [
+      44.65934,
+      -112.61313,
+      1881.7,
+      1429.93
+    ],
+    [
+      44.65873,
+      -112.61221,
+      1882.3,
+      1430.03
+    ],
+    [
+      44.65812,
+      -112.6113,
+      1882.8,
+      1430.13
+    ],
+    [
+      44.65752,
+      -112.61038,
+      1883.4,
+      1430.23
+    ],
+    [
+      44.65623,
+      -112.6088,
+      1885.2,
+      1430.42
+    ],
+    [
+      44.65555,
+      -112.60814,
+      1886.3,
+      1430.51
+    ],
+    [
+      44.65488,
+      -112.60748,
+      1887.5,
+      1430.6
+    ],
+    [
+      44.65352,
+      -112.60616,
+      1889.8,
+      1430.79
+    ],
+    [
+      44.65284,
+      -112.6055,
+      1891.0,
+      1430.88
+    ],
+    [
+      44.65213,
+      -112.60519,
+      1892.2,
+      1430.96
+    ],
+    [
+      44.65143,
+      -112.60488,
+      1893.4,
+      1431.04
+    ],
+    [
+      44.65002,
+      -112.60425,
+      1895.8,
+      1431.21
+    ],
+    [
+      44.64931,
+      -112.60394,
+      1897.0,
+      1431.29
+    ],
+    [
+      44.64843,
+      -112.60382,
+      1897.5,
+      1431.39
+    ],
+    [
+      44.64755,
+      -112.6037,
+      1898.0,
+      1431.49
+    ],
+    [
+      44.6458,
+      -112.60346,
+      1899.0,
+      1431.68
+    ],
+    [
+      44.64492,
+      -112.60334,
+      1899.5,
+      1431.78
+    ],
+    [
+      44.64404,
+      -112.60322,
+      1900.0,
+      1431.88
+    ],
+    [
+      44.64229,
+      -112.60298,
+      1901.0,
+      1432.08
+    ],
+    [
+      44.6416,
+      -112.60267,
+      1901.8,
+      1432.16
+    ],
+    [
+      44.64092,
+      -112.60236,
+      1902.6,
+      1432.24
+    ],
+    [
+      44.64023,
+      -112.60204,
+      1903.4,
+      1432.32
+    ],
+    [
+      44.63887,
+      -112.60141,
+      1905.0,
+      1432.48
+    ],
+    [
+      44.63813,
+      -112.60079,
+      1906.0,
+      1432.57
+    ],
+    [
+      44.63739,
+      -112.60016,
+      1907.0,
+      1432.67
+    ],
+    [
+      44.63591,
+      -112.59891,
+      1909.0,
+      1432.86
+    ],
+    [
+      44.63528,
+      -112.59816,
+      1909.9,
+      1432.95
+    ],
+    [
+      44.63465,
+      -112.59741,
+      1910.7,
+      1433.04
+    ],
+    [
+      44.63403,
+      -112.59666,
+      1911.6,
+      1433.13
+    ],
+    [
+      44.63278,
+      -112.59516,
+      1913.3,
+      1433.32
+    ],
+    [
+      44.63215,
+      -112.59441,
+      1914.1,
+      1433.41
+    ],
+    [
+      44.63152,
+      -112.59367,
+      1915.0,
+      1433.5
+    ],
+    [
+      44.63277,
+      -112.59216,
+      1912.3,
+      1433.68
+    ],
+    [
+      44.63339,
+      -112.5914,
+      1911.0,
+      1433.77
+    ],
+    [
+      44.63422,
+      -112.59189,
+      1910.0,
+      1433.87
+    ],
+    [
+      44.63504,
+      -112.59238,
+      1909.0,
+      1433.97
+    ],
+    [
+      44.6367,
+      -112.59336,
+      1907.0,
+      1434.17
+    ],
+    [
+      44.63753,
+      -112.59385,
+      1906.0,
+      1434.27
+    ],
+    [
+      44.63835,
+      -112.59434,
+      1905.0,
+      1434.37
+    ],
+    [
+      44.64001,
+      -112.59532,
+      1903.0,
+      1434.57
+    ],
+    [
+      44.64084,
+      -112.59581,
+      1902.0,
+      1434.67
+    ],
+    [
+      44.64112,
+      -112.59483,
+      1901.5,
+      1434.76
+    ],
+    [
+      44.6414,
+      -112.59386,
+      1901.0,
+      1434.84
+    ],
+    [
+      44.64195,
+      -112.59191,
+      1900.0,
+      1435.01
+    ],
+    [
+      44.64195,
+      -112.5908,
+      1900.1,
+      1435.09
+    ],
+    [
+      44.64194,
+      -112.58969,
+      1900.2,
+      1435.18
+    ],
+    [
+      44.64193,
+      -112.58747,
+      1900.5,
+      1435.36
+    ],
+    [
+      44.64193,
+      -112.58637,
+      1900.6,
+      1435.44
+    ],
+    [
+      44.64192,
+      -112.58526,
+      1900.8,
+      1435.53
+    ],
+    [
+      44.64191,
+      -112.58415,
+      1900.9,
+      1435.62
+    ],
+    [
+      44.64184,
+      -112.58179,
+      1901.2,
+      1435.81
+    ],
+    [
+      44.64178,
+      -112.58053,
+      1901.3,
+      1435.91
+    ],
+    [
+      44.64171,
+      -112.57928,
+      1901.5,
+      1436.01
+    ],
+    [
+      44.64158,
+      -112.57677,
+      1901.8,
+      1436.2
+    ],
+    [
+      44.64152,
+      -112.57552,
+      1901.9,
+      1436.3
+    ],
+    [
+      44.64145,
+      -112.57426,
+      1902.1,
+      1436.4
+    ],
+    [
+      44.64139,
+      -112.57301,
+      1902.2,
+      1436.5
+    ],
+    [
+      44.64126,
+      -112.5705,
+      1902.5,
+      1436.7
+    ],
+    [
+      44.64119,
+      -112.56925,
+      1902.7,
+      1436.8
+    ],
+    [
+      44.64113,
+      -112.56799,
+      1902.8,
+      1436.9
+    ],
+    [
+      44.64106,
+      -112.56674,
+      1903.0,
+      1437.0
+    ],
+    [
+      44.64166,
+      -112.56471,
+      1906.6,
+      1437.17
+    ],
+    [
+      44.64196,
+      -112.56369,
+      1908.4,
+      1437.26
+    ],
+    [
+      44.64226,
+      -112.56267,
+      1910.2,
+      1437.35
+    ],
+    [
+      44.64249,
+      -112.56055,
+      1915.0,
+      1437.52
+    ],
+    [
+      44.64243,
+      -112.55945,
+      1918.0,
+      1437.61
+    ],
+    [
+      44.64238,
+      -112.55835,
+      1921.0,
+      1437.7
+    ],
+    [
+      44.64211,
+      -112.55731,
+      1922.2,
+      1437.78
+    ],
+    [
+      44.64159,
+      -112.55523,
+      1924.6,
+      1437.96
+    ],
+    [
+      44.64133,
+      -112.55419,
+      1925.8,
+      1438.05
+    ],
+    [
+      44.64107,
+      -112.55316,
+      1927.0,
+      1438.13
+    ],
+    [
+      44.64109,
+      -112.55064,
+      1932.8,
+      1438.33
+    ],
+    [
+      44.64109,
+      -112.54939,
+      1935.7,
+      1438.43
+    ],
+    [
+      44.6411,
+      -112.54813,
+      1938.6,
+      1438.53
+    ],
+    [
+      44.64111,
+      -112.54688,
+      1941.5,
+      1438.63
+    ],
+    [
+      44.64113,
+      -112.54436,
+      1947.4,
+      1438.83
+    ],
+    [
+      44.64114,
+      -112.54311,
+      1950.3,
+      1438.93
+    ],
+    [
+      44.64115,
+      -112.54185,
+      1953.2,
+      1439.03
+    ],
+    [
+      44.64117,
+      -112.53934,
+      1959.0,
+      1439.23
+    ],
+    [
+      44.64134,
+      -112.53824,
+      1962.8,
+      1439.32
+    ],
+    [
+      44.64152,
+      -112.53714,
+      1966.5,
+      1439.4
+    ],
+    [
+      44.6417,
+      -112.53604,
+      1970.2,
+      1439.49
+    ],
+    [
+      44.64243,
+      -112.53395,
+      1971.0,
+      1439.68
+    ],
+    [
+      44.64298,
+      -112.53296,
+      1968.0,
+      1439.78
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJ82-JnEAvV1MRuoRj8OkEWnM",
+      "name": "Exxon",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 44.633398,
+      "lon": -112.591141,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1433.8,
+      "address": "114 S Harrison St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 10:00 PM",
+        "Tuesday: 7:00 AM – 10:00 PM",
+        "Wednesday: 7:00 AM – 10:00 PM",
+        "Thursday: 7:00 AM – 10:00 PM",
+        "Friday: 7:00 AM – 10:00 PM",
+        "Saturday: 7:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633398,-112.591141"
+    },
+    {
+      "id": "ChIJaxh0nEAvV1MR1slVULNdRFQ",
+      "name": "Sinclair",
+      "group": "services",
+      "rawCategory": "gas_station",
+      "type": "gas_station",
+      "lat": 44.63338,
+      "lon": -112.59111,
+      "distanceToTrailKm": 0.02,
+      "routeKm": 1433.8,
+      "address": "114 S Harrison St, Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633380,-112.591110"
+    },
+    {
+      "id": "ChIJ_1vukUAvV1MRgRfyPTrLlhg",
+      "name": "1 Bedroom Guesthouse Lima Estates",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 44.633362,
+      "lon": -112.591957,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 1433.8,
+      "address": "Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633362,-112.591957"
+    },
+    {
+      "id": "ChIJQ0BsLQAvV1MRLc5uX3sU5Rs",
+      "name": "Ralph's Market",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "convenience_store",
+      "lat": 44.633477,
+      "lon": -112.590923,
+      "distanceToTrailKm": 0.04,
+      "routeKm": 1433.8,
+      "address": "114 S Harrison St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: 7:00 AM – 10:00 PM",
+        "Tuesday: 7:00 AM – 10:00 PM",
+        "Wednesday: 7:00 AM – 10:00 PM",
+        "Thursday: 7:00 AM – 10:00 PM",
+        "Friday: 7:00 AM – 10:00 PM",
+        "Saturday: 7:00 AM – 10:00 PM",
+        "Sunday: 7:00 AM – 10:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633477,-112.590923"
+    },
+    {
+      "id": "ChIJgSKOv0AvV1MRxFir78FJVMY",
+      "name": "Beaverhead Inn and RV Park",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "rv_park",
+      "lat": 44.633233,
+      "lon": -112.592106,
+      "distanceToTrailKm": 0.06,
+      "routeKm": 1433.8,
+      "address": "111 Bailey St, Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633233,-112.592106"
+    },
+    {
+      "id": "ChIJ92htgD8vV1MRer7YpyeGVu8",
+      "name": "Cabin apt. Charming 1 bedroom, 1 bathroom apartment in Lima, MT with WiFi.",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "cabin",
+      "lat": 44.634235,
+      "lon": -112.591324,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 1433.8,
+      "address": "Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.634235,-112.591324"
+    },
+    {
+      "id": "ChIJ92htgD8vV1MRB58GTMzbecE",
+      "name": "Montana House: 2 bedroom, 1 loft, 1 BR historic railroad house in Lima, Montana",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 44.634235,
+      "lon": -112.591324,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 1433.8,
+      "address": "Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.634235,-112.591324"
+    },
+    {
+      "id": "ChIJH_vF8CYvV1MRV_L9rtd8KxA",
+      "name": "The Hole Burrito",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 44.633337,
+      "lon": -112.592556,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 1433.8,
+      "address": "111 Bailey St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: 12:00 – 8:00 PM",
+        "Tuesday: 12:00 – 8:00 PM",
+        "Wednesday: Closed",
+        "Thursday: Closed",
+        "Friday: 12:00 – 8:00 PM",
+        "Saturday: 12:00 – 8:00 PM",
+        "Sunday: 12:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.633337,-112.592556"
+    },
+    {
+      "id": "ChIJ92htgD8vV1MRSKoBECBgftM",
+      "name": "Tranquil 2-bedroom apartment in Lima, MT. Family & Pet friendly.",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 44.634235,
+      "lon": -112.591324,
+      "distanceToTrailKm": 0.09,
+      "routeKm": 1433.8,
+      "address": "Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.634235,-112.591324"
+    },
+    {
+      "id": "ChIJEQ29_tIvV1MRGNYPKUSmBAQ",
+      "name": "Janzz Java",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 44.632875,
+      "lon": -112.592498,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 1433.8,
+      "address": "109 Bailey St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: Open 24 hours",
+        "Tuesday: 7:30 AM – 12:00 PM",
+        "Wednesday: 7:30 AM – 12:00 PM",
+        "Thursday: 7:30 AM – 12:00 AM",
+        "Friday: 7:30 AM – 12:00 PM",
+        "Saturday: 7:30 AM – 12:00 PM",
+        "Sunday: Open 24 hours"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.632875,-112.592498"
+    },
+    {
+      "id": "ChIJn3gFaD8vV1MRGRNIdMJpBI0",
+      "name": "The Homestead Cafe & Cabins",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 44.632522,
+      "lon": -112.591074,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 1433.8,
+      "address": "108 Bailey St, Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.632522,-112.591074"
+    },
+    {
+      "id": "ChIJpfeZjkwvV1MRPLIXS_V83Ek",
+      "name": "Wrights peakside",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 44.632456,
+      "lon": -112.591076,
+      "distanceToTrailKm": 0.11,
+      "routeKm": 1433.8,
+      "address": "108 Bailey St, Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.632456,-112.591076"
+    },
+    {
+      "id": "ChIJx1T18z8vV1MRwjYJZnYnCZM",
+      "name": "Lima Post Office",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 44.635221,
+      "lon": -112.591777,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 1433.8,
+      "address": "19 Peat St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Tuesday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Wednesday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Thursday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Friday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Saturday: 8:00 – 10:15 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.635221,-112.591777"
+    },
+    {
+      "id": "ChIJE8kRij8vV1MRd6K1HbUQr-c",
+      "name": "United States Postal Service",
+      "group": "services",
+      "rawCategory": "post_office",
+      "type": "post_office",
+      "lat": 44.635202,
+      "lon": -112.592007,
+      "distanceToTrailKm": 0.21,
+      "routeKm": 1433.8,
+      "address": "700 Peat St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Tuesday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Wednesday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Thursday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Friday: 8:00 AM – 12:00 PM, 12:30 – 2:30 PM",
+        "Saturday: 8:00 – 10:15 AM",
+        "Sunday: Closed"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.635202,-112.592007"
+    },
+    {
+      "id": "ChIJnR0AGRUvV1MRm2mS24rD5aw",
+      "name": "The Peat | Steakhouse & Saloon",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "restaurant",
+      "lat": 44.635505,
+      "lon": -112.591054,
+      "distanceToTrailKm": 0.24,
+      "routeKm": 1433.8,
+      "address": "1 N Broadway St, Lima, MT 59739, USA",
+      "openingHours": [
+        "Monday: Closed",
+        "Tuesday: Closed",
+        "Wednesday: 4:30 – 8:00 PM",
+        "Thursday: 4:00 – 9:00 PM",
+        "Friday: 4:00 – 9:00 PM",
+        "Saturday: 4:00 – 9:00 PM",
+        "Sunday: 4:00 – 8:00 PM"
+      ],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.635505,-112.591054"
+    },
+    {
+      "id": "ChIJsV_jJQAvV1MRaYGaEC2kbtw",
+      "name": "Mama Lidia cafe",
+      "group": "dining",
+      "rawCategory": "food",
+      "type": "cafe",
+      "lat": 44.636856,
+      "lon": -112.591951,
+      "distanceToTrailKm": 0.39,
+      "routeKm": 1433.8,
+      "address": "Lima, MT 59739, USA",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=44.636856,-112.591951"
+    }
+  ],
+  "prevTown": {
+    "slug": "grant",
+    "name": "Grant",
+    "routeKm": 1325.4
+  },
+  "nextTown": {
+    "slug": "lakeview",
+    "name": "Lakeview",
+    "routeKm": 1524.0
+  }
+}

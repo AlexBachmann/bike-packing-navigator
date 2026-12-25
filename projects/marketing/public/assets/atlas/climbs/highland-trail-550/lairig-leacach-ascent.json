@@ -1,0 +1,631 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "climb": {
+    "id": "climb-32",
+    "slug": "lairig-leacach-ascent",
+    "name": "Lairig Leacach Ascent",
+    "category": "Cat 4",
+    "startKm": 812.3,
+    "endKm": 821.2,
+    "lengthKm": 8.9,
+    "elevationGainM": 273,
+    "avgGradePct": 3.1,
+    "maxGradePct": 5.6,
+    "startEleM": 5,
+    "summitEleM": 278,
+    "isIconic": false,
+    "surfaceSummary": "Unpaved Compacted Gravel (grade2)",
+    "parkName": "Nevis Range Wild Land Area",
+    "trailName": "Old Stalker & Drover Trail",
+    "landmark": "Grey Corries / Stob Ban",
+    "state": "Highlands",
+    "notes": "Traverses the dramatic pass between the Grey Corries and the Mamores towards Fort William.",
+    "hab": {
+      "hasHikeABike": false,
+      "maxHabProbAll": 0.0,
+      "maxHabProbFast": 0.0,
+      "habFloorKmh": null,
+      "habStartKm": null,
+      "habEndKm": null
+    }
+  },
+  "profile": [
+    {
+      "km": 812.09,
+      "ele": 6.8,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 812.19,
+      "ele": 6.5,
+      "gradePct": -0.3,
+      "hab": false
+    },
+    {
+      "km": 812.35,
+      "ele": 5.4,
+      "gradePct": -0.7,
+      "hab": false
+    },
+    {
+      "km": 812.59,
+      "ele": 6.0,
+      "gradePct": 0.3,
+      "hab": false
+    },
+    {
+      "km": 812.97,
+      "ele": 4.0,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 813.22,
+      "ele": 5.2,
+      "gradePct": 0.5,
+      "hab": false
+    },
+    {
+      "km": 813.31,
+      "ele": 5.4,
+      "gradePct": 0.2,
+      "hab": false
+    },
+    {
+      "km": 813.8,
+      "ele": 4.7,
+      "gradePct": -0.1,
+      "hab": false
+    },
+    {
+      "km": 813.96,
+      "ele": 3.8,
+      "gradePct": -0.6,
+      "hab": false
+    },
+    {
+      "km": 814.14,
+      "ele": 5.9,
+      "gradePct": 1.2,
+      "hab": false
+    },
+    {
+      "km": 814.53,
+      "ele": 10.2,
+      "gradePct": 1.1,
+      "hab": false
+    },
+    {
+      "km": 814.86,
+      "ele": 10.4,
+      "gradePct": 0.1,
+      "hab": false
+    },
+    {
+      "km": 814.97,
+      "ele": 11.0,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 815.19,
+      "ele": 9.1,
+      "gradePct": -0.9,
+      "hab": false
+    },
+    {
+      "km": 815.29,
+      "ele": 8.9,
+      "gradePct": -0.2,
+      "hab": false
+    },
+    {
+      "km": 815.42,
+      "ele": 14.2,
+      "gradePct": 4.0,
+      "hab": false
+    },
+    {
+      "km": 815.64,
+      "ele": 13.0,
+      "gradePct": -0.5,
+      "hab": false
+    },
+    {
+      "km": 815.77,
+      "ele": 17.4,
+      "gradePct": 3.5,
+      "hab": false
+    },
+    {
+      "km": 816.36,
+      "ele": 15.0,
+      "gradePct": -0.4,
+      "hab": false
+    },
+    {
+      "km": 816.49,
+      "ele": 15.5,
+      "gradePct": 0.4,
+      "hab": false
+    },
+    {
+      "km": 816.81,
+      "ele": 17.4,
+      "gradePct": 0.6,
+      "hab": false
+    },
+    {
+      "km": 816.91,
+      "ele": 16.2,
+      "gradePct": -1.2,
+      "hab": false
+    },
+    {
+      "km": 817.09,
+      "ele": 35.2,
+      "gradePct": 10.8,
+      "hab": false
+    },
+    {
+      "km": 817.14,
+      "ele": 44.9,
+      "gradePct": 20.2,
+      "hab": false
+    },
+    {
+      "km": 817.17,
+      "ele": 45.2,
+      "gradePct": 0.9,
+      "hab": false
+    },
+    {
+      "km": 817.25,
+      "ele": 39.7,
+      "gradePct": -6.9,
+      "hab": false
+    },
+    {
+      "km": 817.29,
+      "ele": 40.9,
+      "gradePct": 2.8,
+      "hab": false
+    },
+    {
+      "km": 817.32,
+      "ele": 44.6,
+      "gradePct": 12.3,
+      "hab": false
+    },
+    {
+      "km": 817.41,
+      "ele": 43.3,
+      "gradePct": -1.6,
+      "hab": false
+    },
+    {
+      "km": 817.46,
+      "ele": 43.7,
+      "gradePct": 0.7,
+      "hab": false
+    },
+    {
+      "km": 817.75,
+      "ele": 50.7,
+      "gradePct": 2.4,
+      "hab": false
+    },
+    {
+      "km": 818.07,
+      "ele": 57.0,
+      "gradePct": 2.0,
+      "hab": false
+    },
+    {
+      "km": 818.37,
+      "ele": 57.0,
+      "gradePct": 0.0,
+      "hab": false
+    },
+    {
+      "km": 818.65,
+      "ele": 60.9,
+      "gradePct": 1.4,
+      "hab": false
+    },
+    {
+      "km": 819.16,
+      "ele": 107.8,
+      "gradePct": 9.2,
+      "hab": false
+    },
+    {
+      "km": 819.57,
+      "ele": 139.1,
+      "gradePct": 7.6,
+      "hab": false
+    },
+    {
+      "km": 819.78,
+      "ele": 150.0,
+      "gradePct": 5.2,
+      "hab": false
+    },
+    {
+      "km": 819.91,
+      "ele": 160.1,
+      "gradePct": 8.0,
+      "hab": false
+    },
+    {
+      "km": 820.1,
+      "ele": 175.3,
+      "gradePct": 7.9,
+      "hab": false
+    },
+    {
+      "km": 820.4,
+      "ele": 204.7,
+      "gradePct": 9.8,
+      "hab": false
+    },
+    {
+      "km": 820.57,
+      "ele": 221.7,
+      "gradePct": 9.8,
+      "hab": false
+    },
+    {
+      "km": 820.74,
+      "ele": 216.4,
+      "gradePct": -3.2,
+      "hab": false
+    },
+    {
+      "km": 820.77,
+      "ele": 223.1,
+      "gradePct": 18.6,
+      "hab": false
+    },
+    {
+      "km": 820.89,
+      "ele": 244.1,
+      "gradePct": 18.6,
+      "hab": false
+    },
+    {
+      "km": 820.94,
+      "ele": 253.8,
+      "gradePct": 18.0,
+      "hab": false
+    },
+    {
+      "km": 821.23,
+      "ele": 278.4,
+      "gradePct": 8.6,
+      "hab": false
+    },
+    {
+      "km": 821.43,
+      "ele": 257.1,
+      "gradePct": -10.6,
+      "hab": false
+    },
+    {
+      "km": 821.62,
+      "ele": 238.5,
+      "gradePct": -9.4,
+      "hab": false
+    }
+  ],
+  "track": [
+    [
+      56.84144,
+      -5.10409,
+      6.8,
+      812.09
+    ],
+    [
+      56.84055,
+      -5.10346,
+      6.5,
+      812.19
+    ],
+    [
+      56.83918,
+      -5.10386,
+      5.4,
+      812.35
+    ],
+    [
+      56.83767,
+      -5.10108,
+      6.0,
+      812.59
+    ],
+    [
+      56.83525,
+      -5.09661,
+      4.0,
+      812.97
+    ],
+    [
+      56.83574,
+      -5.09262,
+      5.2,
+      813.22
+    ],
+    [
+      56.83559,
+      -5.09117,
+      5.4,
+      813.31
+    ],
+    [
+      56.83356,
+      -5.08401,
+      4.7,
+      813.8
+    ],
+    [
+      56.83209,
+      -5.08399,
+      3.8,
+      813.96
+    ],
+    [
+      56.83053,
+      -5.08476,
+      5.9,
+      814.14
+    ],
+    [
+      56.82769,
+      -5.08863,
+      10.2,
+      814.53
+    ],
+    [
+      56.82611,
+      -5.09321,
+      10.4,
+      814.86
+    ],
+    [
+      56.82585,
+      -5.09494,
+      11.0,
+      814.97
+    ],
+    [
+      56.82392,
+      -5.0944,
+      9.1,
+      815.19
+    ],
+    [
+      56.82308,
+      -5.09393,
+      8.9,
+      815.29
+    ],
+    [
+      56.82291,
+      -5.09178,
+      14.2,
+      815.42
+    ],
+    [
+      56.82146,
+      -5.09431,
+      13.0,
+      815.64
+    ],
+    [
+      56.82143,
+      -5.09222,
+      17.4,
+      815.77
+    ],
+    [
+      56.8207,
+      -5.08267,
+      15.0,
+      816.36
+    ],
+    [
+      56.82007,
+      -5.08084,
+      15.5,
+      816.49
+    ],
+    [
+      56.81729,
+      -5.07932,
+      17.4,
+      816.81
+    ],
+    [
+      56.81658,
+      -5.07826,
+      16.2,
+      816.91
+    ],
+    [
+      56.8154,
+      -5.08019,
+      35.2,
+      817.09
+    ],
+    [
+      56.81502,
+      -5.08054,
+      44.9,
+      817.14
+    ],
+    [
+      56.81471,
+      -5.08061,
+      45.2,
+      817.17
+    ],
+    [
+      56.81401,
+      -5.0803,
+      39.7,
+      817.25
+    ],
+    [
+      56.81363,
+      -5.08035,
+      40.9,
+      817.29
+    ],
+    [
+      56.81338,
+      -5.08054,
+      44.6,
+      817.32
+    ],
+    [
+      56.81264,
+      -5.08037,
+      43.3,
+      817.41
+    ],
+    [
+      56.81215,
+      -5.08042,
+      43.7,
+      817.46
+    ],
+    [
+      56.80973,
+      -5.08206,
+      50.7,
+      817.75
+    ],
+    [
+      56.80692,
+      -5.08314,
+      57.0,
+      818.07
+    ],
+    [
+      56.80431,
+      -5.08152,
+      57.0,
+      818.37
+    ],
+    [
+      56.80225,
+      -5.07899,
+      60.9,
+      818.65
+    ],
+    [
+      56.79771,
+      -5.07791,
+      107.8,
+      819.16
+    ],
+    [
+      56.79418,
+      -5.07596,
+      139.1,
+      819.57
+    ],
+    [
+      56.79279,
+      -5.07359,
+      150.0,
+      819.78
+    ],
+    [
+      56.79264,
+      -5.07153,
+      160.1,
+      819.91
+    ],
+    [
+      56.79158,
+      -5.06902,
+      175.3,
+      820.1
+    ],
+    [
+      56.78926,
+      -5.06651,
+      204.7,
+      820.4
+    ],
+    [
+      56.78988,
+      -5.06911,
+      221.7,
+      820.57
+    ],
+    [
+      56.79087,
+      -5.07113,
+      216.4,
+      820.74
+    ],
+    [
+      56.79063,
+      -5.07153,
+      223.1,
+      820.77
+    ],
+    [
+      56.78967,
+      -5.07214,
+      244.1,
+      820.89
+    ],
+    [
+      56.78935,
+      -5.0728,
+      253.8,
+      820.94
+    ],
+    [
+      56.78683,
+      -5.07362,
+      278.4,
+      821.23
+    ],
+    [
+      56.78526,
+      -5.072,
+      257.1,
+      821.43
+    ],
+    [
+      56.78348,
+      -5.072,
+      238.5,
+      821.62
+    ]
+  ],
+  "empirical": null,
+  "prevClimb": {
+    "slug": "glen-moriston-south-ridge",
+    "name": "Glen Moriston South Ridge",
+    "category": "Cat 4"
+  },
+  "nextClimb": {
+    "slug": "glen-nevis-foothills",
+    "name": "Glen Nevis Foothills",
+    "category": "Uncategorized"
+  }
+}

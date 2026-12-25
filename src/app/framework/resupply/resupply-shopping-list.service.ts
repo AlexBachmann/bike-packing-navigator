@@ -26,6 +26,27 @@ export const DEPARTMENT_ICONS: Record<GroceryDepartment, string> = {
   'Prepared/Deli': '🥪',
 };
 
+function convertIngredientUnit(
+  quantity: number,
+  unit: string,
+  unitSystem: 'imperial' | 'metric',
+): { quantity: number; unit: string } {
+  if (unitSystem !== 'metric') {
+    return { quantity, unit };
+  }
+  const lower = (unit || '').toLowerCase().trim();
+  if (lower === 'oz' || lower === 'ounce' || lower === 'ounces') {
+    return { quantity: Math.round(quantity * 28.3495), unit: 'g' };
+  }
+  if (lower === 'lb' || lower === 'lbs' || lower === 'pound' || lower === 'pounds') {
+    return { quantity: Math.round(quantity * 453.592), unit: 'g' };
+  }
+  if (lower === 'fl oz') {
+    return { quantity: Math.round(quantity * 29.5735), unit: 'ml' };
+  }
+  return { quantity, unit };
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -91,7 +112,10 @@ export class ResupplyShoppingListService {
    * Formats aggregated department groups into clean plain text for clipboard export.
    * Intentional contract: preserves `'TOUR DIVIDE RESUPPLY SHOPPING LIST'` header for E2E specs.
    */
-  formatPlainText(groups: DepartmentGroup[]): string {
+  formatPlainText(
+    groups: DepartmentGroup[],
+    unitSystem: 'imperial' | 'metric' = 'imperial',
+  ): string {
     if (!groups || groups.length === 0) {
       return '🛒 TOUR DIVIDE RESUPPLY SHOPPING LIST\n(No items selected)';
     }
@@ -104,7 +128,8 @@ export class ResupplyShoppingListService {
 
       for (const item of group.items) {
         const checkMark = item.checked ? '[x]' : '[ ]';
-        lines.push(`${checkMark} ${item.totalQuantity} ${item.unit} ${item.name}`);
+        const converted = convertIngredientUnit(item.totalQuantity, item.unit, unitSystem);
+        lines.push(`${checkMark} ${converted.quantity} ${converted.unit} ${item.name}`);
       }
 
       lines.push('');

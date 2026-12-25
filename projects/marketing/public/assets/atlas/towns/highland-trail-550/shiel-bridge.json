@@ -1,0 +1,663 @@
+{
+  "route": {
+    "routeSlug": "highland-trail-550",
+    "routeId": "highland-trail-550",
+    "name": "Highland Trail 550",
+    "shortName": "Highland Trail",
+    "badge": "HT550",
+    "hasEmpirical": false,
+    "gpxUrl": "assets/atlas/gpx/highland-trail-550.gpx"
+  },
+  "town": {
+    "name": "Shiel Bridge",
+    "slug": "shiel-bridge",
+    "routeKm": 690.2,
+    "lat": 57.22761,
+    "lon": -5.40926,
+    "poiCount": 26,
+    "categoryCounts": {
+      "lodging": 20,
+      "campground": 2,
+      "dining": 1,
+      "services": 2,
+      "grocery": 1
+    },
+    "townTax": null
+  },
+  "track": [
+    [
+      57.2637,
+      -5.48561,
+      178.0,
+      684.29
+    ],
+    [
+      57.26204,
+      -5.48326,
+      163.0,
+      684.52
+    ],
+    [
+      57.25912,
+      -5.48143,
+      127.1,
+      684.87
+    ],
+    [
+      57.25625,
+      -5.47792,
+      97.9,
+      685.25
+    ],
+    [
+      57.25373,
+      -5.47377,
+      85.1,
+      685.62
+    ],
+    [
+      57.25315,
+      -5.47158,
+      88.7,
+      685.77
+    ],
+    [
+      57.25259,
+      -5.47186,
+      74.4,
+      685.84
+    ],
+    [
+      57.25229,
+      -5.47153,
+      69.0,
+      685.87
+    ],
+    [
+      57.25175,
+      -5.46909,
+      55.4,
+      686.03
+    ],
+    [
+      57.25191,
+      -5.46724,
+      70.7,
+      686.14
+    ],
+    [
+      57.25078,
+      -5.46836,
+      49.8,
+      686.29
+    ],
+    [
+      57.24913,
+      -5.46843,
+      41.3,
+      686.47
+    ],
+    [
+      57.2438,
+      -5.46074,
+      30.9,
+      687.22
+    ],
+    [
+      57.24011,
+      -5.45344,
+      30.2,
+      687.82
+    ],
+    [
+      57.2395,
+      -5.44624,
+      55.4,
+      688.26
+    ],
+    [
+      57.23428,
+      -5.42642,
+      15.9,
+      689.59
+    ],
+    [
+      57.23364,
+      -5.42081,
+      16.5,
+      689.93
+    ],
+    [
+      57.23376,
+      -5.41652,
+      24.6,
+      690.19
+    ],
+    [
+      57.23524,
+      -5.40894,
+      15.5,
+      690.68
+    ],
+    [
+      57.23534,
+      -5.40535,
+      11.5,
+      690.89
+    ],
+    [
+      57.23833,
+      -5.39484,
+      12.8,
+      691.61
+    ],
+    [
+      57.23812,
+      -5.38569,
+      15.3,
+      692.16
+    ],
+    [
+      57.23684,
+      -5.38402,
+      7.6,
+      692.33
+    ],
+    [
+      57.2343,
+      -5.38452,
+      5.0,
+      692.62
+    ],
+    [
+      57.23515,
+      -5.37924,
+      7.2,
+      692.95
+    ],
+    [
+      57.23509,
+      -5.37755,
+      7.9,
+      693.05
+    ],
+    [
+      57.23419,
+      -5.37551,
+      12.9,
+      693.21
+    ],
+    [
+      57.2346,
+      -5.37114,
+      13.9,
+      693.48
+    ],
+    [
+      57.2344,
+      -5.37039,
+      15.4,
+      693.53
+    ],
+    [
+      57.23293,
+      -5.36894,
+      17.8,
+      693.71
+    ],
+    [
+      57.23195,
+      -5.36647,
+      19.1,
+      693.9
+    ],
+    [
+      57.23075,
+      -5.35907,
+      20.2,
+      694.36
+    ],
+    [
+      57.22937,
+      -5.35772,
+      23.8,
+      694.53
+    ],
+    [
+      57.22861,
+      -5.35528,
+      23.3,
+      694.71
+    ],
+    [
+      57.227,
+      -5.35357,
+      27.2,
+      694.91
+    ],
+    [
+      57.22513,
+      -5.35064,
+      25.9,
+      695.18
+    ],
+    [
+      57.22439,
+      -5.34817,
+      21.9,
+      695.35
+    ],
+    [
+      57.22224,
+      -5.34546,
+      31.0,
+      695.64
+    ],
+    [
+      57.22183,
+      -5.34538,
+      35.2,
+      695.69
+    ],
+    [
+      57.22129,
+      -5.34362,
+      28.3,
+      695.81
+    ],
+    [
+      57.2195,
+      -5.34257,
+      37.1,
+      696.02
+    ],
+    [
+      57.21915,
+      -5.34142,
+      27.4,
+      696.1
+    ],
+    [
+      57.2187,
+      -5.34121,
+      32.6,
+      696.15
+    ]
+  ],
+  "places": [
+    {
+      "id": "ChIJx1ZRRsXqjkgRBNLi8DgTPCI",
+      "name": "Glen Licht House",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.203082,
+      "lon": -5.303213,
+      "distanceToTrailKm": 0.01,
+      "routeKm": 699.2,
+      "address": "Unnamed Road, Kyle, Kyle IV40 8HU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.203082,-5.303213"
+    },
+    {
+      "id": "ChIJPXDaADTrjkgRD7fRbYvKOdA",
+      "name": "Hadden-Woodburn Memorial Hut - EUMC private",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.203082,
+      "lon": -5.303213,
+      "distanceToTrailKm": 0.01,
+      "routeKm": 699.2,
+      "address": "Unnamed Road, Kyle, Kyle IV40 8HU, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.203082,-5.303213"
+    },
+    {
+      "id": "ChIJH_TKeKiWjkgRPXBlB7CcTlo",
+      "name": "Beinn Edra Bed & Breakfast",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.243381,
+      "lon": -5.459565,
+      "distanceToTrailKm": 0.08,
+      "routeKm": 687.2,
+      "address": "Inverinate, Kyle IV40 8HB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.243381,-5.459565"
+    },
+    {
+      "id": "ChIJe0OdQsmVjkgRzv0MmMV2JyY",
+      "name": "National Trust for Scotland",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.235028,
+      "lon": -5.380857,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 692.9,
+      "address": "Ross shire, Morvich Farm, Inverinate, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.235028,-5.380857"
+    },
+    {
+      "id": "ChIJFZKoLZOUjkgRR2OsjIreUjc",
+      "name": "National Trust for Scotland Kintail",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.235256,
+      "lon": -5.369952,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 693.5,
+      "address": "Unnamed Road, Kyle, Inchnacroe, Inverinate, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.235256,-5.369952"
+    },
+    {
+      "id": "ChIJ_xFo-tuVjkgRl_Znq01EkNg",
+      "name": "Otterburn House B & B (Short Term Let Licence Number: HI-10112-F) EV Charging Type2, 7KW",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.233754,
+      "lon": -5.425047,
+      "distanceToTrailKm": 0.1,
+      "routeKm": 689.6,
+      "address": "Otterburn House, Inverinate, Kyle of Lochalsh, Kyle IV40 8HE, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.233754,-5.425047"
+    },
+    {
+      "id": "ChIJM4aEtoyUjkgR4cQAZicJ7Ss",
+      "name": "Morvich Caravan and Motorhome Club Campsite",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 57.235579,
+      "lon": -5.381204,
+      "distanceToTrailKm": 0.13,
+      "routeKm": 692.9,
+      "address": "Morvich, Inverinate, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.235579,-5.381204"
+    },
+    {
+      "id": "ChIJZWxdPgCVjkgR-CEMNjafwU4",
+      "name": "StrathCroepods",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.233684,
+      "lon": -5.373049,
+      "distanceToTrailKm": 0.15,
+      "routeKm": 693.5,
+      "address": "StrathCroepods, Upper Morvich, Inverinate, Of Lochalsh, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.233684,-5.373049"
+    },
+    {
+      "id": "ChIJGeu8iaiWjkgR6Jx6hPl8G5Q",
+      "name": "Inverinate Service Station",
+      "group": "services",
+      "rawCategory": "services",
+      "type": "services",
+      "lat": 57.24227,
+      "lon": -5.45805,
+      "distanceToTrailKm": 0.23,
+      "routeKm": 687.2,
+      "address": "Kyle IV40 8HB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.242270,-5.458050"
+    },
+    {
+      "id": "ChIJwVeAUoCbjkgRNCxcjnMOjjc",
+      "name": "JET",
+      "group": "services",
+      "rawCategory": "services",
+      "type": "services",
+      "lat": 57.24223,
+      "lon": -5.458066,
+      "distanceToTrailKm": 0.24,
+      "routeKm": 687.2,
+      "address": "Kyle of Lochalsh, Kyle IV40 8HB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.242230,-5.458066"
+    },
+    {
+      "id": "ChIJTSWKKjqVjkgR_IDSjQjUWWs",
+      "name": "Ruarach Croft House Inverinate",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.239155,
+      "lon": -5.381676,
+      "distanceToTrailKm": 0.27,
+      "routeKm": 692.2,
+      "address": "Ruarach, Inverinate, Kyle IV40 8HG, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.239155,-5.381676"
+    },
+    {
+      "id": "ChIJn9P5BcaVjkgR5xsQnbPiePU",
+      "name": "Innis-a-Chro Croft Cottages",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.23517,
+      "lon": -5.365514,
+      "distanceToTrailKm": 0.31,
+      "routeKm": 693.5,
+      "address": "Inverinate, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.235170,-5.365514"
+    },
+    {
+      "id": "ChIJQ2j0DiaVjkgRYNMhGvsCESA",
+      "name": "The Crow's Nest",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.233562,
+      "lon": -5.360812,
+      "distanceToTrailKm": 0.33,
+      "routeKm": 694.4,
+      "address": "6JMQ+CM, Morvich, Kyle IV40 8HQ, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.233562,-5.360812"
+    },
+    {
+      "id": "ChIJYbPRl7-XjkgRPnDKu6Y8em8",
+      "name": "Kinloch b&b",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.246536,
+      "lon": -5.465049,
+      "distanceToTrailKm": 0.35,
+      "routeKm": 686.5,
+      "address": "Kinloch Inverinate, A87, Kyle IV40 8HB, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.246536,-5.465049"
+    },
+    {
+      "id": "ChIJ70QBzwuVjkgRHcpAF6NXXAU",
+      "name": "Trails End Shepherds Hut",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.228078,
+      "lon": -5.402417,
+      "distanceToTrailKm": 0.83,
+      "routeKm": 690.9,
+      "address": "Glensheil, Ault a'chruinn, Kyle of Lochalsh, Kyle IV40 8HN, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.228078,-5.402417"
+    },
+    {
+      "id": "ChIJU4oBU1uUjkgRr4ll1iMRTEc",
+      "name": "The Pitstop at Kintail",
+      "group": "dining",
+      "rawCategory": "restaurant",
+      "type": "restaurant",
+      "lat": 57.226249,
+      "lon": -5.406598,
+      "distanceToTrailKm": 1.01,
+      "routeKm": 690.7,
+      "address": "Ault a'chruinn, Kyle of Lochalsh, Kyle IV40 8HN, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.226249,-5.406598"
+    },
+    {
+      "id": "ChIJWTwEU1uUjkgRrfr7SMRSg4Q",
+      "name": "Kintail Crafts",
+      "group": "grocery",
+      "rawCategory": "grocery",
+      "type": "grocery",
+      "lat": 57.225893,
+      "lon": -5.406683,
+      "distanceToTrailKm": 1.05,
+      "routeKm": 690.7,
+      "address": "Aultachruine, Glenshiel, Kyle IV40 8HN, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.225893,-5.406683"
+    },
+    {
+      "id": "ChIJr8MMx6QvjEgRr9YrDJbXhYo",
+      "name": "Kintail Lodge Hotel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.220646,
+      "lon": -5.417594,
+      "distanceToTrailKm": 1.46,
+      "routeKm": 689.9,
+      "address": "Glenshiel Bridge, Kyle of Lochalsh IV40 8HL, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.220646,-5.417594"
+    },
+    {
+      "id": "ChIJ33vZfSeUjkgRMlOaNFFDfac",
+      "name": "Saraig cottage",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.232813,
+      "lon": -5.476117,
+      "distanceToTrailKm": 1.53,
+      "routeKm": 687.2,
+      "address": "3, Ratagan, Saraig IV40 8HP, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.232813,-5.476117"
+    },
+    {
+      "id": "ChIJJ3zZfSeUjkgRs2ar1fcwXO8",
+      "name": "Ratagan Youth Hostel",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.222184,
+      "lon": -5.447088,
+      "distanceToTrailKm": 1.83,
+      "routeKm": 689.6,
+      "address": "Glenshiel, Kyle IV40 8HP, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.222184,-5.447088"
+    },
+    {
+      "id": "ChIJJ2vX6G-VjkgRV9edqWoDhEY",
+      "name": "Ratagan Lodge",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.220912,
+      "lon": -5.446555,
+      "distanceToTrailKm": 1.92,
+      "routeKm": 689.6,
+      "address": "2 Forestry Houses, Ratagan, Kyle IV40 8HR, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.220912,-5.446555"
+    },
+    {
+      "id": "ChIJozi1YpSVjkgRLBU9c6jOArs",
+      "name": "fisherbeck",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.220667,
+      "lon": -5.447957,
+      "distanceToTrailKm": 1.99,
+      "routeKm": 689.6,
+      "address": "Macinnes place, Ratagan, Kyle IV40 8HX, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.220667,-5.447957"
+    },
+    {
+      "id": "ChIJMf2pqzaUjkgRNeGBhRWT-OY",
+      "name": "KINTAIL LOG CABIN",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.215617,
+      "lon": -5.425778,
+      "distanceToTrailKm": 2.03,
+      "routeKm": 689.9,
+      "address": "Shiel Bridge, Kyle of Lochalsh, Kyle IV40 8HW, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.215617,-5.425778"
+    },
+    {
+      "id": "ChIJ5f7EHwCVjkgRnDKbw64nCM4",
+      "name": "The Cosy Pod",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.218549,
+      "lon": -5.444608,
+      "distanceToTrailKm": 2.06,
+      "routeKm": 689.6,
+      "address": "6H94+C5, Ratagan, Kyle IV40 8HP, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.218549,-5.444608"
+    },
+    {
+      "id": "ChIJaXEFefaVjkgRpECI6x4q5YY",
+      "name": "Glenshiel Lodge & Estate (Temporary Closed)",
+      "group": "lodging",
+      "rawCategory": "hotel",
+      "type": "hotel",
+      "lat": 57.212194,
+      "lon": -5.419757,
+      "distanceToTrailKm": 2.39,
+      "routeKm": 689.9,
+      "address": "Shiel Bridge, Kyle IV40 8HW, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.212194,-5.419757"
+    },
+    {
+      "id": "ChIJgdPAkAeVjkgRvqxZSusmPXc",
+      "name": "Glenshiel Campsite",
+      "group": "campground",
+      "rawCategory": "campground",
+      "type": "campground",
+      "lat": 57.212231,
+      "lon": -5.414214,
+      "distanceToTrailKm": 2.4,
+      "routeKm": 690.2,
+      "address": "Glenhiel Campsite, Kyle IV40 8HW, UK",
+      "openingHours": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=57.212231,-5.414214"
+    }
+  ],
+  "prevTown": {
+    "slug": "dornie",
+    "name": "Dornie",
+    "routeKm": 680.0
+  },
+  "nextTown": {
+    "slug": "shiel-bridge-glen-affric",
+    "name": "Shiel Bridge / Glen Affric",
+    "routeKm": 699.9
+  }
+}

@@ -5,6 +5,9 @@
     [riderWeight]="vm.settings.riderWeight()"
     [bikeWeight]="vm.settings.bikeWeight()"
     [waterCapacityLiters]="vm.settings.waterCapacityLiters()"
+    [riderHeightCm]="vm.settings.riderHeightCm()"
+    [riderAgeYears]="vm.settings.riderAgeYears()"
+    [riderSex]="vm.settings.riderSex()"
     [weightUnit]="vm.settings.weightUnit()"
     [waterWeightInUnit]="vm.settings.waterWeightInUnit()"
     [totalBaseWeight]="vm.settings.totalBaseWeight()"
@@ -13,6 +16,9 @@
     (riderWeightChange)="vm.settings.setRiderWeight($event)"
     (bikeWeightChange)="vm.settings.setBikeWeight($event)"
     (waterCapacityChange)="vm.settings.setWaterCapacity($event)"
+    (riderHeightChange)="vm.settings.setRiderHeightCm($event)"
+    (riderAgeChange)="vm.settings.setRiderAgeYears($event)"
+    (riderSexChange)="vm.settings.setRiderSex($event)"
   />
 
   <!-- Pace & ETA Calculation Card -->
@@ -245,6 +251,191 @@
         <div class="text-[9px] uppercase font-mono text-slate-500">Off-Grid PWA</div>
         <div class="font-mono text-[11px] font-bold text-amber-400 mt-0.5">Offline Queued</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Local Storage Management & Clear -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-4">
+    <!-- Audio Alerts, Night HUD & GPS Controls -->
+    <div>
+      <h2 class="font-bold text-white text-sm flex items-center gap-1.5 mb-2">
+        <span aria-hidden="true">🎛️</span>
+        <span>Cockpit, Audio &amp; Calibration</span>
+      </h2>
+      <div class="space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="font-medium text-slate-200">Mute Audio Alerts</div>
+            <div class="text-[10px] text-slate-500">Silences turn, proximity, and sunset chimes.</div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Mute Audio Alerts"
+            [attr.aria-checked]="vm.settings.audioMuted()"
+            (click)="vm.settings.setAudioMuted(!vm.settings.audioMuted())"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"
+            [ngClass]="vm.settings.audioMuted() ? 'bg-rose-600' : 'bg-slate-800'"
+          >
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition" [ngClass]="vm.settings.audioMuted() ? 'translate-x-5' : 'translate-x-0'"></span>
+          </button>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="audio-volume-slider" class="text-slate-300 font-medium">Chime Volume</label>
+            <span class="font-mono text-[10px] text-emerald-400">{{ (vm.settings.audioVolume() * 100).toFixed(0) }}%</span>
+          </div>
+          <input
+            id="audio-volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            [value]="(vm.settings.audioVolume() * 100).toFixed(0)"
+            (input)="onAudioVolumeInput($event)"
+            class="w-full accent-emerald-500 cursor-pointer"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            role="switch"
+            aria-label="Turn Chimes"
+            [attr.aria-checked]="vm.settings.audioTurnChimesEnabled()"
+            (click)="vm.settings.setAudioTurnChimesEnabled(!vm.settings.audioTurnChimesEnabled())"
+            class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer"
+            [ngClass]="vm.settings.audioTurnChimesEnabled() ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+          >
+            <div class="font-semibold text-[11px]">Turn Chimes</div>
+            <div class="text-[10px] font-mono">{{ vm.settings.audioTurnChimesEnabled() ? 'ON' : 'OFF' }}</div>
+          </button>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Proximity Chimes"
+            [attr.aria-checked]="vm.settings.audioProximityChimesEnabled()"
+            (click)="vm.settings.setAudioProximityChimesEnabled(!vm.settings.audioProximityChimesEnabled())"
+            class="px-2.5 py-2 rounded-lg border text-left transition cursor-pointer"
+            [ngClass]="vm.settings.audioProximityChimesEnabled() ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'"
+          >
+            <div class="font-semibold text-[11px]">Proximity Chimes</div>
+            <div class="text-[10px] font-mono">{{ vm.settings.audioProximityChimesEnabled() ? 'ON' : 'OFF' }}</div>
+          </button>
+        </div>
+
+        <div>
+          <div class="text-slate-300 font-medium mb-1">Night HUD Mode</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            @for (mode of ['auto', 'on', 'off']; track mode) {
+              <button
+                type="button"
+                (click)="vm.settings.setNightHudMode($any(mode))"
+                class="py-1.5 rounded-lg border text-[11px] font-mono uppercase font-bold transition cursor-pointer"
+                [ngClass]="vm.settings.nightHudMode() === mode ? 'bg-amber-500/15 border-amber-500/50 text-amber-300' : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'"
+              >
+                {{ mode }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <div>
+            <div class="font-medium text-slate-200">Battery-Saver GPS</div>
+            <div class="text-[10px] text-slate-500">Adaptive 1s moving / 8s stopped polling.</div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Battery-Saver GPS"
+            [attr.aria-checked]="vm.settings.batterySaverGps()"
+            (click)="vm.settings.setBatterySaverGps(!vm.settings.batterySaverGps())"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"
+            [ngClass]="vm.settings.batterySaverGps() ? 'bg-emerald-600' : 'bg-slate-800'"
+          >
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition" [ngClass]="vm.settings.batterySaverGps() ? 'translate-x-5' : 'translate-x-0'"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="font-medium text-slate-200">Pack-Weight Feedback</div>
+            <div class="text-[10px] text-slate-500">Adds planned resupply food &amp; fluids mass to ETA physics.</div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-label="Pack-Weight Feedback"
+            [attr.aria-checked]="vm.settings.packWeightFeedbackEnabled()"
+            (click)="vm.settings.setPackWeightFeedbackEnabled(!vm.settings.packWeightFeedbackEnabled())"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"
+            [ngClass]="vm.settings.packWeightFeedbackEnabled() ? 'bg-emerald-600' : 'bg-slate-800'"
+          >
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition" [ngClass]="vm.settings.packWeightFeedbackEnabled() ? 'translate-x-5' : 'translate-x-0'"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <div>
+            <div class="font-medium text-slate-200">Pace Calibration Factor</div>
+            <div class="text-[10px] text-slate-500 font-mono">Current: {{ vm.settings.paceCalibrationFactor().toFixed(2) }}×</div>
+          </div>
+          <button
+            type="button"
+            (click)="vm.resetPaceCalibration()"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-mono text-slate-200 transition cursor-pointer"
+          >
+            Reset 1.00×
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cross-Device Backup & GPX Route Tools -->
+  <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-3">
+    <div>
+      <h2 class="font-bold text-white text-sm flex items-center gap-1.5">
+        <span aria-hidden="true">🔄</span>
+        <span>Backup &amp; GPX Route Tools</span>
+      </h2>
+      <p class="text-[11px] text-slate-400 mt-0.5">Transfer settings across devices or import/export GPX tracks offline.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2">
+      <button
+        type="button"
+        (click)="vm.exportBackupJson()"
+        class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-emerald-300 transition cursor-pointer"
+      >
+        Export Backup JSON
+      </button>
+      <input #backupFileInput type="file" accept=".json,application/json" class="hidden" (change)="onBackupFileSelected($event)" />
+      <button
+        type="button"
+        (click)="backupFileInput.click()"
+        class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-cyan-300 transition cursor-pointer"
+      >
+        Import Backup JSON
+      </button>
+
+      <button
+        type="button"
+        (click)="vm.exportActiveRouteGpx()"
+        class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-slate-200 transition cursor-pointer"
+      >
+        Export Active Route GPX
+      </button>
+      <input #settingsGpxInput type="file" accept=".gpx,application/gpx+xml" class="hidden" (change)="onGpxFileSelected($event)" />
+      <button
+        type="button"
+        (click)="settingsGpxInput.click()"
+        class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-amber-300 transition cursor-pointer"
+      >
+        Import Custom GPX
+      </button>
     </div>
   </div>
 
