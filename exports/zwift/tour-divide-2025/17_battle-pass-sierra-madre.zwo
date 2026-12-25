@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 17 - Battle Pass / Sierra Madre Crest (CO)</name>
+  <description>Tour Divide 2025: Battle Pass / Sierra Madre Crest (CO) (Forest Road 70 / Aspen Alley - Medicine Bow-Routt National Forest). Includes 2.0 km approach warmup (km 2402.1-2404.1) followed by 3.7 km climb (+193 m to 2625 m) on Unpaved Gravel (grade2). High crest at 8,612 ft in the Sierra Madre Range of Routt National Forest, winding through dense groves of golden aspen near the Colorado border.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="413" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Battle Pass / Sierra Madre Crest (CO) - 2.0 km warmup (km 2402.1-2404.1) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="393" message="Climb starts ahead: 3.7 km, +193 m to Battle Pass / Sierra Madre Crest!" />
+    </Warmup>
+    <SteadyState Duration="272" Power="0.82" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! Battle Pass / Sierra Madre Crest: 3.7 km to 2625 m. First pitch 4.8% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="131" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="25% up Battle Pass / Sierra Madre Crest | km 2405.1 | 2480 m | 2.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="133" Power="0.82" Cadence="80" />
+    <SteadyState Duration="217" Power="0.92" Cadence="75">
+      <textevent timeoffset="0" message="50% up Battle Pass / Sierra Madre Crest | km 2406.1 | 2525 m | 1.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="287" Power="0.81" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Battle Pass / Sierra Madre Crest - 2625 m (8612 ft). High crest at 8,612 ft in the Sierra Madre Range of Routt National..." />
+    </Cooldown>
+  </workout>
+</workout_file>

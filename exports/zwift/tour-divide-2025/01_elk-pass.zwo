@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 01 - Elk Pass (BC)</name>
+  <description>Tour Divide 2025: Elk Pass (BC) (Elk Pass Hydroline Trail - Peter Lougheed Provincial Park). Includes 2.0 km approach warmup (km 86.2-88.2) followed by 4.1 km climb (+162 m to 1954 m) on Rough Dirt (grade3). Historic Continental Divide boundary between Alberta and British Columbia connecting Peter Lougheed and Elk Lakes Provincial Parks. Steep rocky hydroline doubletrack with loose shale and alpine views.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="BC" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Elk Pass (BC) - 2.0 km warmup (km 86.2-88.2) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="580" message="Climb starts ahead: 4.1 km, +162 m to Elk Pass!" />
+    </Warmup>
+    <SteadyState Duration="118" Power="0.79" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! Elk Pass: 4.1 km to 1954 m. First pitch 3.7% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="181" Power="0.92" Cadence="75" />
+    <SteadyState Duration="172" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="25% up Elk Pass | km 89.2 | 1848 m | 3.1 km left." />
+    </SteadyState>
+    <SteadyState Duration="284" Power="0.83" Cadence="80" />
+    <SteadyState Duration="83" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="50% up Elk Pass | km 90.7 | 1930 m | 1.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="73" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="75% up Elk Pass | km 91.2 | 1935 m | 1.1 km left." />
+    </SteadyState>
+    <SteadyState Duration="138" Power="0.78" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Elk Pass - 1954 m (6412 ft). Historic Continental Divide boundary between Alberta and British Columbia connecting Peter..." />
+    </Cooldown>
+  </workout>
+</workout_file>

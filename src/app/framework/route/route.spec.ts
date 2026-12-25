@@ -1,0 +1,139 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { firstValueFrom } from 'rxjs';
+import { RouteManifestService } from './route-manifest.service';
+import { RouteLoaderService } from './route-loader.service';
+import { RouteProjectionService } from './route-projection.service';
+import { WaypointQueryService } from './waypoint-query.service';
+import { NetworkStatusService } from '../../system/network/network-status.service';
+import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
+import { SettingsService } from '../settings/settings.service';
+import { RouteSummary } from '../../data/models/route.model';
+
+const MOCK_ROUTE: RouteSummary = {
+  id: 'ct',
+  name: 'Colorado Trail',
+  shortName: 'CT',
+  startLocation: 'Denver',
+  endLocation: 'Durango',
+  totalDistanceMiles: 486,
+  totalDistanceKm: 782,
+  elevationGainFt: 89000,
+  elevationGainM: 27127,
+  iconicCheckpoints: [],
+  description: 'Test route',
+  startCoordinates: [39.49, -105.09],
+  bounds: [[37.2, -108.0], [39.6, -105.0]]
+};
+
+describe('framework route services', () => {
+  let httpTesting: HttpTestingController;
+
+  beforeEach(() => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    });
+    httpTesting = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    httpTesting.verify();
+    localStorage.clear();
+  });
+
+  it('returns structured RouteSelectResult and awaits offline initialization in loadManifest()', async () => {
+    const manifest = TestBed.inject(RouteManifestService);
+    const network = TestBed.inject(NetworkStatusService);
+    const offlineDb = TestBed.inject(OfflineRouteDbService);
+    const settings = TestBed.inject(SettingsService);
+
+    settings.setSelectedRouteKey('ct');
+    network.setOnline(false);
+    vi.spyOn(offlineDb, 'isRouteCached').mockResolvedValue(true);
+
+    const manifestPromise = firstValueFrom(manifest.loadManifest());
+    httpTesting.expectOne('/data/routes.json').flush({ routes: [MOCK_ROUTE] });
+    await manifestPromise;
+
+    expect(manifest.activeRouteId()).toBe('ct');
+
+    const missing = await manifest.selectRoute('unknown-route', false);
+    expect(missing).toEqual({
+      ok: false,
+      reason: 'not-found',
+      message: expect.stringContaining('unknown-route')
+    });
+
+    vi.spyOn(offlineDb, 'isRouteCached').mockResolvedValue(false);
+    const uncached = await manifest.selectRoute('ct', false);
+    expect(uncached).toEqual({
+      ok: false,
+      reason: 'offline-uncached',
+      message: expect.stringContaining('Colorado Trail')
+    });
+  });
+
+  it('exposes high-precision exactDistanceMeters and exactProjectedMile in RouteProjectionService', () => {
+    const projection = TestBed.inject(RouteProjectionService);
+    const res = projection.projectOntoPoints(40.0001, -105.0, [
+      [40.0, -105.0, 1600, 0, 0],
+      [40.0, -104.9, 1600, 8.5, 5.28]
+    ]);
+
+    expect(res).not.toBeNull();
+    expect(res!.exactDistanceMeters).toBeGreaterThan(10);
+    expect(res!.exactDistanceMeters).toBeLessThan(12);
+    expect(res!.exactProjectedMile).toBeCloseTo(0, 6);
+  });
+
+  it('formats waypoint ETAs without Xh 60m rollover and preserves isWaterMatch contract', () => {
+    const loader = TestBed.inject(RouteLoaderService);
+    const settings = TestBed.inject(SettingsService);
+    const query = TestBed.inject(WaypointQueryService);
+
+    settings.setPaceMode('speed');
+    loader.places.set([
+      {
+        id: 'w1',
+        name: 'Spring',
+        category: 'water',
+        type: 'spring',
+        is_in_town: false,
+        location: { lat: 40, lon: -105 },
+        distance_to_trail_km: 0,
+        route_km: 16.09344,
+        route_mile: 10
+      }
+    ]);
+
+    // 10 miles at 5.005 mph = 1.998h -> rounds cleanly to '2h 00m' (never '1h 60m')
+    const result = query.calculateWaypointsAhead(0, 5.005, new Set(['grocery']));
+    expect(result.length).toBe(1);
+    expect(result[0].estimatedTimeFormatted).toBe('2h 00m');
+  });
+
+  it('persists loaded turns into offline route package via patchRoutePackage', async () => {
+    const loader = TestBed.inject(RouteLoaderService);
+    const offlineDb = TestBed.inject(OfflineRouteDbService);
+    const patchSpy = vi.spyOn(offlineDb, 'patchRoutePackage').mockResolvedValue();
+
+    loader.activeRouteId.set('ct');
+    loader.loadTurns('ct');
+
+    const req = httpTesting.expectOne('/data/routes/ct/turns.json');
+    req.flush([
+      {
+        mile: 1,
+        km: 1.6,
+        coordinates: [39.5, -105.1],
+        direction: 'right',
+        deflectionDeg: 90
+      }
+    ]);
+
+    expect(loader.turns().length).toBe(1);
+    expect(patchSpy).toHaveBeenCalledWith('ct', expect.any(Function));
+  });
+});

@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+svg text {
+  user-select: none;
+  -webkit-user-select: none;
+}

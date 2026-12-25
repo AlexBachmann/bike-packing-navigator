@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 24 - Indiana Pass (Course High Point) (CO)</name>
+  <description>Tour Divide 2025: Indiana Pass (Course High Point) (CO) (Summitville Road (NF-380) - Rio Grande National Forest). Includes 2.0 km approach warmup (km 3107.2-3109.2) followed by 28.9 km climb (+1149 m to 3631 m) on Compacted Hardpack (grade1). The highest elevation checkpoint on the entire Tour Divide at 11,913 ft (3,631 m). A grueling 18-mile climb past the historic Summitville mining ghost town.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Indiana Pass (Course High Point) (CO) - 2.0 km warmup (km 3107.2-3109.2) on Paved." />
+      <textevent timeoffset="280" message="Climb starts ahead: 28.9 km, +1149 m to Indiana Pass (Course High Point)!" />
+    </Warmup>
+    <SteadyState Duration="136" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Indiana Pass (Course High Point): 28.9 km to 3631 m. First pitch 2.1% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="76" Power="0.62" Cadence="85" />
+    <SteadyState Duration="176" Power="0.72" Cadence="85" />
+    <SteadyState Duration="166" Power="0.72" Cadence="85" />
+    <SteadyState Duration="174" Power="0.72" Cadence="85" />
+    <SteadyState Duration="152" Power="0.70" Cadence="85" />
+    <SteadyState Duration="164" Power="0.71" Cadence="85" />
+    <SteadyState Duration="164" Power="0.71" Cadence="85" />
+    <SteadyState Duration="155" Power="0.70" Cadence="85" />
+    <SteadyState Duration="164" Power="0.71" Cadence="85" />
+    <SteadyState Duration="166" Power="0.72" Cadence="85" />
+    <SteadyState Duration="212" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="25% up Indiana Pass (Course High Point) | km 3119.5 | 2675 m | 18.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="172" Power="0.90" Cadence="75" />
+    <SteadyState Duration="221" Power="0.93" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.4% for 3:41 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="190" Power="0.87" Cadence="75" />
+    <SteadyState Duration="372" Power="0.93" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.5% for 6:12 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="160" Power="0.87" Cadence="75" />
+    <SteadyState Duration="131" Power="0.81" Cadence="80" />
+    <SteadyState Duration="60" Power="0.62" Cadence="85" />
+    <SteadyState Duration="102" Power="0.75" Cadence="85" />
+    <SteadyState Duration="165" Power="0.88" Cadence="75" />
+    <SteadyState Duration="331" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="50% up Indiana Pass (Course High Point) | km 3125.6 | 3026 m | 12.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="188" Power="0.95" Cadence="75" />
+    <SteadyState Duration="178" Power="0.85" Cadence="80" />
+    <SteadyState Duration="175" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.8% for 2:55 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="136" Power="0.83" Cadence="80" />
+    <SteadyState Duration="294" Power="0.85" Cadence="80" />
+    <SteadyState Duration="124" Power="0.80" Cadence="80" />
+    <SteadyState Duration="141" Power="0.83" Cadence="80" />
+    <SteadyState Duration="116" Power="0.79" Cadence="80" />
+    <SteadyState Duration="102" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="75% up Indiana Pass (Course High Point) | km 3131.2 | 3367 m | 6.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="67" Power="0.62" Cadence="85" />
+    <SteadyState Duration="130" Power="0.81" Cadence="80" />
+    <SteadyState Duration="290" Power="0.85" Cadence="80" />
+    <SteadyState Duration="150" Power="0.85" Cadence="80" />
+    <SteadyState Duration="146" Power="0.84" Cadence="80" />
+    <SteadyState Duration="170" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.4% for 2:50 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="104" Power="0.73" Cadence="85" />
+    <SteadyState Duration="215" Power="0.77" Cadence="80" />
+    <SteadyState Duration="207" Power="0.72" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Indiana Pass (Course High Point) - 3631 m (11913 ft). The highest elevation checkpoint on the entire Tour Divide at 11,913..." />
+    </Cooldown>
+  </workout>
+</workout_file>

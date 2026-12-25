@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 30 - Black Range / Gila Crest (NM)</name>
+  <description>Tour Divide 2025: Black Range / Gila Crest (NM) (Forest Road 150 (North Star Mesa) - Gila National Forest). Includes 2.0 km approach warmup (km 4044.7-4046.7) followed by 12.6 km climb (+411 m to 2300 m) on Unpaved Gravel (grade2). Rugged, rocky crest at 7,546 ft along Forest Road 150 (North Star Mesa Rd), traversing deep granite canyons near the Aldo Leopold Wilderness.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="NM" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Black Range / Gila Crest (NM) - 2.0 km warmup (km 4044.7-4046.7) on Paved." />
+      <textevent timeoffset="280" message="Climb starts ahead: 12.6 km, +411 m to Black Range / Gila Crest!" />
+    </Warmup>
+    <SteadyState Duration="62" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Black Range / Gila Crest: 12.6 km to 2300 m. First pitch 0.0% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="119" Power="0.75" Cadence="85" />
+    <SteadyState Duration="81" Power="0.62" Cadence="85" />
+    <SteadyState Duration="128" Power="0.80" Cadence="80" />
+    <SteadyState Duration="187" Power="0.94" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.4% for 3:07 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="157" Power="0.87" Cadence="75" />
+    <SteadyState Duration="133" Power="0.82" Cadence="80">
+      <textevent timeoffset="0" message="25% up Black Range / Gila Crest | km 4049.9 | 1998 m | 9.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="185" Power="0.93" Cadence="75" />
+    <SteadyState Duration="127" Power="0.81" Cadence="80" />
+    <SteadyState Duration="157" Power="0.87" Cadence="75" />
+    <SteadyState Duration="236" Power="0.85" Cadence="80" />
+    <SteadyState Duration="170" Power="0.76" Cadence="85">
+      <textevent timeoffset="0" message="50% up Black Range / Gila Crest | km 4052.7 | 2159 m | 6.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="188" Power="0.79" Cadence="80" />
+    <SteadyState Duration="56" Power="0.62" Cadence="85" />
+    <SteadyState Duration="46" Power="0.62" Cadence="85" />
+    <SteadyState Duration="195" Power="0.96" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 9.1% for 3:15 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="96" Power="0.74" Cadence="85">
+      <textevent timeoffset="0" message="75% up Black Range / Gila Crest | km 4055.7 | 2242 m | 3.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="97" Power="0.75" Cadence="85" />
+    <SteadyState Duration="161" Power="0.75" Cadence="85" />
+    <SteadyState Duration="81" Power="0.71" Cadence="85" />
+    <SteadyState Duration="97" Power="0.74" Cadence="85" />
+    <SteadyState Duration="45" Power="0.50" Cadence="85" />
+    <SteadyState Duration="47" Power="0.78" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Black Range / Gila Crest - 2300 m (7546 ft). Rugged, rocky crest at 7,546 ft along Forest Road 150 (North Star Mesa Rd)..." />
+    </Cooldown>
+  </workout>
+</workout_file>

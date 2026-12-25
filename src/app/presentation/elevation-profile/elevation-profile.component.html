@@ -1,0 +1,350 @@
+<div class="space-y-4">
+  <div
+    class="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+  >
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="text-base" aria-hidden="true">📈</span>
+        <h2 class="font-bold text-white text-sm">Elevation Profile &amp; Pass Tracker</h2>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-0.5 font-mono">
+        @if (unit() === 'miles') {
+          Window: Mi {{ vm.activeWindow().start.toFixed(1) }} →
+          {{ vm.activeWindow().end.toFixed(1) }}
+        } @else {
+          Window: KM {{ formatKmFromMiles(vm.activeWindow().start) }} →
+          {{ formatKmFromMiles(vm.activeWindow().end) }}
+        }
+      </p>
+    </div>
+
+    <div
+      class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-mono shrink-0 overflow-x-auto no-scrollbar"
+    >
+      <button
+        type="button"
+        (click)="vm.setZoom('next10')"
+        class="px-2 py-1 rounded-md transition font-semibold cursor-pointer shrink-0"
+        [class]="
+          vm.zoomMode() === 'next10'
+            ? 'bg-emerald-500 text-slate-950 shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        "
+      >
+        @if (unit() === 'miles') {
+          10 mi
+        } @else {
+          10 km
+        }
+      </button>
+      <button
+        type="button"
+        (click)="vm.setZoom('next25')"
+        class="px-2 py-1 rounded-md transition font-semibold cursor-pointer shrink-0"
+        [class]="
+          vm.zoomMode() === 'next25'
+            ? 'bg-emerald-500 text-slate-950 shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        "
+      >
+        @if (unit() === 'miles') {
+          25 mi
+        } @else {
+          25 km
+        }
+      </button>
+      <button
+        type="button"
+        (click)="vm.setZoom('next50')"
+        class="px-2 py-1 rounded-md transition font-semibold cursor-pointer shrink-0"
+        [class]="
+          vm.zoomMode() === 'next50'
+            ? 'bg-emerald-500 text-slate-950 shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        "
+      >
+        @if (unit() === 'miles') {
+          50 mi
+        } @else {
+          50 km
+        }
+      </button>
+      <button
+        type="button"
+        (click)="vm.setZoom('next100')"
+        class="px-2 py-1 rounded-md transition font-semibold cursor-pointer shrink-0"
+        [class]="
+          vm.zoomMode() === 'next100'
+            ? 'bg-emerald-500 text-slate-950 shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        "
+      >
+        @if (unit() === 'miles') {
+          100 mi
+        } @else {
+          100 km
+        }
+      </button>
+      <button
+        type="button"
+        (click)="vm.setZoom('full')"
+        class="px-2 py-1 rounded-md transition font-semibold cursor-pointer shrink-0"
+        [class]="
+          vm.zoomMode() === 'full'
+            ? 'bg-emerald-500 text-slate-950 shadow-sm'
+            : 'text-slate-400 hover:text-white'
+        "
+      >
+        All
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-3 gap-2 text-center text-xs">
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-1.5 py-2">
+      <div class="text-[8.5px] uppercase font-mono text-slate-500 truncate">Rider Altitude</div>
+      <div
+        class="font-mono font-bold text-emerald-400 text-xs sm:text-sm mt-0.5 whitespace-nowrap tracking-tight"
+      >
+        @if (unit() === 'miles') {
+          {{ vm.currentRiderEle().feet.toLocaleString() }} ft
+        } @else {
+          {{ vm.currentRiderEle().meters.toLocaleString() }} m
+        }
+      </div>
+    </div>
+
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-1.5 py-2">
+      <div class="text-[8.5px] uppercase font-mono text-slate-500 truncate">Climb In Window</div>
+      <div
+        class="font-mono font-bold text-amber-400 text-xs sm:text-sm mt-0.5 whitespace-nowrap tracking-tight"
+      >
+        @if (unit() === 'miles') {
+          +{{ vm.chartStats().gainFeet.toLocaleString() }} ft
+        } @else {
+          +{{ vm.chartStats().gainMeters.toLocaleString() }} m
+        }
+      </div>
+    </div>
+
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-1.5 py-2">
+      <div class="text-[8.5px] uppercase font-mono text-slate-500 truncate">Elevation Range</div>
+      <div
+        class="font-mono font-bold text-cyan-400 text-[11px] sm:text-xs mt-0.5 whitespace-nowrap tracking-tight"
+      >
+        @if (unit() === 'miles') {
+          {{ vm.chartStats().minFeet }} - {{ vm.chartStats().maxFeet }} ft
+        } @else {
+          {{ vm.chartStats().minMeters }} - {{ vm.chartStats().maxMeters }} m
+        }
+      </div>
+    </div>
+  </div>
+
+  <app-elevation-profile-chart
+    [chartPoints]="vm.chartPoints()"
+    [linePathD]="vm.linePathD()"
+    [areaPathD]="vm.areaPathD()"
+    [gradientStops]="vm.gradientStops()"
+    [visiblePasses]="vm.visiblePasses()"
+    [riderSvgPos]="vm.riderSvgPos()"
+    [scrubData]="vm.scrubData()"
+    [scrubX]="vm.scrubX()"
+    [scrubY]="vm.scrubY()"
+    [popupSide]="vm.popupSide()"
+    [isPinned]="vm.isPinned()"
+    [unit]="unit()"
+    [chartStats]="vm.chartStats()"
+    [activeWindow]="vm.activeWindow()"
+    [svgWidth]="vm.svgWidth"
+    [svgHeight]="vm.svgHeight"
+    [padLeft]="vm.padLeft"
+    [padRight]="vm.padRight"
+    [padTop]="vm.padTop"
+    [padBottom]="vm.padBottom"
+    (chartMouseMove)="handleMouseMove($event)"
+    (chartClick)="handleClick($event)"
+    (chartTouchStart)="handleTouchStart($event)"
+    (chartTouchMove)="handleTouchMove($event)"
+    (chartMouseLeave)="onMouseLeave()"
+    (clearScrub)="vm.clearScrub($event)"
+    (jumpToMile)="jumpToMile($event)"
+  />
+
+  <div
+    class="bg-slate-900/60 border border-slate-800 rounded-xl p-2.5 flex items-center justify-around text-[10px] font-mono"
+  >
+    <div class="flex items-center gap-1.5">
+      <span class="w-3 h-2 rounded bg-emerald-500 inline-block" aria-hidden="true"></span>
+      <span class="text-slate-300">&lt; 4% Flat</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="w-3 h-2 rounded bg-yellow-500 inline-block" aria-hidden="true"></span>
+      <span class="text-slate-300">4-8% Moderate</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="w-3 h-2 rounded bg-orange-500 inline-block" aria-hidden="true"></span>
+      <span class="text-slate-300">8-12% Steep</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="w-3 h-2 rounded bg-rose-500 inline-block" aria-hidden="true"></span>
+      <span class="text-slate-300">&gt; 12% Extreme</span>
+    </div>
+  </div>
+
+  @if (vm.weatherService.currentWeather(); as weather) {
+    <div
+      class="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden shadow-lg transition-all"
+    >
+      <div
+        class="p-3 flex items-center justify-between cursor-pointer hover:bg-slate-800/40 transition-colors"
+        (click)="vm.isWeatherExpanded.set(!vm.isWeatherExpanded())"
+      >
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-2xl" aria-hidden="true">{{ weather.weatherIcon }}</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-white uppercase tracking-wider"
+                >Trail Weather</span
+              >
+              <span
+                class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800"
+              >
+                Next 24h
+              </span>
+            </div>
+            <div
+              class="text-[11px] text-slate-300 flex items-center gap-2 font-mono mt-0.5 truncate"
+            >
+              <span class="font-bold text-white">{{
+                unit() === 'miles' ? weather.tempF + '°F' : weather.tempC + '°C'
+              }}</span>
+              <span aria-hidden="true">•</span>
+              <span>{{ weather.weatherDescription }}</span>
+              <span aria-hidden="true">•</span>
+              <span class="text-cyan-400">
+                {{
+                  unit() === 'miles'
+                    ? weather.windSpeedMph + ' mph '
+                    : weather.windSpeedKmh + ' km/h '
+                }}{{ weather.windCardinal }}
+              </span>
+              @if (weather.precipitationMm > 0) {
+                <span aria-hidden="true">•</span>
+                <span class="text-rose-300 font-bold">
+                  <span aria-hidden="true">🌧️ </span>
+                  {{
+                    unit() === 'miles'
+                      ? weather.precipitationInches + 'in'
+                      : weather.precipitationMm + 'mm'
+                  }}
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition shrink-0 flex items-center gap-1"
+        >
+          <span>{{ vm.isWeatherExpanded() ? 'Hide' : '24h Forecast' }}</span>
+          <span aria-hidden="true">{{ vm.isWeatherExpanded() ? '▲' : '▼' }}</span>
+        </button>
+      </div>
+
+      @if (vm.isWeatherExpanded()) {
+        <div class="border-t border-slate-800 p-2 bg-slate-950/40">
+          <app-weather-forecast (close)="vm.isWeatherExpanded.set(false)" />
+        </div>
+      }
+    </div>
+  }
+
+  <div class="space-y-3">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+      <div>
+        <h3
+          class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-1.5"
+        >
+          <span aria-hidden="true">⛰️</span>
+          <span>Upcoming Climbs</span>
+        </h3>
+        <p class="text-[10px] text-slate-400 font-mono mt-0.5">
+          Climbs (&gt;500m @ &ge;5% or &gt;2km @ &ge;4%) &amp; iconic passes
+        </p>
+      </div>
+
+      <div
+        class="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 text-xs font-mono shrink-0"
+      >
+        <button
+          type="button"
+          (click)="vm.setClimbFilter('window')"
+          class="px-2.5 py-1 rounded-md transition font-semibold cursor-pointer shrink-0 text-[11px]"
+          [class]="
+            vm.climbFilter() === 'window'
+              ? 'bg-emerald-500 text-slate-950 shadow-sm font-bold'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          In Window ({{ vm.windowClimbsCount() }})
+        </button>
+        <button
+          type="button"
+          (click)="vm.setClimbFilter('upcoming')"
+          class="px-2.5 py-1 rounded-md transition font-semibold cursor-pointer shrink-0 text-[11px]"
+          [class]="
+            vm.climbFilter() === 'upcoming'
+              ? 'bg-emerald-500 text-slate-950 shadow-sm font-bold'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          Upcoming ({{ vm.upcomingClimbsCount() }})
+        </button>
+        <button
+          type="button"
+          (click)="vm.setClimbFilter('all')"
+          class="px-2.5 py-1 rounded-md transition font-semibold cursor-pointer shrink-0 text-[11px]"
+          [class]="
+            vm.climbFilter() === 'all'
+              ? 'bg-emerald-500 text-slate-950 shadow-sm font-bold'
+              : 'text-slate-400 hover:text-white'
+          "
+        >
+          All ({{ vm.dynamicClimbs().length }})
+        </button>
+      </div>
+    </div>
+
+    @if (vm.filteredClimbs().length === 0) {
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-6 text-center">
+        <span class="text-2xl block mb-2" aria-hidden="true">🏔️</span>
+        <p class="text-sm font-semibold text-slate-300">No climbs in this window</p>
+        <p class="text-xs text-slate-500 mt-1">
+          Try switching to the Upcoming or All filter, or zoom out the profile.
+        </p>
+        <button
+          type="button"
+          (click)="vm.setClimbFilter('upcoming')"
+          class="mt-3 px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-semibold hover:bg-emerald-500/30 transition cursor-pointer"
+        >
+          Show All Upcoming Climbs ({{ vm.upcomingClimbsCount() }})
+        </button>
+      </div>
+    } @else {
+      <div class="space-y-2.5">
+        @for (climb of vm.filteredClimbs(); track climb.id) {
+          <app-climb-card
+            [climb]="climb"
+            [unit]="unit()"
+            [isPowerMode]="vm.isPowerMode()"
+            [isWeatherExpanded]="vm.isClimbWeatherExpanded(climb.id)"
+            (jumpToMile)="jumpToMile($event)"
+            (toggleWeatherBreakdown)="vm.toggleClimbWeatherBreakdown($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</div>

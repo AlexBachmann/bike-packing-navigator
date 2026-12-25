@@ -34,6 +34,7 @@ from engine.enrichment.cache import APICache
 from engine.enrichment.milestones import generate_route_milestones
 from engine.enrichment.places import (
     Place,
+    PlaceLocation,
     fetch_places_along_route,
 )
 from engine.enrichment.water import extract_water_access
@@ -45,6 +46,7 @@ from engine.terrain.climbs import detect_climbs, is_curated_climb_list, load_cur
 from engine.terrain.passes import extract_mountain_passes, is_curated_pass_list, load_curated_passes
 from engine.terrain.surfaces import generate_route_surfaces
 from engine.utils.io import atomic_write_json, atomic_write_text, ensure_directory, read_json
+from engine.utils.spatial import TrackIndex
 from engine.utils.text import slugify
 
 logger = logging.getLogger(__name__)
@@ -713,6 +715,7 @@ def run_ingest(config: IngestConfig) -> IngestResult:
             existing_ids = {p.id for p in places}
             added = 0
             if towns:
+                track_index = TrackIndex([p.to_list_5d() for p in track.points])
                 for t in towns:
                     tid = t.get("id") or f"town_{slugify(t.get('name', 'Town'), sep='_')}"
                     if tid not in existing_ids:

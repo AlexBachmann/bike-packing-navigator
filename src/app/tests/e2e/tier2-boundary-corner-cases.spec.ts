@@ -5,17 +5,17 @@ import {
   createSamplePackage,
   ContractNetworkStatusService,
   ContractToastService,
-  ContractOfflineStorageService,
+  ContractOfflineRouteDbService,
   ContractTileCacheService,
   ContractRouteManifestService
 } from './test-harness';
-import { SettingsService } from '../../services/settings.service';
+import { SettingsService } from '../../framework/settings/settings.service';
 
 describe('Tier 2: Boundary & Corner Cases (Stress & Edge-Condition Testing)', () => {
   let manifestService: ContractRouteManifestService;
   let networkStatus: ContractNetworkStatusService;
   let toastService: ContractToastService;
-  let offlineStorage: ContractOfflineStorageService;
+  let offlineStorage: ContractOfflineRouteDbService;
   let tileCache: ContractTileCacheService;
   let settingsService: SettingsService;
 
@@ -23,7 +23,7 @@ describe('Tier 2: Boundary & Corner Cases (Stress & Edge-Condition Testing)', ()
     localStorage.clear();
     networkStatus = new ContractNetworkStatusService();
     toastService = new ContractToastService();
-    offlineStorage = new ContractOfflineStorageService();
+    offlineStorage = new ContractOfflineRouteDbService();
     tileCache = new ContractTileCacheService();
     manifestService = new ContractRouteManifestService(networkStatus, offlineStorage, toastService);
 

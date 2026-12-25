@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 18 - Sandstone Rim (CO)</name>
+  <description>Tour Divide 2025: Sandstone Rim (CO) (Sandstone Road (CR 82) - Routt National Forest). Includes 2.0 km approach warmup (km 2418.5-2420.5) followed by 5.1 km climb (+331 m to 2511 m) on Unpaved Gravel (grade2). Rugged sandstone plateau rim at 8,238 ft climbing out of the Little Snake River drainage past Brush Mountain Lodge.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Sandstone Rim (CO) - 2.0 km warmup (km 2418.5-2420.5) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 5.1 km, +331 m to Sandstone Rim!" />
+    </Warmup>
+    <SteadyState Duration="209" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! Sandstone Rim: 5.1 km to 2511 m. First pitch 3.5% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="141" Power="0.91" Cadence="75" />
+    <SteadyState Duration="173" Power="1.02" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 10.9% for 2:53 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="168" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="25% up Sandstone Rim | km 2422.2 | 2286 m | 3.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="148" Power="0.80" Cadence="80" />
+    <SteadyState Duration="151" Power="0.85" Cadence="80">
+      <textevent timeoffset="0" message="50% up Sandstone Rim | km 2423.3 | 2345 m | 2.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="120" Power="0.79" Cadence="80" />
+    <SteadyState Duration="176" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.6% for 2:56 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="161" Power="0.98" Cadence="70">
+      <textevent timeoffset="0" message="75% up Sandstone Rim | km 2424.8 | 2430 m | 0.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="158" Power="0.97" Cadence="70" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Sandstone Rim - 2511 m (8238 ft). Rugged sandstone plateau rim at 8,238 ft climbing out of the Little Snake River drainage..." />
+    </Cooldown>
+  </workout>
+</workout_file>

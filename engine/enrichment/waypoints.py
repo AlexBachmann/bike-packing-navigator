@@ -319,7 +319,7 @@ def project_waypoints_to_track(
                 prev = pts_5d[i - 1]
                 cum += haversine_distance_m(float(prev[0]), float(prev[1]), float(p[0]), float(p[1])) / 1000.0
             ele = float(p[2]) if len(p) > 2 else 0.0
-            normalized_pts.append([float(p[0]), float(p[1]), ele, cum, cum * 0.621371])
+            normalized_pts.append([float(p[0]), float(p[1]), ele, cum, km_to_miles(cum)])
         pts_5d = normalized_pts
 
     num_points = len(pts_5d)

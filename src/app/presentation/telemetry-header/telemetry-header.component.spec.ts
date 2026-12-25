@@ -1,0 +1,54 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TelemetryHeaderComponent } from './telemetry-header.component';
+
+describe('TelemetryHeaderComponent', () => {
+  let fixture: ComponentFixture<TelemetryHeaderComponent>;
+  let component: TelemetryHeaderComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [TelemetryHeaderComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(TelemetryHeaderComponent);
+    component = fixture.componentInstance;
+    fixture.componentRef.setInput('currentMile', 10);
+    fixture.componentRef.setInput('activeRouteId', 'tour-divide-2025');
+    fixture.componentRef.setInput('gpsState', {
+      enabled: false,
+      loading: false,
+      error: null,
+      latitude: null,
+      longitude: null,
+      previousLatitude: null,
+      previousLongitude: null,
+      accuracy: null,
+      speed: null,
+      heading: null,
+      lastUpdated: null,
+      projection: null
+    });
+    fixture.detectChanges();
+  });
+
+  it('renders simulator modal outside <header> stacking context', () => {
+    component.toggleSimulatorModal();
+    fixture.detectChanges();
+
+    const header = fixture.nativeElement.querySelector('header') as HTMLElement;
+    const modal = fixture.nativeElement.querySelector('[data-testid="simulator-modal"]') as HTMLElement;
+    expect(header).not.toBeNull();
+    expect(modal).not.toBeNull();
+    expect(header.contains(modal)).toBe(false);
+  });
+
+  it('clamps simulator speed input to >= 0', () => {
+    component.onSimSpeedChange(-25);
+    expect(component.simSpeedInput()).toBe(0);
+    component.onSimSpeedChange(30);
+    expect(component.simSpeedInput()).toBe(30);
+  });
+});

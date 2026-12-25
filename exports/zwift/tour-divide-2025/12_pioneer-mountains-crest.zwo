@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 12 - Pioneer Mountains Scenic Crest (MT)</name>
+  <description>Tour Divide 2025: Pioneer Mountains Scenic Crest (MT). Includes 2.0 km approach warmup (km 1235.0-1237.0) followed by 25.0 km climb (+428 m to 2393 m) on Paved. High crest at 7,851 ft along the Pioneer Mountains Scenic Byway connecting Wise River to Polaris through Beaverhead-Deerlodge National Forest.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="303" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Pioneer Mountains Scenic Crest (MT) - 2.0 km warmup (km 1235.0-1237.0) on Paved." />
+      <textevent timeoffset="283" message="Climb starts ahead: 25.0 km, +428 m to Pioneer Mountains Scenic Crest!" />
+    </Warmup>
+    <SteadyState Duration="113" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Pioneer Mountains Scenic Crest: 25.0 km to 2393 m. First pitch 0.8% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="168" Power="0.74" Cadence="85" />
+    <SteadyState Duration="106" Power="0.70" Cadence="85" />
+    <SteadyState Duration="77" Power="0.70" Cadence="85" />
+    <SteadyState Duration="112" Power="0.68" Cadence="85" />
+    <SteadyState Duration="56" Power="0.62" Cadence="85" />
+    <SteadyState Duration="78" Power="0.70" Cadence="85" />
+    <SteadyState Duration="59" Power="0.62" Cadence="85" />
+    <SteadyState Duration="117" Power="0.62" Cadence="85" />
+    <SteadyState Duration="86" Power="0.62" Cadence="85" />
+    <SteadyState Duration="168" Power="0.71" Cadence="85" />
+    <SteadyState Duration="150" Power="0.76" Cadence="80">
+      <textevent timeoffset="0" message="25% up Pioneer Mountains Scenic Crest | km 1245.1 | 2031 m | 16.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="131" Power="0.62" Cadence="85" />
+    <SteadyState Duration="144" Power="0.62" Cadence="85" />
+    <SteadyState Duration="144" Power="0.62" Cadence="85" />
+    <SteadyState Duration="73" Power="0.69" Cadence="85" />
+    <SteadyState Duration="64" Power="0.62" Cadence="85" />
+    <SteadyState Duration="96" Power="0.74" Cadence="85" />
+    <SteadyState Duration="63" Power="0.62" Cadence="85" />
+    <SteadyState Duration="112" Power="0.77" Cadence="80" />
+    <SteadyState Duration="254" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="50% up Pioneer Mountains Scenic Crest | km 1251.4 | 2113 m | 10.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="185" Power="0.82" Cadence="80" />
+    <SteadyState Duration="114" Power="0.78" Cadence="80" />
+    <SteadyState Duration="128" Power="0.88" Cadence="75" />
+    <SteadyState Duration="134" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.5% for 2:14 (Paved). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="128" Power="0.81" Cadence="80" />
+    <SteadyState Duration="84" Power="0.72" Cadence="85" />
+    <SteadyState Duration="121" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="75% up Pioneer Mountains Scenic Crest | km 1255.4 | 2309 m | 6.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="141" Power="0.69" Cadence="85" />
+    <SteadyState Duration="86" Power="0.72" Cadence="85" />
+    <SteadyState Duration="62" Power="0.62" Cadence="85" />
+    <SteadyState Duration="70" Power="0.62" Cadence="85" />
+    <SteadyState Duration="54" Power="0.62" Cadence="85" />
+    <SteadyState Duration="164" Power="0.71" Cadence="85" />
+    <SteadyState Duration="126" Power="0.71" Cadence="85" />
+    <SteadyState Duration="132" Power="0.77" Cadence="80" />
+    <SteadyState Duration="30" Power="0.70" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Pioneer Mountains Scenic Crest - 2393 m (7851 ft). High crest at 7,851 ft along the Pioneer Mountains Scenic Byway..." />
+    </Cooldown>
+  </workout>
+</workout_file>

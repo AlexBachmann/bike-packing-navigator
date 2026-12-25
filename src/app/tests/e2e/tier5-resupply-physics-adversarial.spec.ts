@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { TestBed } from '@angular/core/testing';
-import { ResupplyPhysicsService } from '../../services/resupply-physics.service';
-import { EtaPhysicsService } from '../../services/eta-physics.service';
-import { SettingsService } from '../../services/settings.service';
+import { ResupplyPhysicsService } from '../../framework/resupply/resupply-physics.service';
+import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
+import { SettingsService } from '../../framework/settings/settings.service';
 import {
   DEFAULT_DAY_SCHEDULE_CONFIG,
   DayScheduleConfig,
   DayScheduleSummary,
   NutrientProfile,
   NutrientTargets
-} from '../../models/resupply.model';
+} from '../../data/models/resupply.model';
 
 describe('Tier 5 Adversarial Stress Test: ResupplyPhysicsService & ResupplyModel', () => {
   let physicsService: ResupplyPhysicsService;

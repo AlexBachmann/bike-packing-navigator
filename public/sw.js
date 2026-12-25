@@ -23,21 +23,26 @@ function openAnalyticsDb() {
   });
 }
 
-function addRequestToDb(entry) {
-  return openAnalyticsDb().then((db) => {
+async function addRequestToDb(entry) {
+  let db = null;
+  try {
+    db = await openAnalyticsDb();
     if (!db) return;
-    return new Promise((resolve) => {
+    await new Promise((resolve) => {
       try {
         const tx = db.transaction(ANALYTICS_STORE_NAME, 'readwrite');
         const store = tx.objectStore(ANALYTICS_STORE_NAME);
         store.add(entry);
         tx.oncomplete = () => resolve();
         tx.onerror = () => resolve();
+        tx.onabort = () => resolve();
       } catch (e) {
         resolve();
       }
     });
-  });
+  } finally {
+    if (db) db.close();
+  }
 }
 
 function getAllQueuedRequests(db) {
@@ -48,6 +53,7 @@ function getAllQueuedRequests(db) {
       const req = store.getAll();
       req.onsuccess = () => resolve(req.result || []);
       req.onerror = () => resolve([]);
+      tx.onabort = () => resolve([]);
     } catch (e) {
       resolve([]);
     }
@@ -62,18 +68,44 @@ function deleteQueuedRequest(db, id) {
       store.delete(id);
       tx.oncomplete = () => resolve();
       tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
     } catch (e) {
       resolve();
     }
   });
 }
 
+async function clearQueuedAnalytics() {
+  let db = null;
+  try {
+    db = await openAnalyticsDb();
+    if (!db) return;
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(ANALYTICS_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(ANALYTICS_STORE_NAME);
+        store.clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+        tx.onabort = () => resolve();
+      } catch (e) {
+        resolve();
+      }
+    });
+  } catch (err) {
+    console.warn('[SW] Failed to clear offline analytics queue:', err);
+  } finally {
+    if (db) db.close();
+  }
+}
+
 let isReplaying = false;
 async function replayQueuedAnalytics() {
   if (isReplaying) return;
   isReplaying = true;
+  let db = null;
   try {
-    const db = await openAnalyticsDb();
+    db = await openAnalyticsDb();
     if (!db) return;
 
     const entries = await getAllQueuedRequests(db);
@@ -115,6 +147,7 @@ async function replayQueuedAnalytics() {
   } catch (err) {
     console.warn('[SW] Error during analytics replay:', err);
   } finally {
+    if (db) db.close();
     isReplaying = false;
   }
 }
@@ -122,9 +155,9 @@ async function replayQueuedAnalytics() {
 async function queueAnalyticsRequest(request) {
   try {
     let bodyText = null;
-    if (request.method === 'POST') {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
       try {
-        bodyText = await request.clone().text();
+        bodyText = await request.text();
       } catch (e) {}
     }
     const headersObj = {};
@@ -207,11 +240,11 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (
-    event.data &&
-    (event.data.type === 'FLUSH_OFFLINE_ANALYTICS' || event.data.type === 'SYNC_ANALYTICS')
-  ) {
+  if (!event.data) return;
+  if (event.data.type === 'FLUSH_OFFLINE_ANALYTICS' || event.data.type === 'SYNC_ANALYTICS') {
     event.waitUntil(replayQueuedAnalytics());
+  } else if (event.data.type === 'CLEAR_OFFLINE_ANALYTICS') {
+    event.waitUntil(clearQueuedAnalytics());
   }
 });
 
@@ -238,7 +271,10 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(SHELL_CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches
+              .open(SHELL_CACHE_NAME)
+              .then((cache) => cache.put(event.request, copy))
+              .catch(() => {});
           }
           return res;
         })
@@ -262,8 +298,14 @@ self.addEventListener('fetch', (event) => {
     (url.pathname.includes('/collect') || url.pathname.includes('/g/collect'));
 
   if (isGaCollect) {
+    let reqForQueue = null;
+    try {
+      reqForQueue = event.request.clone();
+    } catch {
+      reqForQueue = null;
+    }
     event.respondWith(
-      fetch(event.request.clone())
+      fetch(event.request)
         .then((response) => {
           // Opportunistically flush earlier queued requests if network succeeds
           replayQueuedAnalytics().catch(() => {});
@@ -271,7 +313,9 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(async () => {
           // Network failure / offline: serialize request into IndexedDB
-          await queueAnalyticsRequest(event.request);
+          if (reqForQueue) {
+            await queueAnalyticsRequest(reqForQueue);
+          }
           // Return synthetic accepted response so client gtag runtime doesn't error
           return new Response(JSON.stringify({ offlineQueued: true }), {
             status: 202,
@@ -368,6 +412,10 @@ self.addEventListener('fetch', (event) => {
   if (isSameOrigin || isFont) {
     // Skip websocket / dev server live reload connections
     if (url.pathname.startsWith('/ng-cli-ws') || url.pathname.startsWith('/vite-hmr')) {
+      return;
+    }
+    // Skip PMTiles archives (stored in IndexedDB by PmtilesStorageService; avoid 20-35MB duplication in CacheStorage)
+    if (url.pathname.toLowerCase().endsWith('.pmtiles')) {
       return;
     }
 

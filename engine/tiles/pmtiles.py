@@ -407,7 +407,7 @@ class PMTilesBuilder:
             tile_max_lat = -90.0
             for tid in sample_tids:
                 tz, tx, ty = tileid_to_zxy(tid)
-                w, s, e, n = tile_to_bounds(tz, tx, ty)
+                w, s, e, n = tile_to_bounds(zoom=tz, x=tx, y=ty)
                 tile_min_lon = min(tile_min_lon, w)
                 tile_min_lat = min(tile_min_lat, s)
                 tile_max_lon = max(tile_max_lon, e)
@@ -868,7 +868,7 @@ class PMTilesSectionSlicer:
                     detail_tiles = [tc for tc in sec_tiles if tc.z >= 7]
                     tiles_to_bound = detail_tiles if detail_tiles else sec_tiles
                     for tc in tiles_to_bound:
-                        w, s_lat, e, n = tile_to_bounds(tc.z, tc.x, tc.y)
+                        w, s_lat, e, n = tile_to_bounds(zoom=tc.z, x=tc.x, y=tc.y)
                         tile_min_lon = min(tile_min_lon, w)
                         tile_min_lat = min(tile_min_lat, s_lat)
                         tile_max_lon = max(tile_max_lon, e)

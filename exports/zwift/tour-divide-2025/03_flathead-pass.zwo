@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 03 - Flathead Pass (BC)</name>
+  <description>Tour Divide 2025: Flathead Pass (BC) (Flathead Pass FSR - Flathead River Wilderness). Includes 2.0 km approach warmup (km 277.3-279.3) followed by 17.3 km climb (+587 m to 1706 m) on Compacted Hardpack (grade1). Wilderness mountain pass traversing the Flathead Range along McEvoy Creek into the remote, grizzly-inhabited Flathead River basin.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="BC" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Flathead Pass (BC) - 2.0 km warmup (km 277.3-279.3) on Paved." />
+      <textevent timeoffset="280" message="Climb starts ahead: 17.3 km, +587 m to Flathead Pass!" />
+    </Warmup>
+    <SteadyState Duration="175" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Flathead Pass: 17.3 km to 1706 m. First pitch 2.2% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="88" Power="0.72" Cadence="85" />
+    <SteadyState Duration="118" Power="0.79" Cadence="80" />
+    <SteadyState Duration="174" Power="0.72" Cadence="85" />
+    <SteadyState Duration="156" Power="0.70" Cadence="85" />
+    <SteadyState Duration="161" Power="0.70" Cadence="85" />
+    <SteadyState Duration="107" Power="0.76" Cadence="80" />
+    <SteadyState Duration="60" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="25% up Flathead Pass | km 284.8 | 1242 m | 11.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="178" Power="0.72" Cadence="85" />
+    <SteadyState Duration="166" Power="0.71" Cadence="85" />
+    <SteadyState Duration="256" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="Surface shift at km 287.3: now on Compacted Hardpack (grade1) (4.5% grade)." />
+    </SteadyState>
+    <SteadyState Duration="194" Power="0.83" Cadence="80" />
+    <SteadyState Duration="146" Power="0.76" Cadence="85" />
+    <SteadyState Duration="125" Power="0.76" Cadence="80">
+      <textevent timeoffset="0" message="50% up Flathead Pass | km 289.7 | 1384 m | 6.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="104" Power="0.76" Cadence="85" />
+    <SteadyState Duration="80" Power="0.71" Cadence="85" />
+    <SteadyState Duration="151" Power="0.86" Cadence="75" />
+    <SteadyState Duration="253" Power="0.87" Cadence="75" />
+    <SteadyState Duration="375" Power="0.94" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.7% for 6:15 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="267" Power="0.95" Cadence="75">
+      <textevent timeoffset="0" message="75% up Flathead Pass | km 293.6 | 1593 m | 3.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="92" Power="0.73" Cadence="85" />
+    <SteadyState Duration="81" Power="0.71" Cadence="85" />
+    <SteadyState Duration="147" Power="0.79" Cadence="80" />
+    <SteadyState Duration="103" Power="0.69" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Flathead Pass - 1706 m (5597 ft). Wilderness mountain pass traversing the Flathead Range along McEvoy Creek into the..." />
+    </Cooldown>
+  </workout>
+</workout_file>

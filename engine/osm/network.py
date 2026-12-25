@@ -456,7 +456,7 @@ class OsmRoadNetwork:
                 tile_set.add(lonlat_to_tile(float(p[1]), float(p[0]), zoom))
             tiles = sorted(tile_set)
         else:
-            query_bbox = BoundingBox(-85.0, -180.0, 85.0, 180.0)
+            query_bbox = BoundingBox(-180.0, -85.0, 180.0, 85.0)
             tiles = get_intersecting_tiles(query_bbox, zoom)
 
         ways_by_osm_id: Dict[int, Dict[str, Any]] = defaultdict(lambda: {'class': 'track', 'props': {}, 'segments': []})
@@ -703,7 +703,7 @@ class OsmRoadNetwork:
             if len(w0_coords) >= 2:
                 best_d = float("inf")
                 for s_i in range(len(w0_coords) - 1):
-                    d_m, _, t_v, _ = dist_point_to_segment_m(
+                    d_m, t_v, _, _ = dist_point_to_segment_m(
                         p_start_lat, p_start_lon,
                         w0_coords[s_i][0], w0_coords[s_i][1],
                         w0_coords[s_i + 1][0], w0_coords[s_i + 1][1]
@@ -726,7 +726,7 @@ class OsmRoadNetwork:
             if len(w_end_coords) >= 2:
                 best_d = float("inf")
                 for s_i in range(len(w_end_coords) - 1):
-                    d_m, _, t_v, _ = dist_point_to_segment_m(
+                    d_m, t_v, _, _ = dist_point_to_segment_m(
                         p_end_lat, p_end_lon,
                         w_end_coords[s_i][0], w_end_coords[s_i][1],
                         w_end_coords[s_i + 1][0], w_end_coords[s_i + 1][1]

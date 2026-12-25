@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 19 - Lynx Pass (CO)</name>
+  <description>Tour Divide 2025: Lynx Pass (CO) (Lynx Pass Rd (NF-270) - Routt National Forest). Includes 2.0 km approach warmup (km 2539.4-2541.4) followed by 3.2 km climb (+91 m to 2783 m) on Unpaved Gravel (grade2). High mountain pass at 9,131 ft traversing dense lodgepole pine and subalpine spruce in the northern Gore Range of Routt National Forest.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="461" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Lynx Pass (CO) - 2.0 km warmup (km 2539.4-2541.4) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="441" message="Climb starts ahead: 3.2 km, +91 m to Lynx Pass!" />
+    </Warmup>
+    <SteadyState Duration="253" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! Lynx Pass: 3.2 km to 2783 m. First pitch 4.2% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="108" Power="0.77" Cadence="80">
+      <textevent timeoffset="0" message="25% up Lynx Pass | km 2542.4 | 2734 m | 2.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="112" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="50% up Lynx Pass | km 2542.9 | 2750 m | 1.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="54" Power="0.62" Cadence="85" />
+    <SteadyState Duration="84" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="75% up Lynx Pass | km 2543.9 | 2762 m | 0.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="54" Power="0.82" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Lynx Pass - 2783 m (9131 ft). High mountain pass at 9,131 ft traversing dense lodgepole pine and subalpine spruce in the..." />
+    </Cooldown>
+  </workout>
+</workout_file>

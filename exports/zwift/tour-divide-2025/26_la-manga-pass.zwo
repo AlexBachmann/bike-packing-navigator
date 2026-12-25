@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 26 - La Manga Pass (CO)</name>
+  <description>Tour Divide 2025: La Manga Pass (CO) (Conejos River FSR - Rio Grande National Forest). Includes 2.0 km approach warmup (km 3212.5-3214.5) followed by 9.6 km climb (+481 m to 3119 m) on Paved. Scenic alpine pass at 10,233 ft in the San Juan Mountains climbing out of the Conejos River gorge towards the New Mexico border.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="La Manga Pass (CO) - 2.0 km warmup (km 3212.5-3214.5) on Compacted Hardpack (grade1)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 9.6 km, +481 m to La Manga Pass!" />
+    </Warmup>
+    <SteadyState Duration="253" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! La Manga Pass: 9.6 km to 3119 m. First pitch 4.8% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="143" Power="0.79" Cadence="80" />
+    <SteadyState Duration="212" Power="0.86" Cadence="75" />
+    <SteadyState Duration="229" Power="0.88" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.2% for 3:49 (Paved). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="169" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="25% up La Manga Pass | km 3217.5 | 2807 m | 6.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="231" Power="0.78" Cadence="80" />
+    <SteadyState Duration="184" Power="0.81" Cadence="80" />
+    <SteadyState Duration="192" Power="0.87" Cadence="75">
+      <textevent timeoffset="0" message="50% up La Manga Pass | km 3219.7 | 2920 m | 4.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="188" Power="0.94" Cadence="70" />
+    <SteadyState Duration="169" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.7% for 2:49 (Paved). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="213" Power="0.77" Cadence="80">
+      <textevent timeoffset="0" message="75% up La Manga Pass | km 3221.3 | 3046 m | 2.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="201" Power="0.75" Cadence="80" />
+    <SteadyState Duration="108" Power="0.62" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! La Manga Pass - 3119 m (10233 ft). Scenic alpine pass at 10,233 ft in the San Juan Mountains climbing out of the Conejos..." />
+    </Cooldown>
+  </workout>
+</workout_file>

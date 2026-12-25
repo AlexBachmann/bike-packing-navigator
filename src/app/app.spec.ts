@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { App } from './app';
-import { RouteDataService } from './services/route-data.service';
+import { RouteDataService } from './framework/route/route-data.service';
 
 describe('App', () => {
   let app: App;
@@ -65,7 +65,7 @@ describe('App', () => {
   });
 
   afterEach(() => {
-    app.ngOnDestroy();
+    app.vm.ngOnDestroy();
     app.unit.set('miles');
     localStorage.clear();
   });
@@ -194,6 +194,7 @@ describe('App', () => {
   it('should persist current location in localStorage and restore on load', () => {
     app.manifestService.selectRoute('tour-divide-2025');
     app.setMile(175.4);
+    app.settings.flushPendingPersist();
 
     const raw = JSON.parse(localStorage.getItem('tour_divide_user_settings')!);
     expect(raw.currentLocationMile).toBe(175.4);
@@ -211,7 +212,8 @@ describe('App', () => {
     await app.selectRoute('colorado-trail');
     expect(app.currentMile()).toBe(0.0);
 
-    // Also check localStorage
+    // Also check localStorage (after flushing debounced location persistence)
+    app.settings.flushPendingPersist();
     const raw = JSON.parse(localStorage.getItem('tour_divide_user_settings')!);
     expect(raw.currentLocationMile).toBe(0.0);
     expect(raw.routeLocations['colorado-trail']).toBe(0.0);
@@ -343,7 +345,7 @@ describe('App', () => {
       expect(app.selectedCategories().has('grocery')).toBe(true);
 
       // Pointer up and click should be suppressed
-      app.handleCategoryPointerUp({} as any);
+      app.handleCategoryPointerUp();
       app.handleCategoryClick('town', { preventDefault: () => {} } as any);
 
       // Town must remain deselected!
@@ -360,7 +362,7 @@ describe('App', () => {
 
       // Release after 100ms
       await new Promise((resolve) => setTimeout(resolve, 100));
-      app.handleCategoryPointerUp({} as any);
+      app.handleCategoryPointerUp();
       expect(app.holdingCategory()).toBeNull();
 
       // Click event fires
@@ -812,7 +814,7 @@ describe('App', () => {
         timestamp: Date.now()
       } as unknown as GeolocationPosition;
 
-      app.handleLocationSuccess(mockPosition);
+      app.geolocation.handleLocationSuccess(mockPosition);
       expect(app.gpsState().enabled).toBe(false);
       expect(app.gpsState().latitude).toBeNull();
     });
@@ -828,7 +830,7 @@ describe('App', () => {
         TIMEOUT: 3
       } as unknown as GeolocationPositionError;
 
-      app.handleLocationError(mockError, true);
+      app.geolocation.handleLocationError(mockError, true);
       expect(app.gpsState().error).toBeNull();
     });
 
@@ -836,7 +838,7 @@ describe('App', () => {
       app.gpsState.update((s) => ({ ...s, enabled: true }));
 
       // Position 1: start at (40.0, -105.0)
-      app.handleLocationSuccess({
+      app.geolocation.handleLocationSuccess({
         coords: {
           latitude: 40.0,
           longitude: -105.0,
@@ -855,7 +857,7 @@ describe('App', () => {
       expect(app.gpsState().heading).toBeNull();
 
       // Position 2: move North to (40.001, -105.0), ~110m distance
-      app.handleLocationSuccess({
+      app.geolocation.handleLocationSuccess({
         coords: {
           latitude: 40.001,
           longitude: -105.0,
@@ -876,7 +878,7 @@ describe('App', () => {
       app.gpsState.update((s) => ({ ...s, enabled: true }));
 
       // Stationary with compass heading 245°
-      app.handleLocationSuccess({
+      app.geolocation.handleLocationSuccess({
         coords: {
           latitude: 40.0,
           longitude: -105.0,
@@ -894,7 +896,7 @@ describe('App', () => {
       app.gpsState.update((s) => ({ ...s, enabled: true, heading: 90 }));
 
       // Position 1: (40.0, -105.0)
-      app.handleLocationSuccess({
+      app.geolocation.handleLocationSuccess({
         coords: {
           latitude: 40.0,
           longitude: -105.0,
@@ -906,7 +908,7 @@ describe('App', () => {
       } as unknown as GeolocationPosition);
 
       // Position 2: tiny displacement of 0.1m (jitter while moving slowly)
-      app.handleLocationSuccess({
+      app.geolocation.handleLocationSuccess({
         coords: {
           latitude: 40.000001,
           longitude: -105.0,

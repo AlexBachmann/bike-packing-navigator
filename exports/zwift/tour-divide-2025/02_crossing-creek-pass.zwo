@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 02 - Crossing Creek Pass (Koko Claims) (BC)</name>
+  <description>Tour Divide 2025: Crossing Creek Pass (Koko Claims) (BC) (Elk Valley Forest Service Road / Koko Claims - Elk Valley / Crossing Creek). Includes 2.0 km approach warmup (km 156.4-158.4) followed by 8.9 km climb (+764 m to 2049 m) on Compacted Hardpack (grade1). Infamous in Tour Divide lore as the summit of the notorious 'Koko Claims' hike-a-bike on Elk Valley Forest Service Road. The steep, washed-out upper track is littered with loose baby-head boulders, forcing nearly all loaded riders off their bikes into an arduous push. Prime grizzly bear corridor.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="BC" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Crossing Creek Pass (Koko Claims) (BC) - 2.0 km warmup (km 156.4-158.4) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 8.9 km, +764 m to Crossing Creek Pass (Koko Claims)!" />
+    </Warmup>
+    <SteadyState Duration="329" Power="0.92" Cadence="75">
+      <textevent timeoffset="0" message="Climb starts! Crossing Creek Pass (Koko Claims): 8.9 km to 2049 m. First pitch 8.2% (Compacted Hardpack (grade1))." />
+    </SteadyState>
+    <SteadyState Duration="121" Power="0.85" Cadence="80" />
+    <SteadyState Duration="79" Power="0.74" Cadence="85" />
+    <SteadyState Duration="128" Power="0.87" Cadence="75" />
+    <SteadyState Duration="137" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.4% for 2:17 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="238" Power="0.81" Cadence="80" />
+    <SteadyState Duration="180" Power="0.85" Cadence="80">
+      <textevent timeoffset="0" message="25% up Crossing Creek Pass (Koko Claims) | km 161.8 | 1492 m | 5.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="152" Power="0.95" Cadence="75" />
+    <SteadyState Duration="146" Power="0.93" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.3% for 2:26 (Compacted Hardpack (grade1)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="152" Power="0.94" Cadence="75" />
+    <SteadyState Duration="158" Power="0.96" Cadence="70">
+      <textevent timeoffset="0" message="50% up Crossing Creek Pass (Koko Claims) | km 163.6 | 1632 m | 3.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="203" Power="1.12" Cadence="70" />
+    <SteadyState Duration="445" Power="1.12" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 17.1% for 7:25 (Compacted Hardpack (grade1)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="205" Power="0.98" Cadence="70">
+      <textevent timeoffset="0" message="75% up Crossing Creek Pass (Koko Claims) | km 165.2 | 1870 m | 2.1 km left." />
+    </SteadyState>
+    <SteadyState Duration="199" Power="0.88" Cadence="75" />
+    <SteadyState Duration="219" Power="1.03" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 11.4% for 3:39 (Compacted Hardpack (grade1)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="138" Power="0.82" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Crossing Creek Pass (Koko Claims) - 2049 m (6722 ft). Infamous in Tour Divide lore as the summit of the notorious 'Koko..." />
+    </Cooldown>
+  </workout>
+</workout_file>

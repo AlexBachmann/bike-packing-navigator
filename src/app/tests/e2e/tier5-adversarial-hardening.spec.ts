@@ -1,9 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-import { RouteManifestService, syncRouteKeyToUrl } from '../../services/route-manifest.service';
-import { RouteDataService } from '../../services/route-data.service';
-import { OfflineStorageService } from '../../services/offline-storage.service';
+import { RouteManifestService, syncRouteKeyToUrl } from '../../framework/route/route-manifest.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
+import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
 import {
   TileCacheService,
   lat2tile,
@@ -11,17 +11,17 @@ import {
   tile2lat,
   tile2lon,
   getTileUrlsForCoordinate
-} from '../../services/tile-cache.service';
-import { NetworkStatusService } from '../../services/network-status.service';
-import { ToastService } from '../../services/toast.service';
-import { EtaPhysicsService } from '../../services/eta-physics.service';
-import { SettingsService } from '../../services/settings.service';
-import { RouteSummary, RouteDataPackage } from '../../models/route.model';
+} from '../../system/storage/tile-cache.service';
+import { NetworkStatusService } from '../../system/network/network-status.service';
+import { ToastService } from '../../framework/notifications/toast.service';
+import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
+import { SettingsService } from '../../framework/settings/settings.service';
+import { RouteSummary, RouteDataPackage } from '../../data/models/route.model';
 
 describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stress Verification)', () => {
   let manifestService: RouteManifestService;
   let routeDataService: RouteDataService;
-  let offlineStorage: OfflineStorageService;
+  let offlineStorage: OfflineRouteDbService;
   let tileCache: TileCacheService;
   let networkStatus: NetworkStatusService;
   let toastService: ToastService;
@@ -57,7 +57,7 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
         provideHttpClientTesting(),
         RouteManifestService,
         RouteDataService,
-        OfflineStorageService,
+        OfflineRouteDbService,
         TileCacheService,
         NetworkStatusService,
         ToastService,
@@ -68,7 +68,7 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
 
     manifestService = TestBed.inject(RouteManifestService);
     routeDataService = TestBed.inject(RouteDataService);
-    offlineStorage = TestBed.inject(OfflineStorageService);
+    offlineStorage = TestBed.inject(OfflineRouteDbService);
     tileCache = TestBed.inject(TileCacheService);
     networkStatus = TestBed.inject(NetworkStatusService);
     toastService = TestBed.inject(ToastService);
@@ -81,11 +81,17 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
   });
 
   afterEach(async () => {
-    httpMock.verify();
-    TestBed.resetTestingModule();
-    localStorage.clear();
-    await offlineStorage.clearAll();
-    await tileCache.clearTileCache();
+    try {
+      for (const req of httpMock.match('/data/routes/tour-divide-2025/turns.json')) {
+        req.flush([]);
+      }
+      httpMock.verify();
+    } finally {
+      TestBed.resetTestingModule();
+      localStorage.clear();
+      await offlineStorage.clearAll();
+      await tileCache.clearTileCache();
+    }
   });
 
   // ==========================================================================
@@ -96,14 +102,12 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
       manifestService.availableRoutes.set([mockRouteSummary]);
       const maliciousPayload = '<script>alert("xss")</script>';
 
-      const success = await manifestService.selectRoute(maliciousPayload, false);
-      expect(success).toBe(false);
+      const res = await manifestService.selectRoute(maliciousPayload, false);
+      expect(res.ok).toBe(false);
+      expect(res.reason).toBe('not-found');
       expect(manifestService.activeRouteId()).toBeNull();
-
-      const toasts = toastService.activeToasts();
-      expect(toasts.length).toBe(1);
-      expect(toasts[0].type).toBe('warning');
-      expect(toasts[0].message).toContain('not recognized');
+      expect(manifestService.lastError()).toContain('not recognized');
+      expect(res.message).toContain('not recognized');
     });
 
     it('1.2 should treat empty string route key as null (navigating to welcome screen)', async () => {
@@ -112,8 +116,8 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
       expect(manifestService.activeRouteId()).toBe('tour-divide-2025');
 
       // Empty string should unload route
-      const success = await manifestService.selectRoute('', false);
-      expect(success).toBe(true);
+      const res = await manifestService.selectRoute('', false);
+      expect(res.ok).toBe(true);
       expect(manifestService.activeRouteId()).toBeNull();
       expect(settingsService.selectedRouteKey()).toBeNull();
     });
@@ -128,8 +132,8 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
       ];
 
       for (const key of traversalKeys) {
-        const success = await manifestService.selectRoute(key, false);
-        expect(success).toBe(false);
+        const res = await manifestService.selectRoute(key, false);
+        expect(res.ok).toBe(false);
         expect(manifestService.activeRouteId()).toBeNull();
       }
     });
@@ -139,8 +143,8 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
       const nullByteKeys = ['tour-divide-2025\0.json', 'colorado-trail%00', '\n\r'];
 
       for (const key of nullByteKeys) {
-        const success = await manifestService.selectRoute(key, false);
-        expect(success).toBe(false);
+        const res = await manifestService.selectRoute(key, false);
+        expect(res.ok).toBe(false);
         expect(manifestService.activeRouteId()).toBeNull();
       }
     });

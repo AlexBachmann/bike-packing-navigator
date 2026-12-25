@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 15 - Union Pass (WY)</name>
+  <description>Tour Divide 2025: Union Pass (WY) (Union Pass Road (NF-600) - Bridger-Teton / Shoshone National Forest). Includes 2.0 km approach warmup (km 1830.7-1832.7) followed by 7.4 km climb (+326 m to 2972 m) on Unpaved Gravel (grade2). Historic 9,751-ft Continental Divide pass in the Wind River Range where waters divide between the Columbia, Colorado, and Mississippi river systems.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="WY" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Union Pass (WY) - 2.0 km warmup (km 1830.7-1832.7) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 7.4 km, +326 m to Union Pass!" />
+    </Warmup>
+    <SteadyState Duration="65" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Union Pass: 7.4 km to 2972 m. First pitch 1.3% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="46" Power="0.62" Cadence="85" />
+    <SteadyState Duration="101" Power="0.80" Cadence="80" />
+    <SteadyState Duration="199" Power="0.97" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 9.4% for 3:19 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="110" Power="0.82" Cadence="80" />
+    <SteadyState Duration="74" Power="0.70" Cadence="85">
+      <textevent timeoffset="0" message="25% up Union Pass | km 1834.8 | 2731 m | 5.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="88" Power="0.73" Cadence="85" />
+    <SteadyState Duration="55" Power="0.62" Cadence="85" />
+    <SteadyState Duration="112" Power="0.83" Cadence="80" />
+    <SteadyState Duration="125" Power="0.87" Cadence="75" />
+    <SteadyState Duration="101" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="50% up Union Pass | km 1837.1 | 2785 m | 3.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="239" Power="1.09" Cadence="70" />
+    <SteadyState Duration="176" Power="1.03" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 11.3% for 2:56 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="155" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="75% up Union Pass | km 1838.4 | 2913 m | 1.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="166" Power="0.83" Cadence="80" />
+    <SteadyState Duration="64" Power="0.76" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Union Pass - 2972 m (9751 ft). Historic 9,751-ft Continental Divide pass in the Wind River Range where waters divide..." />
+    </Cooldown>
+  </workout>
+</workout_file>

@@ -27,7 +27,7 @@ from engine.utils.geo import (
     initial_bearing,
 )
 from engine.utils.spatial import BoundingBox
-from engine.utils.units import km_to_miles
+from engine.utils.units import METERS_PER_DEGREE_LAT, km_to_miles, miles_to_km
 
 
 @dataclass(frozen=True)
@@ -633,19 +633,19 @@ def map_guidance_to_canonical(
             p1 = canonical_points[i]
             p2 = canonical_points[i + 1]
 
-            dx = (p2[1] - p1[1]) * 111139.0 * cos_lat
-            dy = (p2[0] - p1[0]) * 111139.0
+            dx = (p2[1] - p1[1]) * METERS_PER_DEGREE_LAT * cos_lat
+            dy = (p2[0] - p1[0]) * METERS_PER_DEGREE_LAT
             seg_len_sq = dx * dx + dy * dy
 
-            gx = (glon - p1[1]) * 111139.0 * cos_lat
-            gy = (glat - p1[0]) * 111139.0
+            gx = (glon - p1[1]) * METERS_PER_DEGREE_LAT * cos_lat
+            gy = (glat - p1[0]) * METERS_PER_DEGREE_LAT
 
             t = 0.0 if seg_len_sq <= 1e-6 else max(0.0, min(1.0, (gx * dx + gy * dy) / seg_len_sq))
 
-            proj_x = p1[1] * 111139.0 * cos_lat + t * dx
-            proj_y = p1[0] * 111139.0 + t * dy
-            g_x = glon * 111139.0 * cos_lat
-            g_y = glat * 111139.0
+            proj_x = p1[1] * METERS_PER_DEGREE_LAT * cos_lat + t * dx
+            proj_y = p1[0] * METERS_PER_DEGREE_LAT + t * dy
+            g_x = glon * METERS_PER_DEGREE_LAT * cos_lat
+            g_y = glat * METERS_PER_DEGREE_LAT
 
             d_sq = (g_x - proj_x) ** 2 + (g_y - proj_y) ** 2
             if d_sq < best_d_sq:
@@ -660,22 +660,22 @@ def map_guidance_to_canonical(
         if best_d_sq > 250000.0:
             for i in range(0, r_len - 1, 5):
                 p_mid = canonical_points[i]
-                dlat = (p_mid[0] - glat) * 111139.0
-                dlon = (p_mid[1] - glon) * 111139.0 * cos_lat
+                dlat = (p_mid[0] - glat) * METERS_PER_DEGREE_LAT
+                dlon = (p_mid[1] - glon) * METERS_PER_DEGREE_LAT * cos_lat
                 if dlat * dlat + dlon * dlon < best_d_sq:
                     for j in range(max(0, i - 10), min(r_len - 1, i + 10)):
                         p1 = canonical_points[j]
                         p2 = canonical_points[j + 1]
-                        dx = (p2[1] - p1[1]) * 111139.0 * cos_lat
-                        dy = (p2[0] - p1[0]) * 111139.0
+                        dx = (p2[1] - p1[1]) * METERS_PER_DEGREE_LAT * cos_lat
+                        dy = (p2[0] - p1[0]) * METERS_PER_DEGREE_LAT
                         seg_len_sq = dx * dx + dy * dy
-                        gx = (glon - p1[1]) * 111139.0 * cos_lat
-                        gy = (glat - p1[0]) * 111139.0
+                        gx = (glon - p1[1]) * METERS_PER_DEGREE_LAT * cos_lat
+                        gy = (glat - p1[0]) * METERS_PER_DEGREE_LAT
                         t = 0.0 if seg_len_sq <= 1e-6 else max(0.0, min(1.0, (gx * dx + gy * dy) / seg_len_sq))
-                        proj_x = p1[1] * 111139.0 * cos_lat + t * dx
-                        proj_y = p1[0] * 111139.0 + t * dy
-                        g_x = glon * 111139.0 * cos_lat
-                        g_y = glat * 111139.0
+                        proj_x = p1[1] * METERS_PER_DEGREE_LAT * cos_lat + t * dx
+                        proj_y = p1[0] * METERS_PER_DEGREE_LAT + t * dy
+                        g_x = glon * METERS_PER_DEGREE_LAT * cos_lat
+                        g_y = glat * METERS_PER_DEGREE_LAT
                         d_sq = (g_x - proj_x) ** 2 + (g_y - proj_y) ** 2
                         if d_sq < best_d_sq:
                             best_d_sq = d_sq
@@ -690,7 +690,7 @@ def map_guidance_to_canonical(
         # Enforce non-decreasing monotonicity
         if best_mi < prev_can_mi:
             best_mi = prev_can_mi
-            best_km = prev_can_mi * 1.609344
+            best_km = miles_to_km(prev_can_mi)
         else:
             prev_can_mi = best_mi
 

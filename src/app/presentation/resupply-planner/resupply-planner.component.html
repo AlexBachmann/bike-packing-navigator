@@ -1,0 +1,400 @@
+<div class="space-y-4 text-slate-100">
+  @if (vm.showPwaBanner()) {
+    <div
+      class="bg-amber-950/80 border border-amber-500/80 rounded-2xl p-3 sm:p-4 text-amber-100 shadow-xl backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in"
+      role="alert"
+    >
+      <div class="flex items-start gap-3">
+        <span class="text-2xl shrink-0 mt-0.5" aria-hidden="true">⚠️</span>
+        <div class="text-xs leading-relaxed">
+          <span class="font-bold">Running in browser mode:</span>
+          Mobile browsers may purge settings &amp; recipe data after 7 days without internet. Install
+          this app to your home screen for permanent offline storage!
+        </div>
+      </div>
+      <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+        <button
+          type="button"
+          (click)="vm.triggerPwaInstall()"
+          class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md transition active:scale-95 cursor-pointer"
+        >
+          Install App
+        </button>
+        <button
+          type="button"
+          (click)="vm.dismissPwaBanner()"
+          class="p-1 rounded-lg hover:bg-amber-800/50 text-amber-300 hover:text-amber-100 transition cursor-pointer"
+          aria-label="Dismiss banner"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  }
+
+  <div
+    class="flex items-center justify-between bg-slate-900/90 rounded-2xl p-1.5 border border-slate-800 shadow-lg backdrop-blur-sm"
+  >
+    <div class="flex items-center gap-1.5 flex-1">
+      <button
+        type="button"
+        (click)="vm.activeView.set('builder')"
+        class="flex-1 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+        [class]="
+          vm.activeView() === 'builder'
+            ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-950/40'
+            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+        "
+      >
+        <span aria-hidden="true">🍱</span>
+        <span>Resupply Plan</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="vm.activeView.set('shopping-list')"
+        class="flex-1 py-2 px-3 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer"
+        [class]="
+          vm.activeView() === 'shopping-list'
+            ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-950/40'
+            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+        "
+      >
+        <span aria-hidden="true">🛒</span>
+        <span>Shopping List</span>
+        @if (vm.totalGroceryItemsCount() > 0) {
+          <span
+            class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-black"
+            [class]="
+              vm.activeView() === 'shopping-list'
+                ? 'bg-slate-950 text-emerald-400'
+                : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+            "
+          >
+            {{ vm.totalGroceryItemsCount() }}
+          </span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (vm.activeView() === 'builder') {
+    <app-resupply-distance-selector
+      [upcomingStops]="vm.upcomingStops()"
+      [selectedStopId]="vm.selectedStopId()"
+      [distanceSelectionMode]="vm.distanceSelectionMode()"
+      [targetDistance]="vm.targetDistance()"
+      [unit]="unit()"
+      [distancePresets]="vm.distancePresets()"
+      (selectStop)="vm.selectStop($event)"
+      (modeChange)="vm.distanceSelectionMode.set($event)"
+      (distanceChange)="vm.setCustomDistance($event)"
+      (adjustDistance)="vm.adjustDistance($event)"
+    />
+
+    <app-resupply-nutrient-demands
+      [dailyRidingPercent]="vm.dailyRidingPercent()"
+      [targetSleepHours]="vm.targetSleepHours()"
+      [dayScheduleSummary]="vm.dayScheduleSummary()"
+      [nutrientTargets]="vm.nutrientTargets()"
+      [safetyBufferPercent]="vm.safetyBufferPercent()"
+      [riderPowerWatts]="vm.settings.riderPowerWatts()"
+      [totalSystemMassKg]="vm.settings.totalSystemMassKg()"
+      [displaySpeed]="vm.settings.displaySpeed()"
+      [speedUnit]="vm.settings.speedUnit()"
+      (ridingPercentChange)="vm.onRidingPercentChange($event)"
+      (sleepHoursChange)="vm.onSleepHoursChange($event)"
+      (adjustBufferPercent)="vm.adjustBufferPercent($event)"
+      (adjustCalories)="vm.adjustCalories($event)"
+    />
+
+    <app-resupply-fulfillment-gauges [fulfillment]="vm.fulfillment()" [compact]="false" />
+
+    <section
+      class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 shadow-xl backdrop-blur-sm space-y-4"
+    >
+      <app-resupply-fulfillment-gauges [fulfillment]="vm.fulfillment()" [compact]="true" />
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2
+            class="text-sm font-black uppercase tracking-wider text-slate-300 flex items-center gap-2"
+          >
+            <span aria-hidden="true">🥪</span>
+            <span>Select Recipes &amp; Quantities</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Select the recipes and quantities you want to buy in this resupply
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button
+            type="button"
+            (click)="vm.openAddModal()"
+            class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition active:scale-95 flex items-center gap-1 cursor-pointer"
+          >
+            <span aria-hidden="true">+</span>
+            <span>Add Recipe</span>
+          </button>
+          <button
+            type="button"
+            (click)="vm.openResetModal()"
+            class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition active:scale-95 cursor-pointer"
+            title="Reset selections and quantities to zero"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div
+          class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 text-xs font-semibold flex-1"
+        >
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('all')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer"
+            [class]="
+              vm.recipeFilter() === 'all'
+                ? 'bg-slate-800 text-emerald-400 font-bold border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+          >
+            All
+          </button>
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('meal')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer"
+            [class]="
+              vm.recipeFilter() === 'meal'
+                ? 'bg-slate-800 text-emerald-400 font-bold border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+          >
+            Meals
+          </button>
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('snack')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer"
+            [class]="
+              vm.recipeFilter() === 'snack'
+                ? 'bg-slate-800 text-emerald-400 font-bold border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+          >
+            Snacks
+          </button>
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('drink')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer"
+            [class]="
+              vm.recipeFilter() === 'drink'
+                ? 'bg-slate-800 text-emerald-400 font-bold border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+          >
+            Drinks
+          </button>
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('custom')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer"
+            [class]="
+              vm.recipeFilter() === 'custom'
+                ? 'bg-slate-800 text-emerald-400 font-bold border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+          >
+            Custom
+          </button>
+          <button
+            type="button"
+            (click)="vm.recipeFilter.set('favorite')"
+            class="px-3 py-1 rounded-lg transition whitespace-nowrap cursor-pointer flex items-center gap-1"
+            [class]="
+              vm.recipeFilter() === 'favorite'
+                ? 'bg-slate-800 text-amber-400 font-bold border border-amber-500/40'
+                : 'text-slate-400 hover:text-slate-200'
+            "
+            data-testid="filter-favorites-btn"
+          >
+            <span aria-hidden="true">★</span>
+            <span>Favorites</span>
+            @if (vm.favoriteCount() > 0) {
+              <span
+                class="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 font-mono"
+                >{{ vm.favoriteCount() }}</span
+              >
+            }
+          </button>
+        </div>
+
+        <div class="relative sm:w-48">
+          <input
+            type="text"
+            placeholder="Search recipes..."
+            aria-label="Search recipes"
+            [ngModel]="vm.recipeSearch()"
+            (ngModelChange)="vm.recipeSearch.set($event)"
+            class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        @for (recipe of vm.filteredRecipes(); track recipe.id) {
+          <app-resupply-recipe-card
+            [recipe]="recipe"
+            [quantity]="vm.getRecipeQuantity(recipe.id)"
+            [isFavorite]="vm.isFavorite(recipe.id)"
+            [isModified]="vm.isModifiedDefault(recipe)"
+            (toggleFavorite)="vm.toggleFavorite($event)"
+            (adjustQuantity)="vm.adjustRecipeQuantity(recipe.id, $event)"
+            (editRecipe)="vm.openEditModal($event)"
+            (deleteRecipe)="vm.promptDeleteRecipe($event)"
+            (resetRecipe)="vm.resetRecipeToDefault($event)"
+          />
+        }
+      </div>
+    </section>
+  }
+
+  @if (vm.activeView() === 'shopping-list') {
+    <app-resupply-shopping-list
+      [departmentGroups]="vm.departmentGroups()"
+      [departmentIcons]="vm.departmentIcons"
+      [totalItemsCount]="vm.totalGroceryItemsCount()"
+      [hasCheckedItems]="vm.checkedItemIds().size > 0"
+      (toggleItemChecked)="vm.toggleItemChecked($event)"
+      (uncheckAllItems)="vm.uncheckAllItems()"
+      (copyShoppingList)="vm.copyShoppingList()"
+      (openBuilder)="vm.activeView.set('builder')"
+    />
+  }
+
+  @if (vm.showEditModal()) {
+    <app-resupply-recipe-form-modal
+      [isOpen]="vm.showEditModal()"
+      mode="edit"
+      [recipe]="vm.currentEditingRecipe()"
+      [departments]="vm.departments"
+      [validationError]="vm.formValidationError()"
+      (save)="vm.onSaveRecipeForm($event)"
+      (cancel)="vm.closeEditModal()"
+    />
+  }
+
+  @if (vm.showAddModal()) {
+    <app-resupply-recipe-form-modal
+      [isOpen]="vm.showAddModal()"
+      mode="add"
+      [recipe]="null"
+      [departments]="vm.departments"
+      [validationError]="vm.formValidationError()"
+      (save)="vm.onSaveRecipeForm($event)"
+      (cancel)="vm.closeAddModal()"
+    />
+  }
+
+  @if (vm.showResetConfirmModal()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirm Reset"
+      (keydown.escape)="vm.cancelResetModal()"
+    >
+      <div
+        class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-5 space-y-4"
+      >
+        <div class="flex items-center gap-3 text-amber-400">
+          <span class="text-2xl" aria-hidden="true">⚠️</span>
+          <h3 class="font-black text-sm uppercase tracking-wider text-slate-100">
+            Reset Quantities to Zero?
+          </h3>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          @if (vm.recipeFilter() === 'all') {
+            This will reset all recipe quantities across all categories back to zero.
+          } @else {
+            This will reset all recipe quantities for
+            {{ vm.recipeFilter() === 'custom' ? 'custom recipes' : vm.recipeFilter() }} back to
+            zero.
+          }
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            (click)="vm.cancelResetModal()"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="vm.confirmReset()"
+            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition active:scale-95 cursor-pointer"
+          >
+            Yes, Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (vm.showDeleteConfirmModal() && vm.recipeToDelete(); as target) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Confirm Delete Recipe"
+      (keydown.escape)="vm.cancelDeleteModal()"
+    >
+      <div
+        class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-5 space-y-4"
+      >
+        <div class="flex items-center gap-3 text-rose-400">
+          <span class="text-2xl" aria-hidden="true">🗑️</span>
+          <h3 class="font-black text-sm uppercase tracking-wider text-slate-100">
+            Delete Recipe?
+          </h3>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Are you sure you want to delete
+          <span class="font-bold text-white">"{{ target.name }}"</span>? It will be removed from
+          your catalog and active resupply plan selections.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button
+            type="button"
+            (click)="vm.cancelDeleteModal()"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            (click)="vm.confirmDeleteRecipe()"
+            class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-md transition active:scale-95 cursor-pointer"
+          >
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <app-pwa-install-modal
+    [open]="vm.pwaInstall.showInstallModal()"
+    (close)="vm.pwaInstall.closeInstallModal()"
+  />
+</div>

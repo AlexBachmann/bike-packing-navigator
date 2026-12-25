@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 28 - Cruces Basin / Carson Rim (NM)</name>
+  <description>Tour Divide 2025: Cruces Basin / Carson Rim (NM) (Forest Road 555 - Carson National Forest). Includes 2.0 km approach warmup (km 3274.5-3276.5) followed by 5.0 km climb (+168 m to 3204 m) on Rough Dirt (grade3). Wilderness divide crest at 10,512 ft bordering the roadless Cruces Basin Wilderness in the high Tusas Mountains.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="NM" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Cruces Basin / Carson Rim (NM) - 2.0 km warmup (km 3274.5-3276.5) on Rough Dirt (grade3)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 5.0 km, +168 m to Cruces Basin / Carson Rim!" />
+    </Warmup>
+    <SteadyState Duration="129" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Cruces Basin / Carson Rim: 5.0 km to 3204 m. First pitch 0.9% (Rough Dirt (grade3))." />
+    </SteadyState>
+    <SteadyState Duration="117" Power="0.84" Cadence="80" />
+    <SteadyState Duration="127" Power="0.87" Cadence="80" />
+    <SteadyState Duration="262" Power="0.84" Cadence="80">
+      <textevent timeoffset="0" message="25% up Cruces Basin / Carson Rim | km 3278.2 | 3088 m | 3.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="65" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="50% up Cruces Basin / Carson Rim | km 3279.1 | 3133 m | 2.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="37" Power="0.50" Cadence="85" />
+    <SteadyState Duration="169" Power="0.89" Cadence="75" />
+    <SteadyState Duration="84" Power="0.76" Cadence="85" />
+    <SteadyState Duration="125" Power="0.86" Cadence="80">
+      <textevent timeoffset="0" message="75% up Cruces Basin / Carson Rim | km 3280.8 | 3165 m | 0.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="98" Power="0.80" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Cruces Basin / Carson Rim - 3204 m (10512 ft). Wilderness divide crest at 10,512 ft bordering the roadless Cruces Basin..." />
+    </Cooldown>
+  </workout>
+</workout_file>

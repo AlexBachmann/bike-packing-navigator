@@ -1,20 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ResupplyCatalogService } from '../../services/resupply-catalog.service';
-import { ResupplyShoppingListService } from '../../services/resupply-shopping-list.service';
-import { ResupplyPhysicsService } from '../../services/resupply-physics.service';
-import { ResupplyPlannerComponent } from '../../components/resupply-planner/resupply-planner.component';
-import { PwaInstallService } from '../../services/pwa-install.service';
-import { SettingsService } from '../../services/settings.service';
-import { RouteDataService } from '../../services/route-data.service';
-import { ToastService } from '../../services/toast.service';
-import { DEFAULT_RESUPPLY_RECIPES } from '../../data/resupply-recipes.data';
+import { ResupplyCatalogService } from '../../framework/resupply/resupply-catalog.service';
+import { ResupplyShoppingListService } from '../../framework/resupply/resupply-shopping-list.service';
+import { ResupplyPhysicsService } from '../../framework/resupply/resupply-physics.service';
+import { ResupplyPlannerComponent } from '../../presentation/resupply-planner/resupply-planner.component';
+import { PwaInstallService } from '../../system/hardware/pwa-install.service';
+import { SettingsService } from '../../framework/settings/settings.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
+import { ToastService } from '../../framework/notifications/toast.service';
+import { DEFAULT_RESUPPLY_RECIPES } from '../../data/datasets/resupply-recipes.data';
 import {
   RESUPPLY_STORAGE_KEY,
   Recipe,
   SelectedRecipeItem
-} from '../../models/resupply.model';
+} from '../../data/models/resupply.model';
 
 describe('Tier 5 Adversarial Empirical Verification: Resupply Catalog, Shopping List & Planner', () => {
   let catalogService: ResupplyCatalogService;
@@ -578,18 +578,18 @@ describe('Tier 5 Adversarial Empirical Verification: Resupply Catalog, Shopping 
 
       // Browser mode: isStandalone = false -> showPwaBanner = true
       pwaInstall.setStandaloneForTesting(false);
-      component.pwaBannerDismissed.set(false);
-      expect(component.showPwaBanner()).toBe(true);
+      component.vm.pwaBannerDismissed.set(false);
+      expect(component.vm.showPwaBanner()).toBe(true);
 
       // Standalone mode: isStandalone = true -> showPwaBanner = false
       pwaInstall.setStandaloneForTesting(true);
-      expect(component.showPwaBanner()).toBe(false);
+      expect(component.vm.showPwaBanner()).toBe(false);
 
       // Return to browser mode but dismiss banner
       pwaInstall.setStandaloneForTesting(false);
-      expect(component.showPwaBanner()).toBe(true);
-      component.dismissPwaBanner();
-      expect(component.showPwaBanner()).toBe(false);
+      expect(component.vm.showPwaBanner()).toBe(true);
+      component.vm.dismissPwaBanner();
+      expect(component.vm.showPwaBanner()).toBe(false);
     });
   });
 

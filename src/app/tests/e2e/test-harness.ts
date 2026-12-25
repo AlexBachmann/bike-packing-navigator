@@ -4,7 +4,7 @@
  */
 
 import { Signal, signal, WritableSignal } from '@angular/core';
-import { Place, WaypointViewModel } from '../../models/waypoint.model';
+import { Place, WaypointViewModel } from '../../data/models/waypoint.model';
 
 // ============================================================================
 // 1. Route Manifest Contracts
@@ -97,7 +97,7 @@ export interface IRouteManifestService {
   validateRouteId(routeId: string): boolean;
 }
 
-export interface IOfflineStorageService {
+export interface IOfflineRouteDbService {
   isRouteCached(routeId: string): Promise<boolean>;
   getRoutePackage(routeId: string): Promise<RouteDataPackage | null>;
   saveRoutePackage(pkg: RouteDataPackage): Promise<void>;
@@ -318,7 +318,7 @@ export class ContractToastService implements IToastService {
   }
 }
 
-export class ContractOfflineStorageService implements IOfflineStorageService {
+export class ContractOfflineRouteDbService implements IOfflineRouteDbService {
   private inMemoryStore = new Map<string, RouteDataPackage>();
   readonly DB_NAME = 'bikepack-offline-v1';
   readonly STORE_NAME = 'route-packages';
@@ -427,7 +427,7 @@ export class ContractRouteManifestService implements IRouteManifestService {
 
   constructor(
     private networkStatus: INetworkStatusService,
-    private offlineStorage: IOfflineStorageService,
+    private offlineStorage: IOfflineRouteDbService,
     private toastService: IToastService
   ) {}
 

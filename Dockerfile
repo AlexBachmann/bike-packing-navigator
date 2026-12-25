@@ -28,7 +28,9 @@ RUN pip install --no-cache-dir --break-system-packages \
     requests \
     shapely \
     pyproj \
-    osmium
+    osmium \
+    pmtiles \
+    mapbox-vector-tile
 
 # Install Angular CLI globally
 RUN npm install -g @angular/cli@21

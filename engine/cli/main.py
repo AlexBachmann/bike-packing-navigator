@@ -155,6 +155,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_info.add_argument("--route-id", "--route", dest="route_id_flag", help="Route ID slug")
     p_info.add_argument("--json", action="store_true", help="Emit telemetry as JSON")
 
+    # 9. Zwift Subcommand
+    p_zwift = subparsers.add_parser(
+        "zwift",
+        help="Generate Zwift (.zwo) structured ERG workouts for major route passes",
+    )
+    p_zwift.add_argument("--route", required=True, help="Route ID slug under public/data/routes/<route>")
+    p_zwift.add_argument(
+        "--output-dir",
+        "-o",
+        default=None,
+        help="Output directory for .zwo files (default: exports/zwift/<route>)",
+    )
+    p_zwift.add_argument("--warmup-km", type=float, default=2.0, help="Warmup approach stretch in km (default: 2.0)")
+    p_zwift.add_argument("--ftp", type=float, default=250.0, help="Reference FTP in watts for block duration scaling (default: 250)")
+    p_zwift.add_argument("--weight-kg", type=float, default=90.0, help="Total rider + bike weight in kg (default: 90)")
+    p_zwift.add_argument("--prefix", default="TD25", help="Workout display name prefix (default: TD25)")
+    p_zwift.add_argument("--all-passes", action="store_true", help="Include all passes instead of only iconic/difficult/extreme")
+
     return parser
 
 
@@ -366,7 +384,17 @@ def execute_surfaces(args: argparse.Namespace) -> int:
     from engine.terrain.surfaces import generate_route_surfaces
 
     track = _load_track(args.track)
-    intervals = generate_route_surfaces(track)
+    network = None
+    corridor_pmtiles = getattr(args, "corridor_pmtiles", None)
+    if corridor_pmtiles and Path(corridor_pmtiles).exists():
+        from engine.osm.network import OsmRoadNetwork
+        network = OsmRoadNetwork()
+        network.load_from_pmtiles(
+            pmtiles_path=Path(corridor_pmtiles),
+            track_points=[(p.lat, p.lon) for p in track.points],
+            threshold_m=50.0,
+        )
+    intervals = generate_route_surfaces(track, road_network_or_geojson=network)
     out_p = Path(args.output)
     atomic_write_json(out_p, [list(iv) for iv in intervals])
     print(f"[Surfaces] Classified {len(intervals)} surface intervals to {out_p}")
@@ -509,6 +537,61 @@ def execute_info(args: argparse.Namespace) -> int:
     return 0
 
 
+def _format_duration(seconds: int) -> str:
+    """Format seconds as HH:MM:SS or MM:SS."""
+    h, rem = divmod(max(0, int(seconds)), 3600)
+    m, s = divmod(rem, 60)
+    if h > 0:
+        return f"{h}h{m:02d}m"
+    return f"{m:02d}m{s:02d}s"
+
+
+def execute_zwift(args: argparse.Namespace) -> int:
+    """Generate Zwift .zwo workouts for route passes."""
+    from engine.zwift import generate_route_zwift_workouts
+
+    project_root = _resolve_project_root()
+    route_id = args.route
+    route_dir = project_root / "public" / "data" / "routes" / route_id
+    if not route_dir.exists():
+        print(f"Error: Route directory not found: {route_dir}", file=sys.stderr)
+        return 1
+
+    output_dir = (
+        Path(args.output_dir)
+        if args.output_dir
+        else project_root / "exports" / "zwift" / route_id
+    )
+    if not output_dir.is_absolute():
+        output_dir = project_root / output_dir
+
+    summaries = generate_route_zwift_workouts(
+        route_dir=route_dir,
+        output_dir=output_dir,
+        warmup_km=args.warmup_km,
+        ftp_watts=args.ftp,
+        weight_kg=args.weight_kg,
+        all_passes=args.all_passes,
+        route_prefix=args.prefix,
+    )
+
+    print(f"\nGenerated {len(summaries)} Zwift .zwo workouts in {output_dir}:")
+    print(
+        f"{'#':>2}  {'Pass Name':<42} {'St':<3} {'Climb km':>9} {'Gain':>7} "
+        f"{'Warmup':>7} {'Total':>8}  {'File'}"
+    )
+    print("-" * 110)
+    for item in summaries:
+        print(
+            f"{item.index:>2}  {item.pass_name[:42]:<42} {item.state:<3} "
+            f"{item.climb_km:>7.1f}km {int(round(item.elevation_gain_m)):>5}m "
+            f"{_format_duration(item.warmup_duration_s):>7} "
+            f"{_format_duration(item.total_duration_s):>8}  {item.filename}"
+        )
+
+    return 0
+
+
 # -----------------------------------------------------------------------------
 # Main Entrypoint
 # -----------------------------------------------------------------------------
@@ -563,6 +646,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
         elif subcmd == "info":
             return execute_info(args)
+
+        elif subcmd == "zwift":
+            return execute_zwift(args)
 
         else:
             parser.print_help()

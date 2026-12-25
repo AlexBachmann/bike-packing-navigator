@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 22 - Marshall Pass (CO)</name>
+  <description>Tour Divide 2025: Marshall Pass (CO) (Marshall Pass Road (NF-200) - San Isabel National Forest). Includes 2.0 km approach warmup (km 2889.9-2891.9) followed by 5.5 km climb (+250 m to 3308 m) on Unpaved Gravel (grade2). Gentle 4% railroad grade crossing the Continental Divide at 10,853 ft beneath Mount Ouray, connecting Salida to Sargents.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Marshall Pass (CO) - 2.0 km warmup (km 2889.9-2891.9) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="580" message="Climb starts ahead: 5.5 km, +250 m to Marshall Pass!" />
+    </Warmup>
+    <SteadyState Duration="192" Power="1.09" Cadence="70">
+      <textevent timeoffset="0" message="Climb starts! Marshall Pass: 5.5 km to 3308 m. First pitch 13.1% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="144" Power="0.92" Cadence="75" />
+    <SteadyState Duration="145" Power="0.84" Cadence="80" />
+    <SteadyState Duration="77" Power="0.74" Cadence="85">
+      <textevent timeoffset="0" message="25% up Marshall Pass | km 2893.2 | 3170 m | 4.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="74" Power="0.74" Cadence="85" />
+    <SteadyState Duration="96" Power="0.79" Cadence="80" />
+    <SteadyState Duration="70" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="50% up Marshall Pass | km 2894.4 | 3202 m | 3.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="138" Power="0.82" Cadence="80" />
+    <SteadyState Duration="77" Power="0.75" Cadence="85" />
+    <SteadyState Duration="231" Power="0.81" Cadence="80" />
+    <SteadyState Duration="171" Power="0.76" Cadence="85">
+      <textevent timeoffset="0" message="75% up Marshall Pass | km 2896.6 | 3282 m | 0.8 km left." />
+    </SteadyState>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Marshall Pass - 3308 m (10853 ft). Gentle 4% railroad grade crossing the Continental Divide at 10,853 ft beneath Mount..." />
+    </Cooldown>
+  </workout>
+</workout_file>

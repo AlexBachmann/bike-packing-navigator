@@ -17,7 +17,7 @@
       }"
       role="alert"
     >
-      <div class="text-xl shrink-0 mt-0.5">
+      <div class="text-xl shrink-0 mt-0.5" aria-hidden="true">
         @if (toast.type === 'warning') { 📡 }
         @else if (toast.type === 'error') { ⚠️ }
         @else if (toast.type === 'success') { ✅ }
@@ -60,7 +60,7 @@
     (openRouteModal)="showRouteModal.set(true)"
   />
 
-  <!-- Category Filter Strip (Horizontal Scroll) - Only on Waypoints Feed Tab when a route is active -->
+  <!-- Category Filter Strip -->
   @if (activeRouteId() && activeTab() === 'waypoints') {
     <app-category-filter
       [selectedCategories]="selectedCategories()"
@@ -69,7 +69,7 @@
       (selectAll)="selectAllCategories()"
       (categoryClick)="handleCategoryClick($event.category, $event.event)"
       (pointerDown)="handleCategoryPointerDown($event.category, $event.event)"
-      (pointerUp)="handleCategoryPointerUp($event)"
+      (pointerUp)="handleCategoryPointerUp()"
       (pointerMove)="handleCategoryPointerMove($event)"
       (cancelPress)="cancelCategoryPress()"
     />
@@ -82,14 +82,12 @@
       ? 'flex-1 min-h-0 flex flex-col p-2 sm:p-3 cockpit-main-layout'
       : 'flex-1 p-4'"
   >
-    <!-- Welcome Screen when no route is active -->
     @if (!activeRouteId()) {
       <app-welcome-screen
         [unit]="unit()"
         (routeSelect)="selectRoute($event)"
       />
     } @else {
-      <!-- TAB 0: RIDE COCKPIT -->
       @if (activeTab() === 'ride') {
         <app-ride-cockpit
           [currentMile]="currentMile()"
@@ -100,7 +98,6 @@
         />
       }
 
-      <!-- TAB 1: WAYPOINTS FEED -->
       @if (activeTab() === 'waypoints') {
         <app-waypoints-list
           [waypoints]="waypointsAhead()"
@@ -112,7 +109,6 @@
         />
       }
 
-      <!-- TAB 2: ELEVATION PROFILE & PASS TRACKER -->
       @if (activeTab() === 'profile') {
         <app-elevation-profile
           [currentMile]="currentMile()"
@@ -123,7 +119,6 @@
         />
       }
 
-      <!-- TAB 3: LIVE ROUTE CORRIDOR MAP -->
       @if (activeTab() === 'map') {
         <app-route-map
           [currentMile]="currentMile()"
@@ -133,7 +128,6 @@
         />
       }
 
-      <!-- TAB 4: RESUPPLY PLANNER -->
       @if (activeTab() === 'resupply') {
         <app-resupply-planner
           [currentMile]="currentMile()"
@@ -142,14 +136,13 @@
         />
       }
 
-      <!-- TAB 5: SETTINGS (RIDER, RIG & STORAGE) -->
       @if (activeTab() === 'settings') {
         <app-settings-tab />
       }
     }
   </main>
 
-  <!-- Mobile Bottom Navigation Bar (5 Thumb Friendly Tabs) -->
+  <!-- Mobile Bottom Navigation Bar -->
   <app-bottom-nav
     [activeTab]="activeTab()"
     (tabChange)="switchTab($event)"
@@ -162,8 +155,9 @@
       role="dialog"
       aria-modal="true"
       aria-label="Trail Weather Forecast"
+      (click)="showWeatherModal.set(false)"
     >
-      <div class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl">
+      <div class="max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl" (click)="$event.stopPropagation()">
         <app-weather-forecast (close)="showWeatherModal.set(false)" />
       </div>
     </div>

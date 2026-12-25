@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 29 - Polvadera Mesa Summit (NM)</name>
+  <description>Tour Divide 2025: Polvadera Mesa Summit (NM) (Forest Road 31 - Santa Fe National Forest). Includes 2.0 km approach warmup (km 3400.6-3402.6) followed by 20.2 km climb (+779 m to 3148 m) on Unpaved Gravel (grade2). High volcanic plateau summit at 10,328 ft in Santa Fe National Forest, traversing dense ponderosa and aspen beneath sacred Chicoma Peak.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="NM" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Polvadera Mesa Summit (NM) - 2.0 km warmup (km 3400.6-3402.6) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 20.2 km, +779 m to Polvadera Mesa Summit!" />
+    </Warmup>
+    <SteadyState Duration="83" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Polvadera Mesa Summit: 20.2 km to 3148 m. First pitch 1.5% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="134" Power="0.82" Cadence="80" />
+    <SteadyState Duration="156" Power="0.86" Cadence="75" />
+    <SteadyState Duration="213" Power="0.77" Cadence="85" />
+    <SteadyState Duration="217" Power="0.77" Cadence="80" />
+    <SteadyState Duration="231" Power="0.78" Cadence="80" />
+    <SteadyState Duration="203" Power="0.78" Cadence="80" />
+    <SteadyState Duration="278" Power="0.83" Cadence="80">
+      <textevent timeoffset="0" message="25% up Polvadera Mesa Summit | km 3408.0 | 2556 m | 14.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="265" Power="0.82" Cadence="80" />
+    <SteadyState Duration="255" Power="0.80" Cadence="80" />
+    <SteadyState Duration="246" Power="0.80" Cadence="80" />
+    <SteadyState Duration="104" Power="0.76" Cadence="85" />
+    <SteadyState Duration="85" Power="0.69" Cadence="85" />
+    <SteadyState Duration="144" Power="0.84" Cadence="80">
+      <textevent timeoffset="0" message="50% up Polvadera Mesa Summit | km 3413.1 | 2752 m | 9.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="291" Power="0.88" Cadence="75" />
+    <SteadyState Duration="232" Power="0.78" Cadence="80" />
+    <SteadyState Duration="205" Power="0.76" Cadence="85" />
+    <SteadyState Duration="95" Power="0.74" Cadence="85" />
+    <SteadyState Duration="298" Power="0.85" Cadence="80" />
+    <SteadyState Duration="97" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="75% up Polvadera Mesa Summit | km 3418.0 | 2969 m | 4.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="113" Power="0.78" Cadence="80" />
+    <SteadyState Duration="127" Power="0.73" Cadence="85" />
+    <SteadyState Duration="164" Power="0.73" Cadence="85" />
+    <SteadyState Duration="139" Power="0.83" Cadence="80" />
+    <SteadyState Duration="176" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.6% for 2:56 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="309" Power="0.83" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Polvadera Mesa Summit - 3148 m (10328 ft). High volcanic plateau summit at 10,328 ft in Santa Fe National Forest..." />
+    </Cooldown>
+  </workout>
+</workout_file>

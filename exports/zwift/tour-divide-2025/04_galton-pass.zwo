@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 04 - Galton Pass (BC)</name>
+  <description>Tour Divide 2025: Galton Pass (BC) (Galton Pass FSR - Galton Range). Includes 2.0 km approach warmup (km 388.8-390.8) followed by 14.2 km climb (+603 m to 1883 m) on Unpaved Gravel (grade2). High rocky pass over the Galton Range along Phillips Creek, serving as the final Canadian mountain hurdle before dropping to the US border.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="BC" />
+  </tags>
+  <workout>
+    <Warmup Duration="376" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Galton Pass (BC) - 2.0 km warmup (km 388.8-390.8) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="356" message="Climb starts ahead: 14.2 km, +603 m to Galton Pass!" />
+    </Warmup>
+    <SteadyState Duration="146" Power="0.69" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Galton Pass: 14.2 km to 1883 m. First pitch 0.6% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="94" Power="0.73" Cadence="85" />
+    <SteadyState Duration="200" Power="0.97" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 9.4% for 3:20 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="195" Power="0.74" Cadence="85" />
+    <SteadyState Duration="179" Power="0.77" Cadence="80" />
+    <SteadyState Duration="84" Power="0.72" Cadence="85" />
+    <SteadyState Duration="294" Power="0.84" Cadence="80" />
+    <SteadyState Duration="125" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="25% up Galton Pass | km 396.1 | 1454 m | 8.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="46" Power="0.62" Cadence="85" />
+    <SteadyState Duration="115" Power="0.78" Cadence="80" />
+    <SteadyState Duration="225" Power="0.87" Cadence="75" />
+    <SteadyState Duration="87" Power="0.72" Cadence="85" />
+    <SteadyState Duration="72" Power="0.69" Cadence="85" />
+    <SteadyState Duration="181" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="50% up Galton Pass | km 399.3 | 1535 m | 5.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="153" Power="0.86" Cadence="80" />
+    <SteadyState Duration="326" Power="0.88" Cadence="75" />
+    <SteadyState Duration="335" Power="0.89" Cadence="75" />
+    <SteadyState Duration="224" Power="0.87" Cadence="75">
+      <textevent timeoffset="0" message="75% up Galton Pass | km 402.7 | 1722 m | 2.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="183" Power="0.93" Cadence="75" />
+    <SteadyState Duration="150" Power="0.85" Cadence="80" />
+    <SteadyState Duration="201" Power="0.89" Cadence="75" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Galton Pass - 1883 m (6177 ft). High rocky pass over the Galton Range along Phillips Creek, serving as the final Canadian..." />
+    </Cooldown>
+  </workout>
+</workout_file>

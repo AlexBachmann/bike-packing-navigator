@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 08 - Stemple Pass (MT)</name>
+  <description>Tour Divide 2025: Stemple Pass (MT) (Poorman Creek Road - Helena National Forest). Includes 2.0 km approach warmup (km 914.1-916.1) followed by 23.2 km climb (+696 m to 2084 m) on Unpaved Gravel (grade2). Iconic Continental Divide crossing at 6,837 ft along Stemple Pass Road, linking the mining settlements of Lincoln and Silver City.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="303" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Stemple Pass (MT) - 2.0 km warmup (km 914.1-916.1) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="283" message="Climb starts ahead: 23.2 km, +696 m to Stemple Pass!" />
+    </Warmup>
+    <SteadyState Duration="132" Power="0.69" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Stemple Pass: 23.2 km to 2084 m. First pitch 0.6% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="133" Power="0.69" Cadence="85" />
+    <SteadyState Duration="142" Power="0.70" Cadence="85" />
+    <SteadyState Duration="130" Power="0.68" Cadence="85" />
+    <SteadyState Duration="89" Power="0.73" Cadence="85" />
+    <SteadyState Duration="125" Power="0.80" Cadence="80" />
+    <SteadyState Duration="98" Power="0.62" Cadence="85" />
+    <SteadyState Duration="117" Power="0.71" Cadence="85" />
+    <SteadyState Duration="58" Power="0.68" Cadence="85" />
+    <SteadyState Duration="99" Power="0.75" Cadence="85" />
+    <SteadyState Duration="76" Power="0.62" Cadence="85" />
+    <SteadyState Duration="140" Power="0.72" Cadence="85" />
+    <SteadyState Duration="178" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="25% up Stemple Pass | km 924.4 | 1476 m | 14.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="136" Power="0.70" Cadence="85" />
+    <SteadyState Duration="67" Power="0.71" Cadence="85" />
+    <SteadyState Duration="177" Power="0.75" Cadence="85" />
+    <SteadyState Duration="167" Power="0.73" Cadence="85" />
+    <SteadyState Duration="74" Power="0.73" Cadence="85" />
+    <SteadyState Duration="71" Power="0.72" Cadence="85" />
+    <SteadyState Duration="144" Power="0.79" Cadence="80" />
+    <SteadyState Duration="196" Power="0.77" Cadence="80" />
+    <SteadyState Duration="95" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="50% up Stemple Pass | km 930.7 | 1615 m | 8.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="144" Power="0.71" Cadence="85" />
+    <SteadyState Duration="114" Power="0.84" Cadence="80" />
+    <SteadyState Duration="110" Power="0.82" Cadence="80" />
+    <SteadyState Duration="79" Power="0.70" Cadence="85" />
+    <SteadyState Duration="204" Power="0.77" Cadence="80" />
+    <SteadyState Duration="194" Power="0.79" Cadence="80" />
+    <SteadyState Duration="270" Power="0.85" Cadence="80" />
+    <SteadyState Duration="210" Power="0.81" Cadence="80" />
+    <SteadyState Duration="158" Power="0.96" Cadence="70">
+      <textevent timeoffset="0" message="75% up Stemple Pass | km 936.7 | 1832 m | 2.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="185" Power="1.07" Cadence="70" />
+    <SteadyState Duration="166" Power="0.99" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 10.1% for 2:46 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="158" Power="0.97" Cadence="70" />
+    <SteadyState Duration="260" Power="1.02" Cadence="70">
+      <textevent timeoffset="0" message="Steep pitch ahead: 11.0% for 4:20 (Unpaved Gravel (grade2)). Keep steady at 70 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="117" Power="0.84" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Stemple Pass - 2084 m (6837 ft). Iconic Continental Divide crossing at 6,837 ft along Stemple Pass Road, linking the mining..." />
+    </Cooldown>
+  </workout>
+</workout_file>

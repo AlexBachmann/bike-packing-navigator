@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 23 - Carnero Pass (CO)</name>
+  <description>Tour Divide 2025: Carnero Pass (CO) (Carnero Pass Road (CR 41G) - Rio Grande National Forest). Includes 2.0 km approach warmup (km 3022.4-3024.4) followed by 17.7 km climb (+601 m to 3098 m) on Unpaved Gravel (grade2). High volcanic pass at 10,164 ft over the rim of the ancient La Garita Caldera in Rio Grande National Forest, descending into the San Luis Valley.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Carnero Pass (CO) - 2.0 km warmup (km 3022.4-3024.4) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 17.7 km, +601 m to Carnero Pass!" />
+    </Warmup>
+    <SteadyState Duration="154" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Carnero Pass: 17.7 km to 3098 m. First pitch 1.7% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="168" Power="0.74" Cadence="85" />
+    <SteadyState Duration="97" Power="0.74" Cadence="85" />
+    <SteadyState Duration="88" Power="0.77" Cadence="80" />
+    <SteadyState Duration="164" Power="0.73" Cadence="85" />
+    <SteadyState Duration="201" Power="0.77" Cadence="80" />
+    <SteadyState Duration="182" Power="0.75" Cadence="85" />
+    <SteadyState Duration="174" Power="0.74" Cadence="85">
+      <textevent timeoffset="0" message="25% up Carnero Pass | km 3029.8 | 2626 m | 12.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="186" Power="0.76" Cadence="85" />
+    <SteadyState Duration="93" Power="0.78" Cadence="80" />
+    <SteadyState Duration="211" Power="0.81" Cadence="80" />
+    <SteadyState Duration="197" Power="0.89" Cadence="75" />
+    <SteadyState Duration="208" Power="0.78" Cadence="80" />
+    <SteadyState Duration="138" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="50% up Carnero Pass | km 3034.3 | 2794 m | 7.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="285" Power="0.87" Cadence="75" />
+    <SteadyState Duration="110" Power="0.83" Cadence="80" />
+    <SteadyState Duration="150" Power="0.72" Cadence="85" />
+    <SteadyState Duration="174" Power="0.75" Cadence="85" />
+    <SteadyState Duration="193" Power="0.76" Cadence="85" />
+    <SteadyState Duration="175" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="75% up Carnero Pass | km 3038.9 | 2953 m | 3.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="147" Power="0.73" Cadence="85" />
+    <SteadyState Duration="113" Power="0.84" Cadence="80" />
+    <SteadyState Duration="165" Power="0.89" Cadence="75" />
+    <SteadyState Duration="181" Power="0.86" Cadence="80" />
+    <SteadyState Duration="47" Power="0.78" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Carnero Pass - 3098 m (10164 ft). High volcanic pass at 10,164 ft over the rim of the ancient La Garita Caldera in Rio..." />
+    </Cooldown>
+  </workout>
+</workout_file>

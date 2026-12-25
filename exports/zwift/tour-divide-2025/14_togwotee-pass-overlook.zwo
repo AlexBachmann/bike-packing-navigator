@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 14 - Togwotee Pass Overlook (WY)</name>
+  <description>Tour Divide 2025: Togwotee Pass Overlook (WY) (Brooks Lake Road - Shoshone National Forest). Includes 2.0 km approach warmup (km 1789.3-1791.3) followed by 6.4 km climb (+140 m to 2899 m) on Paved. High-altitude gravel pass approach at 9,511 ft beneath the volcanic Pinnacles and Breccia Cliffs in the southern Absaroka Range.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="WY" />
+  </tags>
+  <workout>
+    <Warmup Duration="389" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Togwotee Pass Overlook (WY) - 2.0 km warmup (km 1789.3-1791.3) on Paved." />
+      <textevent timeoffset="369" message="Climb starts ahead: 6.4 km, +140 m to Togwotee Pass Overlook!" />
+    </Warmup>
+    <SteadyState Duration="115" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Togwotee Pass Overlook: 6.4 km to 2899 m. First pitch 0.4% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="64" Power="0.71" Cadence="85" />
+    <SteadyState Duration="106" Power="0.81" Cadence="80" />
+    <SteadyState Duration="111" Power="0.83" Cadence="80" />
+    <SteadyState Duration="101" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="25% up Togwotee Pass Overlook | km 1793.4 | 2813 m | 4.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="182" Power="0.85" Cadence="75" />
+    <SteadyState Duration="210" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="50% up Togwotee Pass Overlook | km 1794.4 | 2869 m | 3.3 km left." />
+    </SteadyState>
+    <SteadyState Duration="59" Power="0.70" Cadence="85" />
+    <SteadyState Duration="85" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="75% up Togwotee Pass Overlook | km 1795.7 | 2912 m | 2.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="99" Power="0.75" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Togwotee Pass Overlook - 2899 m (9511 ft). High-altitude gravel pass approach at 9,511 ft beneath the volcanic Pinnacles..." />
+    </Cooldown>
+  </workout>
+</workout_file>

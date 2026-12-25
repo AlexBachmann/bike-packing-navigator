@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 16 - South Pass (WY)</name>
+  <description>Tour Divide 2025: South Pass (WY) (South Pass Historic Road - BLM Rock Springs District). Includes 2.0 km approach warmup (km 2079.4-2081.4) followed by 3.8 km climb (+114 m to 2491 m) on Compacted Hardpack (grade1). Iconic Oregon Trail Continental Divide crossing at 8,173 ft, where 19th-century pioneer wagon trains traversed the Rockies through a gentle, wind-scoured sage gap.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="WY" />
+  </tags>
+  <workout>
+    <Warmup Duration="312" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="South Pass (WY) - 2.0 km warmup (km 2079.4-2081.4) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="292" message="Climb starts ahead: 3.8 km, +114 m to South Pass!" />
+    </Warmup>
+    <SteadyState Duration="217" Power="0.92" Cadence="75">
+      <textevent timeoffset="0" message="Climb starts! South Pass: 3.8 km to 2491 m. First pitch 7.9% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="97" Power="0.79" Cadence="80">
+      <textevent timeoffset="0" message="25% up South Pass | km 2082.0 | 2424 m | 3.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="117" Power="0.69" Cadence="85" />
+    <SteadyState Duration="139" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="50% up South Pass | km 2083.2 | 2447 m | 2.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="40" Power="0.62" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="169" Power="0.83" Cadence="80">
+      <textevent timeoffset="0" message="75% up South Pass | km 2084.6 | 2455 m | 0.6 km left." />
+    </SteadyState>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! South Pass - 2491 m (8173 ft). Iconic Oregon Trail Continental Divide crossing at 8,173 ft, where 19th-century pioneer..." />
+    </Cooldown>
+  </workout>
+</workout_file>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 09 - Marsh Creek Pass (MT)</name>
+  <description>Tour Divide 2025: Marsh Creek Pass (MT) (Marsh Creek Road - Helena National Forest). Includes 2.0 km approach warmup (km 949.7-951.7) followed by 18.0 km climb (+579 m to 1994 m) on Unpaved Gravel (grade2). Rough forest doubletrack pass along the Continental Divide ridge beneath Greenhorn Mountain, descending steeply into Canyon Creek.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Marsh Creek Pass (MT) - 2.0 km warmup (km 949.7-951.7) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 18.0 km, +579 m to Marsh Creek Pass!" />
+    </Warmup>
+    <SteadyState Duration="146" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Marsh Creek Pass: 18.0 km to 1994 m. First pitch 1.2% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="148" Power="0.71" Cadence="85" />
+    <SteadyState Duration="101" Power="0.68" Cadence="85" />
+    <SteadyState Duration="97" Power="0.74" Cadence="85" />
+    <SteadyState Duration="92" Power="0.62" Cadence="85" />
+    <SteadyState Duration="125" Power="0.72" Cadence="85" />
+    <SteadyState Duration="61" Power="0.69" Cadence="85" />
+    <SteadyState Duration="147" Power="0.76" Cadence="85" />
+    <SteadyState Duration="134" Power="0.69" Cadence="85" />
+    <SteadyState Duration="126" Power="0.70" Cadence="85">
+      <textevent timeoffset="0" message="25% up Marsh Creek Pass | km 958.1 | 1491 m | 11.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="95" Power="0.79" Cadence="80" />
+    <SteadyState Duration="102" Power="0.80" Cadence="80" />
+    <SteadyState Duration="124" Power="0.75" Cadence="85" />
+    <SteadyState Duration="80" Power="0.71" Cadence="85" />
+    <SteadyState Duration="132" Power="0.82" Cadence="80" />
+    <SteadyState Duration="99" Power="0.75" Cadence="85" />
+    <SteadyState Duration="236" Power="0.81" Cadence="80" />
+    <SteadyState Duration="238" Power="0.85" Cadence="80">
+      <textevent timeoffset="0" message="50% up Marsh Creek Pass | km 962.7 | 1627 m | 7.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="136" Power="0.90" Cadence="75" />
+    <SteadyState Duration="125" Power="0.80" Cadence="80" />
+    <SteadyState Duration="141" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.5% for 2:21 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="153" Power="0.95" Cadence="75" />
+    <SteadyState Duration="165" Power="0.82" Cadence="80" />
+    <SteadyState Duration="138" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.3% for 2:18 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="102" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="75% up Marsh Creek Pass | km 966.2 | 1844 m | 3.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="109" Power="0.82" Cadence="80" />
+    <SteadyState Duration="48" Power="0.62" Cadence="85" />
+    <SteadyState Duration="50" Power="0.62" Cadence="85" />
+    <SteadyState Duration="150" Power="0.94" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.5% for 2:30 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="152" Power="0.95" Cadence="75" />
+    <SteadyState Duration="122" Power="0.86" Cadence="80" />
+    <SteadyState Duration="156" Power="0.77" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Marsh Creek Pass - 1994 m (6542 ft). Rough forest doubletrack pass along the Continental Divide ridge beneath Greenhorn..." />
+    </Cooldown>
+  </workout>
+</workout_file>

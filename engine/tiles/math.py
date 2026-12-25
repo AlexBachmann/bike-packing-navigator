@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import math
 from typing import Any, Iterator, List, Optional, Sequence, Set, Tuple, Union
 
-from engine.utils.geo import haversine_distance_m
+from engine.utils.geo import densify_polyline
 from engine.utils.spatial import BoundingBox
 from engine.utils.tiles import (
     MAX_LAT,
@@ -337,31 +337,6 @@ def tiles_for_bbox_pyramid(
     return tiles
 
 
-def _densify_coords(coords: Sequence[Tuple[float, float]], step_m: float = 120.0) -> List[Tuple[float, float]]:
-    """
-    Helper to densify sequence of (lat, lon) coordinates so adjacent points are <= step_m.
-    """
-    if len(coords) < 2:
-        return list(coords)
-
-    densified: List[Tuple[float, float]] = [coords[0]]
-    for i in range(len(coords) - 1):
-        p1 = coords[i]
-        p2 = coords[i + 1]
-        dist = haversine_distance_m(p1[0], p1[1], p2[0], p2[1])
-
-        if dist > step_m and dist > 0.0:
-            num_sub = int(math.ceil(dist / step_m))
-            for k in range(1, num_sub):
-                frac = k / num_sub
-                lat = p1[0] + (p2[0] - p1[0]) * frac
-                lon = p1[1] + (p2[1] - p1[1]) * frac
-                densified.append((lat, lon))
-
-        densified.append(p2)
-    return densified
-
-
 def tiles_for_corridor(
     points: Sequence[Any],
     zoom_or_min_zoom: int,
@@ -407,8 +382,8 @@ def tiles_for_corridor(
     lons = [p[1] for p in raw_coords]
     route_bbox = BoundingBox(min_lon=min(lons), min_lat=min(lats), max_lon=max(lons), max_lat=max(lats))
 
-    # Densify detail points once
-    densified_pts = _densify_coords(raw_coords, step_m=densify_step_m)
+    # Densify detail points once using canonical geo helper
+    densified_pts = densify_polyline(raw_coords, max_step_m=densify_step_m)
 
     unique_tiles: Set[Tuple[int, int, int]] = set()
 

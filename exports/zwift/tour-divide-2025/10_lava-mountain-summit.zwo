@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 10 - Lava Mountain Summit (MT)</name>
+  <description>Tour Divide 2025: Lava Mountain Summit (MT) (Cataract Creek Rd (NF-172) - Beaverhead-Deerlodge National Forest). Includes 2.0 km approach warmup (km 1045.8-1047.8) followed by 10.3 km climb (+265 m to 2243 m) on Unpaved Gravel (grade2). High-altitude crest at 7,359 ft through rugged granite boulder fields and subalpine forest in the Boulder Mountains.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Lava Mountain Summit (MT) - 2.0 km warmup (km 1045.8-1047.8) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 10.3 km, +265 m to Lava Mountain Summit!" />
+    </Warmup>
+    <SteadyState Duration="56" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Lava Mountain Summit: 10.3 km to 2243 m. First pitch 0.2% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="93" Power="0.78" Cadence="80" />
+    <SteadyState Duration="75" Power="0.74" Cadence="85" />
+    <SteadyState Duration="128" Power="0.87" Cadence="75" />
+    <SteadyState Duration="101" Power="0.80" Cadence="80" />
+    <SteadyState Duration="153" Power="0.94" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.6% for 2:33 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="168" Power="1.00" Cadence="70">
+      <textevent timeoffset="0" message="25% up Lava Mountain Summit | km 1050.2 | 2077 m | 7.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="153" Power="0.95" Cadence="75" />
+    <SteadyState Duration="137" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.1% for 2:17 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="220" Power="0.86" Cadence="75" />
+    <SteadyState Duration="130" Power="0.81" Cadence="80">
+      <textevent timeoffset="0" message="50% up Lava Mountain Summit | km 1052.1 | 2225 m | 6.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="70" Power="0.72" Cadence="85" />
+    <SteadyState Duration="36" Power="0.62" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="62" Power="0.70" Cadence="85" />
+    <SteadyState Duration="101" Power="0.80" Cadence="80" />
+    <SteadyState Duration="106" Power="0.70" Cadence="85">
+      <textevent timeoffset="0" message="75% up Lava Mountain Summit | km 1055.1 | 2196 m | 3.1 km left." />
+    </SteadyState>
+    <SteadyState Duration="36" Power="0.62" Cadence="85" />
+    <SteadyState Duration="113" Power="0.83" Cadence="80" />
+    <SteadyState Duration="100" Power="0.80" Cadence="80" />
+    <SteadyState Duration="49" Power="0.62" Cadence="85" />
+    <SteadyState Duration="78" Power="0.70" Cadence="85" />
+    <SteadyState Duration="58" Power="0.74" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Lava Mountain Summit - 2243 m (7359 ft). High-altitude crest at 7,359 ft through rugged granite boulder fields and..." />
+    </Cooldown>
+  </workout>
+</workout_file>

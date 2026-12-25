@@ -23,7 +23,7 @@ from engine.enrichment.cache import APICache
 from engine.utils.geo import haversine_distance_m
 from engine.utils.spatial import TrackIndex
 from engine.utils.text import slugify
-from engine.utils.units import km_to_miles
+from engine.utils.units import km_to_miles, miles_to_km
 
 logger = logging.getLogger(__name__)
 
@@ -171,7 +171,7 @@ class Place:
                 self.guidance_mile = round(float(self.guidance_mile), 3)
         elif self.guidance_mile is not None:
             self.guidance_mile = round(float(self.guidance_mile), 3)
-            self.guidance_km = round(self.guidance_mile * 1.609344, 3)
+            self.guidance_km = round(miles_to_km(self.guidance_mile), 3)
 
         if self.guidance_distance_to_trail_km is not None:
             self.guidance_distance_to_trail_km = round(float(self.guidance_distance_to_trail_km), 3)
@@ -273,7 +273,7 @@ class Place:
             description=str(d.get("description", "")),
             rating=float(d["rating"]) if d.get("rating") is not None else None,
             user_ratings_total=int(d["user_ratings_total"]) if d.get("user_ratings_total") is not None else None,
-            extra=dict(d.get("extra", {})),
+            extra=extra,
         )
 
 

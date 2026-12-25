@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 20 - Ute Pass (CO)</name>
+  <description>Tour Divide 2025: Ute Pass (CO) (Ute Pass Road (CR 3) - White River National Forest). Includes 2.0 km approach warmup (km 2637.2-2639.2) followed by 3.7 km climb (+164 m to 2921 m) on Paved. Sturdy gravel pass at 9,583 ft traversing the Williams Fork Mountains with commanding panoramas over the rugged Gore Range.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Ute Pass (CO) - 2.0 km warmup (km 2637.2-2639.2) on Paved." />
+      <textevent timeoffset="580" message="Climb starts ahead: 3.7 km, +164 m to Ute Pass!" />
+    </Warmup>
+    <SteadyState Duration="107" Power="0.82" Cadence="80">
+      <textevent timeoffset="0" message="Climb starts! Ute Pass: 3.7 km to 2921 m. First pitch 5.1% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="118" Power="0.85" Cadence="75" />
+    <SteadyState Duration="124" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="25% up Ute Pass | km 2640.0 | 2802 m | 2.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="107" Power="0.82" Cadence="80" />
+    <SteadyState Duration="279" Power="0.86" Cadence="75">
+      <textevent timeoffset="0" message="50% up Ute Pass | km 2641.2 | 2839 m | 1.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="93" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="75% up Ute Pass | km 2642.1 | 2899 m | 0.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="72" Power="0.69" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Ute Pass - 2921 m (9583 ft). Sturdy gravel pass at 9,583 ft traversing the Williams Fork Mountains with commanding..." />
+    </Cooldown>
+  </workout>
+</workout_file>

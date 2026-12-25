@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 21 - Boreas Pass (CO)</name>
+  <description>Tour Divide 2025: Boreas Pass (CO) (Boreas Pass Road (CR 10) - Pike / White River National Forest). Includes 2.0 km approach warmup (km 2692.2-2694.2) followed by 22.6 km climb (+678 m to 3497 m) on Paved. Historic narrow-gauge railway grade crossing the Continental Divide at 11,473 ft between Breckenridge and Como, featuring sweeping vistas of South Park.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="CO" />
+  </tags>
+  <workout>
+    <Warmup Duration="339" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Boreas Pass (CO) - 2.0 km warmup (km 2692.2-2694.2) on Paved." />
+      <textevent timeoffset="319" message="Climb starts ahead: 22.6 km, +678 m to Boreas Pass!" />
+    </Warmup>
+    <SteadyState Duration="144" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Boreas Pass: 22.6 km to 3497 m. First pitch 1.8% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="142" Power="0.71" Cadence="85" />
+    <SteadyState Duration="102" Power="0.69" Cadence="85" />
+    <SteadyState Duration="163" Power="0.73" Cadence="85" />
+    <SteadyState Duration="127" Power="0.62" Cadence="85" />
+    <SteadyState Duration="136" Power="0.70" Cadence="85" />
+    <SteadyState Duration="157" Power="0.73" Cadence="85" />
+    <SteadyState Duration="111" Power="0.74" Cadence="85" />
+    <SteadyState Duration="205" Power="0.78" Cadence="80" />
+    <SteadyState Duration="222" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="25% up Boreas Pass | km 2701.8 | 2977 m | 15.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="96" Power="0.79" Cadence="80" />
+    <SteadyState Duration="192" Power="0.76" Cadence="80" />
+    <SteadyState Duration="180" Power="0.75" Cadence="80" />
+    <SteadyState Duration="188" Power="0.76" Cadence="80" />
+    <SteadyState Duration="171" Power="0.77" Cadence="80" />
+    <SteadyState Duration="168" Power="0.74" Cadence="85">
+      <textevent timeoffset="0" message="50% up Boreas Pass | km 2706.7 | 3154 m | 10.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="168" Power="0.79" Cadence="80" />
+    <SteadyState Duration="62" Power="0.70" Cadence="85" />
+    <SteadyState Duration="114" Power="0.84" Cadence="80" />
+    <SteadyState Duration="199" Power="0.77" Cadence="80" />
+    <SteadyState Duration="87" Power="0.77" Cadence="80" />
+    <SteadyState Duration="127" Power="0.73" Cadence="85" />
+    <SteadyState Duration="64" Power="0.71" Cadence="85" />
+    <SteadyState Duration="206" Power="0.85" Cadence="80" />
+    <SteadyState Duration="106" Power="0.73" Cadence="85">
+      <textevent timeoffset="0" message="75% up Boreas Pass | km 2712.2 | 3339 m | 4.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="193" Power="0.77" Cadence="80" />
+    <SteadyState Duration="181" Power="0.78" Cadence="80" />
+    <SteadyState Duration="199" Power="0.77" Cadence="80" />
+    <SteadyState Duration="81" Power="0.76" Cadence="85" />
+    <SteadyState Duration="158" Power="0.81" Cadence="80" />
+    <SteadyState Duration="95" Power="0.74" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Boreas Pass - 3497 m (11473 ft). Historic narrow-gauge railway grade crossing the Continental Divide at 11,473 ft between..." />
+    </Cooldown>
+  </workout>
+</workout_file>

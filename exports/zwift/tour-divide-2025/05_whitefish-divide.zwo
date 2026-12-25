@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 05 - Whitefish Divide (MT)</name>
+  <description>Tour Divide 2025: Whitefish Divide (MT) (Grave Creek Rd (NF-114) - Kootenai National Forest). Includes 2.0 km approach warmup (km 459.9-461.9) followed by 22.9 km climb (+547 m to 1542 m) on Compacted Hardpack (grade1). Grave Creek Pass summit across the Whitefish Range in Kootenai National Forest. Steady gravel logging road climb through dense northern Montana timber.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="425" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Whitefish Divide (MT) - 2.0 km warmup (km 459.9-461.9) on Paved." />
+      <textevent timeoffset="405" message="Climb starts ahead: 22.9 km, +547 m to Whitefish Divide!" />
+    </Warmup>
+    <SteadyState Duration="99" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Whitefish Divide: 22.9 km to 1542 m. First pitch 2.9% (Paved)." />
+    </SteadyState>
+    <SteadyState Duration="131" Power="0.69" Cadence="85" />
+    <SteadyState Duration="151" Power="0.71" Cadence="85" />
+    <SteadyState Duration="168" Power="0.73" Cadence="85" />
+    <SteadyState Duration="194" Power="0.76" Cadence="80" />
+    <SteadyState Duration="93" Power="0.70" Cadence="85" />
+    <SteadyState Duration="59" Power="0.62" Cadence="85" />
+    <SteadyState Duration="79" Power="0.75" Cadence="85" />
+    <SteadyState Duration="61" Power="0.69" Cadence="85" />
+    <SteadyState Duration="161" Power="0.75" Cadence="80" />
+    <SteadyState Duration="224" Power="0.80" Cadence="80">
+      <textevent timeoffset="0" message="25% up Whitefish Divide | km 468.6 | 1143 m | 16.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="118" Power="0.78" Cadence="80" />
+    <SteadyState Duration="70" Power="0.72" Cadence="85" />
+    <SteadyState Duration="67" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Surface shift at km 470.4: now on Compacted Hardpack (grade1) (1.6% grade)." />
+    </SteadyState>
+    <SteadyState Duration="57" Power="0.62" Cadence="85" />
+    <SteadyState Duration="124" Power="0.75" Cadence="85" />
+    <SteadyState Duration="95" Power="0.74" Cadence="85" />
+    <SteadyState Duration="199" Power="0.77" Cadence="80" />
+    <SteadyState Duration="159" Power="0.74" Cadence="85" />
+    <SteadyState Duration="69" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="50% up Whitefish Divide | km 474.0 | 1301 m | 10.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="196" Power="0.76" Cadence="80" />
+    <SteadyState Duration="221" Power="0.80" Cadence="80" />
+    <SteadyState Duration="145" Power="0.84" Cadence="80" />
+    <SteadyState Duration="124" Power="0.86" Cadence="75">
+      <textevent timeoffset="0" message="Surface shift at km 476.7: now on Unpaved Gravel (grade2) (6.1% grade)." />
+    </SteadyState>
+    <SteadyState Duration="269" Power="0.85" Cadence="80" />
+    <SteadyState Duration="90" Power="0.77" Cadence="80" />
+    <SteadyState Duration="112" Power="0.83" Cadence="80">
+      <textevent timeoffset="0" message="75% up Whitefish Divide | km 478.4 | 1493 m | 6.4 km left." />
+    </SteadyState>
+    <SteadyState Duration="218" Power="1.03" Cadence="70" />
+    <SteadyState Duration="126" Power="0.87" Cadence="75" />
+    <SteadyState Duration="39" Power="0.62" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="70" Power="0.72" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="46" Power="0.62" Cadence="85" />
+    <SteadyState Duration="44" Power="0.62" Cadence="85" />
+    <SteadyState Duration="36" Power="0.50" Cadence="85" />
+    <SteadyState Duration="73" Power="0.50" Cadence="85" />
+    <SteadyState Duration="146" Power="0.71" Cadence="85" />
+    <SteadyState Duration="96" Power="0.70" Cadence="85" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Whitefish Divide - 1542 m (5059 ft). Grave Creek Pass summit across the Whitefish Range in Kootenai National Forest" />
+    </Cooldown>
+  </workout>
+</workout_file>

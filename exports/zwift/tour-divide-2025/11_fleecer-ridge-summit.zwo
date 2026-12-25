@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 11 - Fleecer Ridge Summit (MT)</name>
+  <description>Tour Divide 2025: Fleecer Ridge Summit (MT) (Fleecer Mountain 4x4 Track - Beaverhead-Deerlodge National Forest). Includes 2.0 km approach warmup (km 1178.1-1180.1) followed by 19.0 km climb (+579 m to 2313 m) on Unpaved Gravel (grade2). One of the most infamous landmarks on the Tour Divide: a punishing climb topping out at 7,589 ft followed by a terrifying 35% descent down loose rock.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Fleecer Ridge Summit (MT) - 2.0 km warmup (km 1178.1-1180.1) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 19.0 km, +579 m to Fleecer Ridge Summit!" />
+    </Warmup>
+    <SteadyState Duration="103" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Fleecer Ridge Summit: 19.0 km to 2313 m. First pitch 0.4% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="143" Power="0.69" Cadence="85" />
+    <SteadyState Duration="83" Power="0.71" Cadence="85" />
+    <SteadyState Duration="142" Power="0.62" Cadence="85">
+      <textevent timeoffset="0" message="Surface shift at km 1182.3: now on Unpaved Gravel (grade2) (0.2% grade)." />
+    </SteadyState>
+    <SteadyState Duration="142" Power="0.69" Cadence="85" />
+    <SteadyState Duration="154" Power="0.70" Cadence="85" />
+    <SteadyState Duration="172" Power="0.72" Cadence="85" />
+    <SteadyState Duration="111" Power="0.73" Cadence="85" />
+    <SteadyState Duration="199" Power="0.75" Cadence="85">
+      <textevent timeoffset="0" message="25% up Fleecer Ridge Summit | km 1186.9 | 1802 m | 12.2 km left." />
+    </SteadyState>
+    <SteadyState Duration="248" Power="0.80" Cadence="80" />
+    <SteadyState Duration="176" Power="0.73" Cadence="85" />
+    <SteadyState Duration="109" Power="0.77" Cadence="80" />
+    <SteadyState Duration="172" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.4% for 2:52 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="162" Power="0.88" Cadence="75" />
+    <SteadyState Duration="105" Power="0.72" Cadence="85">
+      <textevent timeoffset="0" message="50% up Fleecer Ridge Summit | km 1191.4 | 1969 m | 7.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="169" Power="0.79" Cadence="80" />
+    <SteadyState Duration="190" Power="0.95" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 8.7% for 3:10 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <SteadyState Duration="141" Power="0.83" Cadence="80" />
+    <SteadyState Duration="161" Power="0.87" Cadence="75" />
+    <SteadyState Duration="156" Power="0.86" Cadence="75" />
+    <SteadyState Duration="132" Power="0.81" Cadence="80" />
+    <SteadyState Duration="117" Power="0.79" Cadence="80">
+      <textevent timeoffset="0" message="75% up Fleecer Ridge Summit | km 1195.2 | 2160 m | 3.9 km left." />
+    </SteadyState>
+    <SteadyState Duration="230" Power="0.81" Cadence="80" />
+    <SteadyState Duration="165" Power="0.89" Cadence="75" />
+    <SteadyState Duration="103" Power="0.76" Cadence="85" />
+    <SteadyState Duration="83" Power="0.72" Cadence="85" />
+    <SteadyState Duration="246" Power="0.79" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Fleecer Ridge Summit - 2313 m (7589 ft). One of the most infamous landmarks on the Tour Divide: a punishing climb topping..." />
+    </Cooldown>
+  </workout>
+</workout_file>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 07 - Richmond Peak Summit (MT)</name>
+  <description>Tour Divide 2025: Richmond Peak Summit (MT) (Richmond Ridge Rd (NF-677) - Flathead / Lolo National Forest). Includes 2.0 km approach warmup (km 777.2-779.2) followed by 10.6 km climb (+565 m to 2028 m) on Unpaved Gravel (grade2). High alpine ridge climb ascending to 6,654 ft along the Swan Range crest with sweeping panoramas of the Bob Marshall Wilderness and Seeley Lake.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Richmond Peak Summit (MT) - 2.0 km warmup (km 777.2-779.2) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 10.6 km, +565 m to Richmond Peak Summit!" />
+    </Warmup>
+    <SteadyState Duration="183" Power="0.73" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Richmond Peak Summit: 10.6 km to 2028 m. First pitch 1.9% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="128" Power="0.81" Cadence="80" />
+    <SteadyState Duration="329" Power="0.89" Cadence="75" />
+    <SteadyState Duration="320" Power="0.88" Cadence="75" />
+    <SteadyState Duration="208" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="25% up Richmond Peak Summit | km 782.7 | 1635 m | 7.1 km left." />
+    </SteadyState>
+    <SteadyState Duration="250" Power="0.87" Cadence="75" />
+    <SteadyState Duration="331" Power="0.89" Cadence="75" />
+    <SteadyState Duration="198" Power="0.89" Cadence="75">
+      <textevent timeoffset="0" message="50% up Richmond Peak Summit | km 785.1 | 1797 m | 4.7 km left." />
+    </SteadyState>
+    <SteadyState Duration="159" Power="0.87" Cadence="75" />
+    <SteadyState Duration="196" Power="0.79" Cadence="80" />
+    <SteadyState Duration="175" Power="0.91" Cadence="75">
+      <textevent timeoffset="0" message="75% up Richmond Peak Summit | km 787.0 | 1901 m | 2.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="160" Power="0.87" Cadence="75" />
+    <SteadyState Duration="131" Power="0.81" Cadence="80" />
+    <SteadyState Duration="109" Power="0.73" Cadence="85" />
+    <SteadyState Duration="75" Power="0.70" Cadence="85" />
+    <SteadyState Duration="68" Power="0.90" Cadence="75">
+      <textevent timeoffset="0" message="Steep pitch ahead: 7.1% for 1:08 (Unpaved Gravel (grade2)). Keep steady at 75 rpm!" />
+    </SteadyState>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Richmond Peak Summit - 2028 m (6654 ft). High alpine ridge climb ascending to 6,654 ft along the Swan Range crest with..." />
+    </Cooldown>
+  </workout>
+</workout_file>

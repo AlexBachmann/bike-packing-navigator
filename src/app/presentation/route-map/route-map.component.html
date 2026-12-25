@@ -1,0 +1,28 @@
+<div class="relative h-full w-full min-h-0 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950 isolate">
+  <app-route-map-poi-filter
+    [activeFilter]="vm.activePoiFilter()"
+    (filterChange)="setPoiFilter($event)"
+  />
+
+  <div #mapContainer class="w-full h-full z-0"></div>
+
+  <app-route-map-controls
+    [mapStyle]="vm.mapStyle()"
+    [totalDistanceKm]="vm.routeService.totalDistanceKm"
+    (centerOnRider)="centerOnRider()"
+    (fitFullRoute)="fitFullRoute()"
+    (toggleMapStyle)="toggleMapStyle()"
+  />
+
+  <app-route-map-status-pill
+    [currentMile]="vm.currentMile()"
+    [unit]="vm.unit()"
+    [activeMapMode]="vm.activeMapMode()"
+    [isVectorCached]="vm.isVectorCached()"
+    [isDownloading]="vm.isDownloading()"
+    [downloadPercentage]="vm.downloadPercentage()"
+    [activeRouteSizeEstimate]="vm.activeRouteSizeEstimate()"
+    (downloadVector)="downloadActiveRouteVector()"
+    (toggleMapMode)="toggleMapMode()"
+  />
+</div>

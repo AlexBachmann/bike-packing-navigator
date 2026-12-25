@@ -1,0 +1,331 @@
+import { Injectable, inject, signal, effect } from '@angular/core';
+import { SettingsService } from '../settings/settings.service';
+import { CyclingPhysicsEngine } from './cycling-physics.engine';
+import { TerrainProfileService, TrackPointTuple } from './terrain-profile.service';
+import { PacingSimulationService } from './pacing-simulation.service';
+import {
+  RouteSegment,
+  SimulationMode,
+  SurfaceInterval,
+  ClimbPhysicsStats,
+  SimulationContext
+} from '../../data/models/physics.model';
+import { KM_PER_MILE } from '../../data/math/units';
+
+export type { SimulationMode, RouteSegment, SurfaceInterval, ClimbPhysicsStats, SimulationContext };
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EtaPhysicsService {
+  private readonly settings = inject(SettingsService);
+  private readonly physics = inject(CyclingPhysicsEngine);
+  private readonly terrain = inject(TerrainProfileService);
+  private readonly pacing = inject(PacingSimulationService);
+
+  readonly surfaceIntervals = this.terrain.surfaceIntervals;
+  readonly trackPoints = this.terrain.trackPoints;
+
+  readonly isCalculating = signal<boolean>(false);
+  readonly cacheVersion = signal<number>(0);
+
+  readonly totalDistanceKm = this.terrain.totalDistanceKm;
+
+  private cacheKey = '';
+  private cachedSegments: RouteSegment[] = [];
+  private cachedStartKm = 0;
+  private activeCancelToken: { cancelled: boolean } | null = null;
+  private debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+  constructor() {
+    effect(() => {
+      this.settings.riderPowerWatts();
+      const paceMode = this.settings.paceMode();
+      this.settings.climbSurgePercent();
+      this.settings.climbSurgeDurationMinutes();
+      this.settings.hikeBikeThresholdKmh();
+      this.settings.hikeBikeBaseSpeedKmh();
+      this.settings.totalSystemMassKg();
+      const ptsLen = this.trackPoints().length;
+      const surfLen = this.surfaceIntervals().length;
+
+      if (ptsLen > 0 && surfLen > 0 && paceMode === 'power') {
+        this.scheduleRecalculation(0, this.totalDistanceKm(), 40);
+      }
+    });
+  }
+
+  getCachedStartKm(): number {
+    return this.cachedStartKm;
+  }
+
+  setSurfaceIntervals(intervals: SurfaceInterval[]): void {
+    this.terrain.setSurfaceIntervals(intervals);
+    this.invalidateCache();
+  }
+
+  setTrackPoints(points: TrackPointTuple[]): void {
+    this.terrain.setTrackPoints(points);
+    this.invalidateCache();
+  }
+
+  invalidateCache(): void {
+    if (this.debounceTimer !== null) {
+      clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+    if (this.activeCancelToken) {
+      this.activeCancelToken.cancelled = true;
+      this.activeCancelToken = null;
+    }
+    this.isCalculating.set(false);
+    this.cacheKey = '';
+    this.cachedSegments = [];
+    this.cachedStartKm = 0;
+  }
+
+  getCrr(surface: string, tracktype: string, roadClass: string): number {
+    return this.terrain.getCrr(surface, tracktype, roadClass);
+  }
+
+  solveRidingSpeed(
+    powerWatts: number,
+    grade: number,
+    crr: number,
+    massKg: number,
+    cda?: number,
+    rho?: number,
+    eta?: number
+  ): number {
+    return this.physics.solveRidingSpeed(powerWatts, grade, crr, massKg, cda, rho, eta);
+  }
+
+  powerNeededForSpeed(
+    targetKmh: number,
+    grade: number,
+    crr: number,
+    massKg: number,
+    cda?: number,
+    rho?: number,
+    eta?: number
+  ): number {
+    return this.physics.powerNeededForSpeed(targetKmh, grade, crr, massKg, cda, rho, eta);
+  }
+
+  calculateHikeSpeed(
+    grade: number,
+    tracktype: string,
+    massKg: number,
+    baseHikeKmh: number
+  ): number {
+    return this.physics.calculateHikeSpeed(grade, tracktype, massKg, baseHikeKmh);
+  }
+
+  getSurfaceAtKm(km: number): { roadClass: string; surface: string; tracktype: string } {
+    return this.terrain.getSurfaceAtKm(km);
+  }
+
+  getElevationAtKm(km: number): number {
+    return this.terrain.getElevationAtKm(km);
+  }
+
+  getElevationWithCursor(
+    pts: TrackPointTuple[],
+    km: number,
+    startIdx: number
+  ): { ele: number; nextIdx: number } {
+    return this.terrain.getElevationWithCursor(pts, km, startIdx);
+  }
+
+  getSurfaceWithCursor(
+    intervals: SurfaceInterval[],
+    km: number,
+    startIdx: number
+  ): { roadClass: string; surface: string; tracktype: string; nextIdx: number } {
+    return this.terrain.getSurfaceWithCursor(intervals, km, startIdx);
+  }
+
+  simulateSegments(startKm: number, maxDistanceKm: number): RouteSegment[] {
+    const currentKey = this.buildCacheKey(startKm);
+
+    if (this.cacheKey === currentKey && this.cachedSegments.length > 0) {
+      const lastSeg = this.cachedSegments[this.cachedSegments.length - 1];
+      if (lastSeg.cumulativeDistanceKm >= maxDistanceKm - 0.1) {
+        return this.cachedSegments;
+      }
+    }
+
+    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm);
+    this.cacheKey = currentKey;
+    this.cachedStartKm = startKm;
+    this.cachedSegments = segments;
+    return segments;
+  }
+
+  scheduleRecalculation(startKm: number = 0, distanceKm?: number, debounceMs: number = 40): void {
+    const targetDistanceKm = distanceKm !== undefined ? distanceKm : (this.totalDistanceKm() || 4320);
+    if (this.debounceTimer !== null) {
+      clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+
+    if (this.activeCancelToken) {
+      this.activeCancelToken.cancelled = true;
+      this.activeCancelToken = null;
+    }
+
+    const cancelToken = { cancelled: false };
+    this.activeCancelToken = cancelToken;
+    this.isCalculating.set(true);
+
+    this.debounceTimer = setTimeout(async () => {
+      this.debounceTimer = null;
+      try {
+        await this.runSimulationAsync(startKm, targetDistanceKm, cancelToken);
+      } finally {
+        if (!cancelToken.cancelled && this.activeCancelToken === cancelToken) {
+          this.isCalculating.set(false);
+          this.activeCancelToken = null;
+        }
+      }
+    }, debounceMs);
+  }
+
+  async runSimulationAsync(
+    startKm: number,
+    maxDistanceKm: number,
+    cancelToken: { cancelled: boolean },
+    chunkSize: number = 10000
+  ): Promise<void> {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    if (cancelToken.cancelled) return;
+
+    const currentKey = this.buildCacheKey(startKm);
+    const segments = await this.pacing.runSimulationAsync(startKm, maxDistanceKm, cancelToken, chunkSize);
+    if (cancelToken.cancelled) return;
+
+    this.cacheKey = currentKey;
+    this.cachedStartKm = startKm;
+    this.cachedSegments = segments;
+    this.cacheVersion.update((v) => v + 1);
+  }
+
+  /**
+   * Ensures the segment cache actually covers `[startKm, startKm + neededDistanceKm]`.
+   */
+  ensureCacheCovered(startKm: number, neededDistanceKm: number): void {
+    const segments = this.cachedSegments;
+    const requestedEndKm = startKm + Math.max(0, neededDistanceKm);
+    const startsBefore = segments.length > 0 && segments[0].startKm <= startKm + 0.1;
+    const coversEnd = segments.length > 0 && segments[segments.length - 1].endKm >= requestedEndKm - 0.1;
+    if (startsBefore && coversEnd) {
+      return;
+    }
+
+    const simStartKm = segments.length > 0 ? Math.min(0, startKm) : 0;
+    const targetEnd = Math.max(requestedEndKm + 10, 100);
+    this.simulateSegments(simStartKm, Math.max(0, targetEnd - simStartKm));
+  }
+
+  calculateEtaSeconds(startMile: number, targetMile: number): number {
+    const distanceMiles = Math.max(0, targetMile - startMile);
+    if (distanceMiles <= 0.001) return 0;
+
+    const paceMode = this.settings.paceMode();
+    if (paceMode === 'speed') {
+      const speed = Math.max(1.0, this.settings.avgSpeedMph());
+      return (distanceMiles / speed) * 3600;
+    }
+
+    const startKm = startMile * KM_PER_MILE;
+    const targetKm = targetMile * KM_PER_MILE;
+
+    const segments = this.cachedSegments;
+    if (segments.length > 0) {
+      const startsBefore = segments[0].startKm <= startKm + 0.1;
+      const coversEnd = segments[segments.length - 1].endKm >= targetKm - 0.1;
+      if (startsBefore && coversEnd) {
+        const tStart = this.pacing.queryCumulativeSeconds(segments, startKm);
+        const tEnd = this.pacing.queryCumulativeSeconds(segments, targetKm);
+        const diff = Math.max(0, tEnd - tStart);
+        if (diff > 0) return diff;
+      }
+    }
+
+    const synSegments = this.simulateSegments(0, Math.max(targetKm + 10.0, 100.0));
+    const tStart = this.pacing.queryCumulativeSeconds(synSegments, startKm);
+    const tEnd = this.pacing.queryCumulativeSeconds(synSegments, targetKm);
+    const delta = Math.max(0, tEnd - tStart);
+    if (delta <= 0) {
+      const fallbackSpeed = Math.max(1.0, this.settings.avgSpeedMph());
+      return (distanceMiles / fallbackSpeed) * 3600;
+    }
+    return delta;
+  }
+
+  queryCumulativeSeconds(segments: RouteSegment[], routeKm: number): number {
+    return this.pacing.queryCumulativeSeconds(segments, routeKm);
+  }
+
+  getClimbPhysicsStats(startMile: number, endMile: number): ClimbPhysicsStats {
+    const distanceMiles = Math.max(0, endMile - startMile);
+    if (distanceMiles <= 0.001) {
+      return {
+        estimatedSeconds: 0,
+        hikeBikeDistanceKm: 0,
+        hikeBikeDistanceMiles: 0,
+        hikeBikeDistanceMeters: 0,
+        hikeBikeSeconds: 0
+      };
+    }
+
+    const paceMode = this.settings.paceMode();
+    if (paceMode === 'speed') {
+      const speed = Math.max(1.0, this.settings.avgSpeedMph());
+      const estimatedSeconds = Math.round((distanceMiles / speed) * 3600);
+      return {
+        estimatedSeconds,
+        hikeBikeDistanceKm: 0,
+        hikeBikeDistanceMiles: 0,
+        hikeBikeDistanceMeters: 0,
+        hikeBikeSeconds: 0
+      };
+    }
+
+    const startKm = startMile * KM_PER_MILE;
+    const endKm = endMile * KM_PER_MILE;
+
+    let segments = this.cachedSegments;
+    const startsBefore = segments.length > 0 && segments[0].startKm <= startKm + 0.1;
+    const coversEnd = segments.length > 0 && segments[segments.length - 1].endKm >= endKm - 0.1;
+    if (!startsBefore || !coversEnd) {
+      segments = this.simulateSegments(0, Math.max(endKm + 10.0, 100.0));
+    }
+
+    if (!segments.length) {
+      const speed = Math.max(1.0, this.settings.avgSpeedMph());
+      const estimatedSeconds = Math.round((distanceMiles / speed) * 3600);
+      return {
+        estimatedSeconds,
+        hikeBikeDistanceKm: 0,
+        hikeBikeDistanceMiles: 0,
+        hikeBikeDistanceMeters: 0,
+        hikeBikeSeconds: 0
+      };
+    }
+
+    return this.pacing.getClimbPhysicsStats(startMile, endMile, segments, paceMode, this.settings.avgSpeedMph());
+  }
+
+  private buildCacheKey(startKm: number): string {
+    const power = this.settings.riderPowerWatts();
+    const paceMode = this.settings.paceMode();
+    const surgePct = this.settings.climbSurgePercent();
+    const surgeDurMin = this.settings.climbSurgeDurationMinutes();
+    const hikeThreshKmh = this.settings.hikeBikeThresholdKmh();
+    const hikeBaseKmh = this.settings.hikeBikeBaseSpeedKmh();
+    const massKg = this.settings.totalSystemMassKg();
+    const flatSpeedKmh = this.settings.avgSpeedMph() * KM_PER_MILE;
+    return `${startKm.toFixed(2)}_${paceMode}_${power}_${surgePct}_${surgeDurMin}_${hikeThreshKmh}_${hikeBaseKmh}_${massKg.toFixed(1)}_${flatSpeedKmh.toFixed(1)}`;
+  }
+}

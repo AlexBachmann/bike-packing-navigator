@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 06 - Red Meadow Pass (MT)</name>
+  <description>Tour Divide 2025: Red Meadow Pass (MT) (Red Meadow Creek Rd (NF-115) - Flathead National Forest). Includes 2.0 km approach warmup (km 524.2-526.2) followed by 11.7 km climb (+353 m to 1715 m) on Unpaved Gravel (grade2). Iconic alpine pass in Flathead National Forest cresting beside pristine subalpine Red Meadow Lake, flanked by jagged glacier-carved cirques.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="MT" />
+  </tags>
+  <workout>
+    <Warmup Duration="527" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Red Meadow Pass (MT) - 2.0 km warmup (km 524.2-526.2) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="507" message="Climb starts ahead: 11.7 km, +353 m to Red Meadow Pass!" />
+    </Warmup>
+    <SteadyState Duration="170" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Red Meadow Pass: 11.7 km to 1715 m. First pitch 1.4% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="116" Power="0.71" Cadence="85" />
+    <SteadyState Duration="55" Power="0.62" Cadence="85" />
+    <SteadyState Duration="94" Power="0.74" Cadence="85" />
+    <SteadyState Duration="108" Power="0.76" Cadence="85" />
+    <SteadyState Duration="71" Power="0.62" Cadence="85" />
+    <SteadyState Duration="207" Power="0.76" Cadence="85" />
+    <SteadyState Duration="133" Power="0.71" Cadence="85">
+      <textevent timeoffset="0" message="25% up Red Meadow Pass | km 530.9 | 1432 m | 7.0 km left." />
+    </SteadyState>
+    <SteadyState Duration="137" Power="0.74" Cadence="85" />
+    <SteadyState Duration="74" Power="0.69" Cadence="85" />
+    <SteadyState Duration="123" Power="0.79" Cadence="80" />
+    <SteadyState Duration="320" Power="0.88" Cadence="75">
+      <textevent timeoffset="0" message="50% up Red Meadow Pass | km 533.4 | 1481 m | 4.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="356" Power="0.91" Cadence="75" />
+    <SteadyState Duration="252" Power="0.92" Cadence="75">
+      <textevent timeoffset="0" message="75% up Red Meadow Pass | km 535.4 | 1622 m | 2.5 km left." />
+    </SteadyState>
+    <SteadyState Duration="106" Power="0.76" Cadence="85" />
+    <SteadyState Duration="156" Power="0.70" Cadence="85" />
+    <SteadyState Duration="69" Power="0.78" Cadence="80" />
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Red Meadow Pass - 1715 m (5627 ft). Iconic alpine pass in Flathead National Forest cresting beside pristine subalpine Red..." />
+    </Cooldown>
+  </workout>
+</workout_file>

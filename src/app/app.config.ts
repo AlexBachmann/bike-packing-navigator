@@ -3,7 +3,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 
 import { routes } from './app.routes';
-import { baseHrefInterceptor } from './interceptors/base-href.interceptor';
+import { baseHrefInterceptor } from './system/http/base-href.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [

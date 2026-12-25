@@ -1,20 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-import { RouteManifestService } from '../../services/route-manifest.service';
-import { RouteDataService } from '../../services/route-data.service';
-import { OfflineStorageService } from '../../services/offline-storage.service';
-import { NetworkStatusService } from '../../services/network-status.service';
-import { ToastService } from '../../services/toast.service';
-import { RouteSummary, RouteTrack, RouteDataPackage } from '../../models/route.model';
-import { Climb, MountainPass } from '../../models/elevation.model';
-import { Milestone, Place, getCategoryBadge } from '../../models/waypoint.model';
-import { SurfaceInterval } from '../../services/eta-physics.service';
+import { RouteManifestService } from '../../framework/route/route-manifest.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
+import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
+import { NetworkStatusService } from '../../system/network/network-status.service';
+import { ToastService } from '../../framework/notifications/toast.service';
+import { RouteSummary, RouteTrack, RouteDataPackage } from '../../data/models/route.model';
+import { Climb, MountainPass } from '../../data/models/elevation.model';
+import { Milestone, Place, getCategoryBadge } from '../../data/models/waypoint.model';
+import { SurfaceInterval } from '../../framework/physics/eta-physics.service';
 
 describe('Tier 5 E2E: Atlas Mountain Race 2026 Route Integrity & Manifest Verification', () => {
   let manifestService: RouteManifestService;
   let routeDataService: RouteDataService;
-  let offlineStorage: OfflineStorageService;
+  let offlineStorage: OfflineRouteDbService;
   let networkStatus: NetworkStatusService;
   let httpMock: HttpTestingController;
 
@@ -258,7 +258,7 @@ describe('Tier 5 E2E: Atlas Mountain Race 2026 Route Integrity & Manifest Verifi
         provideHttpClientTesting(),
         RouteManifestService,
         RouteDataService,
-        OfflineStorageService,
+        OfflineRouteDbService,
         NetworkStatusService,
         ToastService
       ]
@@ -266,7 +266,7 @@ describe('Tier 5 E2E: Atlas Mountain Race 2026 Route Integrity & Manifest Verifi
 
     manifestService = TestBed.inject(RouteManifestService);
     routeDataService = TestBed.inject(RouteDataService);
-    offlineStorage = TestBed.inject(OfflineStorageService);
+    offlineStorage = TestBed.inject(OfflineRouteDbService);
     networkStatus = TestBed.inject(NetworkStatusService);
     httpMock = TestBed.inject(HttpTestingController);
 
@@ -274,8 +274,15 @@ describe('Tier 5 E2E: Atlas Mountain Race 2026 Route Integrity & Manifest Verifi
   });
 
   afterEach(() => {
-    httpMock.verify();
-    localStorage.clear();
+    try {
+      for (const req of httpMock.match('/data/routes/atlas-mountain-race-2026/turns.json')) {
+        req.flush([]);
+      }
+      httpMock.verify();
+    } finally {
+      TestBed.resetTestingModule();
+      localStorage.clear();
+    }
   });
 
   describe('Route Manifest Registration & Metadata Integrity', () => {
@@ -318,8 +325,8 @@ describe('Tier 5 E2E: Atlas Mountain Race 2026 Route Integrity & Manifest Verifi
     it('should switch active route to atlas-mountain-race-2026 successfully', async () => {
       manifestService.availableRoutes.set([mockAmrSummary]);
 
-      const success = await manifestService.selectRoute('atlas-mountain-race-2026');
-      expect(success).toBe(true);
+      const res = await manifestService.selectRoute('atlas-mountain-race-2026');
+      expect(res.ok).toBe(true);
       expect(manifestService.activeRouteId()).toBe('atlas-mountain-race-2026');
       expect(manifestService.activeRouteSummary()?.badge).toBe('AMR');
     });

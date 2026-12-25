@@ -9,6 +9,8 @@ import re
 import unicodedata
 from typing import Optional
 
+from engine.utils.units import km_to_miles, meters_to_feet
+
 
 def slugify(text: str, sep: str = "-", default: Optional[str] = None) -> str:
     r"""
@@ -81,7 +83,7 @@ sanitize_id = sanitize_identifier
 def format_distance(km: float, imperial: bool = False, precision: int = 1) -> str:
     """Format distance into human-readable string (e.g. '120.5 km' or '74.9 mi')."""
     if imperial:
-        return f"{km * 0.621371:.{precision}f} mi"
+        return f"{km_to_miles(km):.{precision}f} mi"
     return f"{km:.{precision}f} km"
 
 
@@ -93,7 +95,7 @@ def format_distance_km(km: float, precision: int = 1) -> str:
 def format_elevation(meters: float, imperial: bool = False) -> str:
     """Format elevation into human-readable string (e.g. '1,450 m' or '4,757 ft')."""
     if imperial:
-        ft = round(meters * 3.28084)
+        ft = round(meters_to_feet(meters))
         return f"{ft:,} ft"
     m = round(meters)
     return f"{m:,} m"

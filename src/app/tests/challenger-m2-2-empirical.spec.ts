@@ -10,26 +10,26 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { ResupplyPlannerComponent } from '../components/resupply-planner/resupply-planner.component';
-import { RouteDataService } from '../services/route-data.service';
-import { SettingsService } from '../services/settings.service';
-import { ResupplyCatalogService } from '../services/resupply-catalog.service';
-import { ResupplyPhysicsService } from '../services/resupply-physics.service';
+import { ResupplyPlannerComponent } from '../presentation/resupply-planner/resupply-planner.component';
+import { RouteDataService } from '../framework/route/route-data.service';
+import { SettingsService } from '../framework/settings/settings.service';
+import { ResupplyCatalogService } from '../framework/resupply/resupply-catalog.service';
+import { ResupplyPhysicsService } from '../framework/resupply/resupply-physics.service';
 import {
   DEPARTMENT_ORDER,
   DEPARTMENT_ICONS,
   ResupplyShoppingListService
-} from '../services/resupply-shopping-list.service';
-import { PwaInstallService } from '../services/pwa-install.service';
-import { ToastService } from '../services/toast.service';
-import { DEFAULT_RESUPPLY_RECIPES } from '../data/resupply-recipes.data';
+} from '../framework/resupply/resupply-shopping-list.service';
+import { PwaInstallService } from '../system/hardware/pwa-install.service';
+import { ToastService } from '../framework/notifications/toast.service';
+import { DEFAULT_RESUPPLY_RECIPES } from '../data/datasets/resupply-recipes.data';
 import {
   GroceryDepartment,
   Recipe,
   RESUPPLY_STORAGE_KEY,
   ResupplyStorageState,
   SelectedRecipeItem
-} from '../models/resupply.model';
+} from '../data/models/resupply.model';
 import { By } from '@angular/platform-browser';
 
 describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillment Gauges & Grocery List', () => {
@@ -141,8 +141,10 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
       expect(parsed.customRecipes[0].name).toBe('Great Divide Super Pemmican Pack');
       expect(parsed.customRecipes[0].ingredients.length).toBe(7);
 
-      // Verify hydration in a fresh instance of ResupplyCatalogService
-      const freshService = new ResupplyCatalogService();
+      // Verify hydration in a fresh DI instance of ResupplyCatalogService
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({});
+      const freshService = TestBed.inject(ResupplyCatalogService);
       const hydratedCustom = freshService.recipes().find((r) => r.id === saved.id);
       expect(hydratedCustom).toBeDefined();
       expect(hydratedCustom!.isCustom).toBe(true);
@@ -178,7 +180,7 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
       expect(modifiedTuna.isCustom).toBe(false);
 
       // Verify detection in component
-      expect(component.isModifiedDefault(modifiedTuna)).toBe(true);
+      expect(component.vm.isModifiedDefault(modifiedTuna)).toBe(true);
 
       // Verify saved in localStorage
       const rawStorage = localStorage.getItem(RESUPPLY_STORAGE_KEY);
@@ -186,8 +188,10 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
       expect(parsed.modifiedDefaults['tuna-sandwich']).toBeDefined();
       expect(parsed.modifiedDefaults['tuna-sandwich'].nutrients?.calories).toBe(650);
 
-      // Verify hydration in fresh service instance retains override
-      const freshService = new ResupplyCatalogService();
+      // Verify hydration in fresh DI service instance retains override
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({});
+      const freshService = TestBed.inject(ResupplyCatalogService);
       const freshTuna = freshService.recipes().find((r) => r.id === 'tuna-sandwich')!;
       expect(freshTuna.nutrients.calories).toBe(650);
       expect(freshTuna.nutrients.protein).toBe(45);
@@ -217,7 +221,7 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
       expect(currentPizza.name).toBe(defaultPizza.name);
       expect(currentPizza.nutrients.calories).toBe(defaultPizza.nutrients.calories);
       expect(currentPizza.nutrients.fat).toBe(defaultPizza.nutrients.fat);
-      expect(component.isModifiedDefault(currentPizza)).toBe(false);
+      expect(component.vm.isModifiedDefault(currentPizza)).toBe(false);
 
       // Storage should have cleared the override
       const rawStorage = localStorage.getItem(RESUPPLY_STORAGE_KEY);
@@ -278,10 +282,10 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
   describe('Mission 2: Fulfillment Gauges, Zero Division Safety & >200% Surplus Clamping', () => {
     it('2.1 should handle zero selection with 0% fulfillment and zero division errors', () => {
       catalogService.resetAllToDefault();
-      component.setCustomDistance(50);
+      component.vm.setCustomDistance(50);
       fixture.detectChanges();
 
-      const fulfillment = component.fulfillment();
+      const fulfillment = component.vm.fulfillment();
 
       // All dimensions must report 0 current and 0% fulfillment
       expect(fulfillment.calories.current).toBe(0);
@@ -336,10 +340,10 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
 
     it('2.3 should clamp visual track fill to 100% and render +X% surplus badge under extreme surplus (>200%)', () => {
       // Set very small distance (10 miles) to produce low targets (~600-800 kcal)
-      component.setCustomDistance(10);
+      component.vm.setCustomDistance(10);
       fixture.detectChanges();
 
-      const targets = component.nutrientTargets();
+      const targets = component.vm.nutrientTargets();
       expect(targets.totalCaloriesTarget).toBeLessThanOrEqual(1000);
 
       // Pack extreme quantities across all nutrient dimensions (> 200% surplus)
@@ -355,7 +359,7 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
 
       fixture.detectChanges();
 
-      const f = component.fulfillment();
+      const f = component.vm.fulfillment();
 
       // Verify extreme surplus percentages > 200%
       expect(f.calories.percentage).toBeGreaterThan(200);
@@ -512,42 +516,42 @@ describe('Empirical Challenger M2: Resupply Missions, Custom Recipes, Fulfillmen
 
     it('3.3 should interactively update item checked state via checkboxes and toggle actions', () => {
       catalogService.setQuantity('tuna-sandwich', 2);
-      component.activeView.set('shopping-list');
+      component.vm.activeView.set('shopping-list');
       fixture.detectChanges();
 
-      const items = component.aggregatedGroceryItems();
+      const items = component.vm.aggregatedGroceryItems();
       expect(items.length).toBeGreaterThan(0);
       const targetItem = items[0];
 
       // Initial state: unchecked
       expect(targetItem.checked).toBe(false);
-      expect(component.checkedItemIds().has(targetItem.id)).toBe(false);
+      expect(component.vm.checkedItemIds().has(targetItem.id)).toBe(false);
 
       // Toggle checked
-      component.toggleItemChecked(targetItem.id);
+      component.vm.toggleItemChecked(targetItem.id);
       fixture.detectChanges();
 
-      expect(component.checkedItemIds().has(targetItem.id)).toBe(true);
-      const updatedItems = component.aggregatedGroceryItems();
+      expect(component.vm.checkedItemIds().has(targetItem.id)).toBe(true);
+      const updatedItems = component.vm.aggregatedGroceryItems();
       const updatedTarget = updatedItems.find((i) => i.id === targetItem.id)!;
       expect(updatedTarget.checked).toBe(true);
 
       // Invert toggle back to unchecked
-      component.toggleItemChecked(targetItem.id);
+      component.vm.toggleItemChecked(targetItem.id);
       fixture.detectChanges();
 
-      expect(component.checkedItemIds().has(targetItem.id)).toBe(false);
+      expect(component.vm.checkedItemIds().has(targetItem.id)).toBe(false);
 
       // Check multiple and then uncheckAllItems
-      component.toggleItemChecked(items[0].id);
+      component.vm.toggleItemChecked(items[0].id);
       if (items.length > 1) {
-        component.toggleItemChecked(items[1].id);
+        component.vm.toggleItemChecked(items[1].id);
       }
-      expect(component.checkedItemIds().size).toBeGreaterThanOrEqual(1);
+      expect(component.vm.checkedItemIds().size).toBeGreaterThanOrEqual(1);
 
-      component.uncheckAllItems();
+      component.vm.uncheckAllItems();
       fixture.detectChanges();
-      expect(component.checkedItemIds().size).toBe(0);
+      expect(component.vm.checkedItemIds().size).toBe(0);
     });
 
     it('3.4 should format plain text shopping list output correctly with icons, checked marks, and empty states', () => {

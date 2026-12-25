@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>Bikepack Navigator</author>
+  <name>TD25 27 - Brazos Ridge Overlook (NM)</name>
+  <description>Tour Divide 2025: Brazos Ridge Overlook (NM) (Brazos Ridge Rd (FR 87) - Carson National Forest). Includes 2.0 km approach warmup (km 3245.6-3247.6) followed by 5.1 km climb (+223 m to 3334 m) on Unpaved Gravel (grade2). Spectacular subalpine rim at 10,938 ft in Carson National Forest overlooking the 2,000-foot sheer quartzite cliffs of the Brazos.</description>
+  <sportType>bike</sportType>
+  <tags>
+    <tag name="Tour Divide" />
+    <tag name="Bikepacking" />
+    <tag name="Climbing" />
+    <tag name="NM" />
+  </tags>
+  <workout>
+    <Warmup Duration="300" PowerLow="0.45" PowerHigh="0.65" Cadence="85">
+      <textevent timeoffset="0" message="Brazos Ridge Overlook (NM) - 2.0 km warmup (km 3245.6-3247.6) on Unpaved Gravel (grade2)." />
+      <textevent timeoffset="280" message="Climb starts ahead: 5.1 km, +223 m to Brazos Ridge Overlook!" />
+    </Warmup>
+    <SteadyState Duration="74" Power="0.70" Cadence="85">
+      <textevent timeoffset="0" message="Climb starts! Brazos Ridge Overlook: 5.1 km to 3334 m. First pitch 0.9% (Unpaved Gravel (grade2))." />
+    </SteadyState>
+    <SteadyState Duration="148" Power="0.85" Cadence="80" />
+    <SteadyState Duration="159" Power="0.88" Cadence="75" />
+    <SteadyState Duration="89" Power="0.73" Cadence="85">
+      <textevent timeoffset="0" message="25% up Brazos Ridge Overlook | km 3249.1 | 3176 m | 3.6 km left." />
+    </SteadyState>
+    <SteadyState Duration="110" Power="0.69" Cadence="85" />
+    <SteadyState Duration="163" Power="0.88" Cadence="75" />
+    <SteadyState Duration="198" Power="0.98" Cadence="70">
+      <textevent timeoffset="0" message="50% up Brazos Ridge Overlook | km 3250.8 | 3223 m | 1.8 km left." />
+    </SteadyState>
+    <SteadyState Duration="281" Power="0.84" Cadence="80" />
+    <SteadyState Duration="68" Power="0.78" Cadence="80">
+      <textevent timeoffset="0" message="75% up Brazos Ridge Overlook | km 3252.3 | 3322 m | 0.3 km left." />
+    </SteadyState>
+    <Cooldown Duration="300" PowerLow="0.60" PowerHigh="0.40" Cadence="85">
+      <textevent timeoffset="0" message="SUMMIT! Brazos Ridge Overlook - 3334 m (10938 ft). Spectacular subalpine rim at 10,938 ft in Carson National Forest overlooking the..." />
+    </Cooldown>
+  </workout>
+</workout_file>

@@ -1,21 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-import { RouteManifestService } from '../../services/route-manifest.service';
-import { RouteDataService } from '../../services/route-data.service';
-import { OfflineStorageService } from '../../services/offline-storage.service';
-import { NetworkStatusService } from '../../services/network-status.service';
-import { EtaPhysicsService, SurfaceInterval } from '../../services/eta-physics.service';
-import { SettingsService } from '../../services/settings.service';
-import { ToastService } from '../../services/toast.service';
-import { RouteSummary, RouteTrack, RouteDataPackage } from '../../models/route.model';
-import { Climb, MountainPass } from '../../models/elevation.model';
-import { Milestone, Place, getCategoryBadge } from '../../models/waypoint.model';
+import { RouteManifestService } from '../../framework/route/route-manifest.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
+import { OfflineRouteDbService } from '../../system/storage/offline-route-db.service';
+import { NetworkStatusService } from '../../system/network/network-status.service';
+import { EtaPhysicsService, SurfaceInterval } from '../../framework/physics/eta-physics.service';
+import { SettingsService } from '../../framework/settings/settings.service';
+import { ToastService } from '../../framework/notifications/toast.service';
+import { RouteSummary, RouteTrack, RouteDataPackage } from '../../data/models/route.model';
+import { Climb, MountainPass } from '../../data/models/elevation.model';
+import { Milestone, Place, getCategoryBadge } from '../../data/models/waypoint.model';
 
 describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest Verification', () => {
   let manifestService: RouteManifestService;
   let routeDataService: RouteDataService;
-  let offlineStorage: OfflineStorageService;
+  let offlineStorage: OfflineRouteDbService;
   let networkStatus: NetworkStatusService;
   let etaPhysics: EtaPhysicsService;
   let httpMock: HttpTestingController;
@@ -316,7 +316,7 @@ describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest V
         provideHttpClientTesting(),
         RouteManifestService,
         RouteDataService,
-        OfflineStorageService,
+        OfflineRouteDbService,
         NetworkStatusService,
         EtaPhysicsService,
         SettingsService,
@@ -326,7 +326,7 @@ describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest V
 
     manifestService = TestBed.inject(RouteManifestService);
     routeDataService = TestBed.inject(RouteDataService);
-    offlineStorage = TestBed.inject(OfflineStorageService);
+    offlineStorage = TestBed.inject(OfflineRouteDbService);
     networkStatus = TestBed.inject(NetworkStatusService);
     etaPhysics = TestBed.inject(EtaPhysicsService);
     httpMock = TestBed.inject(HttpTestingController);
@@ -335,8 +335,15 @@ describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest V
   });
 
   afterEach(() => {
-    httpMock.verify();
-    localStorage.clear();
+    try {
+      for (const req of httpMock.match('/data/routes/arizona-trail-300/turns.json')) {
+        req.flush([]);
+      }
+      httpMock.verify();
+    } finally {
+      TestBed.resetTestingModule();
+      localStorage.clear();
+    }
   });
 
   describe('1. Route Manifest Registration Contract', () => {
@@ -356,9 +363,9 @@ describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest V
 
     it('1.2 should select arizona-trail-300 and set active summary', async () => {
       manifestService.availableRoutes.set([mockAztSummary]);
-      const success = await manifestService.selectRoute('arizona-trail-300');
+      const res = await manifestService.selectRoute('arizona-trail-300');
 
-      expect(success).toBe(true);
+      expect(res.ok).toBe(true);
       expect(manifestService.activeRouteId()).toBe('arizona-trail-300');
       const summary = manifestService.activeRouteSummary();
       expect(summary).not.toBeNull();
@@ -501,7 +508,7 @@ describe('Tier 5 E2E: Arizona Trail Race 300 (2025) Route Integrity & Manifest V
       expect(speedClimb).toBeLessThan(12);
     });
 
-    it('3.3 should persist and retrieve AZT package in OfflineStorageService', async () => {
+    it('3.3 should persist and retrieve AZT package in OfflineRouteDbService', async () => {
       const pkg: RouteDataPackage = {
         routeId: 'arizona-trail-300',
         track: sampleTrack,

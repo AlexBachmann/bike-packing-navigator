@@ -1,0 +1,575 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import {
+  FEET_PER_METER,
+  KM_PER_MILE,
+  METERS_PER_MILE,
+  MILES_PER_KM,
+  formatDurationSeconds,
+} from '../../data/math/units';
+import {
+  Climb,
+  ClimbFilterMode,
+  ClimbMiniProfile,
+  ElevationScrubData,
+  MountainPass,
+  ProfileWindowMode,
+  SvgPoint,
+  UpcomingClimb,
+  buildClimbMiniProfile,
+} from '../../data/models/elevation.model';
+import { DistanceUnit } from '../../data/models/settings.model';
+import { ClimbWeatherForecast } from '../../data/models/weather.model';
+import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
+import { RouteDataService } from '../../framework/route/route-data.service';
+import { SettingsService } from '../../framework/settings/settings.service';
+import { WeatherService } from '../../framework/weather/weather.service';
+
+export interface ElevationGradientStop {
+  offset: string;
+  color: string;
+}
+
+@Injectable()
+export class ElevationProfileViewModel {
+  private readonly settings = inject(SettingsService);
+  private readonly etaPhysics = inject(EtaPhysicsService);
+  private readonly routeService = inject(RouteDataService);
+  readonly weatherService = inject(WeatherService);
+
+  // Inputs mirrored as writable signals so the presentation component binds cleanly
+  readonly currentMile = signal<number>(0);
+  readonly unit = signal<DistanceUnit>('miles');
+  readonly avgSpeedMph = signal<number>(10.5);
+  readonly riderPowerWatts = signal<number>(150);
+  readonly passesInput = signal<MountainPass[] | null>(null);
+  readonly climbsInput = signal<Climb[] | null>(null);
+
+  // UI & interaction state
+  readonly zoomMode = signal<ProfileWindowMode>('next50');
+  readonly climbFilter = signal<ClimbFilterMode>('upcoming');
+  readonly scrubData = signal<ElevationScrubData | null>(null);
+  readonly scrubX = signal<number | null>(null);
+  readonly scrubY = signal<number | null>(null);
+  readonly isPinned = signal<boolean>(false);
+  readonly popupSide = signal<'left' | 'right'>('right');
+  readonly isWeatherExpanded = signal<boolean>(false);
+  readonly expandedClimbWeatherId = signal<string | null>(null);
+
+  // SVG canvas dimensions
+  readonly svgWidth = 800;
+  readonly svgHeight = 240;
+  readonly padLeft = 46;
+  readonly padRight = 16;
+  readonly padTop = 24;
+  readonly padBottom = 28;
+
+  readonly isPowerMode = computed(() => this.settings.paceMode() === 'power');
+
+  readonly dynamicPasses = computed<MountainPass[]>(() => {
+    const fromInput = this.passesInput();
+    if (fromInput && fromInput.length > 0) return fromInput;
+    return this.routeService.passes ? this.routeService.passes() : [];
+  });
+
+  readonly dynamicClimbs = computed<Climb[]>(() => {
+    const fromInput = this.climbsInput();
+    if (fromInput && fromInput.length > 0) return fromInput;
+    return this.routeService.climbs ? this.routeService.climbs() : [];
+  });
+
+  readonly activeWindow = computed(() => {
+    const curr = this.currentMile();
+    const mode = this.zoomMode();
+    const totalMiles = this.routeService.totalDistanceMiles;
+    const isKm = this.unit() === 'km';
+
+    if (mode === 'full') {
+      return { start: 0, end: totalMiles };
+    }
+    const presets: Record<Exclude<ProfileWindowMode, 'full'>, [number, number]> = {
+      next100: [100, 5],
+      next50: [50, 2],
+      next25: [25, 1],
+      next10: [10, 0.5],
+    };
+    const [rawWindow, rawBuffer] = presets[mode];
+    const windowDist = isKm ? rawWindow * MILES_PER_KM : rawWindow;
+    const bufferDist = isKm ? rawBuffer * MILES_PER_KM : rawBuffer;
+    const start = Math.max(0, curr - bufferDist);
+    const end = Math.min(totalMiles, start + windowDist);
+    return { start, end };
+  });
+
+  /**
+   * Rider elevation linearly interpolated between enclosing track points.
+   * Returns `{ meters: 0, feet: 0 }` when no track points are loaded.
+   */
+  readonly currentRiderEle = computed(() => {
+    const curr = this.currentMile();
+    const pts = this.routeService.trackPoints();
+    if (!pts || pts.length === 0) return { meters: 0, feet: 0 };
+
+    if (pts.length === 1 || curr <= pts[0][4]) {
+      const m = Math.round(pts[0][2]);
+      return { meters: m, feet: Math.round(m * FEET_PER_METER) };
+    }
+    const lastIdx = pts.length - 1;
+    if (curr >= pts[lastIdx][4]) {
+      const m = Math.round(pts[lastIdx][2]);
+      return { meters: m, feet: Math.round(m * FEET_PER_METER) };
+    }
+
+    let low = 0;
+    let high = lastIdx;
+    while (low <= high) {
+      const mid = (low + high) >> 1;
+      if (pts[mid][4] <= curr) {
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+
+    const idxA = Math.max(0, low - 1);
+    const idxB = Math.min(lastIdx, idxA + 1);
+    const span = pts[idxB][4] - pts[idxA][4];
+    const t = span <= 1e-9 ? 0 : Math.max(0, Math.min(1, (curr - pts[idxA][4]) / span));
+    const interpolatedMeters = pts[idxA][2] + t * (pts[idxB][2] - pts[idxA][2]);
+    const eleMeters = Math.round(interpolatedMeters);
+    return { meters: eleMeters, feet: Math.round(eleMeters * FEET_PER_METER) };
+  });
+
+  /**
+   * All un-downsampled track points inside the active window (used for true elevation gain).
+   */
+  readonly windowTrackPoints = computed<[number, number, number, number, number][]>(() => {
+    const rawPoints = this.routeService.trackPoints();
+    if (!rawPoints || rawPoints.length === 0) return [];
+    const { start, end } = this.activeWindow();
+    return rawPoints.filter((pt) => pt[4] >= start && pt[4] <= end);
+  });
+
+  readonly chartPoints = computed<SvgPoint[]>(() => {
+    const inWindow = this.windowTrackPoints();
+    if (inWindow.length === 0) return [];
+
+    const { start, end } = this.activeWindow();
+    const windowMiles = Math.max(1, end - start);
+
+    const targetCount = 250;
+    const step = Math.max(1, Math.floor(inWindow.length / targetCount));
+    const sampled: [number, number, number, number, number][] = [];
+
+    for (let i = 0; i < inWindow.length; i += step) {
+      sampled.push(inWindow[i]);
+    }
+    if (sampled[sampled.length - 1] !== inWindow[inWindow.length - 1]) {
+      sampled.push(inWindow[inWindow.length - 1]);
+    }
+
+    let minEle = Infinity;
+    let maxEle = -Infinity;
+    for (const p of sampled) {
+      if (p[2] < minEle) minEle = p[2];
+      if (p[2] > maxEle) maxEle = p[2];
+    }
+    minEle = Math.max(0, minEle - 50);
+    maxEle = maxEle + 60;
+    const eleRange = Math.max(50, maxEle - minEle);
+
+    const drawWidth = this.svgWidth - this.padLeft - this.padRight;
+    const drawHeight = this.svgHeight - this.padTop - this.padBottom;
+    const result: SvgPoint[] = [];
+
+    for (let i = 0; i < sampled.length; i++) {
+      const p = sampled[i];
+      const mile = p[4];
+      const km = p[3];
+      const eleMeters = p[2];
+      const eleFeet = Math.round(eleMeters * FEET_PER_METER);
+
+      const x = this.padLeft + ((mile - start) / windowMiles) * drawWidth;
+      const y = this.padTop + (1 - (eleMeters - minEle) / eleRange) * drawHeight;
+
+      let grade = 0;
+      if (i < sampled.length - 1) {
+        const next = sampled[i + 1];
+        const distMeters = (next[4] - mile) * METERS_PER_MILE;
+        if (distMeters >= 1) {
+          const dEle = next[2] - eleMeters;
+          grade = Math.round((dEle / distMeters) * 1000) / 10;
+        } else {
+          // Guard duplicate/near-zero segments against fake grade spikes
+          grade = i > 0 ? result[i - 1].gradePercent : 0;
+        }
+      } else if (i > 0) {
+        grade = result[i - 1].gradePercent;
+      }
+
+      result.push({
+        x: Math.round(x * 10) / 10,
+        y: Math.round(y * 10) / 10,
+        mile: Math.round(mile * 10) / 10,
+        km: Math.round(km * 10) / 10,
+        eleMeters: Math.round(eleMeters),
+        eleFeet,
+        gradePercent: grade,
+      });
+    }
+
+    return result;
+  });
+
+  readonly linePathD = computed(() => {
+    const pts = this.chartPoints();
+    if (pts.length < 2) return '';
+    return pts.reduce((acc, p, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`, '');
+  });
+
+  readonly areaPathD = computed(() => {
+    const pts = this.chartPoints();
+    if (pts.length < 2) return '';
+    const bottomY = this.svgHeight - this.padBottom;
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    const linePart = pts.reduce((acc, p, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`, '');
+    return `${linePart} L ${last.x} ${bottomY} L ${first.x} ${bottomY} Z`;
+  });
+
+  /**
+   * Grade-colored SVG linearGradient stops with adjacent identical offset% or color stops deduplicated.
+   */
+  readonly gradientStops = computed<ElevationGradientStop[]>(() => {
+    const pts = this.chartPoints();
+    if (pts.length === 0) return [];
+    const drawWidth = this.svgWidth - this.padLeft - this.padRight;
+
+    const raw: ElevationGradientStop[] = pts.map((p) => {
+      const offsetPct = Math.max(
+        0,
+        Math.min(100, Math.round(((p.x - this.padLeft) / drawWidth) * 100)),
+      );
+      let color = '#10b981';
+      if (p.gradePercent >= 12) {
+        color = '#ef4444';
+      } else if (p.gradePercent >= 8) {
+        color = '#f97316';
+      } else if (p.gradePercent >= 4) {
+        color = '#eab308';
+      } else if (p.gradePercent < -4) {
+        color = '#06b6d4';
+      }
+      return { offset: `${offsetPct}%`, color };
+    });
+
+    const deduped: ElevationGradientStop[] = [];
+    for (const stop of raw) {
+      const prev = deduped[deduped.length - 1];
+      if (!prev) {
+        deduped.push(stop);
+        continue;
+      }
+      if (prev.offset === stop.offset) {
+        // Replace with latest stop at the same rounded percentage
+        deduped[deduped.length - 1] = stop;
+        continue;
+      }
+      if (prev.color === stop.color) {
+        continue;
+      }
+      deduped.push(stop);
+    }
+
+    const lastRaw = raw[raw.length - 1];
+    if (deduped.length > 0 && deduped[deduped.length - 1].offset !== lastRaw.offset) {
+      deduped.push(lastRaw);
+    }
+
+    return deduped;
+  });
+
+  /**
+   * True elevation statistics calculated across ALL un-downsampled points inside the active window.
+   */
+  readonly chartStats = computed(() => {
+    const pts = this.windowTrackPoints();
+    if (pts.length === 0) {
+      return { minMeters: 0, maxMeters: 0, minFeet: 0, maxFeet: 0, gainMeters: 0, gainFeet: 0 };
+    }
+
+    let minM = Infinity;
+    let maxM = -Infinity;
+    let gainM = 0;
+
+    for (let i = 0; i < pts.length; i++) {
+      const ele = pts[i][2];
+      if (ele < minM) minM = ele;
+      if (ele > maxM) maxM = ele;
+
+      if (i > 0 && ele > pts[i - 1][2]) {
+        gainM += ele - pts[i - 1][2];
+      }
+    }
+
+    return {
+      minMeters: Math.round(minM),
+      maxMeters: Math.round(maxM),
+      minFeet: Math.round(minM * FEET_PER_METER),
+      maxFeet: Math.round(maxM * FEET_PER_METER),
+      gainMeters: Math.round(gainM),
+      gainFeet: Math.round(gainM * FEET_PER_METER),
+    };
+  });
+
+  readonly riderSvgPos = computed(() => {
+    const curr = this.currentMile();
+    const { start, end } = this.activeWindow();
+    if (curr < start || curr > end) return null;
+
+    const pts = this.chartPoints();
+    if (pts.length === 0) return null;
+
+    let closest = pts[0];
+    let minDiff = Math.abs(pts[0].mile - curr);
+    for (const p of pts) {
+      const diff = Math.abs(p.mile - curr);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = p;
+      }
+    }
+
+    return {
+      x: closest.x,
+      y: closest.y,
+      eleFeet: closest.eleFeet,
+      eleMeters: closest.eleMeters,
+    };
+  });
+
+  readonly visiblePasses = computed(() => {
+    const { start, end } = this.activeWindow();
+    const pts = this.chartPoints();
+    if (pts.length === 0) return [];
+
+    const drawWidth = this.svgWidth - this.padLeft - this.padRight;
+    const windowMiles = Math.max(1, end - start);
+
+    return this.dynamicPasses()
+      .filter((pass) => pass.routeMile >= start && pass.routeMile <= end)
+      .map((pass) => {
+        const x = this.padLeft + ((pass.routeMile - start) / windowMiles) * drawWidth;
+        let closest = pts[0];
+        let minDiff = Infinity;
+        for (const p of pts) {
+          const diff = Math.abs(p.mile - pass.routeMile);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = p;
+          }
+        }
+        return {
+          ...pass,
+          svgX: Math.round(x * 10) / 10,
+          svgY: closest.y,
+        };
+      });
+  });
+
+  readonly climbsWithStatus = computed<UpcomingClimb[]>(() => {
+    this.etaPhysics.cacheVersion();
+    this.settings.paceMode();
+    this.settings.riderPowerWatts();
+    this.settings.avgSpeedMph();
+
+    const curr = this.currentMile();
+    const currKm = curr * KM_PER_MILE;
+    const riderEleM = this.currentRiderEle().meters;
+    const trackPts = this.routeService.trackPoints();
+
+    return this.dynamicClimbs().map((climb) => {
+      let status: 'passed' | 'climbing' | 'upcoming';
+      let distanceToStartMiles = 0;
+      let distanceToStartKm = 0;
+      let distanceToSummitMiles = 0;
+      let distanceToSummitKm = 0;
+      let distanceAgoMiles = 0;
+      let distanceAgoKm = 0;
+      let climbRemainingMeters = 0;
+      let climbCompletedPercent = 0;
+
+      if (curr < climb.startMile) {
+        status = 'upcoming';
+        distanceToStartMiles = Math.round((climb.startMile - curr) * 10) / 10;
+        distanceToStartKm = Math.round((climb.startKm - currKm) * 10) / 10;
+        distanceToSummitMiles = Math.round((climb.endMile - curr) * 10) / 10;
+        distanceToSummitKm = Math.round((climb.endKm - currKm) * 10) / 10;
+        climbRemainingMeters = climb.elevationGainMeters;
+      } else if (curr <= climb.endMile) {
+        status = 'climbing';
+        distanceToSummitMiles = Math.round((climb.endMile - curr) * 10) / 10;
+        distanceToSummitKm = Math.round((climb.endKm - currKm) * 10) / 10;
+        climbRemainingMeters = Math.max(0, climb.summitElevationMeters - riderEleM);
+        const climbSpan = Math.max(0.1, climb.lengthMiles);
+        climbCompletedPercent = Math.min(
+          100,
+          Math.max(0, Math.round(((curr - climb.startMile) / climbSpan) * 100)),
+        );
+      } else {
+        status = 'passed';
+        distanceAgoMiles = Math.round((curr - climb.endMile) * 10) / 10;
+        distanceAgoKm = Math.round((currKm - climb.endKm) * 10) / 10;
+        climbCompletedPercent = 100;
+      }
+
+      const climbRemainingFeet = Math.round(climbRemainingMeters * FEET_PER_METER);
+      const stats =
+        status === 'climbing'
+          ? this.etaPhysics.getClimbPhysicsStats(curr, climb.endMile)
+          : this.etaPhysics.getClimbPhysicsStats(climb.startMile, climb.endMile);
+
+      const climbWeather =
+        typeof this.weatherService.getClimbForecast === 'function'
+          ? this.weatherService.getClimbForecast(climb.id)
+          : null;
+      const miniProfile = this.buildMiniProfile(
+        climb,
+        trackPts,
+        curr,
+        status === 'climbing',
+        climbWeather,
+      );
+
+      return {
+        ...climb,
+        status,
+        distanceToStartMiles,
+        distanceToStartKm,
+        distanceToSummitMiles,
+        distanceToSummitKm,
+        distanceAgoMiles,
+        distanceAgoKm,
+        climbRemainingMeters,
+        climbRemainingFeet,
+        climbCompletedPercent,
+        estimatedSeconds: stats.estimatedSeconds,
+        estimatedTimeFormatted: this.formatDuration(stats.estimatedSeconds),
+        hikeBikeDistanceKm: stats.hikeBikeDistanceKm,
+        hikeBikeDistanceMiles: stats.hikeBikeDistanceMiles,
+        hikeBikeDistanceMeters: stats.hikeBikeDistanceMeters,
+        hikeBikeSeconds: stats.hikeBikeSeconds,
+        hikeBikeTimeFormatted: this.formatDuration(stats.hikeBikeSeconds),
+        climbWeather,
+        miniProfile,
+      };
+    });
+  });
+
+  readonly filteredClimbs = computed<UpcomingClimb[]>(() => {
+    const filter = this.climbFilter();
+    const climbs = this.climbsWithStatus();
+
+    if (filter === 'all') {
+      return climbs;
+    }
+    if (filter === 'window') {
+      const { start, end } = this.activeWindow();
+      return climbs.filter((c) => c.startMile <= end && c.endMile >= start);
+    }
+    return climbs.filter((c) => c.status !== 'passed');
+  });
+
+  readonly windowClimbsCount = computed(() => {
+    const { start, end } = this.activeWindow();
+    return this.dynamicClimbs().filter((c) => c.startMile <= end && c.endMile >= start).length;
+  });
+
+  readonly upcomingClimbsCount = computed(() => {
+    return this.climbsWithStatus().filter((c) => c.status !== 'passed').length;
+  });
+
+  formatDuration(seconds: number): string {
+    if (seconds <= 0) return '0m';
+    const totalMinutes = Math.round(seconds / 60);
+    if (totalMinutes === 0) return '<1m';
+    return formatDurationSeconds(seconds);
+  }
+
+  toggleClimbWeatherBreakdown(climbId: string): void {
+    this.expandedClimbWeatherId.update((curr) => (curr === climbId ? null : climbId));
+  }
+
+  isClimbWeatherExpanded(climbId: string): boolean {
+    return this.expandedClimbWeatherId() === climbId;
+  }
+
+  setClimbFilter(filter: ClimbFilterMode): void {
+    this.climbFilter.set(filter);
+  }
+
+  setZoom(mode: ProfileWindowMode): void {
+    this.zoomMode.set(mode);
+    this.clearScrub(true);
+  }
+
+  buildMiniProfile(
+    climb: Climb,
+    trackPts: [number, number, number, number, number][],
+    currentMile: number,
+    isClimbing: boolean,
+    climbWeather?: ClimbWeatherForecast | null,
+  ): ClimbMiniProfile {
+    return buildClimbMiniProfile(climb, trackPts, currentMile, isClimbing, climbWeather);
+  }
+
+  /**
+   * Handles normalized scrub ratio in [0, 1] safely (ignores NaN / non-finite ratios).
+   */
+  handleScrubRatio(ratio: number, isPinnedAction = false): void {
+    if (!Number.isFinite(ratio)) return;
+    const clampedRatio = Math.max(0, Math.min(1, ratio));
+    const svgTargetX = this.svgWidth * clampedRatio;
+
+    this.popupSide.set(clampedRatio > 0.5 ? 'left' : 'right');
+
+    const pts = this.chartPoints();
+    if (pts.length === 0) return;
+
+    let closest = pts[0];
+    let minDiff = Infinity;
+    for (const p of pts) {
+      const diff = Math.abs(p.x - svgTargetX);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = p;
+      }
+    }
+
+    const curr = this.currentMile();
+    this.scrubX.set(closest.x);
+    this.scrubY.set(closest.y);
+    this.scrubData.set({
+      routeMile: closest.mile,
+      routeKm: closest.km,
+      elevationMeters: closest.eleMeters,
+      elevationFeet: closest.eleFeet,
+      gradePercent: closest.gradePercent,
+      distanceAheadMiles: Math.round((closest.mile - curr) * 10) / 10,
+      distanceAheadKm: Math.round((closest.km - curr * KM_PER_MILE) * 10) / 10,
+    });
+
+    if (isPinnedAction) {
+      this.isPinned.set(true);
+    }
+  }
+
+  clearScrub(force = false): void {
+    if (!force && this.isPinned()) {
+      return;
+    }
+    this.scrubData.set(null);
+    this.scrubX.set(null);
+    this.scrubY.set(null);
+    this.isPinned.set(false);
+  }
+}

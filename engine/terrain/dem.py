@@ -14,6 +14,7 @@ import urllib.request
 
 from engine.core.models import RouteTrack
 from engine.utils.spatial import BoundingBox
+from engine.utils.tiles import dem_tile_name
 
 AWS_S3_BASE = "https://copernicus-dem-30m.s3.amazonaws.com"
 DEM_CACHE_DIR_DEFAULT = Path("route/terrain/dem")
@@ -66,13 +67,9 @@ class ElevationSample:
 def get_dem_tile_name(lat: int, lon: int) -> str:
     """
     Generate Copernicus DEM 30m GLO-30 tile name for a 1x1 degree cell.
-    Examples:
-      lat=38, lon=-106 -> Copernicus_DSM_COG_10_N38_00_W106_00_DEM
-      lat=-33, lon=151 -> Copernicus_DSM_COG_10_S33_00_E151_00_DEM
+    Delegates to canonical engine.utils.tiles.dem_tile_name.
     """
-    lat_str = f"N{lat:02d}_00" if lat >= 0 else f"S{-lat:02d}_00"
-    lon_str = f"E{lon:03d}_00" if lon >= 0 else f"W{-lon:03d}_00"
-    return f"Copernicus_DSM_COG_10_{lat_str}_{lon_str}_DEM"
+    return dem_tile_name(lat, lon)
 
 
 def calculate_intersecting_dem_tiles(
@@ -333,4 +330,6 @@ class ElevationSampler:
 
     def close(self) -> None:
         """Close open GDAL datasets."""
+        for key in list(self._open_datasets.keys()):
+            self._open_datasets[key] = None
         self._open_datasets.clear()
