@@ -1,4 +1,5 @@
 import { METERS_PER_MILE } from '../math/units';
+import type { ClimbLiveChallenge, ClimbSavedPerformance } from './climb-challenge.model';
 import { ClimbWeatherForecast } from './weather.model';
 
 export interface SvgPoint {
@@ -114,6 +115,8 @@ export interface UpcomingClimb extends Climb {
   miniProfile?: ClimbMiniProfile;
   climbWeather?: ClimbWeatherForecast | null;
   summitClockTimeFormatted?: string;
+  challenge?: ClimbLiveChallenge | null;
+  savedPerformance?: ClimbSavedPerformance | null;
 }
 
 /**

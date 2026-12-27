@@ -128,4 +128,124 @@ describe('Presentation ElevationProfileComponent & Chart', () => {
     expect(zoomSpy).toHaveBeenCalledTimes(1);
     expect(zwoSpy).toHaveBeenCalledWith(expect.objectContaining({ mode: 'erg' }));
   });
+
+  it('renders #1 record, dynamic chasing target, and stored personal climb performance', () => {
+    TestBed.configureTestingModule({ imports: [ClimbCardComponent] });
+    const fix = TestBed.createComponent(ClimbCardComponent);
+    fix.componentRef.setInput('climb', {
+      id: 'climb-13',
+      name: 'Crossing Creek Pass (Koko Claims)',
+      state: 'BC',
+      startMile: 98.4,
+      endMile: 103.9,
+      startKm: 158.4,
+      endKm: 167.3,
+      lengthMiles: 5.5,
+      lengthKm: 8.9,
+      startElevationMeters: 1286,
+      summitElevationMeters: 2046,
+      startElevationFeet: 4219,
+      summitElevationFeet: 6713,
+      elevationGainMeters: 760,
+      elevationGainFeet: 2493,
+      avgGradePercent: 8.5,
+      maxGradePercent: 30.8,
+      isIconic: true,
+      status: 'climbing',
+      distanceToStartMiles: 0,
+      distanceToStartKm: 0,
+      distanceToSummitMiles: 3,
+      distanceToSummitKm: 4.8,
+      distanceAgoMiles: 0,
+      distanceAgoKm: 0,
+      climbRemainingMeters: 420,
+      climbRemainingFeet: 1378,
+      climbCompletedPercent: 45,
+      estimatedSeconds: 3600,
+      estimatedTimeFormatted: '1h 00m',
+      hikeBikeDistanceKm: 2,
+      hikeBikeDistanceMiles: 1.2,
+      hikeBikeDistanceMeters: 2000,
+      hikeBikeSeconds: 2400,
+      hikeBikeTimeFormatted: '40m',
+      challenge: {
+        fastestRecord: {
+          rank: 1,
+          totalRanked: 703,
+          durationSec: 4310,
+          timeFormatted: '1:11:50',
+          riderName: 'Svein Tuft',
+          year: 2025,
+          deltaSec: 2890,
+          isRecordPace: false,
+          isEstimatedRank: false
+        },
+        chasingTarget: {
+          rank: 142,
+          totalRanked: 703,
+          durationSec: 7100,
+          timeFormatted: '1:58:20',
+          riderName: 'Jane Rider',
+          year: 2024,
+          deltaSec: 100,
+          isRecordPace: false,
+          isEstimatedRank: false
+        },
+        projectedTotalSeconds: 7200,
+        projectedTotalFormatted: '2:00:00',
+        estimatedRemainingSeconds: 3600,
+        estimatedRemainingFormatted: '1:00:00',
+        elapsedSeconds: 3600,
+        elapsedFormatted: '1:00:00',
+        projectedRank: 143,
+        totalRanked: 703,
+        livePaceMultiplier: 1.0
+      },
+      savedPerformance: {
+        attemptCount: 1,
+        bestAttempt: {
+          climbId: 'climb-13',
+          climbName: 'Crossing Creek Pass (Koko Claims)',
+          routeId: 'td',
+          durationSec: 6900,
+          durationFormatted: '1:55:00',
+          rank: 92,
+          totalRanked: 703,
+          percentileFaster: 87,
+          avgSpeedKmh: 4.6,
+          vamMetersPerHour: 397,
+          completedAtMs: 1_780_000_000_000,
+          paceMode: 'smart',
+          estimatedWatts: 138,
+          recordGapSec: 2590,
+          simulated: false
+        },
+        latestAttempt: {
+          climbId: 'climb-13',
+          climbName: 'Crossing Creek Pass (Koko Claims)',
+          routeId: 'td',
+          durationSec: 6900,
+          durationFormatted: '1:55:00',
+          rank: 92,
+          totalRanked: 703,
+          percentileFaster: 87,
+          avgSpeedKmh: 4.6,
+          vamMetersPerHour: 397,
+          completedAtMs: 1_780_000_000_000,
+          paceMode: 'smart',
+          estimatedWatts: 138,
+          recordGapSec: 2590,
+          simulated: false
+        }
+      }
+    });
+    fix.detectChanges();
+
+    expect(fix.nativeElement.querySelector('[data-testid="climb-fastest-time"]')?.textContent?.trim()).toBe('1:11:50');
+    expect(fix.nativeElement.querySelector('[data-testid="climb-chasing-rank"]')?.textContent).toContain('#142');
+    expect(fix.nativeElement.querySelector('[data-testid="climb-chasing-time"]')?.textContent?.trim()).toBe('1:58:20');
+    expect(fix.nativeElement.querySelector('[data-testid="climb-elapsed-clock"]')?.textContent).toContain('1:00:00');
+    expect(fix.nativeElement.querySelector('[data-testid="climb-saved-performance"]')?.textContent).toContain('1:55:00');
+    expect(fix.nativeElement.querySelector('[data-testid="climb-saved-rank"]')?.textContent).toContain('#92 of 703');
+  });
 });

@@ -187,6 +187,8 @@ export interface EmpiricalClimbStats {
     vamMetersPerHour: number;
     uncertaintySec: number;
   }>;
+  /** Compact all-time tail entries beyond leaderboard: [durationSec, name, year] */
+  tailRanks?: Array<[number, string, number]>;
 }
 
 export interface GhostIndexEntry {

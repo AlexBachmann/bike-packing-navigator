@@ -20,6 +20,10 @@ import { WakeLockService } from '../../framework/hardware/wake-lock.service';
 import { GeolocationService } from '../../framework/navigation/geolocation.service';
 import { GpsSimulatorService } from '../../framework/navigation/gps-simulator.service';
 import { DeadReckoningService } from '../../framework/navigation/dead-reckoning.service';
+import {
+  ClimbAttemptTrackerService,
+  PositionUpdateSource
+} from '../../framework/navigation/climb-attempt-tracker.service';
 import { RiderTelemetryService } from '../../framework/navigation/rider-telemetry.service';
 import { ToastService } from '../../framework/notifications/toast.service';
 import { SmartPowerService } from '../../framework/physics/smart-power.service';
@@ -50,6 +54,7 @@ export class AppShellViewModel implements OnDestroy {
   readonly deadReckoning = inject(DeadReckoningService);
   readonly geolocation = inject(GeolocationService);
   readonly gpsSimulator = inject(GpsSimulatorService);
+  readonly climbTracker = inject(ClimbAttemptTrackerService);
   readonly riderTelemetry = inject(RiderTelemetryService);
   readonly smartPower = inject(SmartPowerService);
   private readonly haptics = inject(ClipboardHapticsService);
@@ -144,7 +149,7 @@ export class AppShellViewModel implements OnDestroy {
     });
 
     this.unsubscribeLocationUpdate = this.geolocation.onLocationUpdate((mile: number) => {
-      this.setMile(mile);
+      this.setMile(mile, 'gps');
     });
 
     // Single source of truth for simulator -> currentMile synchronization across all views.
@@ -152,8 +157,10 @@ export class AppShellViewModel implements OnDestroy {
       const isRunning = this.gpsSimulator.running();
       const simMile = this.gpsSimulator.simulatedMile();
       untracked(() => {
-        if (isRunning || this.previousSimRunning) {
-          this.setMile(simMile);
+        if (isRunning) {
+          this.setMile(simMile, 'simulator');
+        } else if (this.previousSimRunning) {
+          this.setMile(simMile, 'manual');
         }
         this.previousSimRunning = isRunning;
       });
@@ -182,7 +189,7 @@ export class AppShellViewModel implements OnDestroy {
         this.routeService.loadRoute(activeId);
         const savedLocation = this.settings.getLocationForRoute(activeId);
         if (savedLocation > 0) {
-          this.setMile(savedLocation);
+          this.setMile(savedLocation, 'restore');
         }
         const summary = this.manifestService.activeRouteSummary();
         this.analytics.trackRouteLoaded(
@@ -294,7 +301,7 @@ export class AppShellViewModel implements OnDestroy {
     return true;
   }
 
-  setMile(mile: number): void {
+  setMile(mile: number, source: PositionUpdateSource = 'manual'): void {
     const safeMile = Number.isFinite(mile) ? mile : 0;
     const total = this.routeService.totalDistanceMiles > 0
       ? this.routeService.totalDistanceMiles
@@ -304,6 +311,13 @@ export class AppShellViewModel implements OnDestroy {
 
     const activeRouteId = this.manifestService.activeRouteId();
     this.settings.saveLocation(activeRouteId, clamped);
+
+    this.climbTracker.onPositionUpdate({
+      routeId: activeRouteId,
+      mile: clamped,
+      source,
+      climbs: this.routeService.climbs()
+    });
 
     const simMile = this.gpsSimulator.simulatedMile();
     const threshold = this.gpsSimulator.running() ? 0.05 : 1e-4;

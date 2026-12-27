@@ -178,7 +178,7 @@
             <button
               type="button"
               (click)="toggleGps.emit()"
-              [title]="gpsState().enabled ? 'GPS tracking active (every 30s). Click to pause.' : 'Acquire GPS location from browser'"
+              [title]="gpsState().enabled ? 'GPS tracking active (15s rolling telemetry). Click to pause.' : 'Acquire GPS location from browser'"
               class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold transition flex items-center gap-1 border cursor-pointer whitespace-nowrap shrink-0"
               [ngClass]="gpsState().enabled
                 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm shadow-emerald-950'

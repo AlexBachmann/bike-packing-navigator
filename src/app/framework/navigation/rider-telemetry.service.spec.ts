@@ -30,7 +30,7 @@ describe('Framework RiderTelemetryService', () => {
       timestamp: t0
     });
     expect(saved1).toBe(true);
-    expect(telemetry.points()[0].routeEleM).toBeCloseTo(1600, 0); // uses smoothed route DEM
+    expect(telemetry.points()[0].routeEleM).toBe(1500); // uses smoothed route DEM instead of noisy gpsEleM
 
     // Too soon (5s later): throttled out
     const savedTooSoon = await telemetry.recordFix({

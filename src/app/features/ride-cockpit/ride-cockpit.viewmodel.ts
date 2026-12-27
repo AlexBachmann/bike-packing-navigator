@@ -10,6 +10,7 @@ import { FileIoService } from '../../system/hardware/file-io.service';
 import { getRasterBaselineStyle, getVectorStyleSpec } from '../../system/map/map-styles.factory';
 import { PmtilesStorageService } from '../../system/pmtiles/pmtiles-storage.service';
 import { AudioAlertService } from '../../framework/navigation/audio-alert.service';
+import { ClimbAttemptTrackerService } from '../../framework/navigation/climb-attempt-tracker.service';
 import { DeadReckoningService } from '../../framework/navigation/dead-reckoning.service';
 import { GpsSimulatorService } from '../../framework/navigation/gps-simulator.service';
 import {
@@ -19,6 +20,7 @@ import {
 import { RideRecordingService } from '../../framework/navigation/ride-recording.service';
 import { TurnGuidanceService } from '../../framework/navigation/turn-guidance.service';
 import { ToastService } from '../../framework/notifications/toast.service';
+import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { RouteManifestService } from '../../framework/route/route-manifest.service';
 import { SettingsService } from '../../framework/settings/settings.service';
@@ -49,6 +51,12 @@ export interface ActiveClimbStatus {
   gradePercent: number;
   progressPercent: number;
   miniProfile: ClimbMiniProfile;
+  etaRemainingFormatted?: string;
+  fastestRecordFormatted?: string;
+  chasingRank?: number;
+  chasingTimeFormatted?: string;
+  totalRanked?: number;
+  isRecordPace?: boolean;
 }
 
 export function formatCockpitSpeed(speedKph: number, unit: 'miles' | 'km'): string {
@@ -79,6 +87,8 @@ export class RideCockpitViewModel implements OnDestroy {
   readonly rideRecording = inject(RideRecordingService);
   readonly fileIo = inject(FileIoService);
   readonly weather = inject(WeatherService, { optional: true });
+  readonly etaPhysics = inject(EtaPhysicsService, { optional: true });
+  readonly climbTracker = inject(ClimbAttemptTrackerService, { optional: true });
   readonly toast = inject(ToastService, { optional: true });
 
   // Inputs bound by the thin RideCockpitComponent
@@ -378,6 +388,8 @@ export class RideCockpitViewModel implements OnDestroy {
   readonly climbStatus = computed<ActiveClimbStatus | null>(() => {
     const climb = this.activeClimb();
     if (!climb) return null;
+    this.etaPhysics?.cacheVersion();
+    this.climbTracker?.activeElapsedSeconds();
     const mile = this.effectiveMile();
     const u = this.unit();
     const pts = this.routeService.trackPoints();
@@ -391,6 +403,40 @@ export class RideCockpitViewModel implements OnDestroy {
       ? (remainingKm < 1 ? `${Math.round(remainingKm * 1000)} m` : `${remainingKm.toFixed(1)} km`)
       : (remainingMiles < 0.1 ? `${Math.round(remainingMiles * 5280)} ft` : `${remainingMiles.toFixed(1)} mi`);
 
+    let etaRemainingFormatted: string | undefined;
+    let fastestRecordFormatted: string | undefined;
+    let chasingRank: number | undefined;
+    let chasingTimeFormatted: string | undefined;
+    let totalRanked: number | undefined;
+    let isRecordPace: boolean | undefined;
+
+    if (this.etaPhysics && this.climbTracker) {
+      const remStats = this.etaPhysics.getClimbPhysicsStats(mile, climb.endMile);
+      const fullStats = this.etaPhysics.getClimbPhysicsStats(climb.startMile, climb.endMile);
+      const speedKph = this.currentSpeedKph();
+      const liveSpeed = !this.isGpsOff() && speedKph >= 1.5 ? speedKph : null;
+      const predHere =
+        liveSpeed !== null
+          ? this.etaPhysics.getPredictedSpeedAtMileKmh(mile, this.routeService.totalDistanceMiles)
+          : null;
+      const ch = this.climbTracker.buildChallengeForClimb({
+        climb,
+        currentMile: mile,
+        baseRemainingSeconds: remStats.estimatedSeconds,
+        baseElapsedSpanSeconds: Math.max(0, fullStats.estimatedSeconds - remStats.estimatedSeconds),
+        liveSpeedKph: liveSpeed,
+        predictedSpeedAtLocationKmh: predHere
+      });
+      if (ch) {
+        etaRemainingFormatted = ch.estimatedRemainingFormatted;
+        fastestRecordFormatted = ch.fastestRecord.timeFormatted;
+        chasingRank = ch.chasingTarget.rank;
+        chasingTimeFormatted = ch.chasingTarget.timeFormatted;
+        totalRanked = ch.totalRanked;
+        isRecordPace = ch.chasingTarget.isRecordPace;
+      }
+    }
+
     return {
       climbId: climb.id,
       name: climb.name,
@@ -399,7 +445,13 @@ export class RideCockpitViewModel implements OnDestroy {
       remainingFormatted,
       gradePercent: climb.avgGradePercent,
       progressPercent,
-      miniProfile: buildClimbMiniProfile(climb, pts, mile, true)
+      miniProfile: buildClimbMiniProfile(climb, pts, mile, true),
+      etaRemainingFormatted,
+      fastestRecordFormatted,
+      chasingRank,
+      chasingTimeFormatted,
+      totalRanked,
+      isRecordPace
     };
   });
 

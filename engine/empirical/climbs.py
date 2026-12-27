@@ -139,29 +139,51 @@ def compute_climb_leaderboards(
         sflags = stop_flags_by_climb[cid]
         mid_stop_pct = round(100.0 * sum(1 for f in sflags if f) / len(sflags), 1) if sflags else 0.0
 
-        # Deduplicate rider across multiple attempts in same year (keep fastest)
+        # Deduplicate clean nonstop attempts (keep fastest per rider/year)
         seen = set()
         leaderboard = []
+        clean_deduped = []
         for a in clean_att:
             key = (a["slug"], a["year"])
             if key in seen:
                 continue
             seen.add(key)
-            leaderboard.append(
-                {
-                    "rank": len(leaderboard) + 1,
-                    "name": a["name"],
-                    "slug": a["slug"],
-                    "year": a["year"],
-                    "category": a["category"],
-                    "durationSec": int(round(a["duration_sec"])),
-                    "avgSpeedKmh": round(a["avg_speed_kmh"], 2),
-                    "vamMetersPerHour": int(round(a["vam"])),
-                    "uncertaintySec": int(round(a["uncertainty_sec"])),
-                }
-            )
-            if len(leaderboard) >= top_n:
-                break
+            clean_deduped.append(a)
+            if len(leaderboard) < top_n:
+                leaderboard.append(
+                    {
+                        "rank": len(leaderboard) + 1,
+                        "name": a["name"],
+                        "slug": a["slug"],
+                        "year": a["year"],
+                        "category": a["category"],
+                        "durationSec": int(round(a["duration_sec"])),
+                        "avgSpeedKmh": round(a["avg_speed_kmh"], 2),
+                        "vamMetersPerHour": int(round(a["vam"])),
+                        "uncertaintySec": int(round(a["uncertainty_sec"])),
+                    }
+                )
+
+        # Preserve full all-time ranked tail beyond top_n as compact [durationSec, name, year] tuples
+        top_keys = {(row["slug"], row["year"]) for row in leaderboard}
+        cutoff_sec = leaderboard[-1]["durationSec"] if len(leaderboard) >= top_n else 0
+        tail_candidates: Dict[Tuple[str, int], Tuple[int, str, int, bool]] = {}
+        for a in all_att:
+            key = (a["slug"], a["year"])
+            if key in top_keys:
+                continue
+            dur_int = int(round(a["duration_sec"]))
+            if len(leaderboard) >= top_n and dur_int < cutoff_sec:
+                continue
+            is_clean = not a["has_stop"]
+            prev = tail_candidates.get(key)
+            if prev is None or (is_clean and not prev[3]) or (is_clean == prev[3] and dur_int < prev[0]):
+                tail_candidates[key] = (dur_int, a["name"], a["year"], is_clean)
+
+        tail_ranks = [
+            [row[0], row[1], row[2]]
+            for row in sorted(tail_candidates.values(), key=lambda r: r[0])
+        ]
 
         out.append(
             {
@@ -174,6 +196,7 @@ def compute_climb_leaderboards(
                 "midClimbStopPct": mid_stop_pct,
                 "arrivalHourHistogram": arrival_hists[cid],
                 "leaderboard": leaderboard,
+                "tailRanks": tail_ranks,
             }
         )
     return out

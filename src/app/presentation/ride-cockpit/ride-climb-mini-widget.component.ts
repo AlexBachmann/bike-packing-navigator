@@ -20,7 +20,9 @@ export type { ActiveClimbStatus };
           <div class="flex items-center gap-1.5 shrink-0 text-slate-300 font-mono text-[10px]">
             <span class="text-amber-400 font-semibold">{{ climb.gradePercent.toFixed(1) }}% avg</span>
             <span class="text-slate-400" aria-hidden="true">•</span>
-            <span>{{ climb.remainingFormatted }} left</span>
+            <span>
+              {{ climb.remainingFormatted }} left@if (climb.etaRemainingFormatted) { · ~{{ climb.etaRemainingFormatted }}}
+            </span>
           </div>
         </div>
 
@@ -100,6 +102,22 @@ export type { ActiveClimbStatus };
             }
           </svg>
         </div>
+
+        @if (climb.fastestRecordFormatted && climb.chasingRank) {
+          <div
+            data-testid="mini-widget-challenge"
+            class="w-full flex items-center justify-between text-[9.5px] font-mono px-1 pt-0.5 border-t border-slate-800/80 gap-1.5"
+          >
+            <span class="text-amber-300 truncate">🏆 #1 {{ climb.fastestRecordFormatted }}</span>
+            <span class="text-cyan-300 font-semibold truncate">
+              @if (climb.isRecordPace) {
+                🔥 Record Pace
+              } @else {
+                🎯 #{{ climb.chasingRank }} · {{ climb.chasingTimeFormatted }}
+              }
+            </span>
+          </div>
+        }
       </div>
     }
   `,

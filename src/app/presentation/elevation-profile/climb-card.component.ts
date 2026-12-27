@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { formatSignedClimbDelta } from '../../data/math/climb-leaderboard-math';
 import { UpcomingClimb } from '../../data/models/elevation.model';
 import { DistanceUnit } from '../../data/models/settings.model';
 import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.component';
@@ -371,7 +372,9 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
         </div>
       }
 
-      <div class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+      <div
+        class="flex flex-wrap items-center gap-1.5 font-mono text-[11px]"
+      >
         <span
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/90 border border-slate-700/80 text-slate-200"
         >
@@ -424,6 +427,136 @@ import { ClimbWeatherBreakdownComponent } from './climb-weather-breakdown.compon
           </span>
         }
       </div>
+
+      @if (climb().savedPerformance; as saved) {
+        <div
+          class="rounded-lg px-2.5 py-2 bg-emerald-950/35 border border-emerald-500/45 font-mono text-[11px] space-y-1"
+          data-testid="climb-saved-performance"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 flex items-center gap-1">
+              <span aria-hidden="true">🏁</span>
+              <span>Your Climb Result</span>
+            </span>
+            <div class="flex items-center gap-1 text-[9.5px]">
+              @if (saved.attemptCount > 1) {
+                <span class="px-1.5 py-0.5 rounded bg-emerald-900/70 text-emerald-200 border border-emerald-600/50">
+                  BEST OF {{ saved.attemptCount }}
+                </span>
+              }
+              @if (saved.bestAttempt.simulated) {
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                  SIM
+                </span>
+              }
+              <span class="text-slate-400">{{ formatSavedDate(saved.bestAttempt.completedAtMs) }}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-emerald-300">{{ saved.bestAttempt.durationFormatted }}</span>
+              @if (saved.bestAttempt.rank !== null && saved.bestAttempt.totalRanked !== null) {
+                <span
+                  class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 font-bold text-[10px]"
+                  data-testid="climb-saved-rank"
+                >
+                  #{{ saved.bestAttempt.rank.toLocaleString() }} of {{ saved.bestAttempt.totalRanked.toLocaleString() }}
+                  @if (saved.bestAttempt.percentileFaster !== null) {
+                    (Top {{ topPercentileLabel(saved.bestAttempt.percentileFaster) }}%)
+                  }
+                </span>
+              }
+              @if (saved.bestAttempt.recordGapSec !== null) {
+                <span class="text-[10px] text-slate-400">
+                  {{ formatDelta(saved.bestAttempt.recordGapSec) }} vs #1
+                </span>
+              }
+            </div>
+            <div class="text-[10px] text-slate-400">
+              {{ saved.bestAttempt.avgSpeedKmh.toFixed(1) }} km/h • {{ saved.bestAttempt.vamMetersPerHour }} m/h VAM
+            </div>
+          </div>
+
+          @if (saved.attemptCount > 1 && saved.latestAttempt.completedAtMs !== saved.bestAttempt.completedAtMs) {
+            <div class="text-[10px] text-slate-400">
+              Latest: {{ saved.latestAttempt.durationFormatted }}
+              @if (saved.latestAttempt.rank !== null && saved.latestAttempt.totalRanked !== null) {
+                (#{{ saved.latestAttempt.rank.toLocaleString() }} of {{ saved.latestAttempt.totalRanked.toLocaleString() }})
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (climb().challenge; as ch) {
+        <div
+          class="rounded-lg px-2.5 py-2 bg-slate-950/75 border border-slate-800/90 font-mono text-[11px] space-y-1"
+          data-testid="climb-alltime-challenge"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-amber-300 font-bold shrink-0" aria-hidden="true">🏆</span>
+              <span class="text-amber-300 font-bold shrink-0">#1 Fastest:</span>
+              <span class="font-bold text-white shrink-0" data-testid="climb-fastest-time">
+                {{ ch.fastestRecord.timeFormatted }}
+              </span>
+              @if (ch.fastestRecord.riderName) {
+                <span class="text-[10px] text-slate-400 truncate">
+                  {{ ch.fastestRecord.riderName }} ({{ ch.fastestRecord.year }})
+                </span>
+              }
+            </div>
+            <div class="flex items-center gap-2 shrink-0 text-[10px] text-slate-500">
+              @if (ch.elapsedFormatted; as elapsedStr) {
+                <span class="text-amber-300 font-semibold" data-testid="climb-elapsed-clock">
+                  Elapsed {{ elapsedStr }}
+                </span>
+                <span>•</span>
+              }
+              <span>{{ ch.totalRanked.toLocaleString() }} all-time</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5" data-testid="climb-chasing-row">
+            @if (ch.chasingTarget.isRecordPace) {
+              <div class="flex items-center gap-1.5 text-emerald-300 font-bold">
+                <span aria-hidden="true">🔥</span>
+                <span>On #1 Record Pace!</span>
+                <span class="text-[10px] text-emerald-200 font-normal">
+                  ({{ formatDelta(ch.chasingTarget.deltaSec) }} vs #1)
+                </span>
+              </div>
+            } @else {
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-cyan-300 font-bold shrink-0" aria-hidden="true">🎯</span>
+                <span class="text-cyan-300 font-bold shrink-0" data-testid="climb-chasing-rank">
+                  Chasing #{{ ch.chasingTarget.rank.toLocaleString() }}:
+                </span>
+                <span class="font-bold text-white shrink-0" data-testid="climb-chasing-time">
+                  {{ ch.chasingTarget.timeFormatted }}
+                </span>
+                @if (ch.chasingTarget.riderName) {
+                  <span class="text-[10px] text-slate-400 truncate">
+                    {{ ch.chasingTarget.riderName }} ({{ ch.chasingTarget.year }})
+                  </span>
+                } @else {
+                  <span class="text-[10px] text-slate-500 truncate">
+                    of {{ ch.totalRanked.toLocaleString() }}
+                  </span>
+                }
+              </div>
+            }
+
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700/80 text-slate-300 shrink-0">
+              Proj: <strong class="text-white">{{ ch.projectedTotalFormatted }}</strong>
+              @if (!ch.chasingTarget.isRecordPace) {
+                <span class="text-amber-300 ml-1">({{ formatDelta(ch.chasingTarget.deltaSec) }})</span>
+              }
+            </span>
+          </div>
+        </div>
+      }
 
       <div
         class="grid grid-cols-4 gap-1.5 bg-slate-950/60 p-2 rounded-lg border border-slate-800/80 text-center font-mono text-[10px]"
@@ -663,5 +796,17 @@ export class ClimbCardComponent {
   onExportZwo(mode: 'erg' | 'freeride', event: Event): void {
     event.stopPropagation();
     this.exportZwo.emit({ climb: this.climb(), mode });
+  }
+
+  formatDelta(deltaSec: number): string {
+    return formatSignedClimbDelta(deltaSec);
+  }
+
+  topPercentileLabel(percentileFaster: number): number {
+    return Math.max(1, 100 - percentileFaster);
+  }
+
+  formatSavedDate(ms: number): string {
+    return new Date(ms).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
   }
 }

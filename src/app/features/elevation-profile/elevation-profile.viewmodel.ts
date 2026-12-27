@@ -21,6 +21,10 @@ import {
 import { DistanceUnit, isPhysicsPaceMode } from '../../data/models/settings.model';
 import { ClimbWeatherForecast } from '../../data/models/weather.model';
 import { ToastService } from '../../framework/notifications/toast.service';
+import { ClimbAttemptTrackerService } from '../../framework/navigation/climb-attempt-tracker.service';
+import { GeolocationService } from '../../framework/navigation/geolocation.service';
+import { GpsSimulatorService } from '../../framework/navigation/gps-simulator.service';
+import { EmpiricalDataService } from '../../framework/empirical/empirical-data.service';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { SettingsService } from '../../framework/settings/settings.service';
@@ -65,6 +69,10 @@ export class ElevationProfileViewModel {
   private readonly etaPhysics = inject(EtaPhysicsService);
   private readonly routeService = inject(RouteDataService);
   readonly weatherService = inject(WeatherService);
+  private readonly climbTracker = inject(ClimbAttemptTrackerService, { optional: true });
+  private readonly empirical = inject(EmpiricalDataService, { optional: true });
+  private readonly geolocation = inject(GeolocationService, { optional: true });
+  private readonly gpsSimulator = inject(GpsSimulatorService, { optional: true });
   private readonly fileIo = inject(FileIoService, { optional: true });
   private readonly toast = inject(ToastService, { optional: true });
 
@@ -465,12 +473,29 @@ export class ElevationProfileViewModel {
       (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts();
     }
     this.settings.avgSpeedMph();
+    this.empirical?.revision();
+    this.climbTracker?.activeElapsedSeconds();
+    this.climbTracker?.resultsByRoute();
 
     const curr = this.currentMile();
     const currKm = curr * KM_PER_MILE;
     const riderEleM = this.currentRiderEle().meters;
     const trackPts = this.routeService.trackPoints();
+    const activeRouteId =
+      typeof this.routeService.activeRouteId === 'function' ? this.routeService.activeRouteId() : null;
     const nowMs = Date.now();
+
+    let liveSpeedKph: number | null = null;
+    if (this.gpsSimulator?.running()) {
+      liveSpeedKph = this.gpsSimulator.simulatedSpeedKph();
+    } else if (this.geolocation?.gpsState()?.enabled) {
+      liveSpeedKph = this.geolocation.gpsState().speedKph ?? null;
+    }
+    const predictedHereKmh =
+      liveSpeedKph !== null &&
+      typeof this.etaPhysics.getPredictedSpeedAtMileKmh === 'function'
+        ? this.etaPhysics.getPredictedSpeedAtMileKmh(curr, this.routeService.totalDistanceMiles)
+        : null;
 
     return this.dynamicClimbs().map((climb) => {
       let status: 'passed' | 'climbing' | 'upcoming';
@@ -513,12 +538,36 @@ export class ElevationProfileViewModel {
           ? this.etaPhysics.getClimbPhysicsStats(curr, climb.endMile)
           : this.etaPhysics.getClimbPhysicsStats(climb.startMile, climb.endMile);
 
+      const fullStats =
+        status === 'climbing'
+          ? this.etaPhysics.getClimbPhysicsStats(climb.startMile, climb.endMile)
+          : stats;
+      const baseElapsedSpanSec =
+        status === 'climbing' ? Math.max(0, fullStats.estimatedSeconds - stats.estimatedSeconds) : 0;
+
+      const challenge =
+        status !== 'passed' && this.climbTracker
+          ? this.climbTracker.buildChallengeForClimb({
+              climb,
+              currentMile: curr,
+              baseRemainingSeconds: stats.estimatedSeconds,
+              baseElapsedSpanSeconds: baseElapsedSpanSec,
+              liveSpeedKph: status === 'climbing' ? liveSpeedKph : null,
+              predictedSpeedAtLocationKmh: status === 'climbing' ? predictedHereKmh : null,
+            })
+          : null;
+
+      const effectiveRemainingSeconds = challenge ? challenge.estimatedRemainingSeconds : stats.estimatedSeconds;
+      const savedPerformance = this.climbTracker?.getSavedPerformance(activeRouteId, climb.id) ?? null;
+
       let summitClockTimeFormatted: string | undefined;
       if (status !== 'passed') {
         const etaToSummitSec =
-          typeof this.etaPhysics.calculateEtaSeconds === 'function'
-            ? this.etaPhysics.calculateEtaSeconds(curr, climb.endMile)
-            : stats.estimatedSeconds;
+          status === 'climbing' && challenge
+            ? challenge.estimatedRemainingSeconds
+            : typeof this.etaPhysics.calculateEtaSeconds === 'function'
+              ? this.etaPhysics.calculateEtaSeconds(curr, climb.endMile)
+              : effectiveRemainingSeconds;
         summitClockTimeFormatted = new Date(nowMs + Math.max(0, etaToSummitSec) * 1000).toLocaleTimeString(
           [],
           { hour: 'numeric', minute: '2-digit' },
@@ -549,8 +598,8 @@ export class ElevationProfileViewModel {
         climbRemainingMeters,
         climbRemainingFeet,
         climbCompletedPercent,
-        estimatedSeconds: stats.estimatedSeconds,
-        estimatedTimeFormatted: this.formatDuration(stats.estimatedSeconds),
+        estimatedSeconds: effectiveRemainingSeconds,
+        estimatedTimeFormatted: this.formatDuration(effectiveRemainingSeconds),
         hikeBikeDistanceKm: stats.hikeBikeDistanceKm,
         hikeBikeDistanceMiles: stats.hikeBikeDistanceMiles,
         hikeBikeDistanceMeters: stats.hikeBikeDistanceMeters,
@@ -559,6 +608,8 @@ export class ElevationProfileViewModel {
         climbWeather,
         miniProfile,
         summitClockTimeFormatted,
+        challenge,
+        savedPerformance,
       };
     });
   });

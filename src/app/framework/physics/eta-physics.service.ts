@@ -407,6 +407,25 @@ export class EtaPhysicsService {
     return this.pacing.getClimbPhysicsStats(startMile, endMile, segments, paceMode, this.settings.avgSpeedMph());
   }
 
+  /** Returns local predicted riding speed (km/h) around `mile` for real-time climb pacing ratio. */
+  getPredictedSpeedAtMileKmh(mile: number, totalRouteMiles?: number): number {
+    if (this.settings.paceMode() === 'speed') {
+      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+    }
+    const maxMile = totalRouteMiles && totalRouteMiles > 0 ? totalRouteMiles : mile + 0.1;
+    const lo = Math.max(0, mile - 0.025);
+    const hi = Math.min(maxMile, Math.max(lo + 0.02, mile + 0.025));
+    const spanKm = (hi - lo) * KM_PER_MILE;
+    if (spanKm <= 0.005) {
+      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+    }
+    const dtSec = this.calculateEtaSeconds(lo, hi);
+    if (!Number.isFinite(dtSec) || dtSec <= 0.5) {
+      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+    }
+    return Math.max(1.0, Math.min(75.0, (spanKm / dtSec) * 3600));
+  }
+
   private getActiveEmpiricalConfig(): EmpiricalSimulationConfig | null {
     if (!this.settings.useEmpiricalCalibration()) return null;
     const model = this.empirical.physicsModel();

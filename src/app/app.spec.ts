@@ -638,21 +638,21 @@ describe('App', () => {
   });
 
   describe('Ride Cockpit & GPS Interval Lifecycle', () => {
-    it('should return 1s GPS polling frequency in ride mode and 30s in other tabs', () => {
+    it('should return 1s GPS polling frequency in ride mode and 15s in other tabs', () => {
       app.switchTab('waypoints');
-      expect(app.getGpsFrequencySeconds()).toBe(30);
+      expect(app.getGpsFrequencySeconds()).toBe(15);
 
       app.switchTab('profile');
-      expect(app.getGpsFrequencySeconds()).toBe(30);
+      expect(app.getGpsFrequencySeconds()).toBe(15);
 
       app.switchTab('map');
-      expect(app.getGpsFrequencySeconds()).toBe(30);
+      expect(app.getGpsFrequencySeconds()).toBe(15);
 
       app.switchTab('resupply');
-      expect(app.getGpsFrequencySeconds()).toBe(30);
+      expect(app.getGpsFrequencySeconds()).toBe(15);
 
       app.switchTab('settings');
-      expect(app.getGpsFrequencySeconds()).toBe(30);
+      expect(app.getGpsFrequencySeconds()).toBe(15);
 
       app.switchTab('ride');
       expect(app.getGpsFrequencySeconds()).toBe(1);
@@ -689,7 +689,7 @@ describe('App', () => {
 
       expect(clearIntervalSpy.mock.calls.length).toBeGreaterThan(midClearCount);
       const lastWaypointsIntervalCall = setIntervalSpy.mock.calls[setIntervalSpy.mock.calls.length - 1];
-      expect(lastWaypointsIntervalCall[1]).toBe(30000);
+      expect(lastWaypointsIntervalCall[1]).toBe(15000);
 
       // Stop tracking cleans up
       app.stopGpsTracking();

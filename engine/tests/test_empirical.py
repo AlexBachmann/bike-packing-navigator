@@ -192,6 +192,11 @@ def test_climb_leaderboard_and_dbscan_clustering():
     assert lb[0]["leaderboard"][0]["slug"] == "r0"
     assert 1150 <= lb[0]["leaderboard"][0]["durationSec"] <= 1250
 
+    lb_split = compute_climb_leaderboards(climbs, tracks, top_n=1)
+    assert len(lb_split[0]["leaderboard"]) == 1
+    assert len(lb_split[0]["tailRanks"]) == 2
+    assert lb_split[0]["tailRanks"][0][0] <= lb_split[0]["tailRanks"][1][0]
+
     # DBSCAN clusters 5 close points + 1 distant outlier
     lats = [40.0, 40.0005, 40.0008, 39.9999, 40.0003, 41.0]
     lons = [-106.0, -106.0003, -106.0002, -106.0005, -106.0001, -107.0]

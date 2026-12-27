@@ -49,7 +49,7 @@ describe('Framework SmartPowerService integration', () => {
         lon: -110.0,
         gpsEleM: 1000,
         accuracyM: 6,
-        speedKph,
+        speedKph: speedKmh,
         routeId: 'td',
         routeKm: km,
         timestamp: ts
