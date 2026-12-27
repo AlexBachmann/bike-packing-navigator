@@ -53,6 +53,51 @@ describe('presentation ride-cockpit child components', () => {
     expect(closeSpy).toHaveBeenCalledTimes(1);
   });
 
+  it('supports Speed/Power switcher, Power inputs, and logarithmic Time Speed dial (1x/2x/4x...)', () => {
+    TestBed.configureTestingModule({ imports: [RideSimulatorModalComponent] });
+    const fixture = TestBed.createComponent(RideSimulatorModalComponent);
+    fixture.componentRef.setInput('isOpen', true);
+    fixture.componentRef.setInput('mode', 'power');
+    fixture.componentRef.setInput('powerWatts', 150);
+    fixture.componentRef.setInput('timeScale', 1);
+    fixture.componentRef.setInput('previewSpeedKph', 7.4);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('#sim-power-input')).not.toBeNull();
+    expect(el.querySelector('#sim-speed-input')).toBeNull();
+    expect(el.querySelector('[data-testid="sim-power-preview-speed"]')?.textContent).toContain('7.4 km/h');
+    expect(el.querySelector('[data-testid="sim-timescale-value"]')?.textContent?.trim()).toBe('1x');
+
+    const halveBtn = el.querySelector('[data-testid="sim-timescale-halve"]') as HTMLButtonElement;
+    const doubleBtn = el.querySelector('[data-testid="sim-timescale-double"]') as HTMLButtonElement;
+    expect(halveBtn.disabled).toBe(true);
+
+    const scaleSpy = vi.fn();
+    const powerSpy = vi.fn();
+    const modeSpy = vi.fn();
+    fixture.componentInstance.timeScaleChange.subscribe(scaleSpy);
+    fixture.componentInstance.powerChange.subscribe(powerSpy);
+    fixture.componentInstance.modeChange.subscribe(modeSpy);
+
+    doubleBtn.click(); // 1 -> 2
+    expect(scaleSpy).toHaveBeenCalledWith(2);
+
+    fixture.componentRef.setInput('timeScale', 4);
+    fixture.detectChanges();
+    expect(halveBtn.disabled).toBe(false);
+    doubleBtn.click(); // 4 -> 8
+    expect(scaleSpy).toHaveBeenCalledWith(8);
+    halveBtn.click(); // 4 -> 2
+    expect(scaleSpy).toHaveBeenCalledWith(2);
+
+    (el.querySelector('[data-testid="sim-power-plus-50"]') as HTMLButtonElement).click();
+    expect(powerSpy).toHaveBeenCalledWith(200);
+
+    (el.querySelector('[data-testid="sim-mode-speed"]') as HTMLButtonElement).click();
+    expect(modeSpy).toHaveBeenCalledWith('speed');
+  });
+
   it('marks decorative SVG aria-hidden in off-course banner and avoids preserveAspectRatio="none" in climb widget', () => {
     TestBed.configureTestingModule({
       imports: [RideOffCourseBannerComponent, RideClimbMiniWidgetComponent]

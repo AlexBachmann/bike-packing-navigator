@@ -14,6 +14,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { GpsState, Place } from '../../data/models/waypoint.model';
+import { SimulatorMode } from '../../data/models/ride-cockpit.model';
 import { RouteSummary } from '../../data/models/route.model';
 import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
 import { AppShellViewModel } from '../../features/app-shell/app-shell.viewmodel';
@@ -34,12 +35,19 @@ import { RideSimulatorModalComponent } from '../ride-cockpit/ride-simulator-moda
 export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
   private readonly headerRef = viewChild<ElementRef<HTMLElement>>('headerEl');
   private resizeObserver?: ResizeObserver;
+  private headerMeasureRafId: number | null = null;
+  private lastMeasuredHeaderHeight = -1;
 
   readonly shellVm = inject(AppShellViewModel);
   readonly weatherVm = inject(WeatherForecastViewModel);
 
   readonly isSimulatorOpen = signal<boolean>(false);
-  readonly simSpeedInput = signal<number>(15);
+  readonly simMode = this.shellVm.gpsSimulator.mode;
+  readonly simSpeedInput = this.shellVm.gpsSimulator.speedKph;
+  readonly simPowerInput = this.shellVm.gpsSimulator.powerWatts;
+  readonly simTimeScale = this.shellVm.gpsSimulator.timeScale;
+  readonly simPreviewSpeedKph = this.shellVm.gpsSimulator.previewSpeedKph;
+  readonly simElapsedSeconds = this.shellVm.gpsSimulator.elapsedSimSeconds;
   readonly headerHeightPx = signal<number>(120);
 
   readonly currentMile = input.required<number>();
@@ -100,11 +108,13 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
   });
 
   readonly displaySimSpeed = computed(() => {
-    const spd = this.shellVm.gpsSimulator.speedKph();
+    const spd = this.shellVm.gpsSimulator.running()
+      ? this.shellVm.gpsSimulator.simulatedSpeedKph()
+      : this.shellVm.gpsSimulator.speedKph();
     if (this.unit() === 'km') {
-      return `${spd.toFixed(0)} km/h`;
+      return `${spd.toFixed(1).replace(/\.0$/, '')} km/h`;
     }
-    return `${(spd * MILES_PER_KM).toFixed(0)} mph`;
+    return `${(spd * MILES_PER_KM).toFixed(1)} mph`;
   });
 
   readonly currentDistanceInUnit = computed(() => {
@@ -180,12 +190,21 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
     this.isSimulatorOpen.update((v) => !v);
   }
 
+  onSimModeChange(mode: SimulatorMode): void {
+    this.shellVm.gpsSimulator.setMode(mode);
+  }
+
   onSimSpeedChange(speed: number): void {
     const valid = Number.isFinite(speed) ? Math.max(0, speed) : 0;
-    this.simSpeedInput.set(valid);
-    if (this.shellVm.gpsSimulator.running()) {
-      this.shellVm.gpsSimulator.setSpeed(valid);
-    }
+    this.shellVm.gpsSimulator.setSpeed(valid);
+  }
+
+  onSimPowerChange(watts: number): void {
+    this.shellVm.gpsSimulator.setPower(watts);
+  }
+
+  onSimTimeScaleChange(scale: number): void {
+    this.shellVm.gpsSimulator.setTimeScale(scale);
   }
 
   toggleSimulation(): void {
@@ -193,18 +212,16 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
     if (sim.running()) {
       const stopMile = sim.simulatedMile();
       sim.stop();
-      const valueInUnit = this.unit() === 'miles' ? stopMile : stopMile * KM_PER_MILE;
-      this.sliderChange.emit(valueInUnit);
+      this.shellVm.setMile(stopMile, 'simulator', sim.simulatedClockMs() || undefined);
     } else {
       const rawPts = this.shellVm.routeService.trackPoints();
       const guidance = this.shellVm.routeService.guidanceTrackPoints();
       const pts = guidance && guidance.length >= 2 ? guidance : rawPts;
-      const speed = this.simSpeedInput();
       if (pts && pts.length >= 2) {
         sim.setTrackPoints(pts);
       }
       sim.seek(this.currentMile());
-      sim.start(speed, pts);
+      sim.start(undefined, pts);
     }
   }
 
@@ -217,25 +234,42 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    this.updateHeaderHeight();
+    this.scheduleHeaderHeightUpdate();
     const el = this.headerRef()?.nativeElement;
     if (typeof ResizeObserver !== 'undefined' && el) {
       this.resizeObserver = new ResizeObserver(() => {
-        this.updateHeaderHeight();
+        this.scheduleHeaderHeightUpdate();
       });
       this.resizeObserver.observe(el);
     }
   }
 
   ngOnDestroy(): void {
+    if (this.headerMeasureRafId !== null && typeof cancelAnimationFrame !== 'undefined') {
+      cancelAnimationFrame(this.headerMeasureRafId);
+      this.headerMeasureRafId = null;
+    }
     this.resizeObserver?.disconnect();
+  }
+
+  private scheduleHeaderHeightUpdate(): void {
+    if (typeof requestAnimationFrame === 'undefined') {
+      this.updateHeaderHeight();
+      return;
+    }
+    if (this.headerMeasureRafId !== null) return;
+    this.headerMeasureRafId = requestAnimationFrame(() => {
+      this.headerMeasureRafId = null;
+      this.updateHeaderHeight();
+    });
   }
 
   private updateHeaderHeight(): void {
     const el = this.headerRef()?.nativeElement;
     if (!el) return;
-    const height = el.getBoundingClientRect().height;
-    if (height > 0) {
+    const height = Math.round(el.getBoundingClientRect().height);
+    if (height > 0 && height !== this.lastMeasuredHeaderHeight) {
+      this.lastMeasuredHeaderHeight = height;
       this.headerHeightPx.set(height);
       if (typeof document !== 'undefined') {
         document.documentElement.style.setProperty('--telemetry-header-height', `${height}px`);

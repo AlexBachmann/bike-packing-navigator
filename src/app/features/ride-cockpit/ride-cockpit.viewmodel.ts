@@ -1,7 +1,7 @@
 import { Injectable, OnDestroy, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Climb, ClimbMiniProfile, buildClimbMiniProfile } from '../../data/models/elevation.model';
 import { DownloadProgress } from '../../data/models/pmtiles.model';
-import { TurnCue } from '../../data/models/ride-cockpit.model';
+import { TurnCue, SimulatorMode } from '../../data/models/ride-cockpit.model';
 import { GpsState } from '../../data/models/waypoint.model';
 import { calculateDeflectionAngle, interpolateTrackPointAtMile } from '../../data/math/geo-math';
 import { computeSolarTimes } from '../../data/math/solar-math';
@@ -103,9 +103,14 @@ export class RideCockpitViewModel implements OnDestroy {
   readonly downloadProgressPercent = signal<number>(0);
   readonly downloadError = signal<string | null>(null);
 
-  // Simulator modal UI state
+  // Simulator modal UI state (backed by single-source-of-truth GpsSimulatorService)
   readonly isSimulatorOpen = signal<boolean>(false);
-  readonly simSpeedInput = signal<number>(15);
+  readonly simMode = this.gpsSimulator.mode;
+  readonly simSpeedInput = this.gpsSimulator.speedKph;
+  readonly simPowerInput = this.gpsSimulator.powerWatts;
+  readonly simTimeScale = this.gpsSimulator.timeScale;
+  readonly simPreviewSpeedKph = this.gpsSimulator.previewSpeedKph;
+  readonly simElapsedSeconds = this.gpsSimulator.elapsedSimSeconds;
 
   // Recording state exposed to cockpit controls and 3D map overlay
   readonly isRecording = this.rideRecording.isRecording;
@@ -247,7 +252,13 @@ export class RideCockpitViewModel implements OnDestroy {
     const rawPts = this.routeService.trackPoints();
     const lat = coords ? coords[0] : (rawPts[0]?.[0] ?? 40);
     const lon = coords ? coords[1] : (rawPts[0]?.[1] ?? -105);
-    const now = new Date();
+    const simClock =
+      this.gpsSimulator.running() &&
+      typeof this.gpsSimulator.simulatedClockMs === 'function' &&
+      this.gpsSimulator.simulatedClockMs() > 0
+        ? this.gpsSimulator.simulatedClockMs()
+        : Date.now();
+    const now = new Date(simClock);
     const solar = computeSolarTimes(lat, lon, now);
 
     if (solar.polarDay) {
@@ -733,11 +744,26 @@ export class RideCockpitViewModel implements OnDestroy {
     this.isSimulatorOpen.update((v) => !v);
   }
 
+  setSimMode(mode: SimulatorMode): void {
+    if (typeof this.gpsSimulator.setMode === 'function') {
+      this.gpsSimulator.setMode(mode);
+    }
+  }
+
   setSimSpeed(kph: number): void {
     const clamped = Number.isFinite(kph) ? Math.max(0, kph) : 0;
-    this.simSpeedInput.set(clamped);
-    if (this.gpsSimulator.running()) {
-      this.gpsSimulator.setSpeed(clamped);
+    this.gpsSimulator.setSpeed(clamped);
+  }
+
+  setSimPower(watts: number): void {
+    if (typeof this.gpsSimulator.setPower === 'function') {
+      this.gpsSimulator.setPower(watts);
+    }
+  }
+
+  setSimTimeScale(scale: number): void {
+    if (typeof this.gpsSimulator.setTimeScale === 'function') {
+      this.gpsSimulator.setTimeScale(scale);
     }
   }
 
@@ -755,7 +781,7 @@ export class RideCockpitViewModel implements OnDestroy {
       this.gpsSimulator.setTrackPoints(pts);
     }
     this.gpsSimulator.seek(this.currentMile());
-    this.gpsSimulator.start(this.simSpeedInput(), pts);
+    this.gpsSimulator.start(undefined, pts);
     return null;
   }
 

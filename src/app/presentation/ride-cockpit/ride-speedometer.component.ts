@@ -16,6 +16,11 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
         <span class="text-[9px] uppercase font-mono font-bold tracking-wider text-slate-400">Speed</span>
         @if (isSimulating()) {
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping" title="GPS Simulator active"></span>
+          @if (timeScale() > 1) {
+            <span class="px-1 rounded bg-amber-500/20 text-amber-300 text-[9px] font-mono font-bold leading-tight">
+              {{ timeScale() }}x
+            </span>
+          }
         }
       </div>
       <div class="flex items-baseline gap-1 my-0.5">
@@ -39,6 +44,7 @@ export class RideSpeedometerComponent {
   readonly speedUnit = input.required<string>();
   readonly speedText = input<string>('');
   readonly isSimulating = input<boolean>(false);
+  readonly timeScale = input<number>(1);
 
   readonly toggleSimulator = output<void>();
 }

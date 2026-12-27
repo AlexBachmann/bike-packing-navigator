@@ -364,8 +364,14 @@ export class ClimbAttemptTrackerService implements OnDestroy {
       return;
     }
     this.tickTimer = window.setInterval(() => {
-      if (this.activeSession()) {
-        this.nowTickMs.set(Date.now());
+      const active = this.activeSession();
+      if (active) {
+        if (active.activeSimulated) {
+          // Simulated time ticks from GpsSimulatorService drive simulated clocks; avoid regressing them.
+          this.nowTickMs.update((prev) => Math.max(prev, Date.now()));
+        } else {
+          this.nowTickMs.set(Date.now());
+        }
       } else {
         this.stopTimer();
       }

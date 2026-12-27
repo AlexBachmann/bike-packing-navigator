@@ -121,6 +121,7 @@ export class RouteLoaderService implements OnDestroy {
 
   private activeSub?: Subscription;
   private turnsSub?: Subscription;
+  private turnsLoadedRouteId: string | null = null;
 
   readonly places = signal<Place[]>([]);
   readonly trackPoints = signal<[number, number, number, number, number][]>([]);
@@ -426,16 +427,25 @@ export class RouteLoaderService implements OnDestroy {
   }
 
   loadTurns(routeId: string): void {
+    if (!routeId) {
+      this.turnsLoadedRouteId = null;
+      this.turns.set([]);
+      return;
+    }
+
+    if (
+      this.turnsLoadedRouteId === routeId &&
+      (this.turnsSub || this.turns().length > 0)
+    ) {
+      return;
+    }
+
     if (this.turnsSub) {
       this.turnsSub.unsubscribe();
       this.turnsSub = undefined;
     }
 
-    if (!routeId) {
-      this.turns.set([]);
-      return;
-    }
-
+    this.turnsLoadedRouteId = routeId;
     this.turnsSub = this.http
       .get<OsmTurnDefinition[]>(`/data/routes/${routeId}/turns.json`)
       .pipe(catchError(() => of([] as OsmTurnDefinition[])))
@@ -551,6 +561,7 @@ export class RouteLoaderService implements OnDestroy {
       this.turnsSub.unsubscribe();
       this.turnsSub = undefined;
     }
+    this.turnsLoadedRouteId = null;
   }
 
   private normalizeAndSortPlaces(places: Place[]): Place[] {

@@ -43,13 +43,24 @@ export interface RoadSnapResult {
   layerId?: string;
 }
 
+export type SimulatorMode = 'speed' | 'power';
+
+export const SIM_MIN_TIME_SCALE = 1;
+export const SIM_MAX_TIME_SCALE = 512;
+export const SIM_TIME_SCALE_STEPS: readonly number[] = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512];
+
 export interface SimulatorState {
   running: boolean;
+  mode: SimulatorMode;
   speedKph: number;
+  powerWatts: number;
+  timeScale: number;
   simulatedMile: number;
   simulatedCoords: [number, number] | null;
   simulatedHeading: number;
   simulatedSpeedKph: number;
+  simulatedClockMs: number;
+  elapsedSimSeconds: number;
 }
 
 export interface ClimbStatus {

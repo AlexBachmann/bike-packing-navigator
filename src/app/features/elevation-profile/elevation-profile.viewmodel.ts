@@ -483,7 +483,12 @@ export class ElevationProfileViewModel {
     const trackPts = this.routeService.trackPoints();
     const activeRouteId =
       typeof this.routeService.activeRouteId === 'function' ? this.routeService.activeRouteId() : null;
-    const nowMs = Date.now();
+    const nowMs =
+      this.gpsSimulator?.running() &&
+      typeof this.gpsSimulator.simulatedClockMs === 'function' &&
+      this.gpsSimulator.simulatedClockMs() > 0
+        ? this.gpsSimulator.simulatedClockMs()
+        : Date.now();
 
     let liveSpeedKph: number | null = null;
     if (this.gpsSimulator?.running()) {

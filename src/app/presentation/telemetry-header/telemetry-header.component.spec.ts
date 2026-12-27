@@ -45,11 +45,36 @@ describe('TelemetryHeaderComponent', () => {
     expect(header.contains(modal)).toBe(false);
   });
 
-  it('clamps simulator speed input to >= 0', () => {
+  it('clamps simulator speed input to >= 0 and switches Power/Speed + Time dial controls', () => {
     component.onSimSpeedChange(-25);
     expect(component.simSpeedInput()).toBe(0);
     component.onSimSpeedChange(30);
     expect(component.simSpeedInput()).toBe(30);
+
+    component.toggleSimulatorModal();
+    fixture.detectChanges();
+
+    // Default Power mode in GpsSimulatorService
+    expect(fixture.nativeElement.querySelector('#sim-power-input')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-testid="sim-timescale-value"]')?.textContent?.trim()).toBe('1x');
+
+    (fixture.nativeElement.querySelector('[data-testid="sim-timescale-double"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(component.simTimeScale()).toBe(2);
+    expect(fixture.nativeElement.querySelector('[data-testid="sim-timescale-value"]')?.textContent?.trim()).toBe('2x');
+
+    (fixture.nativeElement.querySelector('[data-testid="sim-timescale-double"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(component.simTimeScale()).toBe(4);
+
+    (fixture.nativeElement.querySelector('[data-testid="sim-timescale-halve"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(component.simTimeScale()).toBe(2);
+
+    (fixture.nativeElement.querySelector('[data-testid="sim-mode-speed"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(component.simMode()).toBe('speed');
+    expect(fixture.nativeElement.querySelector('#sim-speed-input')).not.toBeNull();
   });
 
   it('distinguishes Fixed Power vs Smart Auto vs Constant Speed in the top pill', () => {

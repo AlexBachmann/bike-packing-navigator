@@ -141,6 +141,7 @@ export class AppShellViewModel implements OnDestroy {
   });
 
   private unsubscribeLocationUpdate: (() => void) | null = null;
+  private unsubscribeSimStep: (() => void) | null = null;
   private previousSimRunning = false;
 
   constructor() {
@@ -152,15 +153,27 @@ export class AppShellViewModel implements OnDestroy {
       this.setMile(mile, 'gps');
     });
 
+    if (typeof this.gpsSimulator.onSimulatedStep === 'function') {
+      this.unsubscribeSimStep = this.gpsSimulator.onSimulatedStep((step) => {
+        this.setMile(step.mile, 'simulator', step.clockMs);
+      });
+    }
+
     // Single source of truth for simulator -> currentMile synchronization across all views.
     effect(() => {
       const isRunning = this.gpsSimulator.running();
       const simMile = this.gpsSimulator.simulatedMile();
+      const simClockMs =
+        typeof this.gpsSimulator.simulatedClockMs === 'function'
+          ? this.gpsSimulator.simulatedClockMs()
+          : undefined;
+      const validClock = simClockMs && simClockMs > 0 ? simClockMs : undefined;
       untracked(() => {
         if (isRunning) {
-          this.setMile(simMile, 'simulator');
+          this.setMile(simMile, 'simulator', validClock);
         } else if (this.previousSimRunning) {
-          this.setMile(simMile, 'manual');
+          // Stopping/pausing preserves active climb progress until explicit manual scrub/reset.
+          this.setMile(simMile, 'simulator', validClock);
         }
         this.previousSimRunning = isRunning;
       });
@@ -206,6 +219,8 @@ export class AppShellViewModel implements OnDestroy {
     this.cancelCategoryPress();
     this.unsubscribeLocationUpdate?.();
     this.unsubscribeLocationUpdate = null;
+    this.unsubscribeSimStep?.();
+    this.unsubscribeSimStep = null;
     this.geolocation.stopTracking();
   }
 
@@ -301,7 +316,7 @@ export class AppShellViewModel implements OnDestroy {
     return true;
   }
 
-  setMile(mile: number, source: PositionUpdateSource = 'manual'): void {
+  setMile(mile: number, source: PositionUpdateSource = 'manual', timestampMs?: number): void {
     const safeMile = Number.isFinite(mile) ? mile : 0;
     const total = this.routeService.totalDistanceMiles > 0
       ? this.routeService.totalDistanceMiles
@@ -316,8 +331,14 @@ export class AppShellViewModel implements OnDestroy {
       routeId: activeRouteId,
       mile: clamped,
       source,
-      climbs: this.routeService.climbs()
+      climbs: this.routeService.climbs(),
+      timestampMs
     });
+
+    if (source === 'manual' && typeof this.riderTelemetry.clearSimulated === 'function') {
+      // Any explicit jump/reset abandons synthetic simulation telemetry cleanly
+      this.riderTelemetry.clearSimulated();
+    }
 
     const simMile = this.gpsSimulator.simulatedMile();
     const threshold = this.gpsSimulator.running() ? 0.05 : 1e-4;

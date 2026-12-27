@@ -56,6 +56,7 @@ function createMockMap() {
 }
 
 const createdMaps: ReturnType<typeof createMockMap>[] = [];
+let popupInstancesCreated = 0;
 
 vi.mock('maplibre-gl', () => {
   return {
@@ -69,13 +70,21 @@ vi.mock('maplibre-gl', () => {
     },
     NavigationControl: class {},
     Marker: class {
+      element?: HTMLElement;
+      constructor(opts?: { element?: HTMLElement }) {
+        this.element = opts?.element;
+      }
       remove = vi.fn();
       setLngLat = vi.fn(() => this);
       setPopup = vi.fn(() => this);
+      togglePopup = vi.fn(() => this);
       getPopup = vi.fn(() => ({ setHTML: vi.fn() }));
       addTo = vi.fn(() => this);
     },
     Popup: class {
+      constructor() {
+        popupInstancesCreated++;
+      }
       setHTML = vi.fn(() => this);
     }
   };
@@ -197,6 +206,74 @@ describe('MapLibreInstanceController', () => {
       { lat: 40.01, lon: -105.01, timestamp: 2 }
     ]);
     expect(map.layers.has('breadcrumb-trail-line')).toBe(true);
+
+    controller.destroy();
+  });
+
+  it('culls off-screen POI DOM markers by viewport bounds and creates popups lazily on click', () => {
+    popupInstancesCreated = 0;
+    const controller = new MapLibreInstanceController();
+    const container = document.createElement('div');
+    controller.init({
+      container,
+      style: { version: 8, sources: {}, layers: [] },
+      center: [-114.9, 50.0],
+      zoom: 16
+    });
+
+    const map = createdMaps[0] as ReturnType<typeof createMockMap> & {
+      getBounds?: () => { getWest: () => number; getEast: () => number; getSouth: () => number; getNorth: () => number };
+    };
+    map.getZoom = vi.fn(() => 16);
+    map.getBounds = vi.fn(() => ({
+      getWest: () => -115.0,
+      getEast: () => -114.8,
+      getSouth: () => 49.9,
+      getNorth: () => 50.1
+    }));
+
+    controller.updatePoiMarkers(
+      [
+        {
+          id: 'near-1',
+          name: 'Elkford Market',
+          category: 'grocery',
+          type: 'supermarket',
+          is_in_town: true,
+          location: { lat: 50.0, lon: -114.9 },
+          distance_to_trail_km: 0,
+          route_km: 159.8,
+          route_mile: 99.3
+        },
+        {
+          id: 'far-1',
+          name: 'Antelope Wells',
+          category: 'town',
+          type: 'locality',
+          is_in_town: true,
+          location: { lat: 31.3, lon: -108.5 },
+          distance_to_trail_km: 0,
+          route_km: 4311,
+          route_mile: 2679
+        }
+      ],
+      'all',
+      'km'
+    );
+
+    const markers = controller.getPoiMarkers() as unknown as Array<{
+      element?: HTMLElement;
+      setPopup: ReturnType<typeof vi.fn>;
+      togglePopup: ReturnType<typeof vi.fn>;
+    }>;
+    expect(markers.length).toBe(1);
+    expect(popupInstancesCreated).toBe(0);
+
+    // Lazy popup creation on first click
+    markers[0].element?.click();
+    expect(popupInstancesCreated).toBe(1);
+    expect(markers[0].setPopup).toHaveBeenCalledTimes(1);
+    expect(markers[0].togglePopup).toHaveBeenCalledTimes(1);
 
     controller.destroy();
   });

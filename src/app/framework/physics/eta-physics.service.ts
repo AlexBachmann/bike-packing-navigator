@@ -56,6 +56,12 @@ export class EtaPhysicsService {
   private weatherLookupRevision = 0;
   private latchedSmartPowerWatts: number | null = null;
   private latchedSmartFallback: boolean | null = null;
+  private simPowerCache: {
+    key: string;
+    startKm: number;
+    endKm: number;
+    segments: RouteSegment[];
+  } | null = null;
 
   constructor() {
     effect(() => {
@@ -142,6 +148,7 @@ export class EtaPhysicsService {
     this.cacheKey = '';
     this.cachedSegments = [];
     this.cachedStartKm = 0;
+    this.simPowerCache = null;
   }
 
   getCrr(surface: string, tracktype: string, roadClass: string): number {
@@ -424,6 +431,106 @@ export class EtaPhysicsService {
       return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
     }
     return Math.max(1.0, Math.min(75.0, (spanKm / dtSec) * 3600));
+  }
+
+  /**
+   * Computes physics-derived riding/hike-a-bike speed (km/h) at `mile` for an explicit
+   * wattage without mutating global app ETA caches (used by GPS Simulator Power mode).
+   */
+  getPredictedSpeedAtMileWithPowerKmh(
+    mile: number,
+    powerWatts: number,
+    totalRouteMiles?: number
+  ): number {
+    const cleanWatts = Math.max(0, Number.isFinite(powerWatts) ? powerWatts : 150);
+    const km = Math.max(0, Number.isFinite(mile) ? mile * KM_PER_MILE : 0);
+
+    if (
+      isPhysicsPaceMode(this.settings.paceMode()) &&
+      Math.abs(cleanWatts - this.getSimulationPowerWatts()) < 0.5 &&
+      this.cachedSegments.length > 0 &&
+      this.cacheKey === this.buildCacheKey(this.cachedStartKm)
+    ) {
+      const fromMain = this.findSegmentSpeedKmh(this.cachedSegments, km);
+      if (fromMain !== null) {
+        return Math.max(1.0, Math.min(75.0, fromMain));
+      }
+    }
+
+    const ptsLen = this.trackPoints().length;
+    if (ptsLen < 2) {
+      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+    }
+
+    const empKey =
+      this.settings.useEmpiricalCalibration() && this.empirical.hasEmpiricalData()
+        ? `_e${this.empirical.revision()}`
+        : '_e0';
+    const key = `${cleanWatts}_${this.settings.climbSurgePercent()}_${this.settings.climbSurgeDurationMinutes()}_${this.settings.hikeBikeThresholdKmh()}_${this.settings.hikeBikeBaseSpeedKmh()}_${this.settings.totalSystemMassKg().toFixed(1)}_p${ptsLen}_s${this.surfaceIntervals().length}_w${this.weatherLookupRevision}${empKey}`;
+
+    const cached = this.simPowerCache;
+    if (cached && cached.key === key && km >= cached.startKm && km <= cached.endKm) {
+      const hit = this.findSegmentSpeedKmh(cached.segments, km);
+      if (hit !== null) {
+        return Math.max(1.0, Math.min(75.0, hit));
+      }
+    }
+
+    const routeMaxKm =
+      this.totalDistanceKm() ||
+      (totalRouteMiles && totalRouteMiles > 0 ? totalRouteMiles * KM_PER_MILE : km + 25);
+    const windowAnchorKm = Math.floor(km / 5) * 5;
+    const simFromKm = Math.max(0, windowAnchorKm - 2.0);
+    const simEndKm = Math.min(routeMaxKm, windowAnchorKm + 25.0);
+    const simSpanKm = Math.max(0.1, simEndKm - simFromKm);
+
+    const segments = this.pacing.simulateSegments(
+      simFromKm,
+      simSpanKm,
+      { powerWatts: cleanWatts, paceMode: 'power' },
+      {
+        weatherLookup: this.weatherLookup,
+        paceCalibrationFactor: 1.0,
+        empirical: this.getActiveEmpiricalConfig()
+      }
+    );
+
+    if (segments.length > 0) {
+      const actualEnd = segments[segments.length - 1].endKm;
+      this.simPowerCache = {
+        key,
+        startKm: simFromKm === 0 ? 0 : windowAnchorKm,
+        endKm: actualEnd,
+        segments
+      };
+      const speed = this.findSegmentSpeedKmh(segments, km);
+      if (speed !== null) {
+        return Math.max(1.0, Math.min(75.0, speed));
+      }
+    }
+
+    return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+  }
+
+  private findSegmentSpeedKmh(segments: RouteSegment[], km: number): number | null {
+    if (!segments.length) return null;
+    if (km < segments[0].startKm - 0.05 || km > segments[segments.length - 1].endKm + 0.05) {
+      return null;
+    }
+    let lo = 0;
+    let hi = segments.length - 1;
+    let best = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (segments[mid].startKm <= km) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    const speed = segments[best]?.speedKmh;
+    return typeof speed === 'number' && Number.isFinite(speed) ? speed : null;
   }
 
   private getActiveEmpiricalConfig(): EmpiricalSimulationConfig | null {

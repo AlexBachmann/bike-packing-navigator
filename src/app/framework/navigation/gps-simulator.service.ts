@@ -9,14 +9,42 @@ import {
 } from '@angular/core';
 import { AnyTrackPointTuple, calculateBearing, normalizeBearing } from '../../data/math/geo-math';
 import { KM_PER_MILE } from '../../data/math/units';
-import { SimulatorState } from '../../data/models/ride-cockpit.model';
+import {
+  SIM_MAX_TIME_SCALE,
+  SIM_MIN_TIME_SCALE,
+  SIM_TIME_SCALE_STEPS,
+  SimulatorMode,
+  SimulatorState
+} from '../../data/models/ride-cockpit.model';
+import { CyclingPhysicsEngine } from '../physics/cycling-physics.engine';
+import { EtaPhysicsService } from '../physics/eta-physics.service';
 import { RouteDataService } from '../route/route-data.service';
 import { DeadReckoningService } from './dead-reckoning.service';
+import { RiderTelemetryService } from './rider-telemetry.service';
 
-export type { SimulatorState } from '../../data/models/ride-cockpit.model';
+export {
+  SIM_MAX_TIME_SCALE,
+  SIM_MIN_TIME_SCALE,
+  SIM_TIME_SCALE_STEPS
+} from '../../data/models/ride-cockpit.model';
+export type { SimulatorMode, SimulatorState } from '../../data/models/ride-cockpit.model';
+
+export interface SimulatedStepEvent {
+  mile: number;
+  coords: [number, number] | null;
+  heading: number;
+  speedKph: number;
+  clockMs: number;
+}
 
 const DEFAULT_SPEED_KPH = 15;
-const DEFAULT_TICK_INTERVAL_MS = 1000;
+const DEFAULT_POWER_WATTS = 150;
+const DEFAULT_TIME_SCALE = 1;
+const DEFAULT_TICK_INTERVAL_MS = 500;
+const MAX_TIMER_REAL_DELTA_SEC = 2.0;
+const MAX_SUBSTEP_SIM_SEC = 15.0;
+const MAX_SUBSTEP_MILES = 0.15;
+const MAX_SUBSTEPS_PER_TICK = 800;
 
 @Injectable({
   providedIn: 'root',
@@ -24,32 +52,73 @@ const DEFAULT_TICK_INTERVAL_MS = 1000;
 export class GpsSimulatorService implements OnDestroy {
   private readonly routeDataService = inject(RouteDataService, { optional: true });
   private readonly deadReckoning = inject(DeadReckoningService, { optional: true });
+  private readonly etaPhysics = inject(EtaPhysicsService, { optional: true });
+  private readonly cyclingPhysics = inject(CyclingPhysicsEngine, { optional: true });
+  private readonly riderTelemetry = inject(RiderTelemetryService, { optional: true });
   private readonly appRef = inject(ApplicationRef, { optional: true });
 
   private points: readonly AnyTrackPointTuple[] = [];
   private lastIndex = 0;
   private intervalId: ReturnType<typeof setInterval> | null = null;
   private lastTimestamp = 0;
+  private readonly stepListeners = new Set<(step: SimulatedStepEvent) => void>();
 
   private readonly _state = signal<SimulatorState>({
     running: false,
+    mode: 'power',
     speedKph: DEFAULT_SPEED_KPH,
+    powerWatts: DEFAULT_POWER_WATTS,
+    timeScale: DEFAULT_TIME_SCALE,
     simulatedMile: 0,
     simulatedCoords: null,
     simulatedHeading: 0,
     simulatedSpeedKph: 0,
+    simulatedClockMs: 0,
+    elapsedSimSeconds: 0,
   });
 
   readonly state: Signal<SimulatorState> = this._state.asReadonly();
   readonly running = computed(() => this._state().running);
+  readonly mode = computed(() => this._state().mode);
   readonly speedKph = computed(() => this._state().speedKph);
+  readonly powerWatts = computed(() => this._state().powerWatts);
+  readonly timeScale = computed(() => this._state().timeScale);
   readonly simulatedMile = computed(() => this._state().simulatedMile);
   readonly simulatedCoords = computed(() => this._state().simulatedCoords);
   readonly simulatedHeading = computed(() => this._state().simulatedHeading);
   readonly simulatedSpeedKph = computed(() => this._state().simulatedSpeedKph);
+  readonly simulatedClockMs = computed(() => this._state().simulatedClockMs);
+  readonly elapsedSimSeconds = computed(() => this._state().elapsedSimSeconds);
+
+  /** Live/preview rider speed (km/h) at the current simulated position for the active mode. */
+  readonly previewSpeedKph = computed<number>(() => {
+    const s = this._state();
+    if (s.running) {
+      return s.simulatedSpeedKph;
+    }
+    this.etaPhysics?.cacheVersion();
+    if (this.points.length < 2) {
+      return s.mode === 'speed' ? s.speedKph : 0;
+    }
+    return this.resolveInstantSpeedKph(
+      s.simulatedMile,
+      s.mode,
+      s.speedKph,
+      s.powerWatts,
+      this.getCanonicalTotalMiles(),
+    );
+  });
 
   ngOnDestroy(): void {
     this.stop();
+    this.stepListeners.clear();
+  }
+
+  onSimulatedStep(listener: (step: SimulatedStepEvent) => void): () => void {
+    this.stepListeners.add(listener);
+    return () => {
+      this.stepListeners.delete(listener);
+    };
   }
 
   setTrackPoints(trackPoints: readonly AnyTrackPointTuple[]): void {
@@ -71,6 +140,82 @@ export class GpsSimulatorService implements OnDestroy {
         simulatedHeading: position.heading,
       }));
     }
+  }
+
+  setMode(mode: SimulatorMode): void {
+    const cleanMode: SimulatorMode = mode === 'power' ? 'power' : 'speed';
+    const cur = this._state();
+    if (cur.mode === cleanMode) return;
+
+    const nextLiveSpeed = cur.running
+      ? this.resolveInstantSpeedKph(
+          cur.simulatedMile,
+          cleanMode,
+          cur.speedKph,
+          cur.powerWatts,
+          this.getCanonicalTotalMiles(),
+        )
+      : 0;
+
+    this._state.update((s) => ({
+      ...s,
+      mode: cleanMode,
+      simulatedSpeedKph: s.running ? nextLiveSpeed : 0,
+    }));
+
+    if (cur.running) {
+      this.syncDeadReckoningVelocity(nextLiveSpeed, cur.timeScale);
+    }
+  }
+
+  setPower(watts: number): void {
+    const validPower = Number.isFinite(watts) ? Math.max(0, Math.min(1500, Math.round(watts))) : 0;
+    const cur = this._state();
+    const isRunningPower = cur.running && cur.mode === 'power';
+    const nextLiveSpeed = isRunningPower
+      ? this.resolveInstantSpeedKph(
+          cur.simulatedMile,
+          'power',
+          cur.speedKph,
+          validPower,
+          this.getCanonicalTotalMiles(),
+        )
+      : cur.simulatedSpeedKph;
+
+    this._state.update((s) => ({
+      ...s,
+      powerWatts: validPower,
+      simulatedSpeedKph: s.running ? nextLiveSpeed : 0,
+    }));
+
+    if (isRunningPower) {
+      this.syncDeadReckoningVelocity(nextLiveSpeed, cur.timeScale);
+    }
+  }
+
+  setTimeScale(scale: number): void {
+    const clamped = Number.isFinite(scale)
+      ? Math.max(SIM_MIN_TIME_SCALE, Math.min(SIM_MAX_TIME_SCALE, Math.round(scale)))
+      : SIM_MIN_TIME_SCALE;
+    const cur = this._state();
+    if (cur.timeScale === clamped) return;
+
+    this._state.update((s) => ({
+      ...s,
+      timeScale: clamped,
+    }));
+
+    if (cur.running) {
+      this.syncDeadReckoningVelocity(cur.simulatedSpeedKph, clamped);
+    }
+  }
+
+  doubleTimeScale(): void {
+    this.setTimeScale(this._state().timeScale * 2);
+  }
+
+  halveTimeScale(): void {
+    this.setTimeScale(Math.max(SIM_MIN_TIME_SCALE, Math.round(this._state().timeScale / 2)));
   }
 
   start(
@@ -96,21 +241,24 @@ export class GpsSimulatorService implements OnDestroy {
       return;
     }
 
-    const currentSpeed =
-      typeof speedKph === 'number'
-        ? Number.isFinite(speedKph)
-          ? speedKph
-          : 0
-        : this._state().speedKph;
+    const cur = this._state();
+    const hasExplicitSpeed = typeof speedKph === 'number' && Number.isFinite(speedKph);
+    const activeMode: SimulatorMode = hasExplicitSpeed ? 'speed' : cur.mode;
+    const activeSpeedPreset = hasExplicitSpeed ? speedKph : cur.speedKph;
     const canonicalTotal =
       this.getCanonicalTotalMiles() || this.getPointMile(this.points.length - 1);
     const minMile = this.getPointMile(0);
 
-    let startMile = this._state().simulatedMile;
-    if (currentSpeed >= 0 && startMile >= canonicalTotal) {
-      startMile = minMile;
-      this.lastIndex = 0;
-    } else if (currentSpeed < 0 && startMile <= minMile) {
+    let startMile = cur.simulatedMile;
+    if (activeMode === 'speed') {
+      if (activeSpeedPreset >= 0 && startMile >= canonicalTotal) {
+        startMile = minMile;
+        this.lastIndex = 0;
+      } else if (activeSpeedPreset < 0 && startMile <= minMile) {
+        startMile = minMile;
+        this.lastIndex = 0;
+      }
+    } else if (startMile >= canonicalTotal) {
       startMile = minMile;
       this.lastIndex = 0;
     }
@@ -118,17 +266,34 @@ export class GpsSimulatorService implements OnDestroy {
     this.clearTimer();
 
     const position = this.interpolate(startMile);
+    const initialInstantSpeed = this.resolveInstantSpeedKph(
+      startMile,
+      activeMode,
+      activeSpeedPreset,
+      cur.powerWatts,
+      canonicalTotal,
+    );
     const motionHeading =
-      currentSpeed < 0 ? normalizeBearing(position.heading + 180) : position.heading;
+      initialInstantSpeed < 0 ? normalizeBearing(position.heading + 180) : position.heading;
+    const startClockMs = cur.simulatedClockMs > 0 ? cur.simulatedClockMs : Date.now();
 
     this._state.set({
       running: true,
-      speedKph: currentSpeed,
+      mode: activeMode,
+      speedKph: activeSpeedPreset,
+      powerWatts: cur.powerWatts,
+      timeScale: cur.timeScale,
       simulatedMile: startMile,
       simulatedCoords: position.coords,
       simulatedHeading: motionHeading,
-      simulatedSpeedKph: currentSpeed,
+      simulatedSpeedKph: initialInstantSpeed,
+      simulatedClockMs: startClockMs,
+      elapsedSimSeconds: cur.elapsedSimSeconds,
     });
+
+    if (position.coords) {
+      this.recordSimSample(startMile, position.coords, motionHeading, initialInstantSpeed, startClockMs);
+    }
 
     if (this.deadReckoning && position.coords) {
       if (typeof this.deadReckoning.reset === 'function') {
@@ -138,18 +303,19 @@ export class GpsSimulatorService implements OnDestroy {
         {
           latitude: position.coords[0],
           longitude: position.coords[1],
-          timestamp: Date.now(),
+          timestamp: startClockMs,
           projectedMile: startMile,
           heading: motionHeading,
         },
-        currentSpeed,
+        initialInstantSpeed,
+        cur.timeScale,
       );
     }
 
     this.lastTimestamp = Date.now();
     this.intervalId = setInterval(() => {
       const now = Date.now();
-      const deltaSec = (now - this.lastTimestamp) / 1000;
+      const deltaSec = Math.min(MAX_TIMER_REAL_DELTA_SEC, Math.max(0, (now - this.lastTimestamp) / 1000));
       this.lastTimestamp = now;
       this.tick(deltaSec);
     }, tickIntervalMs);
@@ -178,37 +344,22 @@ export class GpsSimulatorService implements OnDestroy {
   }
 
   /**
-   * Updates target simulation speed in km/h (preserves negative speed for reverse simulation).
-   * Immediately updates DeadReckoningService when running.
+   * Updates fixed-speed preset in km/h (preserves negative speed for reverse simulation).
+   * Immediately updates DeadReckoningService when running in Speed mode.
    */
   setSpeed(speedKph: number): void {
     const validSpeed = Number.isFinite(speedKph) ? speedKph : 0;
-    const isRunning = this._state().running;
+    const cur = this._state();
+    const isRunningSpeed = cur.running && cur.mode === 'speed';
 
     this._state.update((s) => ({
       ...s,
       speedKph: validSpeed,
-      simulatedSpeedKph: s.running ? validSpeed : 0,
+      simulatedSpeedKph: isRunningSpeed ? validSpeed : s.simulatedSpeedKph,
     }));
 
-    if (isRunning && this.deadReckoning) {
-      if (typeof this.deadReckoning.updateSpeed === 'function') {
-        this.deadReckoning.updateSpeed(validSpeed);
-      } else {
-        const current = this._state();
-        if (current.simulatedCoords) {
-          this.deadReckoning.updateGpsFix(
-            {
-              latitude: current.simulatedCoords[0],
-              longitude: current.simulatedCoords[1],
-              timestamp: Date.now(),
-              projectedMile: current.simulatedMile,
-              heading: current.simulatedHeading,
-            },
-            validSpeed,
-          );
-        }
-      }
+    if (isRunningSpeed) {
+      this.syncDeadReckoningVelocity(validSpeed, cur.timeScale);
     }
   }
 
@@ -235,12 +386,13 @@ export class GpsSimulatorService implements OnDestroy {
       this.getCanonicalTotalMiles() || this.getPointMile(this.points.length - 1);
     const clampedMile = Math.max(this.getPointMile(0), Math.min(canonicalTotal, mile));
     const position = this.interpolate(clampedMile);
+    const cur = this._state();
 
     if (clampedMile >= canonicalTotal) {
       this.clearTimer();
       this._state.set({
+        ...cur,
         running: false,
-        speedKph: this._state().speedKph,
         simulatedMile: canonicalTotal,
         simulatedCoords: position.coords,
         simulatedHeading: position.heading,
@@ -257,24 +409,36 @@ export class GpsSimulatorService implements OnDestroy {
       return;
     }
 
+    const nextLiveSpeed = cur.running
+      ? this.resolveInstantSpeedKph(
+          clampedMile,
+          cur.mode,
+          cur.speedKph,
+          cur.powerWatts,
+          canonicalTotal,
+        )
+      : 0;
+
     this._state.update((s) => ({
       ...s,
       simulatedMile: clampedMile,
       simulatedCoords: position.coords,
       simulatedHeading: position.heading,
+      simulatedSpeedKph: s.running ? nextLiveSpeed : 0,
     }));
 
     if (this.deadReckoning && position.coords) {
-      if (this._state().running) {
+      if (cur.running) {
         this.deadReckoning.updateGpsFix(
           {
             latitude: position.coords[0],
             longitude: position.coords[1],
-            timestamp: Date.now(),
+            timestamp: cur.simulatedClockMs > 0 ? cur.simulatedClockMs : Date.now(),
             projectedMile: clampedMile,
             heading: position.heading,
           },
-          this._state().speedKph,
+          nextLiveSpeed,
+          cur.timeScale,
         );
       } else if (typeof this.deadReckoning.reset === 'function') {
         this.deadReckoning.reset(clampedMile, position.coords, position.heading);
@@ -285,34 +449,122 @@ export class GpsSimulatorService implements OnDestroy {
   }
 
   tick(deltaSeconds: number = 1.0): void {
-    if (!this._state().running || this.points.length < 2) {
+    const cur = this._state();
+    if (!cur.running || this.points.length < 2) {
       return;
     }
 
-    const speed = this._state().speedKph;
-    const deltaMiles = (speed * deltaSeconds) / (3600 * KM_PER_MILE);
-    const targetMile = this._state().simulatedMile + deltaMiles;
     const canonicalTotal =
       this.getCanonicalTotalMiles() || this.getPointMile(this.points.length - 1);
     const minMile = this.getPointMile(0);
+    const timeScale = Math.max(SIM_MIN_TIME_SCALE, cur.timeScale);
+    let remainingSimSec = Math.max(0, deltaSeconds) * timeScale;
 
-    if (speed >= 0 && targetMile >= canonicalTotal) {
+    let simMile = cur.simulatedMile;
+    let simClockMs = cur.simulatedClockMs > 0 ? cur.simulatedClockMs : Date.now();
+    let elapsedSimSec = cur.elapsedSimSeconds;
+    let lastSpeed = this.resolveInstantSpeedKph(
+      simMile,
+      cur.mode,
+      cur.speedKph,
+      cur.powerWatts,
+      canonicalTotal,
+    );
+    let hitEnd = false;
+    let hitStart = false;
+    let subSteps = 0;
+
+    while (remainingSimSec > 1e-6 && subSteps < MAX_SUBSTEPS_PER_TICK) {
+      subSteps++;
+      lastSpeed = this.resolveInstantSpeedKph(
+        simMile,
+        cur.mode,
+        cur.speedKph,
+        cur.powerWatts,
+        canonicalTotal,
+      );
+
+      let subSec = Math.min(remainingSimSec, MAX_SUBSTEP_SIM_SEC);
+      const absSpeed = Math.abs(lastSpeed);
+      if (absSpeed > 0.01) {
+        const maxSecForDist = (MAX_SUBSTEP_MILES * KM_PER_MILE * 3600) / absSpeed;
+        if (subSec > maxSecForDist) {
+          subSec = maxSecForDist;
+        }
+      }
+      if (subSec <= 1e-9) {
+        break;
+      }
+
+      const deltaMiles = (lastSpeed * subSec) / (3600 * KM_PER_MILE);
+      const candidateMile = simMile + deltaMiles;
+
+      if (lastSpeed >= 0 && candidateMile >= canonicalTotal) {
+        const frac = deltaMiles > 1e-9 ? Math.max(0, Math.min(1, (canonicalTotal - simMile) / deltaMiles)) : 1;
+        const usedSec = subSec * frac;
+        simMile = canonicalTotal;
+        simClockMs += usedSec * 1000;
+        elapsedSimSec += usedSec;
+        hitEnd = true;
+        break;
+      }
+
+      if (lastSpeed < 0 && candidateMile <= minMile) {
+        const frac = Math.abs(deltaMiles) > 1e-9 ? Math.max(0, Math.min(1, (simMile - minMile) / Math.abs(deltaMiles))) : 1;
+        const usedSec = subSec * frac;
+        simMile = minMile;
+        simClockMs += usedSec * 1000;
+        elapsedSimSec += usedSec;
+        hitStart = true;
+        break;
+      }
+
+      simMile = candidateMile;
+      simClockMs += subSec * 1000;
+      elapsedSimSec += subSec;
+      remainingSimSec -= subSec;
+
+      const subPos = this.interpolate(simMile);
+      const subHeading = lastSpeed < 0 ? normalizeBearing(subPos.heading + 180) : subPos.heading;
+      this.recordSimSample(simMile, subPos.coords, subHeading, lastSpeed, simClockMs);
+      this.emitStep({
+        mile: simMile,
+        coords: subPos.coords,
+        heading: subHeading,
+        speedKph: lastSpeed,
+        clockMs: simClockMs,
+      });
+    }
+
+    if (hitEnd) {
       this.clearTimer();
       const lastPoint = this.points[this.points.length - 1];
       const prevPoint = this.points[this.points.length - 2];
       const finalHeading = calculateBearing(prevPoint[0], prevPoint[1], lastPoint[0], lastPoint[1]);
+      const finalCoords: [number, number] = [lastPoint[0], lastPoint[1]];
+
+      this.recordSimSample(canonicalTotal, finalCoords, finalHeading, lastSpeed, simClockMs);
+      this.emitStep({
+        mile: canonicalTotal,
+        coords: finalCoords,
+        heading: finalHeading,
+        speedKph: 0,
+        clockMs: simClockMs,
+      });
 
       this._state.set({
+        ...cur,
         running: false,
-        speedKph: speed,
         simulatedMile: canonicalTotal,
-        simulatedCoords: [lastPoint[0], lastPoint[1]],
+        simulatedCoords: finalCoords,
         simulatedHeading: finalHeading,
         simulatedSpeedKph: 0,
+        simulatedClockMs: simClockMs,
+        elapsedSimSeconds: elapsedSimSec,
       });
       if (this.deadReckoning) {
         if (typeof this.deadReckoning.reset === 'function') {
-          this.deadReckoning.reset(canonicalTotal, [lastPoint[0], lastPoint[1]], finalHeading);
+          this.deadReckoning.reset(canonicalTotal, finalCoords, finalHeading);
         } else {
           this.deadReckoning.stop();
         }
@@ -321,7 +573,7 @@ export class GpsSimulatorService implements OnDestroy {
       return;
     }
 
-    if (speed < 0 && targetMile <= minMile) {
+    if (hitStart) {
       this.clearTimer();
       const firstPoint = this.points[0];
       const nextPoint = this.points[1];
@@ -331,18 +583,29 @@ export class GpsSimulatorService implements OnDestroy {
         nextPoint[0],
         nextPoint[1],
       );
+      const startCoords: [number, number] = [firstPoint[0], firstPoint[1]];
+
+      this.emitStep({
+        mile: minMile,
+        coords: startCoords,
+        heading: startHeading,
+        speedKph: 0,
+        clockMs: simClockMs,
+      });
 
       this._state.set({
+        ...cur,
         running: false,
-        speedKph: speed,
         simulatedMile: minMile,
-        simulatedCoords: [firstPoint[0], firstPoint[1]],
+        simulatedCoords: startCoords,
         simulatedHeading: startHeading,
         simulatedSpeedKph: 0,
+        simulatedClockMs: simClockMs,
+        elapsedSimSeconds: elapsedSimSec,
       });
       if (this.deadReckoning) {
         if (typeof this.deadReckoning.reset === 'function') {
-          this.deadReckoning.reset(minMile, [firstPoint[0], firstPoint[1]], startHeading);
+          this.deadReckoning.reset(minMile, startCoords, startHeading);
         } else {
           this.deadReckoning.stop();
         }
@@ -351,16 +614,18 @@ export class GpsSimulatorService implements OnDestroy {
       return;
     }
 
-    const position = this.interpolate(targetMile);
-    const motionHeading = speed < 0 ? normalizeBearing(position.heading + 180) : position.heading;
+    const position = this.interpolate(simMile);
+    const motionHeading = lastSpeed < 0 ? normalizeBearing(position.heading + 180) : position.heading;
 
     this._state.set({
+      ...cur,
       running: true,
-      speedKph: speed,
-      simulatedMile: targetMile,
+      simulatedMile: simMile,
       simulatedCoords: position.coords,
       simulatedHeading: motionHeading,
-      simulatedSpeedKph: speed,
+      simulatedSpeedKph: lastSpeed,
+      simulatedClockMs: simClockMs,
+      elapsedSimSeconds: elapsedSimSec,
     });
 
     if (this.deadReckoning && position.coords) {
@@ -368,11 +633,12 @@ export class GpsSimulatorService implements OnDestroy {
         {
           latitude: position.coords[0],
           longitude: position.coords[1],
-          timestamp: Date.now(),
-          projectedMile: targetMile,
+          timestamp: simClockMs,
+          projectedMile: simMile,
           heading: motionHeading,
         },
-        speed,
+        lastSpeed,
+        timeScale,
       );
     }
     this.notifyApp();
@@ -385,20 +651,133 @@ export class GpsSimulatorService implements OnDestroy {
     const position =
       this.points.length > 0 ? this.interpolate(startMile) : { coords: null, heading: 0 };
 
-    this._state.set({
+    if (typeof this.riderTelemetry?.clearSimulated === 'function') {
+      this.riderTelemetry.clearSimulated();
+    }
+
+    this._state.update((s) => ({
+      ...s,
       running: false,
-      speedKph: this._state().speedKph,
       simulatedMile: startMile,
       simulatedCoords: position.coords,
       simulatedHeading: position.heading,
       simulatedSpeedKph: 0,
-    });
+      simulatedClockMs: 0,
+      elapsedSimSeconds: 0,
+    }));
     if (this.deadReckoning) {
       if (typeof this.deadReckoning.reset === 'function') {
         this.deadReckoning.reset(startMile, position.coords, position.heading);
       } else {
         this.deadReckoning.stop();
       }
+    }
+  }
+
+  private resolveInstantSpeedKph(
+    mile: number,
+    mode: SimulatorMode,
+    speedKph: number,
+    powerWatts: number,
+    canonicalTotal?: number,
+  ): number {
+    if (mode === 'speed') {
+      return speedKph;
+    }
+
+    if (
+      this.etaPhysics &&
+      typeof this.etaPhysics.getPredictedSpeedAtMileWithPowerKmh === 'function' &&
+      typeof this.etaPhysics.trackPoints === 'function' &&
+      this.etaPhysics.trackPoints().length >= 2
+    ) {
+      return this.etaPhysics.getPredictedSpeedAtMileWithPowerKmh(mile, powerWatts, canonicalTotal);
+    }
+
+    const grade = this.estimateLocalGrade(mile);
+    if (this.cyclingPhysics && typeof this.cyclingPhysics.solveRidingSpeed === 'function') {
+      return this.cyclingPhysics.solveRidingSpeed(powerWatts, grade, 0.012, 85);
+    }
+
+    const theta = Math.atan(grade);
+    const forceN = 85 * 9.81 * (Math.sin(theta) + 0.012 * Math.cos(theta));
+    if (forceN <= 0.5) {
+      return 35;
+    }
+    const vMs = Math.max(0.5, (Math.max(10, powerWatts) * 0.96) / forceN);
+    return Math.round(Math.min(45, Math.max(2, vMs * 3.6)) * 10) / 10;
+  }
+
+  private estimateLocalGrade(mile: number): number {
+    const pts = this.points;
+    if (pts.length < 2) return 0;
+    const last = pts.length - 1;
+    const getM = (idx: number) => (pts[idx].length >= 7 ? pts[idx][6] : pts[idx][4]);
+    let idx = 0;
+    for (let i = 0; i < last; i++) {
+      if (getM(i) <= mile) idx = i;
+      else break;
+    }
+    const p1 = pts[idx];
+    const p2 = pts[Math.min(last, idx + 1)];
+    const dmMeters = Math.max(10, (getM(Math.min(last, idx + 1)) - getM(idx)) * KM_PER_MILE * 1000);
+    return Math.max(-0.35, Math.min(0.35, (p2[2] - p1[2]) / dmMeters));
+  }
+
+  private syncDeadReckoningVelocity(speedKph: number, timeScale: number): void {
+    if (!this.deadReckoning) return;
+    if (typeof this.deadReckoning.updateSpeed === 'function') {
+      if (timeScale > 1) {
+        this.deadReckoning.updateSpeed(speedKph, timeScale);
+      } else {
+        this.deadReckoning.updateSpeed(speedKph);
+      }
+      return;
+    }
+    const current = this._state();
+    if (current.simulatedCoords) {
+      this.deadReckoning.updateGpsFix(
+        {
+          latitude: current.simulatedCoords[0],
+          longitude: current.simulatedCoords[1],
+          timestamp: current.simulatedClockMs > 0 ? current.simulatedClockMs : Date.now(),
+          projectedMile: current.simulatedMile,
+          heading: current.simulatedHeading,
+        },
+        speedKph,
+        timeScale,
+      );
+    }
+  }
+
+  private recordSimSample(
+    mile: number,
+    coords: [number, number] | null,
+    heading: number,
+    speedKph: number,
+    clockMs: number,
+  ): void {
+    if (!coords || typeof this.riderTelemetry?.recordSimulatedFix !== 'function') {
+      return;
+    }
+    const routeId =
+      typeof this.routeDataService?.activeRouteId === 'function'
+        ? this.routeDataService.activeRouteId()
+        : null;
+    this.riderTelemetry.recordSimulatedFix({
+      lat: coords[0],
+      lon: coords[1],
+      speedKph,
+      headingDeg: heading,
+      routeId,
+      routeKm: mile * KM_PER_MILE,
+      timestamp: clockMs,
+    });
+  }
+
+  private emitStep(step: SimulatedStepEvent): void {
+    for (const listener of this.stepListeners) {
+      listener(step);
     }
   }
 

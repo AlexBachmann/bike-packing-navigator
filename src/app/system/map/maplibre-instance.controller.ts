@@ -61,12 +61,28 @@ export class MapLibreInstanceController {
   private riderMarker: maplibregl.Marker | null = null;
   private gpsMarker: maplibregl.Marker | null = null;
   private poiMarkers: maplibregl.Marker[] = [];
+  private poiSourcePlaces: Place[] = [];
+  private poiFilterCategory = 'all';
+  private poiUnit: 'miles' | 'km' = 'miles';
+  private renderedPoiKey = '';
+  private poiRefreshTimer: ReturnType<typeof setTimeout> | null = null;
 
   private onPopupJumpMile: ((mile: number) => void) | null = null;
   private popupJumpBound = false;
 
   private readonly handleWindowResize = (): void => {
     this.map?.resize();
+  };
+
+  private readonly handleMapMoveEnd = (): void => {
+    if (this.destroyed || !this.poiSourcePlaces.length) return;
+    if (this.poiRefreshTimer !== null) {
+      clearTimeout(this.poiRefreshTimer);
+    }
+    this.poiRefreshTimer = setTimeout(() => {
+      this.poiRefreshTimer = null;
+      this.renderVisiblePoiMarkers();
+    }, 100);
   };
 
   private readonly handlePopupJump = (e: Event): void => {
@@ -146,6 +162,8 @@ export class MapLibreInstanceController {
         }
       });
     }
+
+    map.on('moveend', this.handleMapMoveEnd);
 
     if (options.onPopupJumpMile) {
       this.bindPopupJumpListener(options.onPopupJumpMile);
@@ -527,39 +545,117 @@ export class MapLibreInstanceController {
   }
 
   updatePoiMarkers(places: Place[], filterCategory: string, unit: 'miles' | 'km'): void {
+    this.poiSourcePlaces = places || [];
+    this.poiFilterCategory = filterCategory;
+    this.poiUnit = unit;
+    this.renderVisiblePoiMarkers();
+  }
+
+  private renderVisiblePoiMarkers(): void {
     const map = this.map;
     if (!map || this.destroyed) return;
 
-    this.clearPoiMarkers();
-    if (!places || places.length === 0) return;
+    const filtered = filterPlaces(this.poiSourcePlaces, this.poiFilterCategory);
+    if (filtered.length === 0) {
+      this.clearPoiMarkers();
+      return;
+    }
 
-    const filtered = filterPlaces(places, filterCategory);
-    for (const place of filtered) {
+    const visible = this.selectViewportPois(map, filtered);
+    const nextKey = `${this.poiFilterCategory}|${this.poiUnit}|${visible.map((p) => p.id).join(',')}`;
+    if (nextKey === this.renderedPoiKey && this.poiMarkers.length > 0) {
+      return;
+    }
+
+    this.clearPoiMarkers();
+    this.renderedPoiKey = nextKey;
+
+    for (const place of visible) {
       const lat = place.location?.lat;
       const lon = place.location?.lon;
       if (lat === undefined || lon === undefined) continue;
 
       const iconConfig = getPoiIconConfig(place);
-      const popupHtml = createPoiPopupHtml(place, iconConfig, unit);
       const el = createPoiMarkerElement(iconConfig);
-
-      const popup = new maplibregl.Popup({
-        className: 'dark-maplibre-popup',
-        offset: 15,
-        closeButton: true,
-        closeOnClick: false
-      }).setHTML(popupHtml);
 
       const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
         .setLngLat([lon, lat])
-        .setPopup(popup)
         .addTo(map);
+
+      // Build popup HTML lazily on first click instead of allocating 2,000+ popups upfront
+      let popupAttached = false;
+      el.addEventListener('click', (ev: Event) => {
+        if (popupAttached) return;
+        popupAttached = true;
+        ev.stopPropagation();
+        const popup = new maplibregl.Popup({
+          className: 'dark-maplibre-popup',
+          offset: 15,
+          closeButton: true,
+          closeOnClick: false
+        }).setHTML(createPoiPopupHtml(place, iconConfig, this.poiUnit));
+        marker.setPopup(popup);
+        marker.togglePopup();
+      });
 
       this.poiMarkers.push(marker);
     }
   }
 
+  private selectViewportPois(map: maplibregl.Map, filtered: Place[]): Place[] {
+    const zoom = typeof map.getZoom === 'function' ? map.getZoom() : 10;
+    const maxMarkers = zoom >= 11 ? 120 : zoom >= 8 ? 80 : 60;
+
+    let candidates = filtered;
+    const maybeBounds = typeof (map as { getBounds?: () => { getWest: () => number; getEast: () => number; getSouth: () => number; getNorth: () => number } }).getBounds === 'function'
+      ? (map as { getBounds: () => { getWest: () => number; getEast: () => number; getSouth: () => number; getNorth: () => number } }).getBounds()
+      : null;
+
+    if (maybeBounds) {
+      const w = maybeBounds.getWest();
+      const e = maybeBounds.getEast();
+      const s = maybeBounds.getSouth();
+      const n = maybeBounds.getNorth();
+      const latPad = Math.max(0.08, Math.abs(n - s) * 0.35);
+      const lonPad = Math.max(0.08, Math.abs(e - w) * 0.35);
+      const minLat = s - latPad;
+      const maxLat = n + latPad;
+      const minLon = w - lonPad;
+      const maxLon = e + lonPad;
+
+      candidates = filtered.filter((p) => {
+        const lat = p.location?.lat;
+        const lon = p.location?.lon;
+        return (
+          typeof lat === 'number' &&
+          typeof lon === 'number' &&
+          lat >= minLat &&
+          lat <= maxLat &&
+          lon >= minLon &&
+          lon <= maxLon
+        );
+      });
+    }
+
+    if (candidates.length <= maxMarkers) {
+      return candidates;
+    }
+
+    const priorityOf = (p: Place): number => {
+      if (p.category === 'town' || p.type === 'locality') return 0;
+      if (p.category === 'bike_shop') return 1;
+      if (p.category === 'water') return 2;
+      if (p.category === 'grocery' || p.category === 'gas_station') return 3;
+      if (p.category === 'campground' || p.category === 'hotel') return 4;
+      return 5;
+    };
+
+    const sorted = [...candidates].sort((a, b) => priorityOf(a) - priorityOf(b));
+    return sorted.slice(0, maxMarkers);
+  }
+
   clearPoiMarkers(): void {
+    this.renderedPoiKey = '';
     for (const marker of this.poiMarkers) {
       marker.remove();
     }
@@ -952,6 +1048,15 @@ export class MapLibreInstanceController {
       this.initResizeTimer = null;
     }
 
+    if (this.poiRefreshTimer !== null) {
+      clearTimeout(this.poiRefreshTimer);
+      this.poiRefreshTimer = null;
+    }
+
+    if (this.map) {
+      this.map.off('moveend', this.handleMapMoveEnd);
+    }
+
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', this.handleWindowResize);
     }
@@ -962,6 +1067,7 @@ export class MapLibreInstanceController {
       this.resizeObserver = null;
     }
 
+    this.poiSourcePlaces = [];
     this.removeGpsMarker();
     this.clearProjectionLine();
     this.clearRouteLayers();

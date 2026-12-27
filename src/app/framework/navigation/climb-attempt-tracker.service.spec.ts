@@ -1,10 +1,17 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { Climb } from '../../data/models/elevation.model';
 import { EmpiricalClimbStats } from '../../data/models/empirical.model';
 import { EmpiricalDataService } from '../empirical/empirical-data.service';
+import { EtaPhysicsService } from '../physics/eta-physics.service';
+import { TerrainProfileService } from '../physics/terrain-profile.service';
+import { RouteDataService } from '../route/route-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { ClimbAttemptTrackerService } from './climb-attempt-tracker.service';
+import { GpsSimulatorService } from './gps-simulator.service';
+import { RiderTelemetryService } from './rider-telemetry.service';
 
 const KOKO: Climb = {
   id: 'climb-13',
@@ -130,5 +137,79 @@ describe('Framework ClimbAttemptTrackerService', () => {
     tracker.onPositionUpdate({ routeId: 'td', mile: 105.0, source: 'manual', climbs: [KOKO], timestampMs: t0 + 100_000 });
     expect(tracker.activeSession()).toBeNull();
     expect(tracker.getSavedPerformance('td', 'climb-13')).toBeNull();
+  });
+
+  it('completes a continuous Power-mode climb under accelerated timeScale and records simulated telemetry + saved rank', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    });
+    const simTracker = TestBed.inject(ClimbAttemptTrackerService);
+    const simEmpirical = TestBed.inject(EmpiricalDataService);
+    const simSettings = TestBed.inject(SettingsService);
+    const simTerrain = TestBed.inject(TerrainProfileService);
+    const simEta = TestBed.inject(EtaPhysicsService);
+    const simRoute = TestBed.inject(RouteDataService);
+    const sim = TestBed.inject(GpsSimulatorService);
+    const telemetry = TestBed.inject(RiderTelemetryService);
+
+    simEmpirical.climbs.set([KOKO_EMP]);
+    simSettings.setPower(150);
+    simSettings.setRiderWeight(75);
+    simSettings.setBikeWeight(15);
+    simSettings.setWaterCapacity(0);
+    simSettings.setSelectedRouteKey('td');
+
+    const pts: [number, number, number, number, number][] = [
+      [49.5, -114.8, 1286, 158.0, 98.1766],
+      [49.52, -114.8, 1286, 158.36, 98.4],
+      [49.58, -114.8, 2046, 167.21, 103.9],
+      [49.62, -114.8, 1950, 175.0, 108.74]
+    ];
+    simRoute.activeRouteId.set('td');
+    simRoute.totalMilesSignal.set(108.74);
+    simRoute.trackPoints.set(pts);
+    simRoute.climbs.set([KOKO]);
+    simTerrain.setTrackPoints(pts);
+    simTerrain.setSurfaceIntervals([[158, 175, 'track', 'gravel', 'grade2']]);
+    simEta.invalidateCache();
+
+    const unsub = sim.onSimulatedStep((step) => {
+      simTracker.onPositionUpdate({
+        routeId: 'td',
+        mile: step.mile,
+        source: 'simulator',
+        climbs: [KOKO],
+        timestampMs: step.clockMs
+      });
+    });
+
+    // Jump manually to base, then simulate 150W at 128x time speed
+    simTracker.onPositionUpdate({ routeId: 'td', mile: 98.35, source: 'manual', climbs: [KOKO] });
+    sim.setMode('power');
+    sim.setPower(150);
+    sim.setTimeScale(128);
+    sim.seek(98.35);
+    sim.start(undefined, pts, 60_000);
+
+    // Drive simulated real ticks until summiting Koko Claims (65 real seconds @ 128x ≈ 2.3 sim hours)
+    for (let s = 0; s < 120; s++) {
+      if (sim.simulatedMile() >= 104.2) break;
+      sim.tick(1);
+    }
+    sim.stop();
+    unsub();
+
+    expect(sim.simulatedMile()).toBeGreaterThanOrEqual(103.9);
+    const saved = simTracker.getSavedPerformance('td', 'climb-13');
+    expect(saved).not.toBeNull();
+    expect(saved!.bestAttempt.durationSec).toBeGreaterThan(2000);
+    expect(saved!.bestAttempt.rank).not.toBeNull();
+    expect(saved!.bestAttempt.simulated).toBe(true);
+    expect(telemetry.simulatedPoints().length).toBeGreaterThan(20);
+
+    sim.reset();
+    expect(telemetry.simulatedPoints().length).toBe(0);
+    simTracker.clearAll();
   });
 });

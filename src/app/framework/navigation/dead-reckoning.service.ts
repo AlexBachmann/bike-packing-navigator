@@ -64,6 +64,7 @@ export class DeadReckoningService implements OnDestroy {
   private baseTimestamp = 0;
   private animFrameId: number | null = null;
   private isRunning = false;
+  private timeScale = 1;
 
   // Reactive Signals
   readonly isTracking = signal<boolean>(false);
@@ -81,9 +82,10 @@ export class DeadReckoningService implements OnDestroy {
   /**
    * Registers a new GPS location fix from geolocation or simulator.
    */
-  updateGpsFix(fix: GpsFixRecord, fallbackSpeedKph?: number | null): void {
+  updateGpsFix(fix: GpsFixRecord, fallbackSpeedKph?: number | null, timeScale = 1): void {
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     this.baseTimestamp = now;
+    this.timeScale = Number.isFinite(timeScale) && timeScale > 0 ? timeScale : 1;
 
     const prev = this.currentFix;
     this.previousFix = prev;
@@ -162,10 +164,10 @@ export class DeadReckoningService implements OnDestroy {
   }
 
   /**
-   * Immediately updates the extrapolation speed from the current interpolated position
-   * without waiting for the next GPS fix (used e.g. when simulator speed changes mid-run).
+   * Immediately updates the extrapolation speed or timeScale from the current interpolated
+   * position without waiting for the next GPS fix.
    */
-  updateSpeed(speedKph: number): void {
+  updateSpeed(speedKph: number, timeScale?: number): void {
     if (!this.currentFix) {
       this.speedKph.set(0);
       return;
@@ -174,8 +176,11 @@ export class DeadReckoningService implements OnDestroy {
     const validSpeed =
       Number.isFinite(speedKph) && Math.abs(speedKph) >= MIN_MOVING_SPEED_KPH ? speedKph : 0;
 
-    // Anchor current extrapolated position before changing speed so velocity changes stay continuous.
+    // Anchor current extrapolated position before changing velocity/timescale so motion stays continuous.
     this.interpolatePosition();
+    if (typeof timeScale === 'number' && Number.isFinite(timeScale) && timeScale > 0) {
+      this.timeScale = timeScale;
+    }
     const coords = this.interpolatedCoords();
     this.currentFix = {
       ...this.currentFix,
@@ -193,6 +198,7 @@ export class DeadReckoningService implements OnDestroy {
    */
   stop(): void {
     this.isRunning = false;
+    this.timeScale = 1;
     this.isTracking.set(false);
     if (this.animFrameId !== null && typeof window !== 'undefined') {
       window.cancelAnimationFrame(this.animFrameId);
@@ -262,7 +268,7 @@ export class DeadReckoningService implements OnDestroy {
     const elapsedSec = Math.max(0, (now - this.baseTimestamp) / 1000);
 
     const { distanceMeters, effectiveSpeedKph } = computeExtrapolatedDistanceMeters(
-      speed,
+      speed * this.timeScale,
       elapsedSec,
     );
     const distanceTraveledMiles = distanceMeters / METERS_PER_MILE;

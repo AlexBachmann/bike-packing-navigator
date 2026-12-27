@@ -227,7 +227,7 @@
               data-testid="telemetry-sim-btn"
               (click)="toggleSimulatorModal()"
               [title]="shellVm.gpsSimulator.running()
-                ? 'GPS simulation running at ' + shellVm.gpsSimulator.speedKph() + ' km/h. Click to control.'
+                ? 'GPS simulation running (' + (simMode() === 'power' ? simPowerInput() + 'W, ' : '') + displaySimSpeed() + ', ' + simTimeScale() + 'x time). Click to control.'
                 : 'Open GPS simulation controls'"
               class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold transition flex items-center gap-1 border cursor-pointer whitespace-nowrap shrink-0"
               [ngClass]="shellVm.gpsSimulator.running()
@@ -236,7 +236,9 @@
             >
               @if (shellVm.gpsSimulator.running()) {
                 <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
-                <span>🎮 {{ displaySimSpeed() }}</span>
+                <span>
+                  🎮 @if (simMode() === 'power') { ⚡{{ simPowerInput() }}W · }{{ displaySimSpeed() }}@if (simTimeScale() > 1) { · {{ simTimeScale() }}x }
+                </span>
               } @else {
                 <span>🎮 Sim</span>
               }
@@ -409,10 +411,19 @@
       <app-ride-simulator-modal
         [isOpen]="isSimulatorOpen()"
         [isRunning]="shellVm.gpsSimulator.running()"
+        [mode]="simMode()"
         [speed]="simSpeedInput()"
+        [powerWatts]="simPowerInput()"
+        [timeScale]="simTimeScale()"
+        [previewSpeedKph]="simPreviewSpeedKph()"
+        [elapsedSimSeconds]="simElapsedSeconds()"
+        [unit]="unit()"
         position="top"
         (toggleOpen)="toggleSimulatorModal()"
+        (modeChange)="onSimModeChange($event)"
         (speedChange)="onSimSpeedChange($event)"
+        (powerChange)="onSimPowerChange($event)"
+        (timeScaleChange)="onSimTimeScaleChange($event)"
         (togglePlay)="toggleSimulation()"
         (reset)="resetSimulation()"
       />

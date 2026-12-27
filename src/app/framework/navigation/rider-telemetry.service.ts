@@ -20,6 +20,12 @@ export class RiderTelemetryService {
   private readonly terrain = inject(TerrainProfileService, { optional: true });
 
   readonly points = signal<RollingTelemetryPoint[]>([]);
+  readonly simulatedPoints = signal<RollingTelemetryPoint[]>([]);
+  readonly simulatedClockMs = signal<number | null>(null);
+  readonly activePoints = computed<RollingTelemetryPoint[]>(() => {
+    const sim = this.simulatedPoints();
+    return sim.length > 0 ? sim : this.points();
+  });
   readonly isLoaded = signal<boolean>(false);
 
   readonly pointCount = computed(() => this.points().length);
@@ -34,6 +40,7 @@ export class RiderTelemetryService {
 
   private initPromise: Promise<void> | null = null;
   private lastRecordedTs = 0;
+  private lastSimRecordedTs = 0;
 
   /** Loads the 24-hour rolling telemetry buffer from IndexedDB once (idempotent). */
   init(nowMs = Date.now()): Promise<void> {
@@ -138,6 +145,7 @@ export class RiderTelemetryService {
     };
 
     const cutoff = ts - ROLLING_TELEMETRY_RETENTION_MS;
+    this.clearSimulated();
     this.lastRecordedTs = ts;
     this.points.update((prev) => {
       const kept = prev.filter((p) => p.timestamp >= cutoff && p.timestamp !== ts);
@@ -152,10 +160,90 @@ export class RiderTelemetryService {
     return true;
   }
 
+  /**
+   * Records a simulated 15s telemetry sample in memory only (never written to IndexedDB),
+   * allowing Smart Auto Power to respond naturally when running the GPS Simulator.
+   */
+  recordSimulatedFix(input: {
+    lat: number;
+    lon: number;
+    speedKph?: number | null;
+    headingDeg?: number | null;
+    routeId?: string | null;
+    routeKm?: number | null;
+    timestamp: number;
+  }): boolean {
+    if (!Number.isFinite(input.lat) || !Number.isFinite(input.lon) || !Number.isFinite(input.timestamp)) {
+      return false;
+    }
+
+    const ts = Math.round(input.timestamp);
+    this.simulatedClockMs.set(ts);
+
+    if (this.lastSimRecordedTs > 0 && ts - this.lastSimRecordedTs < MIN_SAMPLE_SPACING_MS) {
+      return false;
+    }
+
+    const routeKm =
+      typeof input.routeKm === 'number' && Number.isFinite(input.routeKm)
+        ? Math.round(input.routeKm * 10_000) / 10_000
+        : null;
+
+    let routeEleM: number | null = null;
+    if (routeKm !== null && this.terrain && this.terrain.trackPoints().length > 0) {
+      const ele = this.terrain.getSmoothedElevationAtKm(routeKm);
+      if (Number.isFinite(ele)) {
+        routeEleM = Math.round(ele * 10) / 10;
+      }
+    }
+
+    const pt: RollingTelemetryPoint = {
+      timestamp: ts,
+      lat: input.lat,
+      lon: input.lon,
+      gpsEleM: routeEleM,
+      accuracyM: 4,
+      speedKph:
+        typeof input.speedKph === 'number' && Number.isFinite(input.speedKph)
+          ? Math.round(input.speedKph * 10) / 10
+          : null,
+      headingDeg:
+        typeof input.headingDeg === 'number' && Number.isFinite(input.headingDeg)
+          ? Math.round(input.headingDeg * 10) / 10
+          : null,
+      routeId: input.routeId ?? null,
+      routeKm,
+      routeEleM,
+      offRoute: false
+    };
+
+    const cutoff = ts - ROLLING_TELEMETRY_RETENTION_MS;
+    this.lastSimRecordedTs = ts;
+    this.simulatedPoints.update((prev) => {
+      const kept = prev.filter((p) => p.timestamp >= cutoff && p.timestamp !== ts);
+      kept.push(pt);
+      if (kept.length >= 2 && kept[kept.length - 2].timestamp > ts) {
+        kept.sort((a, b) => a.timestamp - b.timestamp);
+      }
+      return kept;
+    });
+    return true;
+  }
+
+  /** Clears in-memory simulated telemetry without touching persisted real GPS samples. */
+  clearSimulated(): void {
+    this.lastSimRecordedTs = 0;
+    this.simulatedClockMs.set(null);
+    if (this.simulatedPoints().length > 0) {
+      this.simulatedPoints.set([]);
+    }
+  }
+
   /** Clears all 24h rolling telemetry from memory and IndexedDB. */
   async clear(): Promise<void> {
     this.lastRecordedTs = 0;
     this.points.set([]);
+    this.clearSimulated();
     await this.db.clearAll();
   }
 }

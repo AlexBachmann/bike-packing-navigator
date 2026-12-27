@@ -33,7 +33,13 @@ export class SmartPowerService implements OnDestroy {
   constructor() {
     effect(() => {
       // Subscribe to all physics, telemetry, weather, and settings inputs
-      this.telemetry.points();
+      const pts = typeof this.telemetry.activePoints === 'function'
+        ? this.telemetry.activePoints()
+        : this.telemetry.points();
+      if (typeof this.telemetry.simulatedClockMs === 'function') {
+        this.telemetry.simulatedClockMs();
+      }
+      void pts;
       this.settings.smartPowerWindowMinutes();
       this.settings.riderPowerWatts();
       this.settings.totalSystemMassKg();
@@ -52,7 +58,11 @@ export class SmartPowerService implements OnDestroy {
     if (typeof window !== 'undefined') {
       // Periodically age out stale moving segments when stationary without new GPS fixes
       this.decayTimer = window.setInterval(() => {
-        if (this.telemetry.pointCount() > 0 && this.settings.paceMode() === 'smart') {
+        const count =
+          typeof this.telemetry.activePoints === 'function'
+            ? this.telemetry.activePoints().length
+            : this.telemetry.pointCount();
+        if (count > 0 && this.settings.paceMode() === 'smart') {
           this.decayTick.update((v) => v + 1);
         }
       }, 30_000);
@@ -82,10 +92,18 @@ export class SmartPowerService implements OnDestroy {
     const useEmp = this.settings.useEmpiricalCalibration();
     const empiricalModel = useEmp ? this.empirical.physicsModel() : null;
     const empiricalSegments = useEmp ? this.empirical.segments()?.segments ?? null : null;
+    const activePts =
+      typeof this.telemetry.activePoints === 'function'
+        ? this.telemetry.activePoints()
+        : this.telemetry.points();
+    const simClock =
+      typeof this.telemetry.simulatedClockMs === 'function'
+        ? this.telemetry.simulatedClockMs()
+        : null;
 
     const estimate = estimateSmartPower({
-      points: this.telemetry.points(),
-      nowMs: this.referenceNowMs ?? Date.now(),
+      points: activePts,
+      nowMs: this.referenceNowMs ?? simClock ?? Date.now(),
       windowMinutes: this.settings.smartPowerWindowMinutes(),
       fallbackPowerWatts: this.settings.riderPowerWatts(),
       totalSystemMassKg: this.settings.totalSystemMassKg(),

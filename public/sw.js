@@ -414,8 +414,11 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.startsWith('/ng-cli-ws') || url.pathname.startsWith('/vite-hmr')) {
       return;
     }
-    // Skip PMTiles archives (stored in IndexedDB by PmtilesStorageService; avoid 20-35MB duplication in CacheStorage)
-    if (url.pathname.toLowerCase().endsWith('.pmtiles')) {
+    // Skip PMTiles and multi-25MB guidance tracks (already stored in IndexedDB; avoid CacheStorage cloning stalls)
+    if (
+      url.pathname.toLowerCase().endsWith('.pmtiles') ||
+      url.pathname.endsWith('/guidance-track.json')
+    ) {
       return;
     }
 
