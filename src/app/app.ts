@@ -59,6 +59,9 @@ export class App implements OnInit {
   readonly avgSpeedMph = this.vm.avgSpeedMph;
   readonly unit = this.vm.unit;
   readonly riderPowerWatts = this.vm.riderPowerWatts;
+  readonly effectivePowerWatts = this.vm.effectivePowerWatts;
+  readonly smartPowerEstimate = this.vm.smartPowerEstimate;
+  readonly smartPowerWindowMinutes = this.vm.smartPowerWindowMinutes;
   readonly paceMode = this.vm.paceMode;
   readonly displaySpeed = this.vm.displaySpeed;
   readonly speedUnit = this.vm.speedUnit;

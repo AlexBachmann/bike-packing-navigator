@@ -5,12 +5,17 @@ import {
   WeightUnit,
   DistanceUnit,
   PaceMode,
+  SmartPowerWindowMinutes,
   MapStyle,
   MapRendererMode,
   NavigationTab,
   RiderSex,
-  IngredientUnitSystem
+  IngredientUnitSystem,
+  isPhysicsPaceMode,
+  nextPaceMode,
+  parsePaceMode
 } from '../../data/models/settings.model';
+import { SmartPowerEstimate } from '../../data/models/telemetry.model';
 import { DietaryTag } from '../../data/models/resupply.model';
 import { KM_PER_MILE, LBS_PER_KG, MILES_PER_KM } from '../../data/math/units';
 import {
@@ -69,6 +74,30 @@ export class SettingsService implements OnDestroy {
   readonly avgSpeedMph = signal<number>(10.5);
   readonly riderPowerWatts = signal<number>(150);
   readonly paceMode = signal<PaceMode>('power');
+  readonly smartPowerWindowMinutes = signal<SmartPowerWindowMinutes>(
+    DEFAULT_USER_SETTINGS.smartPowerWindowMinutes ?? 60
+  );
+  readonly smartPowerEstimate = signal<SmartPowerEstimate>({
+    watts: 150,
+    confidence: 'insufficient',
+    usingFallback: true,
+    windowMinutes: 60,
+    movingMinutesUsed: 0,
+    movingHours24h: 0,
+    sampleCount: 0,
+    pointCount24h: 0,
+    rawMechanicalWatts: null,
+    trendDeltaWatts: null,
+    lastPointTimestamp: null
+  });
+  readonly isPhysicsPaceMode = computed<boolean>(() => isPhysicsPaceMode(this.paceMode()));
+  readonly effectivePowerWatts = computed<number>(() => {
+    if (this.paceMode() !== 'smart') {
+      return this.riderPowerWatts();
+    }
+    const est = this.smartPowerEstimate();
+    return est.usingFallback ? this.riderPowerWatts() : est.watts;
+  });
   readonly mapStyle = signal<MapStyle>('dark');
   readonly mapRenderer = signal<MapRendererMode>('auto');
   readonly mapZoomLevel = signal<number>(8);
@@ -117,13 +146,13 @@ export class SettingsService implements OnDestroy {
     return isMiles ? Math.round(kmh * MILES_PER_KM * 10) / 10 : Math.round(kmh * 10) / 10;
   });
 
-  // Computed Climb Surge metrics
+  // Computed Climb Surge metrics (follows Smart wattage in smart mode, Fixed wattage in power mode)
   readonly maxClimbSurgePowerWatts = computed(() => {
-    return Math.round(this.riderPowerWatts() * (1 + this.climbSurgePercent() / 100));
+    return Math.round(this.effectivePowerWatts() * (1 + this.climbSurgePercent() / 100));
   });
 
   readonly climbSurgeWattsDelta = computed(() => {
-    return this.maxClimbSurgePowerWatts() - this.riderPowerWatts();
+    return this.maxClimbSurgePowerWatts() - this.effectivePowerWatts();
   });
 
   /**
@@ -302,7 +331,11 @@ export class SettingsService implements OnDestroy {
     if (typeof loaded.riderPowerWatts === 'number' && Number.isFinite(loaded.riderPowerWatts)) {
       this.riderPowerWatts.set(Math.max(0, Math.min(800, Math.round(loaded.riderPowerWatts))));
     }
-    if (loaded.paceMode === 'power' || loaded.paceMode === 'speed') this.paceMode.set(loaded.paceMode);
+    const loadedPace = parsePaceMode(loaded.paceMode);
+    if (loadedPace) this.paceMode.set(loadedPace);
+    if (loaded.smartPowerWindowMinutes === 30 || loaded.smartPowerWindowMinutes === 60) {
+      this.smartPowerWindowMinutes.set(loaded.smartPowerWindowMinutes);
+    }
     if (typeof loaded.climbSurgePercent === 'number' && Number.isFinite(loaded.climbSurgePercent)) {
       this.climbSurgePercent.set(Math.max(0, Math.min(100, Math.round(loaded.climbSurgePercent))));
     }
@@ -406,6 +439,7 @@ export class SettingsService implements OnDestroy {
       avgSpeedMph: this.avgSpeedMph(),
       riderPowerWatts: this.riderPowerWatts(),
       paceMode: this.paceMode(),
+      smartPowerWindowMinutes: this.smartPowerWindowMinutes(),
       climbSurgePercent: this.climbSurgePercent(),
       climbSurgeDurationMinutes: this.climbSurgeDurationMinutes(),
       hikeBikeThresholdKmh: this.hikeBikeThresholdKmh(),
@@ -608,8 +642,18 @@ export class SettingsService implements OnDestroy {
   }
 
   togglePaceMode(): void {
-    this.paceMode.set(this.paceMode() === 'power' ? 'speed' : 'power');
+    this.paceMode.set(nextPaceMode(this.paceMode()));
     this.persist();
+  }
+
+  setSmartPowerWindowMinutes(minutes: SmartPowerWindowMinutes): void {
+    const valid: SmartPowerWindowMinutes = minutes === 30 ? 30 : 60;
+    this.smartPowerWindowMinutes.set(valid);
+    this.persist();
+  }
+
+  setSmartPowerEstimate(estimate: SmartPowerEstimate): void {
+    this.smartPowerEstimate.set(estimate);
   }
 
   adjustPower(delta: number): void {
@@ -746,6 +790,20 @@ export class SettingsService implements OnDestroy {
     this.avgSpeedMph.set(DEFAULT_USER_SETTINGS.avgSpeedMph);
     this.riderPowerWatts.set(DEFAULT_USER_SETTINGS.riderPowerWatts);
     this.paceMode.set(DEFAULT_USER_SETTINGS.paceMode ?? 'power');
+    this.smartPowerWindowMinutes.set(DEFAULT_USER_SETTINGS.smartPowerWindowMinutes ?? 60);
+    this.smartPowerEstimate.set({
+      watts: DEFAULT_USER_SETTINGS.riderPowerWatts,
+      confidence: 'insufficient',
+      usingFallback: true,
+      windowMinutes: DEFAULT_USER_SETTINGS.smartPowerWindowMinutes ?? 60,
+      movingMinutesUsed: 0,
+      movingHours24h: 0,
+      sampleCount: 0,
+      pointCount24h: 0,
+      rawMechanicalWatts: null,
+      trendDeltaWatts: null,
+      lastPointTimestamp: null
+    });
     this.climbSurgePercent.set(DEFAULT_USER_SETTINGS.climbSurgePercent ?? 10);
     this.climbSurgeDurationMinutes.set(DEFAULT_USER_SETTINGS.climbSurgeDurationMinutes ?? 10);
     this.hikeBikeThresholdKmh.set(DEFAULT_USER_SETTINGS.hikeBikeThresholdKmh ?? 6.0);

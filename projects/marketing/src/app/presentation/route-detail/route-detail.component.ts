@@ -5,11 +5,12 @@ import { formatDurationCompact } from '../../data';
 import { ClimbCategoryFilter, RouteDetailViewModel } from '../../features';
 import { AtlasMapComponent } from '../shared/atlas-map.component';
 import { ClimbProfileChartComponent } from '../shared/climb-profile-chart.component';
+import { PaginationComponent } from '../shared/pagination.component';
 
 @Component({
   selector: 'app-route-detail',
   standalone: true,
-  imports: [RouterLink, DecimalPipe, AtlasMapComponent, ClimbProfileChartComponent],
+  imports: [RouterLink, DecimalPipe, AtlasMapComponent, ClimbProfileChartComponent, PaginationComponent],
   providers: [RouteDetailViewModel],
   templateUrl: './route-detail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

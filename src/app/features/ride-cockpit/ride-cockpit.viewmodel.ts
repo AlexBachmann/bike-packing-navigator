@@ -495,6 +495,17 @@ export class RideCockpitViewModel implements OnDestroy {
       }
     });
 
+    // Upgrade simulator track automatically when road-snapped guidance-track.json finishes loading.
+    effect(() => {
+      const hasGuidance = this.routeService.hasGuidanceTrack();
+      const guidance = this.routeService.guidanceTrackPoints();
+      if (hasGuidance && guidance.length >= 2) {
+        untracked(() => {
+          this.gpsSimulator.setTrackPoints(guidance);
+        });
+      }
+    });
+
     // Always feed deviation (including 0m) to AudioAlertService so returning on-course resets the latch.
     effect(() => {
       const status = this.offCourseStatus();

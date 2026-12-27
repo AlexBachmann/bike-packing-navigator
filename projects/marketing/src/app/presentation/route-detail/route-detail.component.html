@@ -152,7 +152,7 @@
           <input
             type="search"
             [value]="vm.climbSearch()"
-            (input)="vm.climbSearch.set($any($event.target).value)"
+            (input)="vm.setClimbSearch($any($event.target).value)"
             placeholder="Search climbs..."
             aria-label="Search climbs"
             class="w-full md:w-72 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
@@ -166,7 +166,7 @@
             @if (f.key === 'all' || cnt > 0) {
               <button
                 type="button"
-                (click)="vm.climbCategory.set(f.key)"
+                (click)="vm.setClimbCategory(f.key)"
                 class="shrink-0 min-h-[40px] px-3.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer"
                 [class]="
                   vm.climbCategory() === f.key
@@ -195,7 +195,7 @@
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-800/70 text-sm">
-              @for (c of vm.filteredClimbs(); track c.id) {
+              @for (c of vm.paginatedClimbs(); track c.id) {
                 <tr class="hover:bg-slate-800/40 transition-colors">
                   <td class="py-3 px-4 font-medium text-white">
                     <a
@@ -242,7 +242,7 @@
 
         <!-- Mobile cards -->
         <div class="grid grid-cols-1 gap-3 md:hidden">
-          @for (c of vm.filteredClimbs(); track c.id) {
+          @for (c of vm.paginatedClimbs(); track c.id) {
             <a
               [routerLink]="['/routes', r.routeSlug, 'climbs', c.slug]"
               class="block rounded-2xl border border-slate-800 bg-slate-950/80 p-4 hover:border-emerald-500/50 transition-colors space-y-2"
@@ -274,6 +274,20 @@
             </a>
           }
         </div>
+
+        @if (vm.filteredClimbs().length === 0) {
+          <div class="py-6 text-center text-xs font-mono text-slate-400">
+            No climbs match your current filter.
+          </div>
+        }
+
+        <app-pagination
+          [currentPage]="vm.climbPage()"
+          [totalItems]="vm.filteredClimbs().length"
+          [pageSize]="vm.climbPageSize"
+          ariaLabel="Route climbs pagination"
+          (pageChange)="vm.climbPage.set($event)"
+        />
       </section>
 
       <!-- Resupply Towns Directory -->
@@ -289,7 +303,7 @@
           <input
             type="search"
             [value]="vm.townSearch()"
-            (input)="vm.townSearch.set($any($event.target).value)"
+            (input)="vm.setTownSearch($any($event.target).value)"
             placeholder="Search towns..."
             aria-label="Search towns"
             class="w-full md:w-72 min-h-[44px] rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
@@ -297,7 +311,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          @for (t of vm.filteredTowns(); track t.slug) {
+          @for (t of vm.paginatedTowns(); track t.slug) {
             <a
               [routerLink]="['/routes', r.routeSlug, 'towns', t.slug]"
               class="group rounded-2xl border border-slate-800 bg-slate-950/80 p-4 hover:border-cyan-500/50 transition-all flex flex-col justify-between gap-3"
@@ -332,6 +346,20 @@
             </a>
           }
         </div>
+
+        @if (vm.filteredTowns().length === 0) {
+          <div class="py-6 text-center text-xs font-mono text-slate-400">
+            No resupply towns match your search.
+          </div>
+        }
+
+        <app-pagination
+          [currentPage]="vm.townPage()"
+          [totalItems]="vm.filteredTowns().length"
+          [pageSize]="vm.townPageSize"
+          ariaLabel="Route resupply towns pagination"
+          (pageChange)="vm.townPage.set($event)"
+        />
       </section>
     </section>
   }

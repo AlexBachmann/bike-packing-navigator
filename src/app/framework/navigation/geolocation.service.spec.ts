@@ -191,5 +191,10 @@ describe('Framework GeolocationService', () => {
     paceModeSig.set('speed');
     service.handleLocationSuccess(makePos({ latitude: 45.001, longitude: -110.0, timestamp: 15000, speed: 10 }));
     expect(setPaceCalibrationFactorSpy).not.toHaveBeenCalled();
+
+    // Smart mode also skips calibration (estimated directly from 24h / 30-60m buffer)
+    paceModeSig.set('smart');
+    service.handleLocationSuccess(makePos({ latitude: 45.002, longitude: -110.0, timestamp: 30000, speed: 10 }));
+    expect(setPaceCalibrationFactorSpy).not.toHaveBeenCalled();
   });
 });

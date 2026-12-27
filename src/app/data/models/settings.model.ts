@@ -1,7 +1,25 @@
 export type WeightUnit = 'kg' | 'lbs';
 export type DistanceUnit = 'miles' | 'km';
-export type PaceMode = 'power' | 'speed';
+export type PaceMode = 'power' | 'smart' | 'speed';
+export type SmartPowerWindowMinutes = 30 | 60;
 export type MapStyle = 'dark' | 'topo';
+
+/** Returns true when ETA and calorie calculations use cycling power physics (`power` or `smart`). */
+export function isPhysicsPaceMode(mode: PaceMode | string | null | undefined): boolean {
+  return mode === 'power' || mode === 'smart';
+}
+
+/** Parses persisted PaceMode strings with safe fallback. */
+export function parsePaceMode(raw: unknown): PaceMode | null {
+  return raw === 'power' || raw === 'smart' || raw === 'speed' ? raw : null;
+}
+
+/** Cycles the top-bar pacing mode pill: Fixed Power -> Smart Power -> Constant Speed. */
+export function nextPaceMode(current: PaceMode): PaceMode {
+  if (current === 'power') return 'smart';
+  if (current === 'smart') return 'speed';
+  return 'power';
+}
 export type MapRendererMode = 'auto' | 'raster';
 export type NavigationTab = 'ride' | 'waypoints' | 'profile' | 'map' | 'resupply' | 'settings';
 export type RiderSex = 'male' | 'female';
@@ -30,8 +48,9 @@ export interface UserSettings {
   weightUnit: WeightUnit;
   distanceUnit: DistanceUnit;
   avgSpeedMph: number;
-  riderPowerWatts: number;             // Current pedaling power in watts
-  paceMode?: PaceMode;                 // Default 'power', can be switched to 'speed'
+  riderPowerWatts: number;             // Manual/fallback baseline pedaling power in watts
+  paceMode?: PaceMode;                 // 'power' (fixed), 'smart' (24h/30-60m adaptive), or 'speed'
+  smartPowerWindowMinutes?: SmartPowerWindowMinutes; // Lookback window for smart power (30 or 60 min)
   climbSurgePercent?: number;          // Climb surge % for steep climbs (default 10%)
   climbSurgeDurationMinutes?: number;  // Max climb surge duration in minutes (default 10 min)
   hikeBikeThresholdKmh?: number;       // Speed threshold to switch to hike-a-bike (default 6 km/h)
@@ -72,6 +91,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   avgSpeedMph: 10.5,
   riderPowerWatts: 150,
   paceMode: 'power',
+  smartPowerWindowMinutes: 60,
   climbSurgePercent: 10,
   climbSurgeDurationMinutes: 10,
   hikeBikeThresholdKmh: 6.0,

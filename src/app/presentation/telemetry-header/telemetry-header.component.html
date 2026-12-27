@@ -52,40 +52,93 @@
           {{ unit() === 'miles' ? 'MILES' : 'KM' }}
         </button>
 
-        <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg p-0.5 text-xs font-mono shrink-0">
-          <button
-            type="button"
-            (click)="paceMode() === 'power' ? adjustPower(-10) : adjustSpeed(-0.5)"
-            class="w-6 h-6 flex items-center justify-center rounded bg-slate-900/60 hover:bg-slate-700 active:bg-emerald-600 text-slate-300 hover:text-white font-bold text-xs cursor-pointer transition select-none"
-            [title]="paceMode() === 'power' ? 'Decrease 10 W' : ('Decrease 0.5 ' + speedUnit())"
-          >
-            −
-          </button>
+        <div
+          class="flex items-center border rounded-lg p-0.5 text-xs font-mono shrink-0 transition"
+          data-testid="pace-mode-pill"
+          [ngClass]="paceMode() === 'smart'
+            ? (smartPowerEstimate().usingFallback
+                ? 'bg-amber-950/35 border-amber-500/55 border-dashed'
+                : 'bg-violet-950/45 border-violet-500/55 border-dashed')
+            : 'bg-slate-800/90 border-slate-700'"
+        >
+          @if (paceMode() === 'smart') {
+            <button
+              type="button"
+              (click)="toggleSmartPowerWindow()"
+              data-testid="pace-window-toggle"
+              class="px-1.5 h-6 flex items-center justify-center rounded font-bold text-[10px] cursor-pointer transition select-none border"
+              [ngClass]="smartPowerEstimate().usingFallback
+                ? 'bg-amber-950/70 hover:bg-amber-900/70 border-amber-500/40 text-amber-200'
+                : 'bg-violet-950/80 hover:bg-violet-900/80 border-violet-500/40 text-violet-200'"
+              [title]="'Smart lookback window: ' + smartPowerWindowMinutes() + ' min. Click to toggle 30m / 60m.'"
+              aria-label="Toggle smart power lookback window between 30 and 60 minutes"
+            >
+              {{ smartPowerWindowMinutes() }}m
+            </button>
+          } @else {
+            <button
+              type="button"
+              (click)="paceMode() === 'power' ? adjustPower(-10) : adjustSpeed(-0.5)"
+              class="w-6 h-6 flex items-center justify-center rounded bg-slate-900/60 hover:bg-slate-700 active:bg-emerald-600 text-slate-300 hover:text-white font-bold text-xs cursor-pointer transition select-none"
+              [title]="paceMode() === 'power' ? 'Decrease 10 W' : ('Decrease 0.5 ' + speedUnit())"
+            >
+              −
+            </button>
+          }
+
           <button
             type="button"
             (click)="togglePaceMode()"
+            data-testid="pace-mode-center"
             class="px-1.5 py-0.5 rounded hover:bg-slate-700/80 active:bg-slate-600 transition font-bold flex items-center gap-1 justify-center text-xs cursor-pointer select-none group"
-            [class.text-emerald-400]="paceMode() === 'power'"
-            [class.text-cyan-400]="paceMode() === 'speed'"
-            [title]="paceMode() === 'power' ? 'Mode: Power (Watts). Click to switch to Speed.' : 'Mode: Average Speed. Click to switch to Power.'"
+            [ngClass]="{
+              'text-emerald-400': paceMode() === 'power',
+              'text-amber-300': paceMode() === 'smart' && smartPowerEstimate().usingFallback,
+              'text-violet-300': paceMode() === 'smart' && !smartPowerEstimate().usingFallback,
+              'text-cyan-400': paceMode() === 'speed'
+            }"
+            [title]="pacePillTooltip()"
           >
             @if (paceMode() === 'power') {
               <span aria-hidden="true">⚡</span>
               <span>{{ riderPowerWatts() }}W</span>
               <span class="text-[10px] text-slate-500 group-hover:text-emerald-300 transition" aria-hidden="true">⇄</span>
+            } @else if (paceMode() === 'smart') {
+              <span
+                class="w-1.5 h-1.5 rounded-full shrink-0"
+                [ngClass]="{
+                  'bg-emerald-400': !smartPowerEstimate().usingFallback && smartPowerEstimate().confidence === 'high',
+                  'bg-violet-300': !smartPowerEstimate().usingFallback && smartPowerEstimate().confidence === 'medium',
+                  'bg-amber-400': smartPowerEstimate().usingFallback || smartPowerEstimate().confidence === 'low'
+                }"
+                aria-hidden="true"
+              ></span>
+              <span>~{{ effectivePowerWatts() }}W</span>
+              <span
+                class="text-[9px] uppercase tracking-wider px-1 py-px rounded font-semibold leading-tight"
+                [ngClass]="smartPowerEstimate().usingFallback
+                  ? 'bg-amber-500/20 text-amber-300'
+                  : 'bg-violet-500/25 text-violet-200'"
+              >
+                {{ smartPowerEstimate().usingFallback ? 'BASE' : 'AUTO' }}
+              </span>
+              <span class="text-[10px] text-slate-400 group-hover:text-violet-200 transition" aria-hidden="true">⇄</span>
             } @else {
               <span>{{ displaySpeed().toFixed(1) }} {{ speedUnit() }}</span>
               <span class="text-[10px] text-slate-500 group-hover:text-cyan-300 transition" aria-hidden="true">⇄</span>
             }
           </button>
-          <button
-            type="button"
-            (click)="paceMode() === 'power' ? adjustPower(10) : adjustSpeed(0.5)"
-            class="w-6 h-6 flex items-center justify-center rounded bg-slate-900/60 hover:bg-slate-700 active:bg-emerald-600 text-slate-300 hover:text-white font-bold text-xs cursor-pointer transition select-none"
-            [title]="paceMode() === 'power' ? 'Increase 10 W' : ('Increase 0.5 ' + speedUnit())"
-          >
-            +
-          </button>
+
+          @if (paceMode() !== 'smart') {
+            <button
+              type="button"
+              (click)="paceMode() === 'power' ? adjustPower(10) : adjustSpeed(0.5)"
+              class="w-6 h-6 flex items-center justify-center rounded bg-slate-900/60 hover:bg-slate-700 active:bg-emerald-600 text-slate-300 hover:text-white font-bold text-xs cursor-pointer transition select-none"
+              [title]="paceMode() === 'power' ? 'Increase 10 W' : ('Increase 0.5 ' + speedUnit())"
+            >
+              +
+            </button>
+          }
         </div>
       </div>
     </div>

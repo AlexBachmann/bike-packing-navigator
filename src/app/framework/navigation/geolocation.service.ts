@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { calculateBearing, haversineMeters } from '../../data/math/geo-math';
+import { KM_PER_MILE } from '../../data/math/units';
 import { GpsState, ProjectionResult } from '../../data/models/waypoint.model';
 import { GeolocationAdapterService } from '../../system/sensors/geolocation-adapter.service';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
@@ -16,11 +17,12 @@ import { RouteDataService } from '../route/route-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { DeadReckoningService } from './dead-reckoning.service';
 import { RideRecordingService } from './ride-recording.service';
+import { RiderTelemetryService } from './rider-telemetry.service';
 
 export const GPS_RIDE_FREQUENCY_SECONDS = 1;
 export const GPS_BATTERY_SAVER_STOPPED_SECONDS = 8;
 export const GPS_BATTERY_SAVER_MOVING_THRESHOLD_KPH = 3.0;
-export const GPS_DEFAULT_FREQUENCY_SECONDS = 30;
+export const GPS_DEFAULT_FREQUENCY_SECONDS = 15;
 
 @Injectable({
   providedIn: 'root',
@@ -31,6 +33,7 @@ export class GeolocationService implements OnDestroy {
   private readonly deadReckoning = inject(DeadReckoningService, { optional: true });
   private readonly settings = inject(SettingsService, { optional: true });
   private readonly rideRecording = inject(RideRecordingService, { optional: true });
+  private readonly riderTelemetry = inject(RiderTelemetryService, { optional: true });
   private readonly etaPhysics = inject(EtaPhysicsService, { optional: true });
 
   private gpsIntervalId: ReturnType<typeof setInterval> | null = null;
@@ -346,12 +349,32 @@ export class GeolocationService implements OnDestroy {
       // Re-evaluate adaptive battery-saver polling interval when moving state flips
       this.ensureGpsInterval();
 
+      // Always retain 15s-sampled telemetry for the past 24h while real GPS tracking is active
+      const activeRouteId =
+        typeof this.routeService?.activeRouteId === 'function'
+          ? this.routeService.activeRouteId()
+          : null;
+      this.riderTelemetry
+        ?.recordFix({
+          lat,
+          lon,
+          gpsEleM: pos.coords.altitude,
+          accuracyM: accuracy,
+          speedKph,
+          headingDeg: heading,
+          routeId: activeRouteId,
+          routeKm:
+            projection && !projection.isOffRoute
+              ? (projection.projectedRouteKm ?? projection.projectedRouteMile * KM_PER_MILE)
+              : null,
+          offRoute: projection ? projection.isOffRoute : true,
+          timestamp: nowTime
+        })
+        .catch(() => {});
+
       // Record live GPS breadcrumb when RideRecordingService is active
       if (this.rideRecording?.isRecording()) {
-        const routeId =
-          typeof this.routeService?.activeRouteId === 'function'
-            ? this.routeService.activeRouteId()
-            : this.rideRecording.activeRouteId();
+        const routeId = activeRouteId ?? this.rideRecording.activeRouteId();
         if (routeId) {
           this.rideRecording
             .recordPoint(routeId, lat, lon, pos.coords.altitude ?? 0, nowTime)

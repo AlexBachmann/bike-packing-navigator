@@ -23,7 +23,11 @@ export class RouteDetailViewModel {
 
   readonly climbSearch = signal('');
   readonly climbCategory = signal<ClimbCategoryFilter>('iconic');
+  readonly climbPageSize = 10;
+  readonly climbPage = signal(1);
   readonly townSearch = signal('');
+  readonly townPageSize = 12;
+  readonly townPage = signal(1);
 
   readonly gpxSizeLabel = computed(() => formatFileSizeMb(this.route()?.gpxSizeBytes ?? 0));
 
@@ -85,6 +89,33 @@ export class RouteDetailViewModel {
     return r.towns.filter((t) => t.name.toLowerCase().includes(q));
   });
 
+  readonly paginatedClimbs = computed<readonly AtlasClimbSummary[]>(() => {
+    const items = this.filteredClimbs();
+    const start = (this.climbPage() - 1) * this.climbPageSize;
+    return items.slice(start, start + this.climbPageSize);
+  });
+
+  readonly paginatedTowns = computed<readonly AtlasTownSummary[]>(() => {
+    const items = this.filteredTowns();
+    const start = (this.townPage() - 1) * this.townPageSize;
+    return items.slice(start, start + this.townPageSize);
+  });
+
+  setClimbSearch(q: string): void {
+    this.climbSearch.set(q);
+    this.climbPage.set(1);
+  }
+
+  setClimbCategory(cat: ClimbCategoryFilter): void {
+    this.climbCategory.set(cat);
+    this.climbPage.set(1);
+  }
+
+  setTownSearch(q: string): void {
+    this.townSearch.set(q);
+    this.townPage.set(1);
+  }
+
   readonly climbCounts = computed(() => {
     const climbs = this.route()?.climbs ?? [];
     const counts: Record<string, number> = { all: climbs.length, iconic: 0 };
@@ -100,7 +131,9 @@ export class RouteDetailViewModel {
     this.notFound.set(false);
     this.climbSearch.set('');
     this.climbCategory.set('iconic');
+    this.climbPage.set(1);
     this.townSearch.set('');
+    this.townPage.set(1);
 
     const data = await this.atlasData.getRoute(routeSlug);
     if (!data) {

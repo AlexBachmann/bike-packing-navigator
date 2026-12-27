@@ -86,7 +86,7 @@ export class WeatherApiClientService {
     const chunkPromises = chunks.map(async (chunk) => {
       const lats = chunk.map((c) => c.lat.toFixed(4)).join(',');
       const lons = chunk.map((c) => c.lon.toFixed(4)).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=${hourlyVars}&daily=sunrise,sunset&forecast_days=7&timeformat=unixtime&timezone=auto`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=${hourlyVars}&daily=sunrise,sunset&past_days=1&forecast_days=7&timeformat=unixtime&timezone=auto`;
       const res = await firstValueFrom(
         this.http.get<OpenMeteoPointResponse | OpenMeteoPointResponse[]>(url)
       );
@@ -135,59 +135,16 @@ export class WeatherApiClientService {
 
     const totalAvailable = Math.max(0, (hourly?.time?.length || 0) - startIdx);
     const count7d = Math.min(168, totalAvailable);
+    const hourlyPast24h: WeatherHourPoint[] = [];
     const hourly7d: WeatherHourPoint[] = [];
 
+    const pastStart = Math.max(0, startIdx - 24);
+    for (let idx = pastStart; idx < startIdx; idx++) {
+      hourlyPast24h.push(this.buildHourPoint(hourly, idx, tempAdjustC));
+    }
+
     for (let i = 0; i < count7d; i++) {
-      const idx = startIdx + i;
-      const rawTime = hourly.time[idx];
-      const timeStr = typeof rawTime === 'number'
-        ? new Date(rawTime * 1000).toISOString()
-        : rawTime;
-
-      const rawTempC = hourly.temperature_2m[idx];
-      const tempC = Math.round((rawTempC + tempAdjustC) * 10) / 10;
-      const tempF = Math.round((tempC * 9) / 5 + 32);
-      const precipitationMm = hourly.precipitation[idx];
-      const precipitationInches = Math.round((precipitationMm / 25.4) * 100) / 100;
-      const windSpeedKmh = hourly.wind_speed_10m[idx];
-      const windSpeedMph = Math.round(windSpeedKmh * MILES_PER_KM * 10) / 10;
-      const windDirectionDeg = hourly.wind_direction_10m[idx];
-      const windCardinal = degreesToCardinal(windDirectionDeg);
-      const weatherCode = hourly.weather_code[idx];
-      const { description, icon } = interpretWmoWeatherCode(weatherCode);
-
-      const rawApparent = hourly.apparent_temperature?.[idx];
-      const apparentTempC =
-        typeof rawApparent === 'number' && Number.isFinite(rawApparent)
-          ? Math.round((rawApparent + tempAdjustC) * 10) / 10
-          : undefined;
-      const apparentTempF =
-        apparentTempC !== undefined ? Math.round((apparentTempC * 9) / 5 + 32) : undefined;
-
-      hourly7d.push({
-        time: timeStr,
-        tempC,
-        tempF,
-        precipitationMm,
-        precipitationInches,
-        windSpeedKmh,
-        windSpeedMph,
-        windDirectionDeg,
-        windCardinal,
-        weatherCode,
-        weatherDescription: description,
-        weatherIcon: icon,
-        windGustsKmh: hourly.wind_gusts_10m?.[idx],
-        apparentTempC,
-        apparentTempF,
-        relativeHumidity: hourly.relative_humidity_2m?.[idx],
-        precipProbability: hourly.precipitation_probability?.[idx],
-        soilMoisture: hourly.soil_moisture_0_to_7cm?.[idx],
-        freezingLevelM: hourly.freezing_level_height?.[idx],
-        snowfallCm: hourly.snowfall?.[idx],
-        uvIndex: hourly.uv_index?.[idx],
-        visibilityM: hourly.visibility?.[idx]
-      });
+      hourly7d.push(this.buildHourPoint(hourly, startIdx + i, tempAdjustC));
     }
 
     const hourly24h = hourly7d.slice(0, 24);
@@ -221,9 +178,66 @@ export class WeatherApiClientService {
       lon: coord.lon,
       elevationM: coord.ele,
       current: currentConditions,
+      ...(hourlyPast24h.length > 0 ? { hourlyPast24h } : {}),
       hourly24h,
       hourly7d,
       ...(dailySun.length > 0 ? { dailySun } : {})
+    };
+  }
+
+  private buildHourPoint(
+    hourly: OpenMeteoHourlyResponse,
+    idx: number,
+    tempAdjustC: number
+  ): WeatherHourPoint {
+    const rawTime = hourly.time[idx];
+    const timeStr = typeof rawTime === 'number'
+      ? new Date(rawTime * 1000).toISOString()
+      : rawTime;
+
+    const rawTempC = hourly.temperature_2m[idx];
+    const tempC = Math.round((rawTempC + tempAdjustC) * 10) / 10;
+    const tempF = Math.round((tempC * 9) / 5 + 32);
+    const precipitationMm = hourly.precipitation[idx];
+    const precipitationInches = Math.round((precipitationMm / 25.4) * 100) / 100;
+    const windSpeedKmh = hourly.wind_speed_10m[idx];
+    const windSpeedMph = Math.round(windSpeedKmh * MILES_PER_KM * 10) / 10;
+    const windDirectionDeg = hourly.wind_direction_10m[idx];
+    const windCardinal = degreesToCardinal(windDirectionDeg);
+    const weatherCode = hourly.weather_code[idx];
+    const { description, icon } = interpretWmoWeatherCode(weatherCode);
+
+    const rawApparent = hourly.apparent_temperature?.[idx];
+    const apparentTempC =
+      typeof rawApparent === 'number' && Number.isFinite(rawApparent)
+        ? Math.round((rawApparent + tempAdjustC) * 10) / 10
+        : undefined;
+    const apparentTempF =
+      apparentTempC !== undefined ? Math.round((apparentTempC * 9) / 5 + 32) : undefined;
+
+    return {
+      time: timeStr,
+      tempC,
+      tempF,
+      precipitationMm,
+      precipitationInches,
+      windSpeedKmh,
+      windSpeedMph,
+      windDirectionDeg,
+      windCardinal,
+      weatherCode,
+      weatherDescription: description,
+      weatherIcon: icon,
+      windGustsKmh: hourly.wind_gusts_10m?.[idx],
+      apparentTempC,
+      apparentTempF,
+      relativeHumidity: hourly.relative_humidity_2m?.[idx],
+      precipProbability: hourly.precipitation_probability?.[idx],
+      soilMoisture: hourly.soil_moisture_0_to_7cm?.[idx],
+      freezingLevelM: hourly.freezing_level_height?.[idx],
+      snowfallCm: hourly.snowfall?.[idx],
+      uvIndex: hourly.uv_index?.[idx],
+      visibilityM: hourly.visibility?.[idx]
     };
   }
 

@@ -1,5 +1,6 @@
-import { Injectable, inject, signal, effect } from '@angular/core';
+import { Injectable, inject, signal, effect, untracked } from '@angular/core';
 import { SettingsService } from '../settings/settings.service';
+import { isPhysicsPaceMode } from '../../data/models/settings.model';
 import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { CyclingPhysicsEngine } from './cycling-physics.engine';
 import { TerrainProfileService, TrackPointTuple } from './terrain-profile.service';
@@ -53,11 +54,21 @@ export class EtaPhysicsService {
   private debounceTimer: ReturnType<typeof setTimeout> | null = null;
   private weatherLookup: WeatherPhysicsLookup | null = null;
   private weatherLookupRevision = 0;
+  private latchedSmartPowerWatts: number | null = null;
+  private latchedSmartFallback: boolean | null = null;
 
   constructor() {
     effect(() => {
       this.settings.riderPowerWatts();
       const paceMode = this.settings.paceMode();
+      const effectiveWatts =
+        typeof this.settings.effectivePowerWatts === 'function'
+          ? this.settings.effectivePowerWatts()
+          : this.settings.riderPowerWatts();
+      const smartEst =
+        typeof this.settings.smartPowerEstimate === 'function'
+          ? this.settings.smartPowerEstimate()
+          : null;
       this.settings.climbSurgePercent();
       this.settings.climbSurgeDurationMinutes();
       this.settings.hikeBikeThresholdKmh();
@@ -69,8 +80,26 @@ export class EtaPhysicsService {
       const ptsLen = this.trackPoints().length;
       const surfLen = this.surfaceIntervals().length;
 
-      if (ptsLen > 0 && surfLen > 0 && paceMode === 'power') {
-        this.scheduleRecalculation(0, this.totalDistanceKm(), 40);
+      untracked(() => {
+        if (paceMode === 'smart') {
+          const fallbackState = smartEst?.usingFallback ?? true;
+          if (
+            this.latchedSmartPowerWatts === null ||
+            this.latchedSmartFallback !== fallbackState ||
+            Math.abs(effectiveWatts - this.latchedSmartPowerWatts) >= 3
+          ) {
+            this.latchedSmartPowerWatts = effectiveWatts;
+            this.latchedSmartFallback = fallbackState;
+          }
+        } else {
+          this.latchedSmartPowerWatts = null;
+          this.latchedSmartFallback = null;
+        }
+      });
+
+      if (ptsLen > 0 && surfLen > 0 && isPhysicsPaceMode(paceMode)) {
+        const debounceMs = paceMode === 'smart' ? 200 : 40;
+        this.scheduleRecalculation(0, this.totalDistanceKm(), debounceMs);
       }
     });
   }
@@ -190,9 +219,11 @@ export class EtaPhysicsService {
       }
     }
 
-    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm, undefined, {
+    const powerWatts = this.getSimulationPowerWatts();
+    const calibration = this.getEffectiveCalibrationFactor();
+    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm, { powerWatts }, {
       weatherLookup: this.weatherLookup,
-      paceCalibrationFactor: this.settings.paceCalibrationFactor(),
+      paceCalibrationFactor: calibration,
       empirical: this.getActiveEmpiricalConfig()
     });
     this.cacheKey = currentKey;
@@ -240,15 +271,17 @@ export class EtaPhysicsService {
     if (cancelToken.cancelled) return;
 
     const currentKey = this.buildCacheKey(startKm);
+    const powerWatts = this.getSimulationPowerWatts();
+    const calibration = this.getEffectiveCalibrationFactor();
     const segments = await this.pacing.runSimulationAsync(
       startKm,
       maxDistanceKm,
       cancelToken,
       chunkSize,
-      undefined,
+      { powerWatts },
       {
         weatherLookup: this.weatherLookup,
-        paceCalibrationFactor: this.settings.paceCalibrationFactor(),
+        paceCalibrationFactor: calibration,
         empirical: this.getActiveEmpiricalConfig()
       }
     );
@@ -382,8 +415,25 @@ export class EtaPhysicsService {
     return { physicsModel: model, segments: segs };
   }
 
+  private getSimulationPowerWatts(): number {
+    if (this.settings.paceMode() !== 'smart') {
+      return this.settings.riderPowerWatts();
+    }
+    if (this.latchedSmartPowerWatts !== null) {
+      return this.latchedSmartPowerWatts;
+    }
+    return typeof this.settings.effectivePowerWatts === 'function'
+      ? this.settings.effectivePowerWatts()
+      : this.settings.riderPowerWatts();
+  }
+
+  private getEffectiveCalibrationFactor(): number {
+    // Smart power already incorporates current real-world efficiency & fatigue
+    return this.settings.paceMode() === 'smart' ? 1.0 : this.settings.paceCalibrationFactor();
+  }
+
   private buildCacheKey(startKm: number): string {
-    const power = this.settings.riderPowerWatts();
+    const power = this.getSimulationPowerWatts();
     const paceMode = this.settings.paceMode();
     const surgePct = this.settings.climbSurgePercent();
     const surgeDurMin = this.settings.climbSurgeDurationMinutes();
@@ -391,7 +441,7 @@ export class EtaPhysicsService {
     const hikeBaseKmh = this.settings.hikeBikeBaseSpeedKmh();
     const massKg = this.settings.totalSystemMassKg();
     const flatSpeedKmh = this.settings.avgSpeedMph() * KM_PER_MILE;
-    const cal = this.settings.paceCalibrationFactor();
+    const cal = this.getEffectiveCalibrationFactor();
     const empKey = this.settings.useEmpiricalCalibration() && this.empirical.hasEmpiricalData()
       ? `_e${this.empirical.revision()}`
       : '_e0';

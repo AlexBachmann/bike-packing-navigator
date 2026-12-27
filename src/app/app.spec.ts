@@ -101,8 +101,10 @@ describe('App', () => {
     expect(app.riderPowerWatts()).toBe(200);
   });
 
-  it('should toggle pace mode between power and speed', () => {
+  it('should cycle pace mode through power, smart, and speed', () => {
     expect(app.paceMode()).toBe('power');
+    app.togglePaceMode();
+    expect(app.paceMode()).toBe('smart');
     app.togglePaceMode();
     expect(app.paceMode()).toBe('speed');
     app.togglePaceMode();

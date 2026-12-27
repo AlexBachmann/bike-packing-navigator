@@ -6,7 +6,7 @@ import {
   Milestone,
   getCategoryBadge
 } from '../../data/models/waypoint.model';
-import { NavigationTab } from '../../data/models/settings.model';
+import { NavigationTab, SmartPowerWindowMinutes } from '../../data/models/settings.model';
 import { KM_PER_MILE, MILES_PER_KM, FEET_PER_METER } from '../../data/math/units';
 import { parseGpxXml } from '../../data/math/gpx-io';
 import { RouteDataPackage, RouteSummary } from '../../data/models/route.model';
@@ -20,7 +20,9 @@ import { WakeLockService } from '../../framework/hardware/wake-lock.service';
 import { GeolocationService } from '../../framework/navigation/geolocation.service';
 import { GpsSimulatorService } from '../../framework/navigation/gps-simulator.service';
 import { DeadReckoningService } from '../../framework/navigation/dead-reckoning.service';
+import { RiderTelemetryService } from '../../framework/navigation/rider-telemetry.service';
 import { ToastService } from '../../framework/notifications/toast.service';
+import { SmartPowerService } from '../../framework/physics/smart-power.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { RouteManifestService } from '../../framework/route/route-manifest.service';
 import { SettingsService } from '../../framework/settings/settings.service';
@@ -48,6 +50,8 @@ export class AppShellViewModel implements OnDestroy {
   readonly deadReckoning = inject(DeadReckoningService);
   readonly geolocation = inject(GeolocationService);
   readonly gpsSimulator = inject(GpsSimulatorService);
+  readonly riderTelemetry = inject(RiderTelemetryService);
+  readonly smartPower = inject(SmartPowerService);
   private readonly haptics = inject(ClipboardHapticsService);
   private readonly fileIo = inject(FileIoService);
 
@@ -64,6 +68,9 @@ export class AppShellViewModel implements OnDestroy {
   readonly avgSpeedMph = this.settings.avgSpeedMph;
   readonly unit = this.settings.distanceUnit;
   readonly riderPowerWatts = this.settings.riderPowerWatts;
+  readonly effectivePowerWatts = this.settings.effectivePowerWatts;
+  readonly smartPowerEstimate = this.settings.smartPowerEstimate;
+  readonly smartPowerWindowMinutes = this.settings.smartPowerWindowMinutes;
   readonly paceMode = this.settings.paceMode;
   readonly displaySpeed = this.settings.displaySpeed;
   readonly speedUnit = this.settings.speedUnit;
@@ -168,6 +175,7 @@ export class AppShellViewModel implements OnDestroy {
   }
 
   init(): void {
+    void this.riderTelemetry.init();
     this.manifestService.loadManifest().subscribe(() => {
       const activeId = this.manifestService.activeRouteId();
       if (activeId) {
@@ -242,6 +250,15 @@ export class AppShellViewModel implements OnDestroy {
 
   togglePaceMode(): void {
     this.settings.togglePaceMode();
+  }
+
+  setSmartPowerWindowMinutes(minutes: SmartPowerWindowMinutes): void {
+    this.settings.setSmartPowerWindowMinutes(minutes);
+  }
+
+  toggleSmartPowerWindow(): void {
+    const next: SmartPowerWindowMinutes = this.smartPowerWindowMinutes() === 60 ? 30 : 60;
+    this.settings.setSmartPowerWindowMinutes(next);
   }
 
   async selectRoute(routeId: string | null): Promise<boolean> {

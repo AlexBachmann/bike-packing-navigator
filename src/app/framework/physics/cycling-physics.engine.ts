@@ -5,7 +5,9 @@ import {
   DEFAULT_CDA,
   DEFAULT_RHO,
   STEP_METERS,
-  barometricAirDensity
+  barometricAirDensity,
+  computeHeatDeratingMultiplier,
+  computePowerNeededForSpeed
 } from '../../data/math/physics-constants';
 
 export { G, ETA, STEP_METERS, barometricAirDensity };
@@ -34,11 +36,7 @@ export class CyclingPhysicsEngine {
    * Linear reduction above 28 C (-2% per C), floored at 0.70x.
    */
   applyHeatDerating(watts: number, apparentTempC?: number): number {
-    if (apparentTempC === undefined || !Number.isFinite(apparentTempC) || apparentTempC <= 28) {
-      return watts;
-    }
-    const factor = Math.max(0.70, 1 - (apparentTempC - 28) * 0.02);
-    return watts * factor;
+    return watts * computeHeatDeratingMultiplier(apparentTempC);
   }
 
   /**
@@ -200,21 +198,17 @@ export class CyclingPhysicsEngine {
     headwindMs: number = 0,
     elevationMeters?: number
   ): number {
-    const effectiveRho =
-      rho !== undefined && Number.isFinite(rho)
-        ? rho
-        : elevationMeters !== undefined && Number.isFinite(elevationMeters)
-          ? barometricAirDensity(elevationMeters)
-          : this.RHO;
-
-    const v = Math.max(0.1, targetKmh / 3.6);
-    const vRel = v + (Number.isFinite(headwindMs) ? headwindMs : 0);
-    const theta = Math.atan(grade);
-    const A = 0.5 * effectiveRho * cda;
-    const B = massKg * this.G * (Math.sin(theta) + crr * Math.cos(theta));
-    const pWheel = A * vRel * Math.abs(vRel) * v + B * v;
-    const pRider = pWheel / eta;
-    return Math.max(0, Math.round(pRider * 10) / 10);
+    return computePowerNeededForSpeed(
+      targetKmh,
+      grade,
+      crr,
+      massKg,
+      cda,
+      rho,
+      eta,
+      headwindMs,
+      elevationMeters
+    );
   }
 
   calculateHikeSpeed(

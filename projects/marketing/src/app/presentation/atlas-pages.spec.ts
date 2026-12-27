@@ -350,4 +350,102 @@ describe('Marketing Atlas components', () => {
     expect(fixture.componentInstance.vm.climbCategory()).toBe('all');
     expect(fixture.componentInstance.vm.filteredClimbs().length).toBe(2);
   });
+
+  it('RouteDetailComponent paginates climbs (10/page) and towns (12/page) and resets on filter/search', async () => {
+    const climbs = Array.from({ length: 15 }, (_, i) => ({
+      id: `c-${i}`,
+      slug: `climb-${i}`,
+      name: `Climb ${i + 1}`,
+      category: i < 3 ? 'HC' : 'Cat 3',
+      startKm: i * 10,
+      endKm: i * 10 + 5,
+      lengthKm: 5,
+      elevationGainM: 300,
+      avgGradePct: 6,
+      maxGradePct: 10,
+      startEleM: 1000,
+      summitEleM: 1300,
+      isIconic: false,
+      hasHikeABike: false,
+      maxHabProbAll: 0,
+      hasLeaderboard: false,
+      attemptCount: 0,
+      recordSec: null,
+      recordRider: null,
+      recordYear: null,
+    }));
+    const towns = Array.from({ length: 15 }, (_, i) => ({
+      name: `Town ${i + 1}`,
+      slug: `town-${i + 1}`,
+      routeKm: i * 15,
+      lat: 50,
+      lon: -115,
+      poiCount: 5,
+      categoryCounts: { grocery: 1 },
+      stopRatePct: null,
+      dwellMinutesP50: null,
+      dwellMinutesP25: null,
+      dwellMinutesP75: null,
+    }));
+    const routeData: AtlasRouteDetail = {
+      routeSlug: 'paged-route',
+      routeId: 'paged-route',
+      name: 'Paged Route',
+      shortName: 'Paged',
+      badge: 'PR',
+      startLocation: 'A',
+      endLocation: 'B',
+      description: 'Test',
+      distanceKm: 300,
+      elevationGainM: 4000,
+      highestElevationM: 2500,
+      highestPoint: 'Peak',
+      iconicCheckpoints: [],
+      bounds: [[49, -115], [50, -114]],
+      gpxUrl: 'assets/atlas/gpx/paged.gpx',
+      gpxSizeBytes: 100000,
+      poiCount: 75,
+      climbCount: 15,
+      townCount: 15,
+      hasEmpirical: false,
+      empiricalSummary: null,
+      track: [[49, -115, 1000, 0], [50, -114, 1500, 300]],
+      profile: [],
+      climbs,
+      towns,
+    };
+
+    const atlasMock = { getRoute: vi.fn().mockResolvedValue(routeData) };
+    await TestBed.configureTestingModule({
+      imports: [RouteDetailComponent],
+      providers: [
+        provideRouter([]),
+        SeoService,
+        { provide: AtlasDataService, useValue: atlasMock },
+      ],
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(RouteDetailComponent);
+    const vm = fixture.componentInstance.vm;
+    await vm.load('paged-route');
+    fixture.detectChanges();
+
+    expect(vm.paginatedClimbs().length).toBe(10);
+    vm.climbPage.set(2);
+    expect(vm.paginatedClimbs().length).toBe(5);
+    vm.setClimbCategory('HC');
+    expect(vm.climbPage()).toBe(1);
+    expect(vm.paginatedClimbs().length).toBe(3);
+
+    vm.setClimbCategory('all');
+    vm.climbPage.set(2);
+    vm.setClimbSearch('Climb 1');
+    expect(vm.climbPage()).toBe(1);
+
+    expect(vm.paginatedTowns().length).toBe(12);
+    vm.townPage.set(2);
+    expect(vm.paginatedTowns().length).toBe(3);
+    vm.setTownSearch('Town 1');
+    expect(vm.townPage()).toBe(1);
+  });
 });

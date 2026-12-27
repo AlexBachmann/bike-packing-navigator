@@ -1,11 +1,13 @@
 import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
 import { RouteSectionMeta } from '../../data/models/pmtiles.model';
 import { RouteDataPackage, RouteSummary } from '../../data/models/route.model';
-import { MapRendererMode } from '../../data/models/settings.model';
+import { MapRendererMode, SmartPowerWindowMinutes } from '../../data/models/settings.model';
 import { parseGpxXml, serializeRouteToGpx } from '../../data/math/gpx-io';
 import { FEET_PER_METER } from '../../data/math/units';
 import { WakeLockService } from '../../framework/hardware/wake-lock.service';
+import { RiderTelemetryService } from '../../framework/navigation/rider-telemetry.service';
 import { ToastService } from '../../framework/notifications/toast.service';
+import { SmartPowerService } from '../../framework/physics/smart-power.service';
 import { ResupplyCatalogService } from '../../framework/resupply/resupply-catalog.service';
 import { RouteDataService } from '../../framework/route/route-data.service';
 import { RouteManifestService } from '../../framework/route/route-manifest.service';
@@ -28,6 +30,8 @@ export class SettingsViewModel implements OnDestroy {
   readonly fileIo = inject(FileIoService);
   readonly wakeLock = inject(WakeLockService);
   readonly pwaInstall = inject(PwaInstallService);
+  readonly riderTelemetry = inject(RiderTelemetryService);
+  readonly smartPower = inject(SmartPowerService);
   readonly toast = inject(ToastService);
 
   private readonly unregisterResetHandler: () => void;
@@ -41,6 +45,11 @@ export class SettingsViewModel implements OnDestroy {
   readonly expandedRoutes = signal<Set<string>>(new Set());
 
   readonly riderPowerWatts = this.settings.riderPowerWatts;
+  readonly effectivePowerWatts = this.settings.effectivePowerWatts;
+  readonly smartPowerEstimate = this.settings.smartPowerEstimate;
+  readonly smartPowerWindowMinutes = this.settings.smartPowerWindowMinutes;
+  readonly telemetryPointCount = this.riderTelemetry.pointCount;
+  readonly telemetryOldestTimestamp = this.riderTelemetry.oldestTimestamp;
   readonly paceMode = this.settings.paceMode;
   readonly displaySpeed = this.settings.displaySpeed;
   readonly speedUnit = this.settings.speedUnit;
@@ -313,8 +322,19 @@ export class SettingsViewModel implements OnDestroy {
       this.resettingFromViewModel = false;
     }
     this.resupplyCatalog.resetAllToDefault();
+    void this.riderTelemetry.clear();
     this.showClearConfirm.set(false);
     this.toast.showSuccess('Local storage cleared & default recipes restored');
+  }
+
+  setSmartPowerWindowMinutes(minutes: SmartPowerWindowMinutes): void {
+    this.settings.setSmartPowerWindowMinutes(minutes);
+  }
+
+  async clear24hTelemetry(): Promise<void> {
+    await this.riderTelemetry.clear();
+    this.smartPower.recompute();
+    this.toast.showSuccess('Cleared 24-hour rider telemetry buffer');
   }
 
   confirmClearLocalStorage(): void {

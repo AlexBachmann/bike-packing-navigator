@@ -1,3 +1,5 @@
+import type { PaceMode } from './settings.model';
+
 export type SimulationMode = 'riding' | 'climb_surge' | 'hike_a_bike';
 
 export interface RouteSegment {
@@ -36,7 +38,7 @@ export interface ClimbPhysicsStats {
 
 export interface SimulationContext {
   powerWatts: number;
-  paceMode: 'speed' | 'power';
+  paceMode: PaceMode;
   climbSurgePercent: number;
   climbSurgeDurationMinutes: number;
   hikeBikeThresholdKmh: number;

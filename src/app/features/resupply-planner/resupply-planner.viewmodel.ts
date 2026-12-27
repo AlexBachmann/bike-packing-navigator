@@ -13,7 +13,7 @@ import {
   Recipe,
   RecipeCategory,
 } from '../../data/models/resupply.model';
-import { DistanceUnit } from '../../data/models/settings.model';
+import { DistanceUnit, isPhysicsPaceMode } from '../../data/models/settings.model';
 import { Place } from '../../data/models/waypoint.model';
 import { ToastService } from '../../framework/notifications/toast.service';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
@@ -200,7 +200,10 @@ export class ResupplyPlannerViewModel {
   readonly upcomingStops = computed<ResupplyStopItem[]>(() => {
     const current = this.currentMile();
     const allPlaces = this.routeService.places();
-    const isPower = this.settings.paceMode() === 'power';
+    const isPower = isPhysicsPaceMode(this.settings.paceMode());
+    if (isPower) {
+      this.etaPhysics.cacheVersion();
+    }
     const speed = Math.max(1.0, this.settings.avgSpeedMph());
     const activeUnit = this.unit();
 
@@ -282,10 +285,19 @@ export class ResupplyPlannerViewModel {
     return this.unit() === 'miles' ? dist : dist * MILES_PER_KM;
   });
 
+  readonly effectivePowerWatts = computed<number>(() =>
+    typeof (this.settings as { effectivePowerWatts?: () => number }).effectivePowerWatts === 'function'
+      ? (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts()
+      : this.settings.riderPowerWatts(),
+  );
+
   readonly estimatedRidingHours = computed<number>(() => {
     const distMiles = this.targetDistanceMiles();
     const current = this.currentMile();
-    const isPower = this.settings.paceMode() === 'power';
+    const isPower = isPhysicsPaceMode(this.settings.paceMode());
+    if (isPower) {
+      this.etaPhysics.cacheVersion();
+    }
     let hours = isPower ? this.etaPhysics.calculateEtaSeconds(current, current + distMiles) / 3600 : 0;
     if (hours <= 0) {
       const speed = Math.max(1.0, this.settings.avgSpeedMph());
@@ -396,7 +408,7 @@ export class ResupplyPlannerViewModel {
       this.estimatedRidingHours(),
       this.dayScheduleSummary(),
       this.settings.riderBodyWeightKg(),
-      this.settings.riderPowerWatts(),
+      this.effectivePowerWatts(),
       this.catalogService.userCalorieAdjustment(),
       this.catalogService.safetyBufferPercent(),
       this.riderDemographics(),
@@ -412,7 +424,7 @@ export class ResupplyPlannerViewModel {
         targetSleepHours: this.targetSleepHours(),
       },
       this.settings.riderBodyWeightKg(),
-      this.settings.riderPowerWatts(),
+      this.effectivePowerWatts(),
       this.riderDemographics(),
       this.activeWeatherConditions(),
     );

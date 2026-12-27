@@ -76,10 +76,16 @@ export class TrailWeatherOutlookService {
 
     const bestSeg = this.findNearestSegment(routeKm);
     if (bestSeg) {
-      const series: WeatherHourPoint[] =
+      const forwardSeries: WeatherHourPoint[] =
         bestSeg.hourly7d && bestSeg.hourly7d.length > 0
           ? bestSeg.hourly7d
           : bestSeg.hourly24h || [];
+      const firstForwardUnix =
+        forwardSeries.length > 0 ? new Date(forwardSeries[0].time).getTime() / 1000 : Infinity;
+      const series: WeatherHourPoint[] =
+        bestSeg.hourlyPast24h && bestSeg.hourlyPast24h.length > 0 && arrivalUnix < firstForwardUnix
+          ? [...bestSeg.hourlyPast24h, ...forwardSeries]
+          : forwardSeries;
 
       if (series.length > 0) {
         let bestHourPt = series[0];
@@ -221,6 +227,9 @@ export class TrailWeatherOutlookService {
     const currentKm = currentMile * KM_PER_MILE;
     this.settings.paceMode();
     this.settings.riderPowerWatts();
+    if (typeof (this.settings as { effectivePowerWatts?: () => number }).effectivePowerWatts === 'function') {
+      (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts();
+    }
     this.settings.avgSpeedMph();
     if (typeof this.etaPhysics.cacheVersion === 'function') {
       this.etaPhysics.cacheVersion();

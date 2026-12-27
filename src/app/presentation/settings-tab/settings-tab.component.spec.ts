@@ -62,4 +62,26 @@ describe('SettingsTab presentation', () => {
     expect(fixture.nativeElement.textContent).toContain('Export Backup JSON');
     expect(fixture.nativeElement.textContent).toContain('Import Custom GPX');
   });
+
+  it('shows Smart Auto Power telemetry & window panel when Smart mode is selected', async () => {
+    await TestBed.configureTestingModule({
+      imports: [SettingsTabComponent],
+      providers: [provideHttpClient(), provideHttpClientTesting()]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(SettingsTabComponent);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('[data-testid="smart-power-panel"]')).toBeNull();
+
+    const smartBtn = fixture.nativeElement.querySelector('[data-testid="settings-mode-smart"]') as HTMLElement;
+    smartBtn.click();
+    fixture.detectChanges();
+
+    const panel = fixture.nativeElement.querySelector('[data-testid="smart-power-panel"]') as HTMLElement;
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain('30 min');
+    expect(panel.textContent).toContain('60 min');
+    expect(panel.textContent).toContain('Clear 24h Buffer');
+  });
 });

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { formatDurationHours } from '../../data/math/units';
+import { PaceMode, SmartPowerWindowMinutes } from '../../data/models/settings.model';
 import { DayScheduleSummary, NutrientTargets } from '../../data/models/resupply.model';
 
 @Component({
@@ -29,10 +30,23 @@ import { DayScheduleSummary, NutrientTargets } from '../../data/models/resupply.
         class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800 text-center"
       >
         <div>
-          <div class="text-[10px] font-bold text-slate-400 uppercase">⚡ Rider Power</div>
-          <div class="text-xs font-black font-mono text-emerald-400 mt-0.5">
-            {{ riderPowerWatts() }} W
-          </div>
+          @if (paceMode() === 'smart') {
+            <div class="text-[10px] font-bold text-slate-400 uppercase">✨ Smart ({{ smartWindowMinutes() }}m)</div>
+            <div
+              class="text-xs font-black font-mono mt-0.5 flex items-center justify-center gap-1"
+              [class]="smartUsingFallback() ? 'text-amber-300' : 'text-violet-300'"
+            >
+              <span>~{{ riderPowerWatts() }} W</span>
+              <span class="text-[9px] px-1 rounded bg-slate-800">{{ smartUsingFallback() ? 'BASE' : 'AUTO' }}</span>
+            </div>
+          } @else {
+            <div class="text-[10px] font-bold text-slate-400 uppercase">
+              {{ paceMode() === 'speed' ? '⚡ Ref Power' : '⚡ Fixed Power' }}
+            </div>
+            <div class="text-xs font-black font-mono text-emerald-400 mt-0.5">
+              {{ riderPowerWatts() }} W
+            </div>
+          }
         </div>
         <div>
           <div class="text-[10px] font-bold text-slate-400 uppercase">⚖️ Rig Weight</div>
@@ -356,6 +370,9 @@ export class ResupplyNutrientDemandsComponent {
   readonly nutrientTargets = input.required<NutrientTargets>();
   readonly safetyBufferPercent = input.required<number>();
   readonly riderPowerWatts = input<number>(0);
+  readonly paceMode = input<PaceMode>('power');
+  readonly smartUsingFallback = input<boolean>(false);
+  readonly smartWindowMinutes = input<SmartPowerWindowMinutes>(60);
   readonly totalSystemMassKg = input<number>(0);
   readonly displaySpeed = input<number | string>(0);
   readonly speedUnit = input<string>('');

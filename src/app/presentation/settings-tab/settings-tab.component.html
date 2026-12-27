@@ -25,6 +25,10 @@
   <app-settings-pace-eta
     [paceMode]="vm.paceMode()"
     [riderPowerWatts]="vm.riderPowerWatts()"
+    [effectivePowerWatts]="vm.effectivePowerWatts()"
+    [smartPowerWindowMinutes]="vm.smartPowerWindowMinutes()"
+    [smartPowerEstimate]="vm.smartPowerEstimate()"
+    [telemetryPointCount]="vm.telemetryPointCount()"
     [displaySpeed]="vm.displaySpeed()"
     [speedUnit]="vm.speedUnit()"
     [distanceUnit]="vm.settings.distanceUnit()"
@@ -37,6 +41,9 @@
     [displayHikeBikeBaseSpeed]="vm.settings.displayHikeBikeBaseSpeed()"
     [hikeBikeBaseSpeedKmh]="vm.settings.hikeBikeBaseSpeedKmh()"
     (paceModeChange)="vm.settings.setPaceMode($event)"
+    (smartWindowChange)="vm.setSmartPowerWindowMinutes($event)"
+    (fallbackPowerChange)="vm.settings.setPower($event)"
+    (clear24hTelemetry)="vm.clear24hTelemetry()"
     (climbSurgePercentChange)="vm.settings.setClimbSurgePercent($event)"
     (climbSurgeDurationMinutesChange)="vm.settings.setClimbSurgeDurationMinutes($event)"
     (hikeBikeThresholdChange)="vm.settings.setHikeBikeThresholdInUnit($event)"
@@ -380,7 +387,12 @@
         <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
           <div>
             <div class="font-medium text-slate-200">Pace Calibration Factor</div>
-            <div class="text-[10px] text-slate-500 font-mono">Current: {{ vm.settings.paceCalibrationFactor().toFixed(2) }}×</div>
+            <div class="text-[10px] text-slate-500 font-mono">
+              Current: {{ vm.settings.paceCalibrationFactor().toFixed(2) }}×
+              @if (vm.paceMode() === 'smart') {
+                <span class="text-violet-300">(bypassed in Smart mode)</span>
+              }
+            </div>
           </div>
           <button
             type="button"

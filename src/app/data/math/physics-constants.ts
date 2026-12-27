@@ -41,6 +41,21 @@ export const DEFAULT_SURFACE_CRR = 0.0160;
 export const DEFAULT_TRACKTYPE_MULTIPLIER = 1.15;
 export const SINGLETRACK_CRR_PENALTY = 0.005;
 
+export const MUD_SUSCEPTIBLE_SURFACES = new Set([
+  'dirt',
+  'ground',
+  'earth',
+  'clay',
+  'mud',
+  'grass',
+  'unpaved'
+]);
+
+/** Returns true when a surface loses firmness in rain or saturated soil. */
+export function isMudSusceptibleSurface(surface: string): boolean {
+  return MUD_SUSCEPTIBLE_SURFACES.has((surface || '').toLowerCase());
+}
+
 /**
  * Computes barometric air density in kg/m^3 at a given elevation (meters above sea level).
  * Matches `engine/zwift.py`: rho(h) = 1.225 * exp(-max(0, h) / 8500).
@@ -75,4 +90,77 @@ export function computeSurfaceCrr(
   }
 
   return Math.round(crr * 10000) / 10000;
+}
+
+/** Applies wet/muddy rolling-resistance penalty when rain >= 0.8 mm/h or soil moisture >= 0.35. */
+export function computeWetAdjustedCrr(
+  baseCrr: number,
+  surface: string,
+  rainMmH = 0,
+  soilMoisture = 0
+): number {
+  const isWet =
+    (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
+    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
+
+  if (isWet && isMudSusceptibleSurface(surface)) {
+    return Math.round(baseCrr * WET_MUD_CRR_MULTIPLIER * 10000) / 10000;
+  }
+  return baseCrr;
+}
+
+/** Computes wet-adjusted Crr using empirical per-segment mud vulnerability when available. */
+export function computeEmpiricalWetCrr(
+  baseEmpCrr: number,
+  surface: string,
+  weatherVulnerability: number,
+  rainMmH = 0,
+  soilMoisture = 0
+): number {
+  const isWet =
+    (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
+    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
+  if (isWet && (isMudSusceptibleSurface(surface) || weatherVulnerability >= 0.25)) {
+    const scale = Math.max(0.25, Math.min(1.5, weatherVulnerability > 0 ? weatherVulnerability * 2.0 : 1.0));
+    const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * scale;
+    return Math.round(baseEmpCrr * wetMult * 10000) / 10000;
+  }
+  return baseEmpCrr;
+}
+
+/** Computes sustainable power multiplier after heat-stress derating above 28 C (-2% per C, floor 0.70x). */
+export function computeHeatDeratingMultiplier(apparentTempC?: number): number {
+  if (apparentTempC === undefined || !Number.isFinite(apparentTempC) || apparentTempC <= 28) {
+    return 1.0;
+  }
+  return Math.max(0.70, 1 - (apparentTempC - 28) * 0.02);
+}
+
+/** Computes rider power (W) required to maintain `targetKmh` under grade, surface Crr, mass, and wind. */
+export function computePowerNeededForSpeed(
+  targetKmh: number,
+  grade: number,
+  crr: number,
+  massKg: number,
+  cda: number = DEFAULT_CDA,
+  rho?: number,
+  eta: number = ETA,
+  headwindMs: number = 0,
+  elevationMeters?: number
+): number {
+  const effectiveRho =
+    rho !== undefined && Number.isFinite(rho)
+      ? rho
+      : elevationMeters !== undefined && Number.isFinite(elevationMeters)
+        ? barometricAirDensity(elevationMeters)
+        : DEFAULT_RHO;
+
+  const v = Math.max(0.1, targetKmh / 3.6);
+  const vRel = v + (Number.isFinite(headwindMs) ? headwindMs : 0);
+  const theta = Math.atan(grade);
+  const a = 0.5 * effectiveRho * cda;
+  const b = massKg * G * (Math.sin(theta) + crr * Math.cos(theta));
+  const pWheel = a * vRel * Math.abs(vRel) * v + b * v;
+  const pRider = pWheel / eta;
+  return Math.max(0, Math.round(pRider * 10) / 10);
 }

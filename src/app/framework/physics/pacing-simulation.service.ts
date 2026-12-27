@@ -19,8 +19,10 @@ import {
   interpolateEffortMultiplier,
   interpolateFatigueMultiplier
 } from '../../data/math/empirical-math';
-import { WET_MUD_CRR_MULTIPLIER } from '../../data/math/physics-constants';
-import { isMudSusceptibleSurface } from './terrain-profile.service';
+import {
+  computeEmpiricalWetCrr
+} from '../../data/math/physics-constants';
+import { PaceMode, isPhysicsPaceMode } from '../../data/models/settings.model';
 import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
 import { calculateBearing } from '../../data/math/geo-math';
 
@@ -72,8 +74,12 @@ export class PacingSimulationService {
   private readonly terrain = inject(TerrainProfileService);
 
   getSimulationContext(override?: Partial<SimulationContext>): SimulationContext {
+    const defaultWatts =
+      typeof this.settings.effectivePowerWatts === 'function'
+        ? this.settings.effectivePowerWatts()
+        : this.settings.riderPowerWatts();
     return {
-      powerWatts: override?.powerWatts ?? this.settings.riderPowerWatts(),
+      powerWatts: override?.powerWatts ?? defaultWatts,
       paceMode: override?.paceMode ?? this.settings.paceMode(),
       climbSurgePercent: override?.climbSurgePercent ?? this.settings.climbSurgePercent(),
       climbSurgeDurationMinutes: override?.climbSurgeDurationMinutes ?? this.settings.climbSurgeDurationMinutes(),
@@ -277,7 +283,8 @@ export class PacingSimulationService {
       }
     }
 
-    const empCfg = options?.empirical && ctx.paceMode === 'power' ? options.empirical : null;
+    const isPhysics = isPhysicsPaceMode(ctx.paceMode);
+    const empCfg = options?.empirical && isPhysics ? options.empirical : null;
     let empSeg: EmpiricalSegmentTuple | null = null;
     if (empCfg && empCfg.segments.length > 0) {
       const empRes = getEmpiricalSegmentWithCursor(empCfg.segments, segStartKm, state.empiricalCursor);
@@ -287,17 +294,7 @@ export class PacingSimulationService {
 
     let crr = this.terrain.getWetAdjustedCrr(surface, tracktype, roadClass, rainMmH, soilMoisture);
     if (empSeg && empSeg[10] >= 10) {
-      const baseEmpCrr = empSeg[2];
-      const isWet =
-        (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
-        (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
-      if (isWet && (isMudSusceptibleSurface(surface) || empSeg[8] >= 0.25)) {
-        const vuln = empSeg[8];
-        const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * Math.max(0.25, Math.min(1.5, vuln > 0 ? vuln * 2.0 : 1.0));
-        crr = Math.round(baseEmpCrr * wetMult * 10000) / 10000;
-      } else {
-        crr = baseEmpCrr;
-      }
+      crr = computeEmpiricalWetCrr(empSeg[2], surface, empSeg[8], rainMmH, soilMoisture);
     }
 
     let effectiveMassKg = ctx.totalSystemMassKg;
@@ -405,7 +402,7 @@ export class PacingSimulationService {
       }
     }
 
-    if (empSeg && ctx.paceMode === 'power') {
+    if (empSeg && isPhysicsPaceMode(ctx.paceMode)) {
       const habProbAll = empSeg[4];
       const habProbFast = empSeg[5];
       const habFloorKmh = empSeg[6];
@@ -487,7 +484,7 @@ export class PacingSimulationService {
     startMile: number,
     targetMile: number,
     segments: RouteSegment[],
-    paceMode: 'speed' | 'power' = this.settings.paceMode(),
+    paceMode: PaceMode = this.settings.paceMode(),
     avgSpeedMph: number = this.settings.avgSpeedMph()
   ): number {
     const distanceMiles = Math.max(0, targetMile - startMile);
@@ -519,7 +516,7 @@ export class PacingSimulationService {
     startMile: number,
     endMile: number,
     segments: RouteSegment[],
-    paceMode: 'speed' | 'power' = this.settings.paceMode(),
+    paceMode: PaceMode = this.settings.paceMode(),
     avgSpeedMph: number = this.settings.avgSpeedMph()
   ): ClimbPhysicsStats {
     const distanceMiles = Math.max(0, endMile - startMile);

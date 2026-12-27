@@ -18,7 +18,7 @@ import {
   UpcomingClimb,
   buildClimbMiniProfile,
 } from '../../data/models/elevation.model';
-import { DistanceUnit } from '../../data/models/settings.model';
+import { DistanceUnit, isPhysicsPaceMode } from '../../data/models/settings.model';
 import { ClimbWeatherForecast } from '../../data/models/weather.model';
 import { ToastService } from '../../framework/notifications/toast.service';
 import { EtaPhysicsService } from '../../framework/physics/eta-physics.service';
@@ -96,7 +96,7 @@ export class ElevationProfileViewModel {
   readonly padTop = 24;
   readonly padBottom = 32;
 
-  readonly isPowerMode = computed(() => this.settings.paceMode() === 'power');
+  readonly isPowerMode = computed(() => isPhysicsPaceMode(this.settings.paceMode()));
 
   readonly dynamicPasses = computed<MountainPass[]>(() => {
     const fromInput = this.passesInput();
@@ -461,6 +461,9 @@ export class ElevationProfileViewModel {
     this.etaPhysics.cacheVersion();
     this.settings.paceMode();
     this.settings.riderPowerWatts();
+    if (typeof (this.settings as { effectivePowerWatts?: () => number }).effectivePowerWatts === 'function') {
+      (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts();
+    }
     this.settings.avgSpeedMph();
 
     const curr = this.currentMile();
@@ -639,8 +642,13 @@ export class ElevationProfileViewModel {
         ? this.settings.totalSystemMassKg()
         : 89;
 
+    const ftpWatts =
+      typeof (this.settings as { effectivePowerWatts?: () => number }).effectivePowerWatts === 'function'
+        ? (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts()
+        : this.settings.riderPowerWatts();
+
     const xml = generateClimbZwoXml(climb, trackPts, intervals, {
-      ftpWatts: this.settings.riderPowerWatts() || 200,
+      ftpWatts: ftpWatts || 200,
       totalMassKg,
       routeName,
       mode,

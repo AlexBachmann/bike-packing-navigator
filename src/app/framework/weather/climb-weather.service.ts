@@ -46,6 +46,9 @@ export class ClimbWeatherService {
     const currentMile = this.settings.currentLocationMile() ?? 0;
     this.settings.paceMode();
     this.settings.riderPowerWatts();
+    if (typeof (this.settings as { effectivePowerWatts?: () => number }).effectivePowerWatts === 'function') {
+      (this.settings as { effectivePowerWatts: () => number }).effectivePowerWatts();
+    }
     this.settings.avgSpeedMph();
     if (typeof this.etaPhysics.cacheVersion === 'function') {
       this.etaPhysics.cacheVersion();

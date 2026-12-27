@@ -126,7 +126,7 @@
             [currentMile]="currentMile()"
             [unit]="unit()"
             [avgSpeedMph]="avgSpeedMph()"
-            [riderPowerWatts]="riderPowerWatts()"
+            [riderPowerWatts]="effectivePowerWatts()"
             (selectMile)="selectMileFromUser($event)"
           />
         } @placeholder {

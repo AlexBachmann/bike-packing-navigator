@@ -54,10 +54,32 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
 
   readonly unit = this.shellVm.unit;
   readonly riderPowerWatts = this.shellVm.riderPowerWatts;
+  readonly effectivePowerWatts = this.shellVm.effectivePowerWatts;
+  readonly smartPowerEstimate = this.shellVm.smartPowerEstimate;
+  readonly smartPowerWindowMinutes = this.shellVm.smartPowerWindowMinutes;
   readonly paceMode = this.shellVm.paceMode;
   readonly displaySpeed = this.shellVm.displaySpeed;
   readonly speedUnit = this.shellVm.speedUnit;
   readonly twoHourOutlook = this.weatherVm.twoHourOutlook;
+
+  readonly pacePillTooltip = computed(() => {
+    const mode = this.paceMode();
+    if (mode === 'power') {
+      return `Mode: Fixed Power (${this.riderPowerWatts()}W). Click to switch to Smart Auto Power.`;
+    }
+    if (mode === 'speed') {
+      return `Mode: Constant Speed (${this.displaySpeed().toFixed(1)} ${this.speedUnit()}). Click to switch to Fixed Power.`;
+    }
+    const est = this.smartPowerEstimate();
+    if (est.usingFallback) {
+      return `Mode: Smart Auto (${est.windowMinutes}m) — waiting for ≥5 moving min of GPS data; currently using ${this.riderPowerWatts()}W baseline fallback. Click to switch to Constant Speed.`;
+    }
+    const trend =
+      est.trendDeltaWatts !== null
+        ? ` • ${est.trendDeltaWatts >= 0 ? '+' : ''}${est.trendDeltaWatts}W vs 24h`
+        : '';
+    return `Mode: Smart Auto (${est.windowMinutes}m) — ~${est.watts}W estimated from ${est.movingMinutesUsed.toFixed(0)} moving min (${est.confidence} confidence${trend}). Click to switch to Constant Speed.`;
+  });
 
   readonly availableRoutes = computed<RouteSummary[]>(() => {
     const inputRoutes = this.availableRoutesInput();
@@ -131,6 +153,10 @@ export class TelemetryHeaderComponent implements AfterViewInit, OnDestroy {
 
   togglePaceMode(): void {
     this.shellVm.togglePaceMode();
+  }
+
+  toggleSmartPowerWindow(): void {
+    this.shellVm.toggleSmartPowerWindow();
   }
 
   toggleUnit(): void {

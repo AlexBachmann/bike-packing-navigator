@@ -1,0 +1,103 @@
+import { Injectable, OnDestroy, effect, inject, signal, untracked } from '@angular/core';
+import { estimateSmartPower, type SmartWeatherConditions } from '../../data/math/smart-power-math';
+import { EmpiricalDataService } from '../empirical/empirical-data.service';
+import { RiderTelemetryService } from '../navigation/rider-telemetry.service';
+import { SettingsService } from '../settings/settings.service';
+import { TerrainProfileService } from './terrain-profile.service';
+
+export type SmartWeatherLookup = (
+  routeKm: number,
+  timestampMs: number,
+  travelBearingDeg: number
+) => SmartWeatherConditions | null;
+
+/**
+ * Reactively computes normalized sustainable riding power (W) from the rider's
+ * 24-hour 15s telemetry buffer, rig mass, surface/empirical Crr, and weather history.
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class SmartPowerService implements OnDestroy {
+  private readonly telemetry = inject(RiderTelemetryService);
+  private readonly settings = inject(SettingsService);
+  private readonly terrain = inject(TerrainProfileService);
+  private readonly empirical = inject(EmpiricalDataService);
+
+  private weatherLookup: SmartWeatherLookup | null = null;
+  private readonly weatherRevision = signal<number>(0);
+  private readonly decayTick = signal<number>(0);
+  private decayTimer: ReturnType<typeof setInterval> | null = null;
+  private referenceNowMs: number | undefined;
+
+  constructor() {
+    effect(() => {
+      // Subscribe to all physics, telemetry, weather, and settings inputs
+      this.telemetry.points();
+      this.settings.smartPowerWindowMinutes();
+      this.settings.riderPowerWatts();
+      this.settings.totalSystemMassKg();
+      this.settings.hikeBikeThresholdKmh();
+      this.settings.selectedRouteKey();
+      this.settings.useEmpiricalCalibration();
+      this.terrain.surfaceIntervals();
+      this.terrain.trackPoints();
+      this.empirical.revision();
+      this.weatherRevision();
+      this.decayTick();
+
+      untracked(() => this.recompute());
+    });
+
+    if (typeof window !== 'undefined') {
+      // Periodically age out stale moving segments when stationary without new GPS fixes
+      this.decayTimer = window.setInterval(() => {
+        if (this.telemetry.pointCount() > 0 && this.settings.paceMode() === 'smart') {
+          this.decayTick.update((v) => v + 1);
+        }
+      }, 30_000);
+    }
+  }
+
+  ngOnDestroy(): void {
+    if (this.decayTimer !== null) {
+      clearInterval(this.decayTimer);
+      this.decayTimer = null;
+    }
+  }
+
+  /** Registers one-way historical weather lookup from WeatherService -> SmartPowerService. */
+  registerWeatherLookup(fn: SmartWeatherLookup | null): void {
+    if (this.weatherLookup === fn) return;
+    this.weatherLookup = fn;
+    this.weatherRevision.update((v) => v + 1);
+  }
+
+  /** Triggers an immediate recalculation (optionally anchored to an explicit reference clock for tests). */
+  recompute(nowMs?: number): void {
+    if (nowMs !== undefined) {
+      this.referenceNowMs = nowMs;
+    }
+
+    const useEmp = this.settings.useEmpiricalCalibration();
+    const empiricalModel = useEmp ? this.empirical.physicsModel() : null;
+    const empiricalSegments = useEmp ? this.empirical.segments()?.segments ?? null : null;
+
+    const estimate = estimateSmartPower({
+      points: this.telemetry.points(),
+      nowMs: this.referenceNowMs ?? Date.now(),
+      windowMinutes: this.settings.smartPowerWindowMinutes(),
+      fallbackPowerWatts: this.settings.riderPowerWatts(),
+      totalSystemMassKg: this.settings.totalSystemMassKg(),
+      hikeBikeThresholdKmh: this.settings.hikeBikeThresholdKmh(),
+      activeRouteId: this.settings.selectedRouteKey(),
+      empiricalModel,
+      empiricalSegments,
+      getSurfaceAtKm: (km) => this.terrain.getSurfaceAtKm(km),
+      getElevationAtKm: (km) => this.terrain.getSmoothedElevationAtKm(km),
+      getWeatherAtKmAndTimestamp: this.weatherLookup ?? undefined
+    });
+
+    this.settings.setSmartPowerEstimate(estimate);
+  }
+}

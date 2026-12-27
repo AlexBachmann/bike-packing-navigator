@@ -33,4 +33,17 @@ describe('system UserSettingsStorageService', () => {
     expect(localStorage.getItem(MAP_RENDERER_KEY)).toBeNull();
     expect(localStorage.getItem('unrelated_github_io_key')).toBe('keep-me');
   });
+
+  it('persists and restores smart paceMode and smartPowerWindowMinutes', () => {
+    const service = TestBed.inject(UserSettingsStorageService);
+    service.saveSettings({
+      ...DEFAULT_USER_SETTINGS,
+      paceMode: 'smart',
+      smartPowerWindowMinutes: 30
+    });
+
+    const loaded = service.loadSettings();
+    expect(loaded.paceMode).toBe('smart');
+    expect(loaded.smartPowerWindowMinutes).toBe(30);
+  });
 });

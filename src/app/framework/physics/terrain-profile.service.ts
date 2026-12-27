@@ -1,31 +1,16 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { SurfaceInterval } from '../../data/models/physics.model';
 import {
-  SURFACE_CRR_MAP,
-  TRACKTYPE_MULTIPLIERS,
   WET_MUD_CRR_MULTIPLIER,
-  DEFAULT_SURFACE_CRR,
-  DEFAULT_TRACKTYPE_MULTIPLIER,
-  SINGLETRACK_CRR_PENALTY
+  computeSurfaceCrr,
+  computeWetAdjustedCrr,
+  isMudSusceptibleSurface
 } from '../../data/math/physics-constants';
 
 export type TrackPointTuple = [number, number, number, number, number];
+export { isMudSusceptibleSurface };
 
 const SMOOTHING_HALF_WINDOW_KM = 0.25; // 500 m centered moving average
-
-const MUD_SUSCEPTIBLE_SURFACES = new Set([
-  'dirt',
-  'ground',
-  'earth',
-  'clay',
-  'mud',
-  'grass',
-  'unpaved'
-]);
-
-export function isMudSusceptibleSurface(surface: string): boolean {
-  return MUD_SUSCEPTIBLE_SURFACES.has((surface || '').toLowerCase());
-}
 
 @Injectable({
   providedIn: 'root'
@@ -84,24 +69,7 @@ export class TerrainProfileService {
   }
 
   getCrr(surface: string, tracktype: string, roadClass: string): number {
-    const s = (surface || '').toLowerCase();
-    const baseCrr = Object.prototype.hasOwnProperty.call(SURFACE_CRR_MAP, s)
-      ? SURFACE_CRR_MAP[s]
-      : DEFAULT_SURFACE_CRR;
-
-    const tt = (tracktype || '').toLowerCase();
-    const ttMult = Object.prototype.hasOwnProperty.call(TRACKTYPE_MULTIPLIERS, tt)
-      ? TRACKTYPE_MULTIPLIERS[tt]
-      : DEFAULT_TRACKTYPE_MULTIPLIER;
-
-    let crr = baseCrr * ttMult;
-
-    const hw = (roadClass || '').toLowerCase();
-    if (hw === 'path' || hw === 'footway' || hw === 'bridleway') {
-      crr += SINGLETRACK_CRR_PENALTY;
-    }
-
-    return Math.round(crr * 10000) / 10000;
+    return computeSurfaceCrr(surface, tracktype, roadClass);
   }
 
   /**
@@ -117,14 +85,7 @@ export class TerrainProfileService {
     soilMoisture: number = 0
   ): number {
     const base = this.getCrr(surface, tracktype, roadClass);
-    const isWet =
-      (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
-      (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
-
-    if (isWet && isMudSusceptibleSurface(surface)) {
-      return Math.round(base * WET_MUD_CRR_MULTIPLIER * 10000) / 10000;
-    }
-    return base;
+    return computeWetAdjustedCrr(base, surface, rainMmH, soilMoisture);
   }
 
   calculateGrade(startEleM: number, endEleM: number, lengthMeters: number): number {

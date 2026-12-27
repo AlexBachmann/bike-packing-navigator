@@ -30,6 +30,7 @@ import {
   WeatherApiClientService,
 } from '../../system/weather/weather-api-client.service';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
+import { SmartPowerService, SmartWeatherLookup } from '../physics/smart-power.service';
 import { RouteDataService } from '../route/route-data.service';
 import { SettingsService } from '../settings/settings.service';
 import { ClimbWeatherService } from './climb-weather.service';
@@ -51,6 +52,7 @@ export class WeatherService implements OnDestroy {
   private readonly routeData = inject(RouteDataService);
   private readonly settings = inject(SettingsService);
   private readonly etaPhysics = inject(EtaPhysicsService);
+  private readonly smartPower = inject(SmartPowerService, { optional: true });
 
   readonly apiClient = inject(WeatherApiClientService);
   readonly cacheService = inject(WeatherCacheService);
@@ -76,12 +78,33 @@ export class WeatherService implements OnDestroy {
     routeKm: number,
     etaSeconds: number,
     travelBearingDeg: number,
-  ) => {
+  ) =>
+    this.buildPhysicsWeatherConditions(
+      routeKm,
+      Math.floor(Date.now() / 1000 + Math.max(0, etaSeconds)),
+      travelBearingDeg,
+    );
+
+  private readonly smartWeatherLookup: SmartWeatherLookup = (
+    routeKm: number,
+    timestampMs: number,
+    travelBearingDeg: number,
+  ) =>
+    this.buildPhysicsWeatherConditions(
+      routeKm,
+      Math.floor(timestampMs / 1000),
+      travelBearingDeg,
+    );
+
+  private buildPhysicsWeatherConditions(
+    routeKm: number,
+    arrivalUnixSec: number,
+    travelBearingDeg: number,
+  ) {
     if (this.segmentForecasts().length === 0 && !this.currentWeather()) {
       return null;
     }
-    const arrivalUnix = Math.floor(Date.now() / 1000 + Math.max(0, etaSeconds));
-    const cond = this.trailOutlook.getConditionsAtKmAndTimestamp(routeKm, arrivalUnix);
+    const cond = this.trailOutlook.getConditionsAtKmAndTimestamp(routeKm, arrivalUnixSec);
     const rel = calculateRelativeWind(
       travelBearingDeg,
       cond.windDirectionDeg,
@@ -93,11 +116,14 @@ export class WeatherService implements OnDestroy {
       soilMoisture: cond.soilMoisture,
       apparentTempC: cond.apparentTempC ?? cond.tempC,
     };
-  };
+  }
 
   constructor() {
     if (typeof this.etaPhysics?.registerWeatherLookup === 'function') {
       this.etaPhysics.registerWeatherLookup(this.weatherPhysicsLookup);
+    }
+    if (typeof this.smartPower?.registerWeatherLookup === 'function') {
+      this.smartPower.registerWeatherLookup(this.smartWeatherLookup);
     }
 
     effect(() => {
@@ -120,6 +146,9 @@ export class WeatherService implements OnDestroy {
   ngOnDestroy(): void {
     if (typeof this.etaPhysics?.registerWeatherLookup === 'function') {
       this.etaPhysics.registerWeatherLookup(null);
+    }
+    if (typeof this.smartPower?.registerWeatherLookup === 'function') {
+      this.smartPower.registerWeatherLookup(null);
     }
   }
 
@@ -296,6 +325,7 @@ export class WeatherService implements OnDestroy {
         rawClimbs,
       };
       this.cacheService.saveCachedWeather(cachedPayload);
+      this.smartPower?.recompute();
 
       this.isLoading.set(false);
       return true;

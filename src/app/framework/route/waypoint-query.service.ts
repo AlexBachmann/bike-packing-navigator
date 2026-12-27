@@ -6,6 +6,7 @@ import {
 } from '../../data/models/waypoint.model';
 import { formatDurationHours, KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
 import { evaluatePlaceOpenStatus } from '../../data/math/opening-hours';
+import { isPhysicsPaceMode } from '../../data/models/settings.model';
 import { RouteLoaderService } from './route-loader.service';
 import { SettingsService } from '../settings/settings.service';
 import { EtaPhysicsService } from '../physics/eta-physics.service';
@@ -27,7 +28,7 @@ export class WaypointQueryService {
     const all = this.loader.places();
     if (!all.length) return [];
 
-    const isPowerMode = this.settings.paceMode() === 'power';
+    const isPowerMode = isPhysicsPaceMode(this.settings.paceMode());
     const effectiveSpeed = Math.max(1.0, avgSpeedMph);
     const nowMs = Date.now();
 

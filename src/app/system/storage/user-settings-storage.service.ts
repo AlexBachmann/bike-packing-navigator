@@ -3,7 +3,8 @@ import {
   UserSettings,
   DEFAULT_USER_SETTINGS,
   MapRendererMode,
-  migrateNavigationTab
+  migrateNavigationTab,
+  parsePaceMode
 } from '../../data/models/settings.model';
 import { LocalStorageAdapter } from './local-storage.adapter';
 
@@ -75,8 +76,12 @@ export class UserSettingsStorageService {
         if (typeof parsed.riderPowerWatts === 'number' && !isNaN(parsed.riderPowerWatts)) {
           result.riderPowerWatts = Math.max(0, Math.min(800, Math.round(parsed.riderPowerWatts)));
         }
-        if (parsed.paceMode === 'power' || parsed.paceMode === 'speed') {
-          result.paceMode = parsed.paceMode;
+        const parsedPace = parsePaceMode(parsed.paceMode);
+        if (parsedPace) {
+          result.paceMode = parsedPace;
+        }
+        if (parsed.smartPowerWindowMinutes === 30 || parsed.smartPowerWindowMinutes === 60) {
+          result.smartPowerWindowMinutes = parsed.smartPowerWindowMinutes;
         }
         if (typeof parsed.climbSurgePercent === 'number' && !isNaN(parsed.climbSurgePercent)) {
           result.climbSurgePercent = Math.max(0, Math.min(100, Math.round(parsed.climbSurgePercent)));
