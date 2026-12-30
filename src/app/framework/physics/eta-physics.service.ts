@@ -419,6 +419,14 @@ export class EtaPhysicsService {
     if (this.settings.paceMode() === 'speed') {
       return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
     }
+    const km = Math.max(0, Number.isFinite(mile) ? mile * KM_PER_MILE : 0);
+    if (this.trackPoints().length >= 2) {
+      this.ensureCacheCovered(km, 0.25);
+      const segSpeed = this.findSegmentSpeedKmh(this.cachedSegments, km);
+      if (segSpeed !== null) {
+        return Math.max(1.0, Math.min(75.0, segSpeed));
+      }
+    }
     const maxMile = totalRouteMiles && totalRouteMiles > 0 ? totalRouteMiles : mile + 0.1;
     const lo = Math.max(0, mile - 0.025);
     const hi = Math.min(maxMile, Math.max(lo + 0.02, mile + 0.025));
@@ -444,22 +452,20 @@ export class EtaPhysicsService {
   ): number {
     const cleanWatts = Math.max(0, Number.isFinite(powerWatts) ? powerWatts : 150);
     const km = Math.max(0, Number.isFinite(mile) ? mile * KM_PER_MILE : 0);
+    const ptsLen = this.trackPoints().length;
+    if (ptsLen < 2) {
+      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
+    }
 
     if (
       isPhysicsPaceMode(this.settings.paceMode()) &&
-      Math.abs(cleanWatts - this.getSimulationPowerWatts()) < 0.5 &&
-      this.cachedSegments.length > 0 &&
-      this.cacheKey === this.buildCacheKey(this.cachedStartKm)
+      Math.abs(cleanWatts - this.getSimulationPowerWatts()) < 0.5
     ) {
+      this.ensureCacheCovered(km, 0.25);
       const fromMain = this.findSegmentSpeedKmh(this.cachedSegments, km);
       if (fromMain !== null) {
         return Math.max(1.0, Math.min(75.0, fromMain));
       }
-    }
-
-    const ptsLen = this.trackPoints().length;
-    if (ptsLen < 2) {
-      return Math.max(1.0, this.settings.avgSpeedMph()) * KM_PER_MILE;
     }
 
     const empKey =

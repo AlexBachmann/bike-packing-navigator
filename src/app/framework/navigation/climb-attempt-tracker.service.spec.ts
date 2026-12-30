@@ -174,6 +174,13 @@ describe('Framework ClimbAttemptTrackerService', () => {
     simTerrain.setSurfaceIntervals([[158, 175, 'track', 'gravel', 'grade2']]);
     simEta.invalidateCache();
 
+    // Verify matching power simulator speed equals predicted plan speed (no false speedup at 150W)
+    const speedAt150 = simEta.getPredictedSpeedAtMileWithPowerKmh(99.5, 150);
+    const predicted150 = simEta.getPredictedSpeedAtMileKmh(99.5);
+    const speedAt250 = simEta.getPredictedSpeedAtMileWithPowerKmh(99.5, 250);
+    expect(speedAt150).toBeCloseTo(predicted150, 2);
+    expect(speedAt250).toBeGreaterThan(speedAt150);
+
     const unsub = sim.onSimulatedStep((step) => {
       simTracker.onPositionUpdate({
         routeId: 'td',
