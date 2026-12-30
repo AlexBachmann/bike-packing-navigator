@@ -38,6 +38,7 @@ import { MILES_PER_KM } from '../../data/math/units';
             }
           </div>
           <p class="text-[10px] text-slate-400 mt-1">Manual target ({{ riderPowerWatts() }}W) with rig weight, terrain &amp; empirical calibration.</p>
+          <p class="text-[9px] font-mono text-emerald-300/80 mt-1">{{ fixedPowerCohortHint() }}</p>
         </button>
 
         <button
@@ -160,7 +161,7 @@ import { MILES_PER_KM } from '../../data/math/units';
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <label for="smart-fallback-power-input" class="text-slate-400">Fallback baseline (W):</label>
               <input
                 id="smart-fallback-power-input"
@@ -172,6 +173,7 @@ import { MILES_PER_KM } from '../../data/math/units';
                 (ngModelChange)="onFallbackPowerChange($event)"
                 class="w-20 bg-slate-950 border border-slate-800 rounded-md px-2 py-1 text-xs font-mono text-white focus:outline-none focus:border-violet-500"
               />
+              <span class="text-[9px] font-mono text-violet-300/80">{{ powerCohortHint() }}</span>
             </div>
             <button
               type="button"
@@ -304,7 +306,7 @@ import { MILES_PER_KM } from '../../data/math/units';
               </span>
             </div>
             <p class="text-[10px] text-slate-500 mt-1">
-              Enter your base walking speed while pushing your loaded bike on flat ground. The app automatically scales this down for you based on climb gradient (e.g. half speed at 20% grade), trail surface, and rig weight.
+              Enter your base walking speed while pushing your loaded bike on flat ground. The app automatically scales this down for you based on climb gradient (e.g. ~62% speed at 20% grade), trail surface, and rig weight.
             </p>
           </div>
         </div>
@@ -318,11 +320,11 @@ import { MILES_PER_KM } from '../../data/math/units';
 })
 export class SettingsPaceEtaComponent {
   readonly paceMode = input<PaceMode>('power');
-  readonly riderPowerWatts = input<number>(150);
-  readonly effectivePowerWatts = input<number>(150);
+  readonly riderPowerWatts = input<number>(100);
+  readonly effectivePowerWatts = input<number>(100);
   readonly smartPowerWindowMinutes = input<SmartPowerWindowMinutes>(60);
   readonly smartPowerEstimate = input<SmartPowerEstimate>({
-    watts: 150,
+    watts: 100,
     confidence: 'insufficient',
     usingFallback: true,
     windowMinutes: 60,
@@ -340,8 +342,8 @@ export class SettingsPaceEtaComponent {
   readonly distanceUnit = input<DistanceUnit>('miles');
 
   readonly climbSurgePercent = input<number>(10);
-  readonly climbSurgeWattsDelta = input<number>(15);
-  readonly maxClimbSurgePowerWatts = input<number>(165);
+  readonly climbSurgeWattsDelta = input<number>(10);
+  readonly maxClimbSurgePowerWatts = input<number>(110);
   readonly climbSurgeDurationMinutes = input<number>(10);
 
   readonly displayHikeBikeThreshold = input<number>(3.7);
@@ -359,12 +361,24 @@ export class SettingsPaceEtaComponent {
   readonly hikeBikeBaseSpeedChange = output<number>();
 
   readonly isPhysicsMode = computed(() => isPhysicsPaceMode(this.paceMode()));
+  readonly fixedPowerCohortHint = computed(() => this.classifyPowerCohort(this.riderPowerWatts()));
+  readonly powerCohortHint = computed(() => this.classifyPowerCohort(this.effectivePowerWatts()));
   readonly thresholdMph = computed(() =>
     (this.hikeBikeThresholdKmh() * MILES_PER_KM).toFixed(1)
   );
   readonly baseSpeedMph = computed(() =>
     (this.hikeBikeBaseSpeedKmh() * MILES_PER_KM).toFixed(1)
   );
+
+  private classifyPowerCohort(watts: number): string {
+    if (watts < 80) return 'Touring pace (~25d+ TD)';
+    if (watts <= 95) return 'Median finisher (P50 • ~21–24d TD)';
+    if (watts <= 115) return 'Strong finisher (P75–P90 • ~17–20d TD)';
+    if (watts <= 140) return 'Fast racer (Top 5% • ~14–16d TD)';
+    if (watts <= 175) return 'Elite winner pace (P99+ • ~11–13d TD)';
+    if (watts <= 210) return 'All-time record ceiling (~11d TD)';
+    return 'Single-climb / short-event pace (> multi-day human limit)';
+  }
 
   onSetPaceMode(mode: PaceMode): void {
     this.paceModeChange.emit(mode);

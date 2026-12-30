@@ -31,7 +31,7 @@
     "hab": {
       "hasHikeABike": true,
       "maxHabProbAll": 47.6,
-      "maxHabProbFast": 26.4,
+      "maxHabProbFast": 29.1,
       "habFloorKmh": 4.56,
       "habStartKm": 4007.0,
       "habEndKm": 4008.0
@@ -930,52 +930,41 @@
     ]
   ],
   "empirical": {
-    "validAttempts": 254,
-    "durationSecP10": 2231,
+    "validAttempts": 238,
+    "durationSecP10": 2235,
     "durationSecP50": 3114,
-    "durationSecP90": 5491,
-    "singlespeedP50Sec": 3564,
-    "midClimbStopPct": 15.4,
+    "durationSecP90": 5309,
+    "singlespeedP50Sec": 3321,
+    "midClimbStopPct": 14.7,
     "arrivalHourHistogram": [
       5,
       2,
       1,
-      1,
+      0,
       1,
       0,
       5,
-      12,
-      23,
+      11,
+      21,
       15,
-      19,
+      16,
+      11,
+      15,
+      15,
       11,
       16,
-      17,
-      11,
+      13,
       16,
-      14,
-      16,
-      22,
-      15,
+      21,
+      13,
       8,
       11,
-      7,
-      6
+      6,
+      5
     ],
     "leaderboard": [
       {
         "rank": 1,
-        "name": "Raymond Schroeder",
-        "slug": "Raymond_Schroeder",
-        "year": 2024,
-        "category": "Grand Depart Men Southbound",
-        "durationSec": 536,
-        "avgSpeedKmh": 33.29,
-        "vamMetersPerHour": 1918,
-        "uncertaintySec": 1200
-      },
-      {
-        "rank": 2,
         "name": "Nicolas Virag",
         "slug": "Nicolas_Virag",
         "year": 2026,
@@ -986,7 +975,7 @@
         "uncertaintySec": 300
       },
       {
-        "rank": 3,
+        "rank": 2,
         "name": "Mikko Kainu",
         "slug": "Mikko_Kainu",
         "year": 2026,
@@ -997,7 +986,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 4,
+        "rank": 3,
         "name": "Ethan Stewart",
         "slug": "Ethan_Stewart",
         "year": 2024,
@@ -1008,7 +997,7 @@
         "uncertaintySec": 1026
       },
       {
-        "rank": 5,
+        "rank": 4,
         "name": "Brian Elander",
         "slug": "Brian_Elander",
         "year": 2026,
@@ -1019,7 +1008,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 6,
+        "rank": 5,
         "name": "Cade Reichenberger",
         "slug": "Cade_Reichenberger",
         "year": 2024,
@@ -1030,7 +1019,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 7,
+        "rank": 6,
         "name": "Cruz Blue",
         "slug": "Cruz_Blue",
         "year": 2026,
@@ -1041,7 +1030,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 8,
+        "rank": 7,
         "name": "Tim Tait",
         "slug": "Tim_Tait",
         "year": 2026,
@@ -1052,7 +1041,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 9,
+        "rank": 8,
         "name": "Daniel Perotti",
         "slug": "Daniel_Perotti",
         "year": 2026,
@@ -1063,7 +1052,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 10,
+        "rank": 9,
         "name": "Rob Peters",
         "slug": "Rob_Peters",
         "year": 2019,
@@ -1074,7 +1063,7 @@
         "uncertaintySec": 900
       },
       {
-        "rank": 11,
+        "rank": 10,
         "name": "Tero Niemel  ",
         "slug": "Tero_Niemel__",
         "year": 2024,
@@ -1085,7 +1074,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 12,
+        "rank": 11,
         "name": "Dries Van Der Kleij",
         "slug": "Dries_Van_Der_Kleij",
         "year": 2026,
@@ -1096,7 +1085,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 13,
+        "rank": 12,
         "name": "Brandon Lee",
         "slug": "Brandon_Lee",
         "year": 2024,
@@ -1107,7 +1096,7 @@
         "uncertaintySec": 622
       },
       {
-        "rank": 14,
+        "rank": 13,
         "name": "Aaron Hall",
         "slug": "Aaron_Hall",
         "year": 2024,
@@ -1118,7 +1107,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 15,
+        "rank": 14,
         "name": "Felix Laberge",
         "slug": "Felix_Laberge",
         "year": 2024,
@@ -1129,18 +1118,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 16,
-        "name": "Hanoch Redlich",
-        "slug": "Hanoch_Redlich",
-        "year": 2023,
-        "category": "Grand Depart Men Southbound Veteran",
-        "durationSec": 2102,
-        "avgSpeedKmh": 8.49,
-        "vamMetersPerHour": 489,
-        "uncertaintySec": 1222
-      },
-      {
-        "rank": 17,
+        "rank": 15,
         "name": "Kane Thornburrow",
         "slug": "Kane_Thornburrow",
         "year": 2026,
@@ -1151,7 +1129,7 @@
         "uncertaintySec": 1193
       },
       {
-        "rank": 18,
+        "rank": 16,
         "name": "Chase Willie",
         "slug": "Chase_Willie",
         "year": 2026,
@@ -1162,7 +1140,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 19,
+        "rank": 17,
         "name": "Meaghan Hackinen",
         "slug": "Meaghan_Hackinen",
         "year": 2026,
@@ -1173,7 +1151,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 20,
+        "rank": 18,
         "name": "Zachary Del Greco",
         "slug": "Zachary_Del_Greco",
         "year": 2024,
@@ -1184,7 +1162,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 21,
+        "rank": 19,
         "name": "Frijole Rippers",
         "slug": "Frijole_Rippers",
         "year": 2024,
@@ -1195,7 +1173,7 @@
         "uncertaintySec": 584
       },
       {
-        "rank": 22,
+        "rank": 20,
         "name": "Matthew Griggs",
         "slug": "Matthew_Griggs",
         "year": 2016,
@@ -1206,7 +1184,7 @@
         "uncertaintySec": 878
       },
       {
-        "rank": 23,
+        "rank": 21,
         "name": "Yossi Baruch",
         "slug": "Yossi_Baruch",
         "year": 2026,
@@ -1217,7 +1195,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 24,
+        "rank": 22,
         "name": "Aidan Lampe",
         "slug": "Aidan_Lampe",
         "year": 2024,
@@ -1228,7 +1206,7 @@
         "uncertaintySec": 617
       },
       {
-        "rank": 25,
+        "rank": 23,
         "name": "Miles Morris",
         "slug": "Miles_Morris",
         "year": 2026,
@@ -1239,7 +1217,7 @@
         "uncertaintySec": 622
       },
       {
-        "rank": 26,
+        "rank": 24,
         "name": "Peter Kraft Jr",
         "slug": "Peter_Kraft_Jr",
         "year": 2023,
@@ -1250,7 +1228,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 27,
+        "rank": 25,
         "name": "Lubos Seidl",
         "slug": "Lubos_Seidl",
         "year": 2023,
@@ -1261,7 +1239,7 @@
         "uncertaintySec": 653
       },
       {
-        "rank": 28,
+        "rank": 26,
         "name": "Dylan Disarro",
         "slug": "Dylan_Disarro",
         "year": 2024,
@@ -1272,7 +1250,7 @@
         "uncertaintySec": 360
       },
       {
-        "rank": 29,
+        "rank": 27,
         "name": "Ben Cornett",
         "slug": "Ben_Cornett",
         "year": 2024,
@@ -1283,7 +1261,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 30,
+        "rank": 28,
         "name": "Michael Hegetschweiler",
         "slug": "Michael_Hegetschweiler",
         "year": 2024,
@@ -1294,7 +1272,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 31,
+        "rank": 29,
         "name": "Matthew Bohn",
         "slug": "Matthew_Bohn",
         "year": 2017,
@@ -1305,7 +1283,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 32,
+        "rank": 30,
         "name": "Lieven Schroyen",
         "slug": "Lieven_Schroyen",
         "year": 2024,
@@ -1316,7 +1294,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 33,
+        "rank": 31,
         "name": "Ethan Haney",
         "slug": "Ethan_Haney",
         "year": 2026,
@@ -1327,7 +1305,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 34,
+        "rank": 32,
         "name": "Zachary Stirling",
         "slug": "Zachary_Stirling",
         "year": 2024,
@@ -1338,7 +1316,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 35,
+        "rank": 33,
         "name": "Ana Jager",
         "slug": "Ana_Jager",
         "year": 2024,
@@ -1349,7 +1327,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 36,
+        "rank": 34,
         "name": "Meaghan Hackinen",
         "slug": "Meaghan_Hackinen",
         "year": 2024,
@@ -1360,7 +1338,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 37,
+        "rank": 35,
         "name": "Warrick Heald",
         "slug": "Warrick_Heald",
         "year": 2024,
@@ -1371,7 +1349,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 38,
+        "rank": 36,
         "name": "Mark Thompson",
         "slug": "Mark_Thompson",
         "year": 2024,
@@ -1382,7 +1360,7 @@
         "uncertaintySec": 652
       },
       {
-        "rank": 39,
+        "rank": 37,
         "name": "Justin Hettinga",
         "slug": "Justin_Hettinga",
         "year": 2023,
@@ -1393,18 +1371,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 40,
-        "name": "James Mcintosh",
-        "slug": "James_Mcintosh",
-        "year": 2024,
-        "category": "Grand Depart Men Southbound",
-        "durationSec": 2359,
-        "avgSpeedKmh": 7.56,
-        "vamMetersPerHour": 436,
-        "uncertaintySec": 1192
-      },
-      {
-        "rank": 41,
+        "rank": 38,
         "name": "Torin Lackmann",
         "slug": "Torin_Lackmann",
         "year": 2026,
@@ -1415,18 +1382,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 42,
-        "name": "Joe Nation",
-        "slug": "Joe_Nation",
-        "year": 2023,
-        "category": "Grand Depart Men Southbound Rookie",
-        "durationSec": 2377,
-        "avgSpeedKmh": 7.51,
-        "vamMetersPerHour": 432,
-        "uncertaintySec": 1344
-      },
-      {
-        "rank": 43,
+        "rank": 39,
         "name": "Cyrus Desmarais",
         "slug": "Cyrus_Desmarais",
         "year": 2023,
@@ -1437,7 +1393,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 44,
+        "rank": 40,
         "name": "Noah Bodewes",
         "slug": "Noah_Bodewes",
         "year": 2024,
@@ -1448,7 +1404,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 45,
+        "rank": 41,
         "name": "Rich Baty",
         "slug": "Rich_Baty",
         "year": 2023,
@@ -1459,7 +1415,7 @@
         "uncertaintySec": 916
       },
       {
-        "rank": 46,
+        "rank": 42,
         "name": "Tom Kavanaugh",
         "slug": "Tom_Kavanaugh",
         "year": 2024,
@@ -1470,7 +1426,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 47,
+        "rank": 43,
         "name": "Michelangelo Pacifico Michelangelo",
         "slug": "Michelangelo_Pacifico_Michelangelo",
         "year": 2024,
@@ -1481,7 +1437,7 @@
         "uncertaintySec": 792
       },
       {
-        "rank": 48,
+        "rank": 44,
         "name": "Matej Karasek",
         "slug": "Matej_Karasek",
         "year": 2018,
@@ -1492,7 +1448,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 49,
+        "rank": 45,
         "name": "Ivo Baculik",
         "slug": "Ivo_Baculik",
         "year": 2026,
@@ -1503,7 +1459,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 50,
+        "rank": 46,
         "name": "Darryl Carpenter",
         "slug": "Darryl_Carpenter",
         "year": 2023,
@@ -1514,7 +1470,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 51,
+        "rank": 47,
         "name": "Romain Wartel",
         "slug": "Romain_Wartel",
         "year": 2023,
@@ -1525,7 +1481,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 52,
+        "rank": 48,
         "name": "Spencer Mccullough",
         "slug": "Spencer_Mccullough",
         "year": 2026,
@@ -1536,7 +1492,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 53,
+        "rank": 49,
         "name": "Tomas Fabian",
         "slug": "Tomas_Fabian",
         "year": 2024,
@@ -1547,7 +1503,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 54,
+        "rank": 50,
         "name": "Nate Stillwagon",
         "slug": "Nate_Stillwagon",
         "year": 2019,
@@ -1558,7 +1514,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 55,
+        "rank": 51,
         "name": "Jesse Crocker",
         "slug": "Jesse_Crocker",
         "year": 2018,
@@ -1569,7 +1525,7 @@
         "uncertaintySec": 870
       },
       {
-        "rank": 56,
+        "rank": 52,
         "name": "Kevin Burrell",
         "slug": "Kevin_Burrell",
         "year": 2024,
@@ -1580,7 +1536,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 57,
+        "rank": 53,
         "name": "Greg Edwards",
         "slug": "Greg_Edwards",
         "year": 2023,
@@ -1591,7 +1547,7 @@
         "uncertaintySec": 578
       },
       {
-        "rank": 58,
+        "rank": 54,
         "name": "Brian Tuffs",
         "slug": "Brian_Tuffs",
         "year": 2026,
@@ -1602,7 +1558,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 59,
+        "rank": 55,
         "name": "Krzysztof Jaworowski",
         "slug": "Krzysztof_Jaworowski",
         "year": 2026,
@@ -1613,7 +1569,7 @@
         "uncertaintySec": 899
       },
       {
-        "rank": 60,
+        "rank": 56,
         "name": "Daniel Krisher",
         "slug": "Daniel_Krisher",
         "year": 2026,
@@ -1624,7 +1580,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 61,
+        "rank": 57,
         "name": "Justin Smith",
         "slug": "Justin_Smith",
         "year": 2023,
@@ -1635,7 +1591,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 62,
+        "rank": 58,
         "name": "Brendan Heinig",
         "slug": "Brendan_Heinig",
         "year": 2021,
@@ -1646,7 +1602,7 @@
         "uncertaintySec": 1196
       },
       {
-        "rank": 63,
+        "rank": 59,
         "name": "Nicholas Vitale",
         "slug": "Nicholas_Vitale",
         "year": 2026,
@@ -1657,7 +1613,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 64,
+        "rank": 60,
         "name": "Cory Mchale",
         "slug": "Cory_Mchale",
         "year": 2026,
@@ -1668,18 +1624,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 65,
-        "name": "Jeff Sapp",
-        "slug": "Jeff_Sapp",
-        "year": 2024,
-        "category": "Independent Time Trial Men Southbound",
-        "durationSec": 2610,
-        "avgSpeedKmh": 6.84,
-        "vamMetersPerHour": 394,
-        "uncertaintySec": 912
-      },
-      {
-        "rank": 66,
+        "rank": 61,
         "name": "John Orosz",
         "slug": "John_Orosz",
         "year": 2026,
@@ -1690,7 +1635,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 67,
+        "rank": 62,
         "name": "Zachry Mccandless",
         "slug": "Zachry_Mccandless",
         "year": 2023,
@@ -1701,7 +1646,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 68,
+        "rank": 63,
         "name": "John Wampole",
         "slug": "John_Wampole",
         "year": 2024,
@@ -1712,7 +1657,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 69,
+        "rank": 64,
         "name": "Xavier Chiriboga  the Farmer  ",
         "slug": "Xavier_Chiriboga__the_Farmer__",
         "year": 2026,
@@ -1723,7 +1668,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 70,
+        "rank": 65,
         "name": "Dylan Taylor",
         "slug": "Dylan_Taylor",
         "year": 2026,
@@ -1734,7 +1679,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 71,
+        "rank": 66,
         "name": "Brook Smith",
         "slug": "Brook_Smith",
         "year": 2023,
@@ -1745,7 +1690,7 @@
         "uncertaintySec": 615
       },
       {
-        "rank": 72,
+        "rank": 67,
         "name": "Glen Archer",
         "slug": "Glen_Archer",
         "year": 2026,
@@ -1756,7 +1701,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 73,
+        "rank": 68,
         "name": "Daniel Nickel",
         "slug": "Daniel_Nickel",
         "year": 2023,
@@ -1767,18 +1712,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 74,
-        "name": "Justin Dubois",
-        "slug": "Justin_Dubois",
-        "year": 2018,
-        "category": "Grand Depart Men Southbound",
-        "durationSec": 2658,
-        "avgSpeedKmh": 6.71,
-        "vamMetersPerHour": 387,
-        "uncertaintySec": 906
-      },
-      {
-        "rank": 75,
+        "rank": 69,
         "name": "Max Bloomfield",
         "slug": "Max_Bloomfield",
         "year": 2019,
@@ -1789,7 +1723,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 76,
+        "rank": 70,
         "name": "David Grosshans",
         "slug": "David_Grosshans",
         "year": 2026,
@@ -1800,7 +1734,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 77,
+        "rank": 71,
         "name": "Steve Briley",
         "slug": "Steve_Briley",
         "year": 2023,
@@ -1811,7 +1745,7 @@
         "uncertaintySec": 1200
       },
       {
-        "rank": 78,
+        "rank": 72,
         "name": "Joss Ridley",
         "slug": "Joss_Ridley",
         "year": 2024,
@@ -1822,7 +1756,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 79,
+        "rank": 73,
         "name": "Brad Burgtorf",
         "slug": "Brad_Burgtorf",
         "year": 2023,
@@ -1833,7 +1767,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 80,
+        "rank": 74,
         "name": "Patryk Betcher",
         "slug": "Patryk_Betcher",
         "year": 2026,
@@ -1844,7 +1778,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 81,
+        "rank": 75,
         "name": "Ulrich Bartholmoes",
         "slug": "Ulrich_Bartholmoes",
         "year": 2023,
@@ -1855,7 +1789,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 82,
+        "rank": 76,
         "name": "Jared Linzmeier",
         "slug": "Jared_Linzmeier",
         "year": 2023,
@@ -1866,7 +1800,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 83,
+        "rank": 77,
         "name": "Marie soleil Blais",
         "slug": "Marie_soleil_Blais",
         "year": 2024,
@@ -1877,7 +1811,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 84,
+        "rank": 78,
         "name": "Robert Wozniak",
         "slug": "Robert_Wozniak",
         "year": 2026,
@@ -1888,7 +1822,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 85,
+        "rank": 79,
         "name": "Angus Young",
         "slug": "Angus_Young",
         "year": 2026,
@@ -1899,7 +1833,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 86,
+        "rank": 80,
         "name": "Rob Maple",
         "slug": "Rob_Maple",
         "year": 2024,
@@ -1910,7 +1844,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 87,
+        "rank": 81,
         "name": "Daniel Baumann",
         "slug": "Daniel_Baumann",
         "year": 2026,
@@ -1921,7 +1855,7 @@
         "uncertaintySec": 608
       },
       {
-        "rank": 88,
+        "rank": 82,
         "name": "Katya Rakhmatulina",
         "slug": "Katya_Rakhmatulina",
         "year": 2023,
@@ -1932,7 +1866,7 @@
         "uncertaintySec": 608
       },
       {
-        "rank": 89,
+        "rank": 83,
         "name": "Jerry Seager",
         "slug": "Jerry_Seager",
         "year": 2026,
@@ -1943,7 +1877,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 90,
+        "rank": 84,
         "name": "Mojo Davidson",
         "slug": "Mojo_Davidson",
         "year": 2026,
@@ -1954,7 +1888,7 @@
         "uncertaintySec": 748
       },
       {
-        "rank": 91,
+        "rank": 85,
         "name": "Justinas Leveika",
         "slug": "Justinas_Leveika",
         "year": 2023,
@@ -1965,7 +1899,7 @@
         "uncertaintySec": 605
       },
       {
-        "rank": 92,
+        "rank": 86,
         "name": "Erik Larson",
         "slug": "Erik_Larson",
         "year": 2023,
@@ -1976,7 +1910,7 @@
         "uncertaintySec": 615
       },
       {
-        "rank": 93,
+        "rank": 87,
         "name": "Sebastian Stoll",
         "slug": "Sebastian_Stoll",
         "year": 2026,
@@ -1987,7 +1921,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 94,
+        "rank": 88,
         "name": "Alex Howes",
         "slug": "Alex_Howes",
         "year": 2023,
@@ -1998,7 +1932,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 95,
+        "rank": 89,
         "name": "Thomas Bailly",
         "slug": "Thomas_Bailly",
         "year": 2026,
@@ -2009,18 +1943,7 @@
         "uncertaintySec": 608
       },
       {
-        "rank": 96,
-        "name": "Adam Carlson",
-        "slug": "Adam_Carlson",
-        "year": 2024,
-        "category": "Grand Depart Men Southbound",
-        "durationSec": 2855,
-        "avgSpeedKmh": 6.25,
-        "vamMetersPerHour": 360,
-        "uncertaintySec": 980
-      },
-      {
-        "rank": 97,
+        "rank": 90,
         "name": "Rachel Pageau",
         "slug": "Rachel_Pageau",
         "year": 2026,
@@ -2031,7 +1954,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 98,
+        "rank": 91,
         "name": "Cary Hayes",
         "slug": "Cary_Hayes",
         "year": 2026,
@@ -2042,7 +1965,7 @@
         "uncertaintySec": 900
       },
       {
-        "rank": 99,
+        "rank": 92,
         "name": "Laurens Ten Dam",
         "slug": "Laurens_Ten_Dam",
         "year": 2026,
@@ -2053,7 +1976,7 @@
         "uncertaintySec": 892
       },
       {
-        "rank": 100,
+        "rank": 93,
         "name": "Johnny Price",
         "slug": "Johnny_Price",
         "year": 2024,
@@ -2062,9 +1985,86 @@
         "avgSpeedKmh": 6.19,
         "vamMetersPerHour": 356,
         "uncertaintySec": 608
+      },
+      {
+        "rank": 94,
+        "name": "Jonathan Seeley",
+        "slug": "Jonathan_Seeley",
+        "year": 2026,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 2887,
+        "avgSpeedKmh": 6.18,
+        "vamMetersPerHour": 356,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 95,
+        "name": "Sarah Konefal",
+        "slug": "Sarah_Konefal",
+        "year": 2026,
+        "category": "Grand Depart Women Southbound",
+        "durationSec": 2901,
+        "avgSpeedKmh": 6.15,
+        "vamMetersPerHour": 354,
+        "uncertaintySec": 728
+      },
+      {
+        "rank": 96,
+        "name": "David Wall",
+        "slug": "David_Wall",
+        "year": 2024,
+        "category": "Grand Depart Men Southbound",
+        "durationSec": 2918,
+        "avgSpeedKmh": 6.12,
+        "vamMetersPerHour": 352,
+        "uncertaintySec": 360
+      },
+      {
+        "rank": 97,
+        "name": "Felix Laberge",
+        "slug": "Felix_Laberge",
+        "year": 2026,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 2933,
+        "avgSpeedKmh": 6.08,
+        "vamMetersPerHour": 351,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 98,
+        "name": "Jake Colantonio",
+        "slug": "Jake_Colantonio",
+        "year": 2024,
+        "category": "Grand Depart Men Singlespeed Southbound",
+        "durationSec": 2956,
+        "avgSpeedKmh": 6.04,
+        "vamMetersPerHour": 348,
+        "uncertaintySec": 898
+      },
+      {
+        "rank": 99,
+        "name": "Marie soleil Blais",
+        "slug": "Marie_soleil_Blais",
+        "year": 2023,
+        "category": "Grand Depart Women Southbound Rookie",
+        "durationSec": 2967,
+        "avgSpeedKmh": 6.01,
+        "vamMetersPerHour": 346,
+        "uncertaintySec": 600
+      },
+      {
+        "rank": 100,
+        "name": "Kyle Peterson",
+        "slug": "Kyle_Peterson",
+        "year": 2023,
+        "category": "Grand Depart Men Singlespeed Southbound Rookie",
+        "durationSec": 2983,
+        "avgSpeedKmh": 5.98,
+        "vamMetersPerHour": 345,
+        "uncertaintySec": 608
       }
     ],
-    "sampleRiders": 1511,
+    "sampleRiders": 1502,
     "yearsCovered": [
       2016,
       2026

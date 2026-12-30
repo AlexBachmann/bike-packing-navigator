@@ -22,6 +22,14 @@ from .segmentation import MovingInterval
 REFERENCE_MASS_KG = 90.0
 GRADE_BUCKETS = [-10.0, -7.0, -5.0, -3.0, -1.5, 0.0, 1.5, 3.0, 5.0, 7.0, 9.0, 12.0, 15.0]
 ALTITUDE_BUCKETS = [1000, 1500, 2000, 2500, 3000, 3500]
+ALTITUDE_PHYSIOLOGICAL_PRIORS: Dict[int, Tuple[float, float]] = {
+    1000: (1.00, 1.00),
+    1500: (1.00, 1.00),
+    2000: (0.96, 0.98),
+    2500: (0.90, 0.95),
+    3000: (0.84, 0.91),
+    3500: (0.77, 0.86),
+}
 
 
 @dataclass
@@ -139,6 +147,31 @@ def _interp_effort(curve: Dict[float, float], grade_pct: float) -> float:
     return curve[x0] + t * (curve[x1] - curve[x0])
 
 
+def _interp_altitude(alt_table: Sequence[Dict[str, Any]], ele_m: float, day_num: float) -> float:
+    if not alt_table:
+        return 1.0
+    xs = [float(row["elevationM"]) for row in alt_table]
+    fresh_ys = [float(row["freshMultiplier"]) for row in alt_table]
+    accl_ys = [float(row["acclimatizedMultiplier"]) for row in alt_table]
+
+    def _lerp(ys: List[float]) -> float:
+        if ele_m <= xs[0]:
+            return ys[0]
+        if ele_m >= xs[-1]:
+            return ys[-1]
+        i = bisect.bisect_right(xs, ele_m) - 1
+        dx = xs[i + 1] - xs[i]
+        if dx <= 1e-9:
+            return ys[i]
+        t = (ele_m - xs[i]) / dx
+        return ys[i] + t * (ys[i + 1] - ys[i])
+
+    fresh = _lerp(fresh_ys)
+    accl = _lerp(accl_ys)
+    accl_blend = max(0.0, min(1.0, (float(day_num) - 3.0) / 7.0))
+    return max(0.60, min(1.05, fresh + accl_blend * (accl - fresh)))
+
+
 def fit_empirical_physics(
     bins: List[RouteBin],
     all_intervals: Sequence[MovingInterval],
@@ -168,7 +201,8 @@ def fit_empirical_physics(
             150.0,
         )
 
-    # 1. Estimate per-rider baseline power P_base(r) on flat, smooth reference intervals
+    # 1. Estimate per-rider baseline power P_base(r) on sustained moving non-descending intervals
+    # Exclude negative grades (< -0.5%) and slow HAB steps (< 6 km/h) so P_base reflects moving output
     rider_strict_p: Dict[str, List[float]] = defaultdict(list)
     rider_loose_p: Dict[str, List[float]] = defaultdict(list)
     rider_all_p: Dict[str, List[float]] = defaultdict(list)
@@ -184,13 +218,13 @@ def fit_empirical_physics(
         )
         if p_obs <= 0.0:
             continue
-        if abs(g) <= 0.015 and b.osm_crr <= 0.012:
+        if -0.005 <= g <= 0.015 and b.osm_crr <= 0.014 and iv.dt_sec <= 900.0 and iv.speed_kmh >= 6.0:
             if iv.day_num <= 5:
                 rider_strict_p[iv.rider_slug].append(p_obs)
             rider_loose_p[iv.rider_slug].append(p_obs)
-        elif abs(g) <= 0.025 and b.osm_crr <= 0.020:
+        elif -0.005 <= g <= 0.025 and b.osm_crr <= 0.020 and iv.dt_sec <= 1200.0 and iv.speed_kmh >= 6.0:
             rider_loose_p[iv.rider_slug].append(p_obs)
-        if abs(g) <= 0.03:
+        if -0.005 <= g <= 0.04 and iv.speed_kmh >= 5.0:
             rider_all_p[iv.rider_slug].append(p_obs)
 
     rider_p_base: Dict[str, float] = {}
@@ -229,10 +263,10 @@ def fit_empirical_physics(
                 ],
             }
 
-    # 2. Fit effort-by-grade curve on clean firm segments (day <= 5, osm_crr <= 0.015)
+    # 2. Fit effort-by-grade curve on clean firm segments (day <= 5, dt <= 900s, osm_crr <= 0.016)
     grade_ratios: Dict[float, List[float]] = defaultdict(list)
     for iv in all_intervals:
-        if iv.day_num > 5 or iv.dt_sec > 1200.0 or iv.is_night:
+        if iv.day_num > 5 or iv.dt_sec > 900.0 or iv.is_night:
             continue
         p_base = rider_p_base.get(iv.rider_slug)
         if not p_base:
@@ -241,11 +275,13 @@ def fit_empirical_physics(
         if k < 0 or k >= n_bins:
             continue
         b = bins[k]
-        if b.osm_crr > 0.015:
+        if b.osm_crr > 0.016:
             continue
         g = b.grade_sb if iv.direction == "SB" else -b.grade_sb
         g_pct = g * 100.0
         if g_pct < -12.0 or g_pct > 18.0:
+            continue
+        if g > 0.0 and iv.speed_kmh < 6.0:
             continue
         p_obs = power_needed_for_speed(
             iv.speed_kmh, g, b.osm_crr, REFERENCE_MASS_KG, elevation_meters=b.avg_ele_m
@@ -267,11 +303,13 @@ def fit_empirical_physics(
                 if k < 0 or k >= n_bins:
                     continue
                 b = bins[k]
-                if b.osm_crr > 0.030:
+                if b.osm_crr > 0.028:
                     continue
                 g = b.grade_sb if iv.direction == "SB" else -b.grade_sb
                 g_pct = g * 100.0
                 if _nearest_grade_bucket(g_pct) != bkt:
+                    continue
+                if g > 0.0 and iv.speed_kmh < 6.0:
                     continue
                 p_obs = power_needed_for_speed(
                     iv.speed_kmh, g, b.osm_crr, REFERENCE_MASS_KG, elevation_meters=b.avg_ele_m
@@ -280,28 +318,108 @@ def fit_empirical_physics(
                 if 0.0 <= ratio <= 3.0:
                     grade_ratios[bkt].append(ratio)
 
-    zero_ref = float(np.median(grade_ratios[0.0])) if grade_ratios[0.0] else 1.0
-    if zero_ref <= 0.1:
-        zero_ref = 1.0
-
     effort_curve_map: Dict[float, float] = {}
     effort_by_grade: List[Dict[str, Any]] = []
+    prev_pos_mult = 1.00
     for bkt in GRADE_BUCKETS:
         vals = grade_ratios[bkt]
-        if vals:
-            mult = max(0.10, min(1.45, float(np.median(vals)) / zero_ref))
-        elif bkt < 0:
-            mult = 0.50
-        elif bkt == 0:
+        if bkt == 0.0:
             mult = 1.00
+        elif vals:
+            raw = float(np.median(vals))
+            if bkt <= -5.0:
+                mult = max(0.25, min(0.65, raw))
+            elif bkt < 0.0:
+                mult = max(0.45, min(0.90, raw))
+            else:
+                mult = max(1.00, min(1.35, raw))
+                mult = max(prev_pos_mult, mult)
+                prev_pos_mult = mult
+        elif bkt <= -5.0:
+            mult = 0.30
+        elif bkt < 0.0:
+            mult = 0.55
         else:
-            mult = 1.10
+            mult = prev_pos_mult
         effort_curve_map[bkt] = mult
         effort_by_grade.append(
             {
                 "gradePct": bkt,
                 "powerMultiplier": round(mult, 3),
                 "sampleCount": len(vals),
+            }
+        )
+
+    # 2b. Fit power-domain altitudeFactor anchored to Fulco/Bassett physiological priors
+    # BEFORE solve_empirical_crr so empirical Crr and altitude hypoxia never double-count.
+    alt_fresh_p: Dict[int, List[float]] = defaultdict(list)
+    alt_accl_p: Dict[int, List[float]] = defaultdict(list)
+    for iv in all_intervals:
+        if iv.is_night:
+            continue
+        p_base = rider_p_base.get(iv.rider_slug)
+        if not p_base:
+            continue
+        k = int(iv.mid_s_km / bin_size_km)
+        if k < 0 or k >= n_bins:
+            continue
+        b = bins[k]
+        if b.osm_crr > 0.016:
+            continue
+        g = b.grade_sb if iv.direction == "SB" else -b.grade_sb
+        if g < 0.01:
+            continue
+        eff_mult = _interp_effort(effort_curve_map, g * 100.0)
+        p_obs = power_needed_for_speed(
+            iv.speed_kmh, g, b.osm_crr, REFERENCE_MASS_KG, elevation_meters=b.avg_ele_m
+        )
+        p_ratio = p_obs / max(20.0, p_base * eff_mult)
+        if not (0.2 <= p_ratio <= 2.2):
+            continue
+        alt_bkt = min(ALTITUDE_BUCKETS, key=lambda a: abs(a - b.avg_ele_m))
+        if iv.day_num <= 5:
+            alt_fresh_p[alt_bkt].append(p_ratio)
+        elif iv.day_num >= 8:
+            alt_accl_p[alt_bkt].append(p_ratio)
+
+    fresh_ref_vals = alt_fresh_p[1000] + alt_fresh_p[1500]
+    accl_ref_vals = alt_accl_p[1000] + alt_accl_p[1500]
+    fresh_ref_p = max(0.3, float(np.median(fresh_ref_vals))) if len(fresh_ref_vals) >= 15 else 1.0
+    accl_ref_p = max(0.3, float(np.median(accl_ref_vals))) if len(accl_ref_vals) >= 15 else fresh_ref_p
+
+    altitude_factor: List[Dict[str, Any]] = []
+    prev_f = 1.0
+    prev_a = 1.0
+    for alt in ALTITUDE_BUCKETS:
+        prior_f, prior_a = ALTITUDE_PHYSIOLOGICAL_PRIORS[alt]
+        if alt <= 1500:
+            f_mult = 1.0
+            a_mult = 1.0
+        else:
+            fv = alt_fresh_p[alt]
+            av = alt_accl_p[alt]
+            if len(fv) >= 20:
+                emp_f = float(np.median(fv)) / fresh_ref_p
+                f_mult = 0.5 * prior_f + 0.5 * emp_f
+            else:
+                f_mult = prior_f
+            if len(av) >= 20:
+                emp_a = float(np.median(av)) / accl_ref_p
+                a_mult = 0.5 * prior_a + 0.5 * emp_a
+            else:
+                a_mult = prior_a
+            f_mult = max(prior_f - 0.05, min(prior_f + 0.05, f_mult))
+            a_mult = max(prior_a - 0.05, min(prior_a + 0.05, a_mult))
+            f_mult = min(prev_f, f_mult)
+            a_mult = min(prev_a, a_mult)
+            a_mult = max(f_mult, a_mult)
+        prev_f = f_mult
+        prev_a = a_mult
+        altitude_factor.append(
+            {
+                "elevationM": alt,
+                "freshMultiplier": round(f_mult, 3),
+                "acclimatizedMultiplier": round(a_mult, 3),
             }
         )
 
@@ -318,8 +436,6 @@ def fit_empirical_physics(
     bin_desc_speeds: List[List[float]] = [[] for _ in range(n_bins)]
 
     fatigue_ratios: Dict[int, List[float]] = defaultdict(list)
-    alt_fresh: Dict[int, List[float]] = defaultdict(list)
-    alt_accl: Dict[int, List[float]] = defaultdict(list)
     night_day_buckets: Dict[str, List[float]] = defaultdict(list)
     night_dark_buckets: Dict[str, List[float]] = defaultdict(list)
 
@@ -342,22 +458,21 @@ def fit_empirical_physics(
         b_mid = bins[mid_k]
         g_mid = b_mid.grade_sb if iv.direction == "SB" else -b_mid.grade_sb
         eff_mult = _interp_effort(effort_curve_map, g_mid * 100.0)
-        p_eff = max(20.0, p_base * eff_mult)
+        alt_mult = _interp_altitude(altitude_factor, b_mid.avg_ele_m, iv.day_num)
+        p_eff = max(20.0, p_base * eff_mult * alt_mult)
         v_pred = solve_riding_speed(
             p_eff, g_mid, b_mid.osm_crr, REFERENCE_MASS_KG, elevation_meters=b_mid.avg_ele_m
         )
         v_ratio = max(0.10, min(3.50, iv.speed_kmh / max(0.5, v_pred)))
 
-        # Residual tracking for fatigue, altitude, night
-        if 1 <= iv.day_num <= 25:
-            fatigue_ratios[iv.day_num].append(v_ratio)
-
-        alt_bkt = min(ALTITUDE_BUCKETS, key=lambda a: abs(a - b_mid.avg_ele_m))
-        if g_mid >= 0.01:
-            if iv.day_num <= 7:
-                alt_fresh[alt_bkt].append(v_ratio)
-            else:
-                alt_accl[alt_bkt].append(v_ratio)
+        # Power-domain residual tracking for multi-day fatigue on clean non-descending intervals
+        if 1 <= iv.day_num <= 25 and g_mid > -0.01 and b_mid.osm_crr <= 0.020 and not iv.is_night:
+            p_obs_mid = power_needed_for_speed(
+                iv.speed_kmh, g_mid, b_mid.osm_crr, REFERENCE_MASS_KG, elevation_meters=b_mid.avg_ele_m
+            )
+            p_fatigue_ratio = p_obs_mid / max(20.0, p_base * eff_mult * alt_mult)
+            if 0.25 <= p_fatigue_ratio <= 2.25:
+                fatigue_ratios[iv.day_num].append(p_fatigue_ratio)
 
         if g_mid <= -0.04:
             t_cls = "steepDescent"
@@ -371,6 +486,17 @@ def fit_empirical_physics(
             night_dark_buckets[t_cls].append(v_ratio)
         else:
             night_day_buckets[t_cls].append(v_ratio)
+
+        traversed_grades = [
+            (bins[j].grade_sb if iv.direction == "SB" else -bins[j].grade_sb)
+            for j in range(k_lo, k_hi + 1)
+        ]
+        is_clean_descent = (
+            iv.speed_kmh >= 8.0
+            and g_mid <= -0.02
+            and max(traversed_grades) <= 0.015
+            and (sum(1 for tg in traversed_grades if tg <= -0.015) / len(traversed_grades)) >= 0.75
+        )
 
         # Allocate into traversed canonical bins
         for k in range(k_lo, k_hi + 1):
@@ -388,12 +514,13 @@ def fit_empirical_physics(
             else:
                 bin_nb_ratios[k].append(v_ratio)
 
-            if g_k <= -0.025:
+            if is_clean_descent and g_k <= -0.025:
                 bin_desc_speeds[k].append(iv.speed_kmh)
 
             # Empirical Crr fit only on non-steep-descent, daytime, non-extreme intervals
             if g_k > -0.03 and not iv.is_night and span <= 4:
-                p_k = max(20.0, p_base * _interp_effort(effort_curve_map, g_k * 100.0))
+                alt_k = _interp_altitude(altitude_factor, b.avg_ele_m, iv.day_num)
+                p_k = max(20.0, p_base * _interp_effort(effort_curve_map, g_k * 100.0) * alt_k)
                 crr_obs = solve_empirical_crr(p_k, g_k, iv.speed_kmh, REFERENCE_MASS_KG, b.avg_ele_m)
                 bin_crr_obs[k].append(crr_obs)
                 bin_crr_w[k].append(w)
@@ -404,14 +531,17 @@ def fit_empirical_physics(
     segments_out: List[List[Any]] = []
     for k, b in enumerate(bins):
         n_obs = len(bin_speeds_all[k])
+        crr_floor = 0.0050 if b.osm_crr < 0.008 else 0.0065
         if bin_crr_obs[k]:
             raw_crr = _weighted_median(bin_crr_obs[k], bin_crr_w[k])
             n_crr = len(bin_crr_obs[k])
             shrink = n_crr / (n_crr + 15.0)
             emp_crr = shrink * raw_crr + (1.0 - shrink) * b.osm_crr
-            emp_crr = max(0.004, min(0.25, emp_crr))
+            emp_crr = max(crr_floor, min(0.25, emp_crr))
         else:
-            emp_crr = b.osm_crr
+            emp_crr = max(crr_floor, b.osm_crr)
+        if b.grade_sb < -0.015:
+            emp_crr = min(emp_crr, max(crr_floor, 2.2 * b.osm_crr))
 
         spd_ratio_p50 = _weighted_median(bin_speed_ratios[k], bin_weights[k]) if n_obs else 1.0
         spd_ratio_p50 = max(0.15, min(2.50, spd_ratio_p50))
@@ -432,12 +562,10 @@ def fit_empirical_physics(
             hab_prob_fast = 0.0
             hab_floor = None
 
-        # Empirical descent cap (P85 speed of faster half when grade <= -2.5%)
+        # Clean non-straddling empirical descent cap (P90 without slow-speed span bias)
         desc_vals = bin_desc_speeds[k]
-        if b.grade_sb <= -0.025 and len(desc_vals) >= 12:
-            arr_d = np.sort(np.asarray(desc_vals, dtype=np.float64))
-            upper_half = arr_d[len(arr_d) // 2 :]
-            descent_cap: Optional[float] = round(float(np.percentile(upper_half, 85)), 1)
+        if b.grade_sb <= -0.025 and len(desc_vals) >= 8:
+            descent_cap: Optional[float] = round(float(np.percentile(desc_vals, 90)), 1)
         else:
             descent_cap = None
 
@@ -490,34 +618,13 @@ def fit_empirical_physics(
             fatigue_by_day.append(
                 {
                     "day": d,
-                    "powerMultiplier": round(float(max(0.55, min(1.15, np.median(arr_f)))), 3),
+                    "powerMultiplier": round(float(max(0.65, min(1.10, np.median(arr_f)))), 3),
                     "iqr": [
                         round(float(max(0.40, min(1.30, np.percentile(arr_f, 25)))), 3),
                         round(float(max(0.50, min(1.50, np.percentile(arr_f, 75)))), 3),
                     ],
                 }
             )
-
-    fresh_ref = float(np.median(alt_fresh[1000] + alt_fresh[1500])) if (alt_fresh[1000] or alt_fresh[1500]) else 1.0
-    accl_ref = float(np.median(alt_accl[1000] + alt_accl[1500])) if (alt_accl[1000] or alt_accl[1500]) else fresh_ref
-    fresh_ref = max(0.2, fresh_ref)
-    accl_ref = max(0.2, accl_ref)
-    altitude_factor: List[Dict[str, Any]] = []
-    for alt in ALTITUDE_BUCKETS:
-        fv = alt_fresh[alt]
-        av = alt_accl[alt]
-        f_mult = float(np.median(fv)) / fresh_ref if len(fv) >= 20 else 1.0
-        a_mult = float(np.median(av)) / accl_ref if len(av) >= 20 else f_mult
-        if alt <= 1500:
-            f_mult = 1.0
-            a_mult = 1.0
-        altitude_factor.append(
-            {
-                "elevationM": alt,
-                "freshMultiplier": round(max(0.60, min(1.05, f_mult)), 3),
-                "acclimatizedMultiplier": round(max(0.65, min(1.05, a_mult)), 3),
-            }
-        )
 
     night_mult: Dict[str, float] = {}
     for cls, default_val in [

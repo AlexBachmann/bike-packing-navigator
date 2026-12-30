@@ -38,13 +38,13 @@ export interface SimulatedStepEvent {
 }
 
 const DEFAULT_SPEED_KPH = 15;
-const DEFAULT_POWER_WATTS = 150;
+const DEFAULT_POWER_WATTS = 100;
 const DEFAULT_TIME_SCALE = 1;
 const DEFAULT_TICK_INTERVAL_MS = 500;
 const MAX_TIMER_REAL_DELTA_SEC = 2.0;
 const MAX_SUBSTEP_SIM_SEC = 15.0;
-const MAX_SUBSTEP_MILES = 0.15;
-const MAX_SUBSTEPS_PER_TICK = 800;
+const MAX_SUBSTEP_MILES = 0.031; // ~50 m, matching physics STEP_METERS
+const MAX_SUBSTEPS_PER_TICK = 4000;
 
 @Injectable({
   providedIn: 'root',
@@ -476,7 +476,7 @@ export class GpsSimulatorService implements OnDestroy {
 
     while (remainingSimSec > 1e-6 && subSteps < MAX_SUBSTEPS_PER_TICK) {
       subSteps++;
-      lastSpeed = this.resolveInstantSpeedKph(
+      const vStart = this.resolveInstantSpeedKph(
         simMile,
         cur.mode,
         cur.speedKph,
@@ -485,15 +485,39 @@ export class GpsSimulatorService implements OnDestroy {
       );
 
       let subSec = Math.min(remainingSimSec, MAX_SUBSTEP_SIM_SEC);
-      const absSpeed = Math.abs(lastSpeed);
-      if (absSpeed > 0.01) {
-        const maxSecForDist = (MAX_SUBSTEP_MILES * KM_PER_MILE * 3600) / absSpeed;
+      const absStart = Math.abs(vStart);
+      if (absStart > 0.01) {
+        const maxSecForDist = (MAX_SUBSTEP_MILES * KM_PER_MILE * 3600) / absStart;
         if (subSec > maxSecForDist) {
           subSec = maxSecForDist;
         }
       }
       if (subSec <= 1e-9) {
         break;
+      }
+
+      if (cur.mode === 'power' && absStart > 0.1) {
+        const halfMile = Math.max(
+          minMile,
+          Math.min(canonicalTotal, simMile + 0.5 * (vStart * subSec) / (3600 * KM_PER_MILE)),
+        );
+        const vMid = this.resolveInstantSpeedKph(
+          halfMile,
+          cur.mode,
+          cur.speedKph,
+          cur.powerWatts,
+          canonicalTotal,
+        );
+        lastSpeed = vMid;
+        const absMid = Math.abs(vMid);
+        if (absMid > absStart && absMid > 0.01) {
+          const maxSecForMid = (MAX_SUBSTEP_MILES * KM_PER_MILE * 3600) / absMid;
+          if (subSec > maxSecForMid) {
+            subSec = maxSecForMid;
+          }
+        }
+      } else {
+        lastSpeed = vStart;
       }
 
       const deltaMiles = (lastSpeed * subSec) / (3600 * KM_PER_MILE);

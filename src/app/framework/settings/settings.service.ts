@@ -72,13 +72,13 @@ export class SettingsService implements OnDestroy {
   readonly weightUnit = signal<WeightUnit>('kg');
   readonly distanceUnit = signal<DistanceUnit>('miles');
   readonly avgSpeedMph = signal<number>(10.5);
-  readonly riderPowerWatts = signal<number>(150);
+  readonly riderPowerWatts = signal<number>(100);
   readonly paceMode = signal<PaceMode>('power');
   readonly smartPowerWindowMinutes = signal<SmartPowerWindowMinutes>(
     DEFAULT_USER_SETTINGS.smartPowerWindowMinutes ?? 60
   );
   readonly smartPowerEstimate = signal<SmartPowerEstimate>({
-    watts: 150,
+    watts: 100,
     confidence: 'insufficient',
     usingFallback: true,
     windowMinutes: 60,

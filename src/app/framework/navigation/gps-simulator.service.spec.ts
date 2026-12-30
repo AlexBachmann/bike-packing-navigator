@@ -133,13 +133,13 @@ describe('Framework GpsSimulatorService', () => {
     expect(sim.elapsedSimSeconds()).toBeCloseTo(64, 4);
     expect(sim.simulatedMile()).toBeCloseTo((15 * 64) / (3600 * 1.609344), 3);
 
-    // Even at 512x over multiple seconds, emitted substeps stay <= 0.15 mi so climb tracking never teleports
+    // Even at 512x over multiple seconds, emitted substeps stay <= 0.032 mi (~50m) so climb tracking never teleports
     steps.length = 0;
     sim.setTimeScale(512);
     sim.tick(2); // 1024s = 4.267 km = 2.65 mi
-    expect(steps.length).toBeGreaterThan(10);
+    expect(steps.length).toBeGreaterThan(50);
     for (let i = 1; i < steps.length; i++) {
-      expect(steps[i] - steps[i - 1]).toBeLessThanOrEqual(0.151);
+      expect(steps[i] - steps[i - 1]).toBeLessThanOrEqual(0.032);
     }
 
     sim.setTimeScale(9999);

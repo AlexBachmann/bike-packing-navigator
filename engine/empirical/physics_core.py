@@ -16,32 +16,32 @@ SEA_LEVEL_RHO = 1.225
 ATMOSPHERIC_SCALE_HEIGHT_M = 8500.0
 WET_MUD_CRR_MULTIPLIER = 2.2
 SINGLETRACK_CRR_PENALTY = 0.005
-DEFAULT_SURFACE_CRR = 0.0160
-DEFAULT_TRACKTYPE_MULTIPLIER = 1.15
+DEFAULT_SURFACE_CRR = 0.0110
+DEFAULT_TRACKTYPE_MULTIPLIER = 1.12
 EARTH_RADIUS_M = 6371000.0
 
 SURFACE_CRR_MAP = {
     "asphalt": 0.0055,
     "paved": 0.0055,
     "concrete": 0.0055,
-    "compacted": 0.0100,
-    "fine_gravel": 0.0100,
-    "gravel": 0.0160,
-    "unpaved": 0.0160,
-    "dirt": 0.0220,
-    "ground": 0.0220,
-    "earth": 0.0220,
-    "rock": 0.0380,
-    "scree": 0.0380,
+    "compacted": 0.0095,
+    "fine_gravel": 0.0095,
+    "gravel": 0.0110,
+    "unpaved": 0.0110,
+    "dirt": 0.0150,
+    "ground": 0.0150,
+    "earth": 0.0150,
+    "rock": 0.0320,
+    "scree": 0.0320,
     "sand": 0.0600,
 }
 
 TRACKTYPE_MULTIPLIERS = {
     "grade1": 1.00,
-    "grade2": 1.15,
-    "grade3": 1.40,
-    "grade4": 1.80,
-    "grade5": 2.30,
+    "grade2": 1.12,
+    "grade3": 1.30,
+    "grade4": 1.55,
+    "grade5": 1.95,
 }
 
 
@@ -64,11 +64,13 @@ def compute_surface_crr(surface: str, tracktype: str, road_class: str) -> float:
 
 def get_max_safe_descent_speed(crr: float) -> float:
     if crr <= 0.008:
-        return 60.0
-    if crr <= 0.015:
-        return 42.0
-    if crr <= 0.025:
-        return 32.0
+        return 62.0
+    if crr <= 0.016:
+        return 45.0
+    if crr <= 0.024:
+        return 38.0
+    if crr <= 0.035:
+        return 28.0
     return 22.0
 
 

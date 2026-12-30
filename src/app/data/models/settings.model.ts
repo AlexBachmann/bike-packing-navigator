@@ -89,7 +89,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   weightUnit: 'kg',
   distanceUnit: 'miles',
   avgSpeedMph: 10.5,
-  riderPowerWatts: 150,
+  riderPowerWatts: 100,
   paceMode: 'power',
   smartPowerWindowMinutes: 60,
   climbSurgePercent: 10,

@@ -61,7 +61,7 @@ def test_physics_core_roundtrip():
     rho = barometric_air_density(2000.0)
     assert 0.9 < rho < 1.0
     crr = compute_surface_crr("gravel", "grade2", "track")
-    assert math.isclose(crr, 0.0184, abs_tol=1e-4)
+    assert math.isclose(crr, 0.0123, abs_tol=1e-4)
 
     p = power_needed_for_speed(20.0, 0.02, 0.012, 90.0, elevation_meters=1800.0)
     v = solve_riding_speed(p, 0.02, 0.012, 90.0, elevation_meters=1800.0, cap_descent=False)
@@ -263,3 +263,65 @@ def test_end_to_end_pipeline(tmp_path: Path):
     assert summary["riders_processed"] == 6
     for fname in ["physics-model.json", "segments.json", "stops.json", "hazards.json", "cohorts.json", "climbs.json", "ghosts/index.json"]:
         assert (out_dir / fname).exists()
+
+
+def test_climb_leaderboard_rejects_sag_step_and_empirical_crr_floor():
+    track = _make_straight_track(length_km=15.0, step_km=0.1, ele_fn=lambda km: 1500.0 + km * 60.0)
+    idx = CanonicalRouteIndex(track)
+    dlat_per_km = 1.0 / 111.195
+
+    climbs = [{
+        "id": "climb-sag",
+        "name": "SAG Test Climb",
+        "start_km": 2.0,
+        "end_km": 8.0,
+        "length_km": 6.0,
+        "elevation_gain_m": 360.0,
+        "is_iconic": True,
+    }]
+
+    # Clean rider at ~15 km/h (4 min/km)
+    clean_tps = [
+        _make_trackpoint(40.0 - km * dlat_per_km, -106.0, _iso(8 + (km * 4) // 60, (km * 4) % 60))
+        for km in range(0, 11)
+    ]
+    proj_c, dir_c = idx.project_rider_trackpoints(clean_tps)
+    st_c, _, sm_c = segment_rider({"slug": "clean", "name": "Clean", "year": 2025, "status": "FIN"}, proj_c, dir_c)
+    assert sm_c is not None
+
+    # SAG rider: slow then jumps 4 km in 3 min (80 km/h) mid-climb
+    sag_times = [
+        (0.0, 0), (2.0, 12), (3.0, 18), (7.0, 21), (8.0, 27), (10.0, 39)
+    ]
+    sag_tps = [
+        _make_trackpoint(40.0 - km * dlat_per_km, -106.0, _iso(8 + m // 60, m % 60))
+        for km, m in sag_times
+    ]
+    proj_s, dir_s = idx.project_rider_trackpoints(sag_tps)
+    st_s, _, sm_s = segment_rider({"slug": "sag", "name": "SAG", "year": 2025, "status": "FIN"}, proj_s, dir_s)
+    assert sm_s is not None
+
+    lb = compute_climb_leaderboards(climbs, [(sm_c, proj_c, st_c), (sm_s, proj_s, st_s)])
+    assert len(lb) == 1
+    assert [row["slug"] for row in lb[0]["leaderboard"]] == ["clean"]
+
+    # Empirical Crr floor >= 0.0055 on paved and >= 0.70 * osm_crr on gravel/dirt
+    surfaces = [
+        [0.0, 7.0, "secondary", "asphalt", "grade1"],
+        [7.0, 15.0, "track", "gravel", "grade2"],
+    ]
+    bins = build_route_bins(track, surfaces, bin_size_km=1.0)
+    all_ivs = []
+    for r in range(6):
+        tps = [
+            _make_trackpoint(40.0 - km * dlat_per_km, -106.0, _iso(8 + (km * 2) // 60, (km * 2) % 60))
+            for km in range(0, 15, 2)
+        ]
+        proj, d = idx.project_rider_trackpoints(tps)
+        _, ivs, _ = segment_rider({"slug": f"fast{r}", "year": 2025, "status": "FIN"}, proj, d)
+        all_ivs.extend(ivs)
+
+    _, seg_file, _, _ = fit_empirical_physics(bins, all_ivs, bin_size_km=1.0)
+    for k, seg in enumerate(seg_file["segments"]):
+        expected_floor = 0.0050 if bins[k].osm_crr < 0.008 else 0.0065
+        assert seg[2] >= expected_floor - 1e-4

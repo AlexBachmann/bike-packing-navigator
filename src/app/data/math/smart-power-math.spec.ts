@@ -123,7 +123,7 @@ describe('smart-power-math', () => {
     const mechWatts = computePowerNeededForSpeed(
       speedKmh,
       grade,
-      0.0184, // gravel * grade2
+      0.0123, // gravel * grade2
       massKg,
       undefined,
       undefined,
@@ -247,5 +247,66 @@ describe('smart-power-math', () => {
     expect(est.usingFallback).toBe(false);
     expect(est.trendDeltaWatts).not.toBeNull();
     expect(est.trendDeltaWatts!).toBeLessThan(-20);
+  });
+
+  it('uses route-progress getRideDayAtKm so acclimatized high-altitude climbs avoid +37% drift', () => {
+    const now = 1_780_000_000_000;
+    const grade = 0.04;
+    const speedKmh = 12.0;
+    const massKg = 90;
+    const eleM = 3000;
+    const effortMult = 1.15;
+    const acclMult = 0.91;
+    const model: EmpiricalPhysicsModel = {
+      version: 1,
+      sampleRiders: 500,
+      yearsCovered: [2016, 2026],
+      effortByGrade: [
+        { gradePct: 0, powerMultiplier: 1.0, sampleCount: 100 },
+        { gradePct: 4, powerMultiplier: effortMult, sampleCount: 100 }
+      ],
+      fatigueByDay: [{ day: 1, powerMultiplier: 1.0, iqr: [0.9, 1.1] }],
+      altitudeFactor: [
+        { elevationM: 1500, freshMultiplier: 1.0, acclimatizedMultiplier: 1.0 },
+        { elevationM: 3000, freshMultiplier: 0.688, acclimatizedMultiplier: acclMult }
+      ],
+      nightMultiplier: { paved: 0.95, gravel: 0.9, roughSingletrack: 0.85, steepDescent: 0.8 }
+    };
+
+    const mechWatts = computePowerNeededForSpeed(
+      speedKmh,
+      grade,
+      0.0123,
+      massKg,
+      undefined,
+      undefined,
+      undefined,
+      0,
+      eleM
+    );
+    const expectedBase = Math.round(mechWatts / (effortMult * acclMult));
+    const pts = generatePoints({
+      startMs: now - 35 * 60_000,
+      count: 141,
+      speedKmh,
+      grade,
+      startEleM: 2900,
+      startKm: 3000
+    });
+
+    const estAccl = estimateSmartPower({
+      points: pts,
+      nowMs: now,
+      windowMinutes: 60,
+      fallbackPowerWatts: 150,
+      totalSystemMassKg: massKg,
+      activeRouteId: 'td',
+      empiricalModel: model,
+      getSurfaceAtKm: () => ({ roadClass: 'track', surface: 'gravel', tracktype: 'grade2' }),
+      getRideDayAtKm: () => 12
+    });
+
+    expect(estAccl.usingFallback).toBe(false);
+    expect(Math.abs(estAccl.watts - expectedBase)).toBeLessThanOrEqual(4);
   });
 });

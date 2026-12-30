@@ -292,7 +292,8 @@ export class PacingSimulationService {
       empSeg = empRes.segment;
     }
 
-    let crr = this.terrain.getWetAdjustedCrr(surface, tracktype, roadClass, rainMmH, soilMoisture);
+    const osmCrr = this.terrain.getWetAdjustedCrr(surface, tracktype, roadClass, rainMmH, soilMoisture);
+    let crr = osmCrr;
     if (empSeg && empSeg[10] >= 10) {
       crr = computeEmpiricalWetCrr(empSeg[2], surface, empSeg[8], rainMmH, soilMoisture);
     }
@@ -304,7 +305,8 @@ export class PacingSimulationService {
     }
 
     const rideDay = (empCfg?.startRideDay ?? 1) + state.cumulativeSeconds / 3600 / 14;
-    let baseWatts = this.physics.applyHeatDerating(ctx.powerWatts, apparentTempC);
+    const heatBaseWatts = this.physics.applyHeatDerating(ctx.powerWatts, apparentTempC);
+    let baseWatts = heatBaseWatts;
     if (empCfg) {
       baseWatts *= interpolateEffortMultiplier(empCfg.physicsModel, grade * 100);
       baseWatts *= interpolateAltitudeMultiplier(empCfg.physicsModel, avgEleM, rideDay);
@@ -314,7 +316,8 @@ export class PacingSimulationService {
         ? baseWatts * interpolateFatigueMultiplier(empCfg.physicsModel, state.cumulativeSeconds / 3600)
         : this.physics.applyFatigueDrift(baseWatts, state.cumulativeSeconds / 3600);
     }
-    const effectiveMaxSurgeWatts = this.physics.applyHeatDerating(maxSurgePower, apparentTempC);
+    const surgeFactor = 1 + Math.max(0, ctx.climbSurgePercent) / 100;
+    const effectiveMaxSurgeWatts = Math.min(heatBaseWatts * 1.65, baseWatts * surgeFactor);
 
     let mode: SimulationMode = 'riding';
     let speedKmh = ctx.flatSpeedKmh;
@@ -352,10 +355,12 @@ export class PacingSimulationService {
           undefined,
           rho,
           undefined,
-          headwindMs
+          headwindMs,
+          undefined,
+          osmCrr
         );
 
-        if (normalSpeed >= ctx.hikeBikeThresholdKmh) {
+        if (normalSpeed >= ctx.hikeBikeThresholdKmh || grade <= 0.015) {
           mode = 'riding';
           effectivePowerWatts = Math.round(baseWatts);
           speedKmh = normalSpeed;
@@ -408,12 +413,26 @@ export class PacingSimulationService {
       const habFloorKmh = empSeg[6];
       const descentCapKmh = empSeg[7];
 
-      if (grade > 0.03 && habFloorKmh !== null && (habProbAll >= 0.7 || habProbFast >= 0.55)) {
+      const isStrongRider = ctx.powerWatts >= 140;
+      const habTriggered = isStrongRider
+        ? habProbFast >= 0.65
+        : habProbAll >= 0.75 || habProbFast >= 0.65;
+
+      if (grade > 0.055 && habFloorKmh !== null && habTriggered) {
         mode = 'hike_a_bike';
         effectivePowerWatts = 0;
-        speedKmh = Math.min(speedKmh, Math.max(0.8, habFloorKmh));
-      } else if (grade < -0.025 && descentCapKmh !== null && speedKmh > descentCapKmh) {
-        speedKmh = Math.max(5.0, descentCapKmh);
+        const habTierScale = Math.min(1.45, 1 + Math.max(0, ctx.powerWatts - 100) * 0.002);
+        const scaledFloor = Math.max(0.8, habFloorKmh * habTierScale);
+        speedKmh = Math.min(speedKmh, scaledFloor);
+      } else if (grade < -0.025 && descentCapKmh !== null) {
+        const descTierScale = Math.max(
+          0.82,
+          Math.min(1.18, 0.82 + ((ctx.powerWatts - 80) / 100) * 0.26)
+        );
+        const scaledCap = Math.max(5.0, descentCapKmh * descTierScale);
+        if (speedKmh > scaledCap) {
+          speedKmh = scaledCap;
+        }
       }
     }
 

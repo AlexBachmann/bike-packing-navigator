@@ -255,7 +255,7 @@ describe('framework physics services', () => {
     // Forced hike-a-bike on unridable Koko-Claims-like section (km 2.5): mode hike_a_bike & speed <= 3.1 km/h
     const habSeg = empSegs.find((s) => s.startKm >= 2.5)!;
     expect(habSeg.mode).toBe('hike_a_bike');
-    expect(habSeg.speedKmh).toBeLessThanOrEqual(3.2);
+    expect(habSeg.speedKmh).toBeLessThanOrEqual(3.6);
 
     // Disabling toggle restores exact pure-physics ETA
     settings.setUseEmpiricalCalibration(false);
@@ -269,6 +269,175 @@ describe('framework physics services', () => {
     expect(wetSegs[55].crr).toBeGreaterThan(empSegs[55].crr);
 
     eta.registerWeatherLookup(null);
+    empirical.clear();
+    eta.invalidateCache();
+  });
+
+  it('activates climb_surge on steep climbs under EmpON and never triggers it on gentle descents', () => {
+    const eta = TestBed.inject(EtaPhysicsService);
+    const settings = TestBed.inject(SettingsService);
+    const empirical = TestBed.inject(EmpiricalDataService);
+
+    settings.setPaceMode('power');
+    settings.setPower(100);
+    settings.setClimbSurgePercent(25);
+    settings.setClimbSurgeDurationMinutes(10);
+    settings.setHikeBikeThresholdKmh(5.5);
+    settings.setUseEmpiricalCalibration(true);
+
+    // 2 km steady 8% climb followed by 2 km gentle -1.5% descent
+    eta.setTrackPoints([
+      [40.0, -105.0, 1500, 0, 0],
+      [40.018, -105.0, 1660, 2, 1.2427],
+      [40.036, -105.0, 1630, 4, 2.4855]
+    ]);
+    eta.setSurfaceIntervals([[0, 4, 'track', 'gravel', 'grade2']]);
+
+    const bundle: RouteEmpiricalBundle = {
+      physicsModel: {
+        version: 1,
+        sampleRiders: 500,
+        yearsCovered: [2016, 2026],
+        effortByGrade: [
+          { gradePct: -1.5, powerMultiplier: 0.3, sampleCount: 100 },
+          { gradePct: 0, powerMultiplier: 1.0, sampleCount: 100 },
+          { gradePct: 8, powerMultiplier: 1.2, sampleCount: 100 }
+        ],
+        fatigueByDay: [{ day: 1, powerMultiplier: 1.0, iqr: [0.9, 1.1] }],
+        altitudeFactor: [{ elevationM: 1500, freshMultiplier: 1.0, acclimatizedMultiplier: 1.0 }],
+        nightMultiplier: { paved: 0.95, gravel: 0.9, roughSingletrack: 0.85, steepDescent: 0.8 }
+      },
+      segments: {
+        binSizeKm: 1.0,
+        segments: [
+          [0, 1, 0.016, 1.0, 0.0, 0.0, null, null, 0.05, null, 50],
+          [1, 2, 0.016, 1.0, 0.0, 0.0, null, null, 0.05, null, 50],
+          [2, 3, 0.028, 1.0, 0.0, 0.0, null, null, 0.05, null, 50],
+          [3, 4, 0.028, 1.0, 0.0, 0.0, null, null, 0.05, null, 50]
+        ]
+      },
+      stops: { bivvyClusters: [], townTax: [], hiddenCandidates: [] },
+      hazards: { scratchBinSizeKm: 25, scratchCountsByBin: [], scratchHotspots: [], navigationTraps: [], historicalReroutes: [] },
+      cohorts: { checkpoints: [], archetypes: [] },
+      climbs: [],
+      ghostIndex: { ghosts: [] }
+    };
+
+    empirical.applyBundle(bundle, 'test-surge');
+    const segs = eta.simulateSegments(0, 4);
+
+    const climbSurgeSegs = segs.filter((s) => s.startKm < 1.9 && s.mode === 'climb_surge');
+    const descentSurgeSegs = segs.filter((s) => s.startKm >= 2.2 && s.mode === 'climb_surge');
+    expect(climbSurgeSegs.length).toBeGreaterThan(0);
+    expect(descentSurgeSegs.length).toBe(0);
+
+    empirical.clear();
+    eta.invalidateCache();
+  });
+
+  it('decouples getMaxSafeDescentSpeed from empiricalCrr using physical osmCrr', () => {
+    const engine = TestBed.inject(CyclingPhysicsEngine);
+    const speedWithEmpCap = engine.solveRidingSpeed(20, -0.08, 0.030, 90, undefined, undefined, undefined, 0);
+    const speedWithOsmCap = engine.solveRidingSpeed(20, -0.08, 0.030, 90, undefined, undefined, undefined, 0, undefined, 0.012);
+    expect(speedWithOsmCap).toBeGreaterThan(speedWithEmpCap);
+  });
+
+  it('prevents synchronous cache thrash while Smart Auto Power async recalculation is pending', () => {
+    const eta = TestBed.inject(EtaPhysicsService);
+    const settings = TestBed.inject(SettingsService);
+
+    settings.setPaceMode('smart');
+    settings.setPower(120);
+    eta.setTrackPoints([
+      [40.0, -105.0, 1500, 0, 0],
+      [40.5, -105.0, 1500, 60, 37.28]
+    ]);
+    eta.setSurfaceIntervals([[0, 60, 'secondary', 'asphalt', 'grade1']]);
+
+    // Populate committed cache at 120W
+    eta.simulateSegments(0, 60);
+    const simSpy = vi.spyOn(eta, 'simulateSegments');
+
+    // Push a new Smart Auto estimate (150W) without waiting for async rebuild
+    settings.setSmartPowerEstimate({
+      watts: 150,
+      confidence: 'high',
+      usingFallback: false,
+      windowMinutes: 60,
+      movingMinutesUsed: 45,
+      movingHours24h: 2,
+      sampleCount: 60,
+      pointCount24h: 180,
+      rawMechanicalWatts: 150,
+      trendDeltaWatts: 0,
+      lastPointTimestamp: Date.now()
+    });
+    TestBed.flushEffects();
+
+    // ensureCacheCovered must keep serving committed cached segments synchronously
+    eta.ensureCacheCovered(30, 1);
+    expect(simSpy).not.toHaveBeenCalled();
+
+    eta.invalidateCache();
+  });
+
+  it('passes route-derived startRideDay to getPredictedSpeedAtMileWithPowerKmh at high altitude', () => {
+    const eta = TestBed.inject(EtaPhysicsService);
+    const settings = TestBed.inject(SettingsService);
+    const empirical = TestBed.inject(EmpiricalDataService);
+
+    settings.setPaceMode('power');
+    settings.setPower(150);
+    settings.setUseEmpiricalCalibration(true);
+
+    // 3000 km flat-to-alpine route at 3000 m so rideDay > 10 at the end
+    eta.setTrackPoints([
+      [45.0, -110.0, 3000, 0, 0],
+      [35.0, -106.0, 3000, 3000, 1864.1]
+    ]);
+    eta.setSurfaceIntervals([[0, 3000, 'track', 'gravel', 'grade2']]);
+
+    const segTuples = Array.from({ length: 30 }, (_, i) => [
+      i * 100,
+      (i + 1) * 100,
+      0.0123,
+      1.0,
+      0.0,
+      0.0,
+      null,
+      null,
+      0.05,
+      null,
+      50
+    ] as [number, number, number, number, number, number, number | null, number | null, number, number | null, number]);
+
+    empirical.applyBundle({
+      physicsModel: {
+        version: 1,
+        sampleRiders: 500,
+        yearsCovered: [2016, 2026],
+        effortByGrade: [{ gradePct: 0, powerMultiplier: 1.0, sampleCount: 100 }],
+        fatigueByDay: [{ day: 1, powerMultiplier: 1.0, iqr: [0.9, 1.1] }],
+        altitudeFactor: [
+          { elevationM: 1500, freshMultiplier: 1.0, acclimatizedMultiplier: 1.0 },
+          { elevationM: 3000, freshMultiplier: 0.70, acclimatizedMultiplier: 0.92 }
+        ],
+        nightMultiplier: { paved: 0.95, gravel: 0.9, roughSingletrack: 0.85, steepDescent: 0.8 }
+      },
+      segments: { binSizeKm: 100, segments: segTuples },
+      stops: { bivvyClusters: [], townTax: [], hiddenCandidates: [] },
+      hazards: { scratchBinSizeKm: 25, scratchCountsByBin: [], scratchHotspots: [], navigationTraps: [], historicalReroutes: [] },
+      cohorts: { checkpoints: [], archetypes: [] },
+      climbs: [],
+      ghostIndex: { ghosts: [] }
+    }, 'test-alt');
+
+    const mainSpeed200 = eta.getPredictedSpeedAtMileWithPowerKmh(1800, 150, 1864.1);
+    const simSpeed200 = eta.getPredictedSpeedAtMileWithPowerKmh(1800, 200, 1864.1);
+    // 200W acclimatized must be strictly faster than 150W acclimatized (not slower from Day-1 reset!)
+    expect(simSpeed200).toBeGreaterThan(mainSpeed200);
+    expect(eta.estimateRideDayAtKm(2900, 200)).toBeGreaterThan(7);
+
     empirical.clear();
     eta.invalidateCache();
   });

@@ -78,7 +78,7 @@ describe('TelemetryHeaderComponent', () => {
   });
 
   it('distinguishes Fixed Power vs Smart Auto vs Constant Speed in the top pill', () => {
-    expect(fixture.nativeElement.textContent).toContain('150W');
+    expect(fixture.nativeElement.textContent).toContain('100W');
     expect(fixture.nativeElement.querySelector('[data-testid="pace-window-toggle"]')).toBeNull();
 
     component.togglePaceMode(); // power -> smart
@@ -87,7 +87,7 @@ describe('TelemetryHeaderComponent', () => {
     const winBtn = fixture.nativeElement.querySelector('[data-testid="pace-window-toggle"]') as HTMLElement;
     expect(winBtn).not.toBeNull();
     expect(winBtn.textContent?.trim()).toBe('60m');
-    expect(pill.textContent).toContain('~150W');
+    expect(pill.textContent).toContain('~100W');
     expect(pill.textContent).toContain('BASE');
 
     winBtn.click();

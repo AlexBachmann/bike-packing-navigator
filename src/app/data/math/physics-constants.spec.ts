@@ -29,8 +29,8 @@ describe('physics-constants', () => {
 
   it('computes Crr matching surface, tracktype, and singletrack penalties', () => {
     expect(computeSurfaceCrr('asphalt', 'grade1', 'primary')).toBeCloseTo(0.0055, 4);
-    expect(computeSurfaceCrr('gravel', 'grade2', 'track')).toBeCloseTo(0.0184, 4);
-    expect(computeSurfaceCrr('dirt', 'grade4', 'path')).toBeCloseTo(0.0446, 4);
-    expect(computeSurfaceCrr('unknown', 'unknown', 'unclassified')).toBeCloseTo(0.0184, 4);
+    expect(computeSurfaceCrr('gravel', 'grade2', 'track')).toBeCloseTo(0.0123, 4);
+    expect(computeSurfaceCrr('dirt', 'grade4', 'path')).toBeCloseTo(0.0283, 4);
+    expect(computeSurfaceCrr('unknown', 'unknown', 'unclassified')).toBeCloseTo(0.0123, 4);
   });
 });

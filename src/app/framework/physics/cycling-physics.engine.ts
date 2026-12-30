@@ -25,9 +25,10 @@ export class CyclingPhysicsEngine {
   readonly STEP_METERS = STEP_METERS;
 
   getMaxSafeDescentSpeed(grade: number, crr: number): number {
-    if (crr <= 0.008) return 60.0;
-    if (crr <= 0.015) return 42.0;
-    if (crr <= 0.025) return 32.0;
+    if (crr <= 0.008) return 62.0;
+    if (crr <= 0.016) return 45.0;
+    if (crr <= 0.024) return 38.0;
+    if (crr <= 0.035) return 28.0;
     return 22.0;
   }
 
@@ -60,8 +61,11 @@ export class CyclingPhysicsEngine {
     rho?: number,
     eta: number = this.ETA,
     headwindMs: number = 0,
-    elevationMeters?: number
+    elevationMeters?: number,
+    descentCapCrr?: number
   ): number {
+    const capCrr =
+      descentCapCrr !== undefined && Number.isFinite(descentCapCrr) ? descentCapCrr : crr;
     const effectiveRho =
       rho !== undefined && Number.isFinite(rho)
         ? rho
@@ -92,7 +96,7 @@ export class CyclingPhysicsEngine {
     // Fast path for zero-wind coasting descent
     if (w === 0 && B < 0 && pWheel <= 0) {
       const vTerm = Math.sqrt(Math.abs(B) / A);
-      return Math.round(Math.min(this.getMaxSafeDescentSpeed(grade, crr), vTerm * 3.6) * 100) / 100;
+      return Math.round(Math.min(this.getMaxSafeDescentSpeed(grade, capCrr), vTerm * 3.6) * 100) / 100;
     }
 
     let v: number;
@@ -132,7 +136,7 @@ export class CyclingPhysicsEngine {
     let speedKmh = Math.max(0.1, v) * 3.6;
 
     if (grade < 0) {
-      speedKmh = Math.min(this.getMaxSafeDescentSpeed(grade, crr), speedKmh);
+      speedKmh = Math.min(this.getMaxSafeDescentSpeed(grade, capCrr), speedKmh);
     }
 
     return Math.round(speedKmh * 100) / 100;
@@ -218,15 +222,15 @@ export class CyclingPhysicsEngine {
     baseHikeKmh: number
   ): number {
     const positiveGrade = Math.max(0, grade);
-    const gradeFactor = 1.0 / (1.0 + 5.0 * positiveGrade);
+    const gradeFactor = 1.0 / (1.0 + 3.0 * positiveGrade);
 
     const tt = (tracktype || '').toLowerCase();
     let firmnessFactor = 0.95;
     if (tt === 'grade1') firmnessFactor = 1.00;
-    else if (tt === 'grade2') firmnessFactor = 0.95;
-    else if (tt === 'grade3') firmnessFactor = 0.85;
-    else if (tt === 'grade4') firmnessFactor = 0.75;
-    else if (tt === 'grade5') firmnessFactor = 0.65;
+    else if (tt === 'grade2') firmnessFactor = 0.96;
+    else if (tt === 'grade3') firmnessFactor = 0.90;
+    else if (tt === 'grade4') firmnessFactor = 0.82;
+    else if (tt === 'grade5') firmnessFactor = 0.72;
 
     const weightFactor = Math.max(0.75, Math.min(1.20, (85.0 / Math.max(40, massKg)) ** 0.25));
 

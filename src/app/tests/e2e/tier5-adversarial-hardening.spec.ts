@@ -561,7 +561,7 @@ describe('Tier 5: Adversarial Coverage Hardening (White-Box Failure Modes & Stre
       // 0W power on steep descent (-8%): coasting at terminal speed capped safely
       const speedDescent = etaPhysics.solveRidingSpeed(0, -0.08, 0.016, 85.0);
       expect(speedDescent).toBeGreaterThan(20.0);
-      expect(speedDescent).toBeLessThanOrEqual(42.0);
+      expect(speedDescent).toBeLessThanOrEqual(45.0);
       expect(Number.isFinite(speedDescent)).toBe(true);
     });
 

@@ -17,28 +17,28 @@ export const SURFACE_CRR_MAP: Readonly<Record<string, number>> = {
   asphalt: 0.0055,
   paved: 0.0055,
   concrete: 0.0055,
-  compacted: 0.0100,
-  fine_gravel: 0.0100,
-  gravel: 0.0160,
-  unpaved: 0.0160,
-  dirt: 0.0220,
-  ground: 0.0220,
-  earth: 0.0220,
-  rock: 0.0380,
-  scree: 0.0380,
+  compacted: 0.0095,
+  fine_gravel: 0.0095,
+  gravel: 0.0110,
+  unpaved: 0.0110,
+  dirt: 0.0150,
+  ground: 0.0150,
+  earth: 0.0150,
+  rock: 0.0320,
+  scree: 0.0320,
   sand: 0.0600
 };
 
 export const TRACKTYPE_MULTIPLIERS: Readonly<Record<string, number>> = {
   grade1: 1.00,
-  grade2: 1.15,
-  grade3: 1.40,
-  grade4: 1.80,
-  grade5: 2.30
+  grade2: 1.12,
+  grade3: 1.30,
+  grade4: 1.55,
+  grade5: 1.95
 };
 
-export const DEFAULT_SURFACE_CRR = 0.0160;
-export const DEFAULT_TRACKTYPE_MULTIPLIER = 1.15;
+export const DEFAULT_SURFACE_CRR = 0.0110;
+export const DEFAULT_TRACKTYPE_MULTIPLIER = 1.12;
 export const SINGLETRACK_CRR_PENALTY = 0.005;
 
 export const MUD_SUSCEPTIBLE_SURFACES = new Set([

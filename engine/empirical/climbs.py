@@ -25,7 +25,7 @@ def _find_crossing(
         p1 = pts[i]
         if p0.s_km <= target_km <= p1.s_km and p1.s_km > p0.s_km:
             dt = p1.ts_utc - p0.ts_utc
-            if dt <= 0 or dt > 1500.0:  # > 25 min boundary gap rejected
+            if dt <= 0 or dt > 1200.0:  # > 20 min boundary gap rejected
                 continue
             if p0.lateral_offset_m > 350.0 or p1.lateral_offset_m > 350.0:
                 continue
@@ -94,11 +94,26 @@ def compute_climb_leaderboards(
             idx_b, t_end, gap_b = cross_b
             s_idx = idx_a
 
+            if c_len >= 4.0 and idx_b <= idx_a:
+                continue
+
             dur = t_end - t_start
             if dur < 60.0 or dur > 86400.0 * 3:
                 continue
             vam = (c_gain / (dur / 3600.0)) if c_gain > 0 else 0.0
             if vam > 2200.0:
+                continue
+
+            # Reject partial-climb SAG vehicle pickups via per-step speed scan
+            has_sag_step = False
+            for j in range(max(1, idx_a), min(len(pts), idx_b + 1)):
+                dt_s = pts[j].ts_utc - pts[j - 1].ts_utc
+                ds_km = pts[j].s_km - pts[j - 1].s_km
+                if dt_s > 0.0 and ds_km > 0.2:
+                    if (ds_km / (dt_s / 3600.0)) > 48.0:
+                        has_sag_step = True
+                        break
+            if has_sag_step:
                 continue
 
             # Arrival hour bucket (MDT / rider local tz)
@@ -110,7 +125,7 @@ def compute_climb_leaderboards(
 
             uncert = 0.5 * (gap_a + gap_b)
             avg_spd = c_len / (dur / 3600.0)
-            if avg_spd > 45.0:
+            if avg_spd > 40.0:
                 continue
 
             attempts_by_climb[cid].append(

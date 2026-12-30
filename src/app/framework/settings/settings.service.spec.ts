@@ -74,7 +74,7 @@ describe('framework SettingsService', () => {
     expect(clearSpy).toHaveBeenCalledTimes(1);
     expect(resetHook).toHaveBeenCalledTimes(1);
     expect(saveSpy).not.toHaveBeenCalled();
-    expect(service.riderPowerWatts()).toBe(150);
+    expect(service.riderPowerWatts()).toBe(100);
     expect(service.currentLocationMile()).toBe(0);
 
     unsub();

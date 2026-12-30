@@ -80,7 +80,7 @@ export class ElevationProfileViewModel {
   readonly currentMile = signal<number>(0);
   readonly unit = signal<DistanceUnit>('miles');
   readonly avgSpeedMph = signal<number>(10.5);
-  readonly riderPowerWatts = signal<number>(150);
+  readonly riderPowerWatts = signal<number>(100);
   readonly passesInput = signal<MountainPass[] | null>(null);
   readonly climbsInput = signal<Climb[] | null>(null);
 

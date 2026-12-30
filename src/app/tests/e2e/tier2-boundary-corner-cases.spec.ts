@@ -94,7 +94,7 @@ describe('Tier 2: Boundary & Corner Cases (Stress & Edge-Condition Testing)', ()
       expect(localStorage.getItem('tour_divide_selected_route')).toBeNull();
 
       expect(settingsService.distanceUnit()).toBe('miles');
-      expect(settingsService.riderPowerWatts()).toBe(150);
+      expect(settingsService.riderPowerWatts()).toBe(100);
       expect(manifestService.activeRouteId()).toBeNull();
     });
 

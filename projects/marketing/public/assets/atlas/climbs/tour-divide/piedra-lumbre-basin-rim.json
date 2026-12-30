@@ -31,7 +31,7 @@
     "hab": {
       "hasHikeABike": false,
       "maxHabProbAll": 32.5,
-      "maxHabProbFast": 18.4,
+      "maxHabProbFast": 20.6,
       "habFloorKmh": 4.84,
       "habStartKm": null,
       "habEndKm": null
@@ -1602,14 +1602,14 @@
     ]
   ],
   "empirical": {
-    "validAttempts": 391,
-    "durationSecP10": 9467,
-    "durationSecP50": 15661,
-    "durationSecP90": 54151,
+    "validAttempts": 378,
+    "durationSecP10": 9503,
+    "durationSecP50": 15584,
+    "durationSecP90": 54159,
     "singlespeedP50Sec": 13171,
-    "midClimbStopPct": 91.6,
+    "midClimbStopPct": 91.8,
     "arrivalHourHistogram": [
-      5,
+      4,
       5,
       1,
       0,
@@ -1621,18 +1621,18 @@
       14,
       21,
       15,
-      23,
+      22,
+      24,
+      17,
+      30,
+      19,
       25,
-      18,
-      32,
-      20,
       26,
       26,
-      27,
-      27,
-      23,
-      16,
-      8
+      26,
+      22,
+      15,
+      7
     ],
     "leaderboard": [
       {
@@ -1835,17 +1835,6 @@
       },
       {
         "rank": 19,
-        "name": "Katya Rakhmatulina",
-        "slug": "Katya_Rakhmatulina",
-        "year": 2023,
-        "category": "Grand Depart Women Southbound Rookie",
-        "durationSec": 9298,
-        "avgSpeedKmh": 6.76,
-        "vamMetersPerHour": 209,
-        "uncertaintySec": 945
-      },
-      {
-        "rank": 20,
         "name": "Noel Mcnamara",
         "slug": "Noel_Mcnamara",
         "year": 2023,
@@ -1856,7 +1845,7 @@
         "uncertaintySec": 599
       },
       {
-        "rank": 21,
+        "rank": 20,
         "name": "Matt Schweiker",
         "slug": "Matt_Schweiker",
         "year": 2023,
@@ -1867,7 +1856,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 22,
+        "rank": 21,
         "name": "Nic Brown",
         "slug": "Nic_Brown",
         "year": 2019,
@@ -1878,7 +1867,7 @@
         "uncertaintySec": 896
       },
       {
-        "rank": 23,
+        "rank": 22,
         "name": "Tanja Hacker",
         "slug": "Tanja_Hacker",
         "year": 2026,
@@ -1889,18 +1878,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 24,
-        "name": "Elliot Goodrich",
-        "slug": "Elliot_Goodrich",
-        "year": 2024,
-        "category": "Grand Depart Men Southbound",
-        "durationSec": 9966,
-        "avgSpeedKmh": 6.31,
-        "vamMetersPerHour": 195,
-        "uncertaintySec": 1080
-      },
-      {
-        "rank": 25,
+        "rank": 23,
         "name": "Nathan Mawkes",
         "slug": "Nathan_Mawkes",
         "year": 2023,
@@ -1911,7 +1889,7 @@
         "uncertaintySec": 596
       },
       {
-        "rank": 26,
+        "rank": 24,
         "name": "Kyle Ellis",
         "slug": "Kyle_Ellis",
         "year": 2025,
@@ -1922,7 +1900,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 27,
+        "rank": 25,
         "name": "Vaclav Waldmann",
         "slug": "Vaclav_Waldmann",
         "year": 2023,
@@ -1933,7 +1911,7 @@
         "uncertaintySec": 629
       },
       {
-        "rank": 28,
+        "rank": 26,
         "name": "Jorne Bluekens",
         "slug": "Jorne_Bluekens",
         "year": 2023,
@@ -1944,7 +1922,7 @@
         "uncertaintySec": 602
       },
       {
-        "rank": 29,
+        "rank": 27,
         "name": "Matteo Gagliardi Alberti",
         "slug": "Matteo_Gagliardi_Alberti",
         "year": 2023,
@@ -1955,7 +1933,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 30,
+        "rank": 28,
         "name": "Bjorn Valla",
         "slug": "Bjorn_Valla",
         "year": 2025,
@@ -1966,7 +1944,7 @@
         "uncertaintySec": 600
       },
       {
-        "rank": 31,
+        "rank": 29,
         "name": "Tim Glover",
         "slug": "Tim_Glover",
         "year": 2023,
@@ -1977,7 +1955,7 @@
         "uncertaintySec": 498
       },
       {
-        "rank": 32,
+        "rank": 30,
         "name": "Richard Brown",
         "slug": "Richard_Brown",
         "year": 2026,
@@ -1988,7 +1966,7 @@
         "uncertaintySec": 626
       },
       {
-        "rank": 33,
+        "rank": 31,
         "name": "Ethan Stewart",
         "slug": "Ethan_Stewart",
         "year": 2024,
@@ -1999,7 +1977,7 @@
         "uncertaintySec": 587
       }
     ],
-    "sampleRiders": 1511,
+    "sampleRiders": 1502,
     "yearsCovered": [
       2016,
       2026

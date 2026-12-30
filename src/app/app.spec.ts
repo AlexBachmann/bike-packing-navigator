@@ -79,26 +79,26 @@ describe('App', () => {
     expect(app.currentMile()).toBe(0.0);
     expect(app.avgSpeedMph()).toBe(10.5);
     expect(app.unit()).toBe('miles');
-    expect(app.riderPowerWatts()).toBe(150);
+    expect(app.riderPowerWatts()).toBe(100);
     expect(app.paceMode()).toBe('power');
     expect(app.gpsState().enabled).toBe(false);
   });
 
   it('should adjust rider power in 10W increments', () => {
-    expect(app.riderPowerWatts()).toBe(150);
+    expect(app.riderPowerWatts()).toBe(100);
     app.adjustPower(10);
-    expect(app.riderPowerWatts()).toBe(160);
+    expect(app.riderPowerWatts()).toBe(110);
     app.adjustPower(-10);
-    expect(app.riderPowerWatts()).toBe(150);
+    expect(app.riderPowerWatts()).toBe(100);
   });
 
   it('should update power immediately during rapid clicks without blocking', () => {
-    expect(app.riderPowerWatts()).toBe(150);
+    expect(app.riderPowerWatts()).toBe(100);
     for (let i = 0; i < 5; i++) {
       app.adjustPower(10);
     }
-    // Power updates instantaneously to 200W
-    expect(app.riderPowerWatts()).toBe(200);
+    // Power updates instantaneously to 150W
+    expect(app.riderPowerWatts()).toBe(150);
   });
 
   it('should cycle pace mode through power, smart, and speed', () => {

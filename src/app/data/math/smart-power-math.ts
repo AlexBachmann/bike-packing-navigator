@@ -47,6 +47,8 @@ export interface EstimateSmartPowerInput {
   empiricalSegments?: ReadonlyArray<EmpiricalSegmentTuple> | null;
   getSurfaceAtKm?: (km: number) => { roadClass: string; surface: string; tracktype: string };
   getElevationAtKm?: (km: number) => number;
+  getRideDayAtKm?: (km: number) => number;
+  baseRideDay?: number;
   getWeatherAtKmAndTimestamp?: (
     routeKm: number,
     timestampMs: number,
@@ -375,7 +377,7 @@ export function estimateSmartPower(input: EstimateSmartPowerInput): SmartPowerEs
       empSeg = res.segment;
     }
 
-    if (empSeg && iv.grade > 0.03 && (empSeg[4] >= 0.70 || empSeg[5] >= 0.55)) {
+    if (empSeg && iv.grade > 0.055 && (empSeg[4] >= 0.75 || empSeg[5] >= 0.65)) {
       continue;
     }
 
@@ -417,7 +419,10 @@ export function estimateSmartPower(input: EstimateSmartPowerInput): SmartPowerEs
 
     // Symmetrically remove multipliers that PacingSimulationService re-applies forward
     const empModel = input.empiricalModel;
-    const rideDay = 1 + cumulativeMovingSec / 3600 / 14;
+    const rideDay =
+      kmForLookup !== null && input.getRideDayAtKm
+        ? Math.max(1, input.getRideDayAtKm(kmForLookup))
+        : (input.baseRideDay ?? 1) + cumulativeMovingSec / 3600 / 14;
     const effortMult = empModel ? interpolateEffortMultiplier(empModel, iv.grade * 100) : 1.0;
     const altMult = empModel ? interpolateAltitudeMultiplier(empModel, iv.midEleM, rideDay) : 1.0;
     const heatMult = computeHeatDeratingMultiplier(apparentTempC);

@@ -3,6 +3,7 @@ import { estimateSmartPower, type SmartWeatherConditions } from '../../data/math
 import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { RiderTelemetryService } from '../navigation/rider-telemetry.service';
 import { SettingsService } from '../settings/settings.service';
+import { EtaPhysicsService } from './eta-physics.service';
 import { TerrainProfileService } from './terrain-profile.service';
 
 export type SmartWeatherLookup = (
@@ -23,6 +24,7 @@ export class SmartPowerService implements OnDestroy {
   private readonly settings = inject(SettingsService);
   private readonly terrain = inject(TerrainProfileService);
   private readonly empirical = inject(EmpiricalDataService);
+  private readonly etaPhysics = inject(EtaPhysicsService, { optional: true });
 
   private weatherLookup: SmartWeatherLookup | null = null;
   private readonly weatherRevision = signal<number>(0);
@@ -113,6 +115,10 @@ export class SmartPowerService implements OnDestroy {
       empiricalSegments,
       getSurfaceAtKm: (km) => this.terrain.getSurfaceAtKm(km),
       getElevationAtKm: (km) => this.terrain.getSmoothedElevationAtKm(km),
+      getRideDayAtKm: (km) =>
+        this.etaPhysics
+          ? this.etaPhysics.estimateRideDayAtKm(km)
+          : 1 + Math.max(0, km) / 220,
       getWeatherAtKmAndTimestamp: this.weatherLookup ?? undefined
     });
 

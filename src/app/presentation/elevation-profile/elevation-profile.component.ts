@@ -23,7 +23,7 @@ export class ElevationProfileComponent {
   readonly currentMile = input<number>(0);
   readonly unit = input<DistanceUnit>('miles');
   readonly avgSpeedMph = input<number>(10.5);
-  readonly riderPowerWatts = input<number>(150);
+  readonly riderPowerWatts = input<number>(100);
   readonly passesInput = input<MountainPass[] | null>(null, { alias: 'passes' });
   readonly climbsInput = input<Climb[] | null>(null, { alias: 'climbs' });
 
