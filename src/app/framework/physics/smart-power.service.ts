@@ -1,4 +1,5 @@
 import { Injectable, OnDestroy, effect, inject, signal, untracked } from '@angular/core';
+import { updatePersonalCalibration } from '../../data/math/personal-calibration-math';
 import { estimateSmartPower, type SmartWeatherConditions } from '../../data/math/smart-power-math';
 import { EmpiricalDataService } from '../empirical/empirical-data.service';
 import { RiderTelemetryService } from '../navigation/rider-telemetry.service';
@@ -31,6 +32,7 @@ export class SmartPowerService implements OnDestroy {
   private readonly decayTick = signal<number>(0);
   private decayTimer: ReturnType<typeof setInterval> | null = null;
   private referenceNowMs: number | undefined;
+  private lastCalibratedPointCount = 0;
 
   constructor() {
     effect(() => {
@@ -123,5 +125,40 @@ export class SmartPowerService implements OnDestroy {
     });
 
     this.settings.setSmartPowerEstimate(estimate);
+
+    // Closed-loop personal calibration learning (CdA, descent skill, HAB speed)
+    if (
+      typeof this.settings.personalCalibrationEnabled === 'function' &&
+      this.settings.personalCalibrationEnabled() &&
+      activePts.length >= 8 &&
+      activePts.length - this.lastCalibratedPointCount >= 5
+    ) {
+      this.lastCalibratedPointCount = activePts.length;
+      const refWatts =
+        !estimate.usingFallback && estimate.watts > 0
+          ? estimate.watts
+          : this.settings.riderPowerWatts();
+      const currentProfile = this.settings.personalCalibration();
+      const updated = updatePersonalCalibration({
+        current: currentProfile,
+        points: activePts,
+        referencePowerWatts: refWatts,
+        totalSystemMassKg: this.settings.totalSystemMassKg(),
+        hikeBikeBaseSpeedKmh: this.settings.hikeBikeBaseSpeedKmh(),
+        nowMs: this.referenceNowMs ?? simClock ?? Date.now(),
+        activeRouteId: this.settings.selectedRouteKey(),
+        empiricalSegments,
+        getSurfaceAtKm: (km) => this.terrain.getSurfaceAtKm(km),
+        getElevationAtKm: (km) => this.terrain.getSmoothedElevationAtKm(km),
+        getWeatherAtKmAndTimestamp: this.weatherLookup ?? undefined
+      });
+      if (
+        updated.cdaM2 !== currentProfile.cdaM2 ||
+        updated.descentSkillFactor !== currentProfile.descentSkillFactor ||
+        updated.hikeSpeedFactor !== currentProfile.hikeSpeedFactor
+      ) {
+        this.settings.setPersonalCalibration(updated);
+      }
+    }
   }
 }

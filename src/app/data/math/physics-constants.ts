@@ -92,19 +92,70 @@ export function computeSurfaceCrr(
   return Math.round(crr * 10000) / 10000;
 }
 
-/** Applies wet/muddy rolling-resistance penalty when rain >= 0.8 mm/h or soil moisture >= 0.35. */
+/**
+ * Models 48-hour mud dry-out lag by decaying recent rainfall exponentially with temperature-dependent
+ * drying time constant (14h warm >=24°C, 20h temperate, 30h cool <=8°C).
+ * Returns effective soil moisture in [0..0.48], never lowering an existing sensor/model reading.
+ */
+export function computeEffectiveMudSoilMoisture(
+  _currentRainMmH: number,
+  currentSoilMoisture: number | undefined,
+  pastPrecip: ReadonlyArray<{ hoursAgo: number; rainMm: number }>,
+  tempC?: number
+): number {
+  const baseMoisture =
+    currentSoilMoisture !== undefined && Number.isFinite(currentSoilMoisture)
+      ? Math.max(0, currentSoilMoisture)
+      : 0;
+
+  if (!pastPrecip.length) {
+    return baseMoisture;
+  }
+
+  const tauHours =
+    tempC !== undefined && Number.isFinite(tempC)
+      ? tempC >= 24
+        ? 14
+        : tempC <= 8
+          ? 30
+          : 20
+      : 20;
+
+  let decayedRainMm = 0;
+  for (const p of pastPrecip) {
+    if (!Number.isFinite(p.rainMm) || p.rainMm <= 0) continue;
+    if (!Number.isFinite(p.hoursAgo) || p.hoursAgo < 0 || p.hoursAgo > 48) continue;
+    decayedRainMm += p.rainMm * Math.exp(-p.hoursAgo / tauHours);
+  }
+
+  if (decayedRainMm >= 2.0) {
+    const syntheticMoisture = Math.min(0.48, 0.22 + 0.032 * decayedRainMm);
+    return Math.round(Math.max(baseMoisture, syntheticMoisture) * 1000) / 1000;
+  }
+  return baseMoisture;
+}
+
+/**
+ * Applies wet/muddy rolling-resistance penalty when rain >= 0.8 mm/h or soil moisture >= 0.35.
+ * Ramps smoothly across soil moisture 0.30..0.35 when dry so trails transition gradually out of mud.
+ */
 export function computeWetAdjustedCrr(
   baseCrr: number,
   surface: string,
   rainMmH = 0,
   soilMoisture = 0
 ): number {
-  const isWet =
+  const wetFactor =
     (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
-    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
+    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35)
+      ? 1.0
+      : Number.isFinite(soilMoisture) && soilMoisture > 0.30
+        ? (soilMoisture - 0.30) / 0.05
+        : 0.0;
 
-  if (isWet && isMudSusceptibleSurface(surface)) {
-    return Math.round(baseCrr * WET_MUD_CRR_MULTIPLIER * 10000) / 10000;
+  if (wetFactor > 0 && isMudSusceptibleSurface(surface)) {
+    const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * wetFactor;
+    return Math.round(baseCrr * wetMult * 10000) / 10000;
   }
   return baseCrr;
 }
@@ -117,12 +168,17 @@ export function computeEmpiricalWetCrr(
   rainMmH = 0,
   soilMoisture = 0
 ): number {
-  const isWet =
+  const wetFactor =
     (Number.isFinite(rainMmH) && rainMmH >= 0.8) ||
-    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35);
-  if (isWet && (isMudSusceptibleSurface(surface) || weatherVulnerability >= 0.25)) {
+    (Number.isFinite(soilMoisture) && soilMoisture >= 0.35)
+      ? 1.0
+      : Number.isFinite(soilMoisture) && soilMoisture > 0.30
+        ? (soilMoisture - 0.30) / 0.05
+        : 0.0;
+
+  if (wetFactor > 0 && (isMudSusceptibleSurface(surface) || weatherVulnerability >= 0.25)) {
     const scale = Math.max(0.25, Math.min(1.5, weatherVulnerability > 0 ? weatherVulnerability * 2.0 : 1.0));
-    const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * scale;
+    const wetMult = 1 + (WET_MUD_CRR_MULTIPLIER - 1) * scale * wetFactor;
     return Math.round(baseEmpCrr * wetMult * 10000) / 10000;
   }
   return baseEmpCrr;

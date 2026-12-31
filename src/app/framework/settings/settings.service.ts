@@ -11,6 +11,8 @@ import {
   NavigationTab,
   RiderSex,
   IngredientUnitSystem,
+  PersonalCalibrationProfile,
+  DEFAULT_PERSONAL_CALIBRATION,
   isPhysicsPaceMode,
   nextPaceMode,
   parsePaceMode
@@ -49,6 +51,9 @@ interface AthleteSettingsExt {
   ingredientUnitSystem?: IngredientUnitSystem;
   paceCalibrationFactor?: number;
   useEmpiricalCalibration?: boolean;
+  personalCalibrationEnabled?: boolean;
+  personalCalibration?: PersonalCalibrationProfile;
+  fatigueDriftEnabled?: boolean;
 }
 
 interface BackupProvider {
@@ -132,6 +137,11 @@ export class SettingsService implements OnDestroy {
   readonly ingredientUnitSystem = signal<IngredientUnitSystem>('imperial');
   readonly paceCalibrationFactor = signal<number>(1.0);
   readonly useEmpiricalCalibration = signal<boolean>(true);
+  readonly personalCalibrationEnabled = signal<boolean>(true);
+  readonly personalCalibration = signal<PersonalCalibrationProfile>({
+    ...DEFAULT_PERSONAL_CALIBRATION
+  });
+  readonly fatigueDriftEnabled = signal<boolean>(false);
 
   // Computed display values for hike-a-bike speeds in current distance unit
   readonly displayHikeBikeThreshold = computed(() => {
@@ -427,6 +437,39 @@ export class SettingsService implements OnDestroy {
     if (typeof ext.useEmpiricalCalibration === 'boolean') {
       this.useEmpiricalCalibration.set(ext.useEmpiricalCalibration);
     }
+    if (typeof ext.personalCalibrationEnabled === 'boolean') {
+      this.personalCalibrationEnabled.set(ext.personalCalibrationEnabled);
+    }
+    if (ext.personalCalibration && typeof ext.personalCalibration === 'object') {
+      const pc = ext.personalCalibration;
+      this.personalCalibration.set({
+        cdaM2:
+          typeof pc.cdaM2 === 'number' && Number.isFinite(pc.cdaM2)
+            ? Math.max(0.32, Math.min(0.68, pc.cdaM2))
+            : DEFAULT_PERSONAL_CALIBRATION.cdaM2,
+        descentSkillFactor:
+          typeof pc.descentSkillFactor === 'number' && Number.isFinite(pc.descentSkillFactor)
+            ? Math.max(0.75, Math.min(1.3, pc.descentSkillFactor))
+            : DEFAULT_PERSONAL_CALIBRATION.descentSkillFactor,
+        hikeSpeedFactor:
+          typeof pc.hikeSpeedFactor === 'number' && Number.isFinite(pc.hikeSpeedFactor)
+            ? Math.max(0.75, Math.min(1.35, pc.hikeSpeedFactor))
+            : DEFAULT_PERSONAL_CALIBRATION.hikeSpeedFactor,
+        cdaSamples: typeof pc.cdaSamples === 'number' && Number.isFinite(pc.cdaSamples) ? Math.max(0, Math.round(pc.cdaSamples)) : 0,
+        descentSamples:
+          typeof pc.descentSamples === 'number' && Number.isFinite(pc.descentSamples)
+            ? Math.max(0, Math.round(pc.descentSamples))
+            : 0,
+        hikeSamples:
+          typeof pc.hikeSamples === 'number' && Number.isFinite(pc.hikeSamples)
+            ? Math.max(0, Math.round(pc.hikeSamples))
+            : 0,
+        updatedAtMs: typeof pc.updatedAtMs === 'number' && Number.isFinite(pc.updatedAtMs) ? pc.updatedAtMs : null
+      });
+    }
+    if (typeof ext.fatigueDriftEnabled === 'boolean') {
+      this.fatigueDriftEnabled.set(ext.fatigueDriftEnabled);
+    }
   }
 
   private buildSettingsSnapshot(): UserSettings {
@@ -468,7 +511,10 @@ export class SettingsService implements OnDestroy {
       dietaryFilters: this.dietaryFilters(),
       ingredientUnitSystem: this.ingredientUnitSystem(),
       paceCalibrationFactor: this.paceCalibrationFactor(),
-      useEmpiricalCalibration: this.useEmpiricalCalibration()
+      useEmpiricalCalibration: this.useEmpiricalCalibration(),
+      personalCalibrationEnabled: this.personalCalibrationEnabled(),
+      personalCalibration: { ...this.personalCalibration() },
+      fatigueDriftEnabled: this.fatigueDriftEnabled()
     };
   }
 
@@ -490,7 +536,10 @@ export class SettingsService implements OnDestroy {
       dietaryFilters: this.dietaryFilters(),
       ingredientUnitSystem: this.ingredientUnitSystem(),
       paceCalibrationFactor: this.paceCalibrationFactor(),
-      useEmpiricalCalibration: this.useEmpiricalCalibration()
+      useEmpiricalCalibration: this.useEmpiricalCalibration(),
+      personalCalibrationEnabled: this.personalCalibrationEnabled(),
+      personalCalibration: { ...this.personalCalibration() },
+      fatigueDriftEnabled: this.fatigueDriftEnabled()
     };
   }
 
@@ -633,6 +682,34 @@ export class SettingsService implements OnDestroy {
 
   setUseEmpiricalCalibration(enabled: boolean): void {
     this.useEmpiricalCalibration.set(!!enabled);
+    this.persist();
+  }
+
+  setPersonalCalibrationEnabled(enabled: boolean): void {
+    this.personalCalibrationEnabled.set(!!enabled);
+    this.persist();
+  }
+
+  setPersonalCalibration(profile: PersonalCalibrationProfile): void {
+    this.personalCalibration.set({
+      cdaM2: Math.max(0.32, Math.min(0.68, profile.cdaM2)),
+      descentSkillFactor: Math.max(0.75, Math.min(1.3, profile.descentSkillFactor)),
+      hikeSpeedFactor: Math.max(0.75, Math.min(1.35, profile.hikeSpeedFactor)),
+      cdaSamples: Math.max(0, Math.round(profile.cdaSamples)),
+      descentSamples: Math.max(0, Math.round(profile.descentSamples)),
+      hikeSamples: Math.max(0, Math.round(profile.hikeSamples)),
+      updatedAtMs: profile.updatedAtMs
+    });
+    this.persist();
+  }
+
+  resetPersonalCalibration(): void {
+    this.personalCalibration.set({ ...DEFAULT_PERSONAL_CALIBRATION });
+    this.persist();
+  }
+
+  setFatigueDriftEnabled(enabled: boolean): void {
+    this.fatigueDriftEnabled.set(!!enabled);
     this.persist();
   }
 
@@ -834,6 +911,9 @@ export class SettingsService implements OnDestroy {
     this.ingredientUnitSystem.set('imperial');
     this.paceCalibrationFactor.set(1.0);
     this.useEmpiricalCalibration.set(true);
+    this.personalCalibrationEnabled.set(true);
+    this.personalCalibration.set({ ...DEFAULT_PERSONAL_CALIBRATION });
+    this.fatigueDriftEnabled.set(false);
   }
 
   setAnonymousTelemetryEnabled(enabled: boolean): void {

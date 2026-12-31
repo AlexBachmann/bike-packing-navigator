@@ -65,6 +65,7 @@ export interface WeatherSegment {
   elevationM: number;
   current: WeatherCurrentConditions;
   hourlyPast24h?: WeatherHourPoint[];
+  hourlyPast48h?: WeatherHourPoint[];
   hourly24h: WeatherHourPoint[];
   hourly7d?: WeatherHourPoint[];
   dailySun?: DailySunTimes[];

@@ -86,7 +86,7 @@ export class WeatherApiClientService {
     const chunkPromises = chunks.map(async (chunk) => {
       const lats = chunk.map((c) => c.lat.toFixed(4)).join(',');
       const lons = chunk.map((c) => c.lon.toFixed(4)).join(',');
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=${hourlyVars}&daily=sunrise,sunset&past_days=1&forecast_days=7&timeformat=unixtime&timezone=auto`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=${hourlyVars}&daily=sunrise,sunset&past_days=2&forecast_days=7&timeformat=unixtime&timezone=auto`;
       const res = await firstValueFrom(
         this.http.get<OpenMeteoPointResponse | OpenMeteoPointResponse[]>(url)
       );
@@ -135,13 +135,14 @@ export class WeatherApiClientService {
 
     const totalAvailable = Math.max(0, (hourly?.time?.length || 0) - startIdx);
     const count7d = Math.min(168, totalAvailable);
-    const hourlyPast24h: WeatherHourPoint[] = [];
+    const hourlyPast48h: WeatherHourPoint[] = [];
     const hourly7d: WeatherHourPoint[] = [];
 
-    const pastStart = Math.max(0, startIdx - 24);
-    for (let idx = pastStart; idx < startIdx; idx++) {
-      hourlyPast24h.push(this.buildHourPoint(hourly, idx, tempAdjustC));
+    const past48Start = Math.max(0, startIdx - 48);
+    for (let idx = past48Start; idx < startIdx; idx++) {
+      hourlyPast48h.push(this.buildHourPoint(hourly, idx, tempAdjustC));
     }
+    const hourlyPast24h = hourlyPast48h.slice(-24);
 
     for (let i = 0; i < count7d; i++) {
       hourly7d.push(this.buildHourPoint(hourly, startIdx + i, tempAdjustC));
@@ -179,6 +180,7 @@ export class WeatherApiClientService {
       elevationM: coord.ele,
       current: currentConditions,
       ...(hourlyPast24h.length > 0 ? { hourlyPast24h } : {}),
+      ...(hourlyPast48h.length > 0 ? { hourlyPast48h } : {}),
       hourly24h,
       hourly7d,
       ...(dailySun.length > 0 ? { dailySun } : {})

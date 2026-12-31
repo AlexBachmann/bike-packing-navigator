@@ -69,6 +69,21 @@ export class WaypointQueryService {
         ? this.etaPhysics.calculateEtaSeconds(currentMile, p.route_mile) / 3600
         : distanceAheadMiles / effectiveSpeed;
 
+      let etaRangeLabel: string | undefined;
+      let etaP10Hours: number | undefined;
+      let etaP90Hours: number | undefined;
+      if (
+        isPowerMode &&
+        distanceAheadKm >= 5 &&
+        estimatedHours >= 0.35 &&
+        typeof this.etaPhysics.calculateEtaWithUncertainty === 'function'
+      ) {
+        const band = this.etaPhysics.calculateEtaWithUncertainty(currentMile, p.route_mile);
+        etaRangeLabel = band.label;
+        etaP10Hours = band.p10Seconds / 3600;
+        etaP90Hours = band.p90Seconds / 3600;
+      }
+
       const arrivalDate = new Date(nowMs + estimatedHours * 3600_000);
       const openStatus = evaluatePlaceOpenStatus(p, arrivalDate);
 
@@ -90,6 +105,7 @@ export class WaypointQueryService {
         distanceAheadKm,
         estimatedHours,
         estimatedTimeFormatted: formatDurationHours(estimatedHours),
+        ...(etaRangeLabel ? { etaRangeLabel, etaP10Hours, etaP90Hours } : {}),
         openStatus,
         waterSafetyLabel,
         isWaterTreatmentRequired,

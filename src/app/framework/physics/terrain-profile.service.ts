@@ -37,6 +37,10 @@ export class TerrainProfileService {
     this.smoothedElevations = this.computeSmoothedElevations(points);
   }
 
+  getSmoothedElevations(): number[] {
+    return this.smoothedElevations;
+  }
+
   private computeSmoothedElevations(points: TrackPointTuple[]): number[] {
     const n = points.length;
     if (n === 0) return [];

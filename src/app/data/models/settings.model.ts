@@ -25,6 +25,27 @@ export type NavigationTab = 'ride' | 'waypoints' | 'profile' | 'map' | 'resupply
 export type RiderSex = 'male' | 'female';
 export type IngredientUnitSystem = 'metric' | 'imperial';
 
+/** Rider-specific aerodynamic, descending, and hike-a-bike multipliers learned via closed-loop EMA. */
+export interface PersonalCalibrationProfile {
+  cdaM2: number;
+  descentSkillFactor: number;
+  hikeSpeedFactor: number;
+  cdaSamples: number;
+  descentSamples: number;
+  hikeSamples: number;
+  updatedAtMs: number | null;
+}
+
+export const DEFAULT_PERSONAL_CALIBRATION: Readonly<PersonalCalibrationProfile> = {
+  cdaM2: 0.48,
+  descentSkillFactor: 1.0,
+  hikeSpeedFactor: 1.0,
+  cdaSamples: 0,
+  descentSamples: 0,
+  hikeSamples: 0,
+  updatedAtMs: null
+};
+
 /**
  * Gracefully normalizes legacy navigation tab preferences (migrates 'jump' to 'resupply').
  */
@@ -80,6 +101,9 @@ export interface UserSettings {
   ingredientUnitSystem?: IngredientUnitSystem; // Display system for grocery quantities
   paceCalibrationFactor?: number;      // Optional EMA actual/predicted speed ratio
   useEmpiricalCalibration?: boolean;   // Toggle historical telemetry physics calibration
+  personalCalibrationEnabled?: boolean; // Toggle closed-loop personal CdA/descent/HAB learning
+  personalCalibration?: PersonalCalibrationProfile;
+  fatigueDriftEnabled?: boolean;       // Opt-in multi-day & intra-day power fatigue drift
 }
 
 export const DEFAULT_USER_SETTINGS: UserSettings = {
@@ -105,5 +129,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   keepScreenAwake: true,
   anonymousTelemetryEnabled: true,
   mapRenderer: 'auto',
-  useEmpiricalCalibration: true
+  useEmpiricalCalibration: true,
+  personalCalibrationEnabled: true,
+  fatigueDriftEnabled: false
 };

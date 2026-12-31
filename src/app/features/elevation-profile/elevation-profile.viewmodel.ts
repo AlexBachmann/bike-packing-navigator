@@ -549,6 +549,8 @@ export class ElevationProfileViewModel {
           : stats;
       const baseElapsedSpanSec =
         status === 'climbing' ? Math.max(0, fullStats.estimatedSeconds - stats.estimatedSeconds) : 0;
+      const baseElapsedHikeBikeSec =
+        status === 'climbing' ? Math.max(0, fullStats.hikeBikeSeconds - stats.hikeBikeSeconds) : 0;
 
       const challenge =
         status !== 'passed' && this.climbTracker
@@ -557,6 +559,8 @@ export class ElevationProfileViewModel {
               currentMile: curr,
               baseRemainingSeconds: stats.estimatedSeconds,
               baseElapsedSpanSeconds: baseElapsedSpanSec,
+              baseRemainingHikeBikeSeconds: stats.hikeBikeSeconds,
+              baseElapsedHikeBikeSeconds: baseElapsedHikeBikeSec,
               liveSpeedKph: status === 'climbing' ? liveSpeedKph : null,
               predictedSpeedAtLocationKmh: status === 'climbing' ? predictedHereKmh : null,
             })

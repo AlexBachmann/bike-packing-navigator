@@ -1,6 +1,8 @@
 import {
   barometricAirDensity,
+  computeEffectiveMudSoilMoisture,
   computeSurfaceCrr,
+  computeWetAdjustedCrr,
   DEFAULT_CDA,
   DEFAULT_RHO,
   ETA,
@@ -32,5 +34,22 @@ describe('physics-constants', () => {
     expect(computeSurfaceCrr('gravel', 'grade2', 'track')).toBeCloseTo(0.0123, 4);
     expect(computeSurfaceCrr('dirt', 'grade4', 'path')).toBeCloseTo(0.0283, 4);
     expect(computeSurfaceCrr('unknown', 'unknown', 'unclassified')).toBeCloseTo(0.0123, 4);
+  });
+
+  it('models 48h mud dry-out lag with temperature-dependent decay and smooth transition', () => {
+    const heavyPastRain = [
+      { hoursAgo: 6, rainMm: 5 },
+      { hoursAgo: 12, rainMm: 4 }
+    ];
+    const warmMoisture = computeEffectiveMudSoilMoisture(0, 0.15, heavyPastRain, 28);
+    const coolMoisture = computeEffectiveMudSoilMoisture(0, 0.15, heavyPastRain, 5);
+    expect(coolMoisture).toBeGreaterThan(warmMoisture);
+    expect(coolMoisture).toBeGreaterThanOrEqual(0.35);
+
+    const base = 0.015;
+    expect(computeWetAdjustedCrr(base, 'dirt', 0, 0.30)).toBe(base);
+    expect(computeWetAdjustedCrr(base, 'dirt', 0, 0.325)).toBeCloseTo(base * 1.6, 4);
+    expect(computeWetAdjustedCrr(base, 'dirt', 0, 0.35)).toBeCloseTo(base * 2.2, 4);
+    expect(computeWetAdjustedCrr(base, 'dirt', 0.8, 0.10)).toBeCloseTo(base * 2.2, 4);
   });
 });

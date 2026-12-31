@@ -254,6 +254,8 @@ export interface LiveClimbProjectionInput {
   isClimbing: boolean;
   baseRemainingSeconds: number;
   baseElapsedSpanSeconds: number;
+  baseRemainingHikeBikeSeconds?: number;
+  baseElapsedHikeBikeSeconds?: number;
   trackedElapsedSeconds: number | null;
   liveSpeedKph: number | null;
   predictedSpeedAtLocationKmh: number | null;
@@ -282,7 +284,23 @@ export function buildClimbLiveChallenge(input: LiveClimbProjectionInput): ClimbL
     );
   }
 
-  const adjustedRemainingSeconds = Math.round(baseRem * livePaceMultiplier);
+  // Pushing/hiking pitches are far less elastic than pedaling pace — damp the live speed
+  // multiplier on hike-a-bike segments so riding fast on the lower approach doesn't project
+  // unrealistically fast summit times over unrideable upper pitches (e.g., Koko Claims).
+  const habPaceMultiplier = Math.max(0.80, Math.min(1.25, 1 + (livePaceMultiplier - 1) * 0.25));
+
+  const remHab = Math.min(
+    baseRem,
+    Math.max(
+      0,
+      Number.isFinite(input.baseRemainingHikeBikeSeconds)
+        ? (input.baseRemainingHikeBikeSeconds as number)
+        : 0
+    )
+  );
+  const remRide = Math.max(0, baseRem - remHab);
+  const adjustedRemainingSeconds = Math.round(remRide * livePaceMultiplier + remHab * habPaceMultiplier);
+
   const elapsedSec =
     input.isClimbing &&
     input.trackedElapsedSeconds !== null &&
@@ -291,8 +309,21 @@ export function buildClimbLiveChallenge(input: LiveClimbProjectionInput): ClimbL
       ? Math.round(input.trackedElapsedSeconds)
       : null;
 
+  const baseSoFar = input.isClimbing ? Math.max(0, input.baseElapsedSpanSeconds) : 0;
+  const elapsedHab = input.isClimbing
+    ? Math.min(
+        baseSoFar,
+        Math.max(
+          0,
+          Number.isFinite(input.baseElapsedHikeBikeSeconds)
+            ? (input.baseElapsedHikeBikeSeconds as number)
+            : 0
+        )
+      )
+    : 0;
+  const elapsedRide = Math.max(0, baseSoFar - elapsedHab);
   const baseSoFarAdjusted = input.isClimbing
-    ? Math.round(Math.max(0, input.baseElapsedSpanSeconds) * livePaceMultiplier)
+    ? Math.round(elapsedRide * livePaceMultiplier + elapsedHab * habPaceMultiplier)
     : 0;
 
   const projectedTotalSeconds =

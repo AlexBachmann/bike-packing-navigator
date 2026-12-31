@@ -386,6 +386,64 @@
 
         <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
           <div>
+            <div class="font-medium text-slate-200">Multi-Day Fatigue Drift</div>
+            <div class="text-[10px] text-slate-500">
+              Models cumulative &amp; late-day power fade (Power mode only; bypassed in Smart mode).
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            data-testid="toggle-fatigue-drift"
+            aria-label="Multi-Day Fatigue Drift"
+            [attr.aria-checked]="vm.settings.fatigueDriftEnabled()"
+            (click)="vm.settings.setFatigueDriftEnabled(!vm.settings.fatigueDriftEnabled())"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"
+            [ngClass]="vm.settings.fatigueDriftEnabled() ? 'bg-emerald-600' : 'bg-slate-800'"
+          >
+            <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition" [ngClass]="vm.settings.fatigueDriftEnabled() ? 'translate-x-5' : 'translate-x-0'"></span>
+          </button>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="font-medium text-slate-200">Personal Physics Calibration</div>
+              <div class="text-[10px] text-slate-500">
+                Learns your CdA, descent speed &amp; hike-a-bike pace from recorded telemetry.
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              data-testid="toggle-personal-calibration"
+              aria-label="Personal Physics Calibration"
+              [attr.aria-checked]="vm.settings.personalCalibrationEnabled()"
+              (click)="vm.settings.setPersonalCalibrationEnabled(!vm.settings.personalCalibrationEnabled())"
+              class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors"
+              [ngClass]="vm.settings.personalCalibrationEnabled() ? 'bg-emerald-600' : 'bg-slate-800'"
+            >
+              <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition" [ngClass]="vm.settings.personalCalibrationEnabled() ? 'translate-x-5' : 'translate-x-0'"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-slate-400 bg-slate-950/60 border border-slate-800/80 rounded-lg px-2.5 py-1.5">
+            <div class="flex flex-wrap gap-x-3 gap-y-0.5">
+              <span>CdA <strong class="text-slate-200">{{ vm.settings.personalCalibration().cdaM2.toFixed(2) }}</strong> m²</span>
+              <span>Desc <strong class="text-slate-200">{{ vm.settings.personalCalibration().descentSkillFactor.toFixed(2) }}×</strong></span>
+              <span>HAB <strong class="text-slate-200">{{ vm.settings.personalCalibration().hikeSpeedFactor.toFixed(2) }}×</strong></span>
+            </div>
+            <button
+              type="button"
+              (click)="vm.settings.resetPersonalCalibration()"
+              class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition cursor-pointer shrink-0"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
+          <div>
             <div class="font-medium text-slate-200">Pace Calibration Factor</div>
             <div class="text-[10px] text-slate-500 font-mono">
               Current: {{ vm.settings.paceCalibrationFactor().toFixed(2) }}×

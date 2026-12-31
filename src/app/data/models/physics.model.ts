@@ -45,4 +45,8 @@ export interface SimulationContext {
   hikeBikeBaseSpeedKmh: number;
   totalSystemMassKg: number;
   flatSpeedKmh: number;
+  cdaM2?: number;
+  descentSkillFactor?: number;
+  hikeSpeedFactor?: number;
+  fatigueDriftEnabled?: boolean;
 }

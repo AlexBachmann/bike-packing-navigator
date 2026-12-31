@@ -29,6 +29,15 @@
       <div class="text-[10px] font-mono text-emerald-400 font-medium">
         in ~{{ waypoint().estimatedTimeFormatted }}
       </div>
+      @if (waypoint().etaRangeLabel; as rangeLabel) {
+        <div
+          class="text-[9px] font-mono text-slate-400/90 tracking-tight"
+          data-testid="waypoint-eta-range"
+          title="P10 (fast) – P90 (slow) ETA range"
+        >
+          ({{ rangeLabel }})
+        </div>
+      }
     </div>
   </div>
 

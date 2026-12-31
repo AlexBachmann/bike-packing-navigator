@@ -309,4 +309,57 @@ describe('smart-power-math', () => {
     expect(estAccl.usingFallback).toBe(false);
     expect(Math.abs(estAccl.watts - expectedBase)).toBeLessThanOrEqual(4);
   });
+
+  it('weights climbing intervals higher than windy flat intervals when blending estimate', () => {
+    const now = 1_780_000_000_000;
+    // Place climb FIRST (older) and windy flat SECOND (newer) so climb only wins if terrain weighting beats recency
+    const climbPts = generatePoints({
+      startMs: now - 30 * 60_000,
+      count: 61,
+      speedKmh: 10.5,
+      grade: 0.05,
+      startEleM: 1200,
+      startKm: 0
+    });
+    const lastClimb = climbPts[climbPts.length - 1];
+    const flatWindy = generatePoints({
+      startMs: lastClimb.timestamp + 15_000,
+      count: 60,
+      speedKmh: 16.0,
+      grade: 0,
+      startEleM: lastClimb.routeEleM!,
+      startKm: lastClimb.routeKm!
+    });
+
+    const climbWatts = computePowerNeededForSpeed(10.5, 0.05, 0.0123, 90, undefined, undefined, undefined, 0, 1270);
+    const flatWatts = computePowerNeededForSpeed(16.0, 0, 0.0123, 90, undefined, undefined, undefined, 6.0, lastClimb.routeEleM!);
+    const climbBoundaryKm = lastClimb.routeKm!;
+
+    const est = estimateSmartPower({
+      points: [...climbPts, ...flatWindy],
+      nowMs: now,
+      windowMinutes: 60,
+      fallbackPowerWatts: 150,
+      totalSystemMassKg: 90,
+      activeRouteId: 'td',
+      getSurfaceAtKm: () => ({ roadClass: 'track', surface: 'gravel', tracktype: 'grade2' }),
+      getWeatherAtKmAndTimestamp: (km) => (km >= climbBoundaryKm ? { headwindMs: 6.0 } : { headwindMs: 0 })
+    });
+
+    // Compare against the exact same geometry with calm flat (no headwind penalty):
+    const estCalm = estimateSmartPower({
+      points: [...climbPts, ...flatWindy],
+      nowMs: now,
+      windowMinutes: 60,
+      fallbackPowerWatts: 150,
+      totalSystemMassKg: 90,
+      activeRouteId: 'td',
+      getSurfaceAtKm: () => ({ roadClass: 'track', surface: 'gravel', tracktype: 'grade2' }),
+      getWeatherAtKmAndTimestamp: () => ({ headwindMs: 0 })
+    });
+
+    expect(est.usingFallback).toBe(false);
+    expect(est.watts).not.toBe(estCalm.watts);
+    expect(Math.abs(est.watts - climbWatts)).toBeLessThan(Math.abs(est.watts - flatWatts) * 1.1);
+  });
 });

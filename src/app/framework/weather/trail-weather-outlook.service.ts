@@ -4,6 +4,7 @@ import {
   calculateRelativeWind,
   getCoordinateAtKm,
 } from '../../data/math/geo-math';
+import { computeEffectiveMudSoilMoisture } from '../../data/math/physics-constants';
 import { computeSolarTimes } from '../../data/math/solar-math';
 import { KM_PER_MILE, MILES_PER_KM } from '../../data/math/units';
 import {
@@ -80,12 +81,16 @@ export class TrailWeatherOutlookService {
         bestSeg.hourly7d && bestSeg.hourly7d.length > 0
           ? bestSeg.hourly7d
           : bestSeg.hourly24h || [];
+      const pastSeries: WeatherHourPoint[] =
+        bestSeg.hourlyPast48h && bestSeg.hourlyPast48h.length > 0
+          ? bestSeg.hourlyPast48h
+          : bestSeg.hourlyPast24h || [];
       const firstForwardUnix =
         forwardSeries.length > 0 ? new Date(forwardSeries[0].time).getTime() / 1000 : Infinity;
+      const fullSeries: WeatherHourPoint[] =
+        pastSeries.length > 0 ? [...pastSeries, ...forwardSeries] : forwardSeries;
       const series: WeatherHourPoint[] =
-        bestSeg.hourlyPast24h && bestSeg.hourlyPast24h.length > 0 && arrivalUnix < firstForwardUnix
-          ? [...bestSeg.hourlyPast24h, ...forwardSeries]
-          : forwardSeries;
+        pastSeries.length > 0 && arrivalUnix < firstForwardUnix ? fullSeries : forwardSeries;
 
       if (series.length > 0) {
         let bestHourPt = series[0];
@@ -99,6 +104,28 @@ export class TrailWeatherOutlookService {
             bestHourPt = hp;
           }
         }
+
+        const pastPrecip: Array<{ hoursAgo: number; rainMm: number }> = [];
+        for (const hp of fullSeries) {
+          if (!Number.isFinite(hp.precipitationMm) || hp.precipitationMm <= 0) continue;
+          const hpTime = new Date(hp.time).getTime() / 1000;
+          if (!Number.isFinite(hpTime)) continue;
+          const deltaHours = (arrivalUnix - hpTime) / 3600;
+          if (deltaHours > 0 && deltaHours <= 48) {
+            pastPrecip.push({ hoursAgo: deltaHours, rainMm: hp.precipitationMm });
+          }
+        }
+
+        const effectiveSoilMoisture =
+          pastPrecip.length > 0
+            ? computeEffectiveMudSoilMoisture(
+                bestHourPt.precipitationMm,
+                bestHourPt.soilMoisture,
+                pastPrecip,
+                bestHourPt.tempC
+              )
+            : bestHourPt.soilMoisture;
+
         return {
           weatherCode: bestHourPt.weatherCode,
           tempC: bestHourPt.tempC,
@@ -109,7 +136,7 @@ export class TrailWeatherOutlookService {
           apparentTempC: bestHourPt.apparentTempC,
           relativeHumidity: bestHourPt.relativeHumidity,
           precipProbability: bestHourPt.precipProbability,
-          soilMoisture: bestHourPt.soilMoisture,
+          soilMoisture: effectiveSoilMoisture,
           freezingLevelM: bestHourPt.freezingLevelM,
           snowfallCm: bestHourPt.snowfallCm,
           uvIndex: bestHourPt.uvIndex,

@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, effect, untracked } from '@angular/core';
+import { Injectable, OnDestroy, inject, signal, effect, untracked } from '@angular/core';
 import { SettingsService } from '../settings/settings.service';
 import { isPhysicsPaceMode } from '../../data/models/settings.model';
 import { EmpiricalDataService } from '../empirical/empirical-data.service';
@@ -7,6 +7,7 @@ import { TerrainProfileService, TrackPointTuple } from './terrain-profile.servic
 import {
   PacingSimulationService,
   EmpiricalSimulationConfig,
+  WeatherGridPoint,
   WeatherPhysicsConditions,
   WeatherPhysicsLookup
 } from './pacing-simulation.service';
@@ -17,6 +18,12 @@ import {
   ClimbPhysicsStats,
   SimulationContext
 } from '../../data/models/physics.model';
+import {
+  computeEtaUncertaintyBand,
+  type EtaUncertaintyBand
+} from '../../data/math/eta-uncertainty-math';
+import { getEmpiricalSegmentWithCursor } from '../../data/math/empirical-math';
+import { calculateBearing } from '../../data/math/geo-math';
 import { KM_PER_MILE } from '../../data/math/units';
 
 export type {
@@ -32,7 +39,7 @@ export type {
 @Injectable({
   providedIn: 'root'
 })
-export class EtaPhysicsService {
+export class EtaPhysicsService implements OnDestroy {
   private readonly settings = inject(SettingsService);
   private readonly empirical = inject(EmpiricalDataService);
   private readonly physics = inject(CyclingPhysicsEngine);
@@ -58,6 +65,11 @@ export class EtaPhysicsService {
   private committedSmartPowerWatts: number | null = null;
   private inFlightCacheKey: string | null = null;
   private latchedSmartFallback: boolean | null = null;
+  private worker: Worker | null = null;
+  private workerDisabled = false;
+  private workerRouteDataVersion = -1;
+  private routeDataVersion = 0;
+  private workerRequestSeq = 0;
   private simPowerCache: {
     key: string;
     startKm: number;
@@ -84,6 +96,15 @@ export class EtaPhysicsService {
       this.settings.totalSystemMassKg();
       this.settings.paceCalibrationFactor();
       this.settings.useEmpiricalCalibration();
+      if (typeof this.settings.fatigueDriftEnabled === 'function') {
+        this.settings.fatigueDriftEnabled();
+      }
+      if (typeof this.settings.personalCalibrationEnabled === 'function') {
+        this.settings.personalCalibrationEnabled();
+      }
+      if (typeof this.settings.personalCalibration === 'function') {
+        this.settings.personalCalibration();
+      }
       this.empirical.revision();
       const ptsLen = this.trackPoints().length;
       const surfLen = this.surfaceIntervals().length;
@@ -138,12 +159,29 @@ export class EtaPhysicsService {
 
   setSurfaceIntervals(intervals: SurfaceInterval[]): void {
     this.terrain.setSurfaceIntervals(intervals);
+    this.routeDataVersion++;
     this.invalidateCache();
   }
 
   setTrackPoints(points: TrackPointTuple[]): void {
     this.terrain.setTrackPoints(points);
+    this.routeDataVersion++;
     this.invalidateCache();
+  }
+
+  ngOnDestroy(): void {
+    if (this.debounceTimer !== null) {
+      clearTimeout(this.debounceTimer);
+      this.debounceTimer = null;
+    }
+    if (this.activeCancelToken) {
+      this.activeCancelToken.cancelled = true;
+      this.activeCancelToken = null;
+    }
+    if (this.worker) {
+      this.worker.terminate();
+      this.worker = null;
+    }
   }
 
   invalidateCache(): void {
@@ -244,11 +282,18 @@ export class EtaPhysicsService {
     }
 
     const calibration = this.getEffectiveCalibrationFactor();
-    const segments = this.pacing.simulateSegments(startKm, maxDistanceKm, { powerWatts: targetWatts }, {
-      weatherLookup: this.weatherLookup,
-      paceCalibrationFactor: calibration,
-      empirical: this.getActiveEmpiricalConfig()
-    });
+    const fatigueDriftEnabled = this.isEffectiveFatigueDriftEnabled();
+    const segments = this.pacing.simulateSegments(
+      startKm,
+      maxDistanceKm,
+      { powerWatts: targetWatts, fatigueDriftEnabled },
+      {
+        weatherLookup: this.weatherLookup,
+        paceCalibrationFactor: calibration,
+        fatigueDriftEnabled,
+        empirical: this.getActiveEmpiricalConfig()
+      }
+    );
     if (this.settings.paceMode() === 'smart') {
       this.committedSmartPowerWatts = targetWatts;
     } else {
@@ -328,19 +373,39 @@ export class EtaPhysicsService {
     const currentKey = this.buildCacheKey(startKm, targetWatts);
     this.inFlightCacheKey = currentKey;
     const calibration = this.getEffectiveCalibrationFactor();
-    const segments = await this.pacing.runSimulationAsync(
-      startKm,
-      maxDistanceKm,
-      cancelToken,
-      chunkSize,
-      { powerWatts: targetWatts },
-      {
-        weatherLookup: this.weatherLookup,
-        paceCalibrationFactor: calibration,
-        empirical: this.getActiveEmpiricalConfig()
-      }
-    );
-    if (cancelToken.cancelled) return;
+    const fatigueDriftEnabled = this.isEffectiveFatigueDriftEnabled();
+    const empCfg = this.getActiveEmpiricalConfig();
+
+    let segments: RouteSegment[] | null = null;
+    if (typeof Worker !== 'undefined' && !this.workerDisabled && maxDistanceKm >= 50) {
+      segments = await this.runViaWorker(
+        startKm,
+        maxDistanceKm,
+        targetWatts,
+        calibration,
+        fatigueDriftEnabled,
+        empCfg,
+        cancelToken
+      );
+      if (cancelToken.cancelled) return;
+    }
+
+    if (segments === null) {
+      segments = await this.pacing.runSimulationAsync(
+        startKm,
+        maxDistanceKm,
+        cancelToken,
+        chunkSize,
+        { powerWatts: targetWatts, fatigueDriftEnabled },
+        {
+          weatherLookup: this.weatherLookup,
+          paceCalibrationFactor: calibration,
+          fatigueDriftEnabled,
+          empirical: empCfg
+        }
+      );
+      if (cancelToken.cancelled) return;
+    }
 
     if (this.settings.paceMode() === 'smart') {
       this.committedSmartPowerWatts = targetWatts;
@@ -410,6 +475,75 @@ export class EtaPhysicsService {
       return (distanceMiles / fallbackSpeed) * 3600;
     }
     return delta;
+  }
+
+  /**
+   * Computes P10 / P50 / P90 ETA range in O(1) using cached simulation and up to 8 empirical/weather samples.
+   */
+  calculateEtaWithUncertainty(startMile: number, targetMile: number): EtaUncertaintyBand {
+    const etaSeconds = this.calculateEtaSeconds(startMile, targetMile);
+    const distanceKm = Math.max(0, (targetMile - startMile) * KM_PER_MILE);
+    if (etaSeconds <= 0 || distanceKm <= 0.1) {
+      return computeEtaUncertaintyBand({ etaSeconds, distanceKm, hasEmpiricalData: false });
+    }
+
+    const startKm = startMile * KM_PER_MILE;
+    const targetKm = targetMile * KM_PER_MILE;
+    const empSegs = this.settings.useEmpiricalCalibration() ? this.empirical.segments()?.segments ?? [] : [];
+    const hasEmpiricalData = empSegs.length > 0;
+
+    let sampleSum = 0;
+    let sampleCnt = 0;
+    let habSum = 0;
+    let hasWetConditions = false;
+    let maxHeadwindKmh = 0;
+    let empCursor = 0;
+    const probes = Math.min(8, Math.max(2, Math.round(distanceKm / 10)));
+    const pts = this.trackPoints();
+
+    for (let i = 0; i < probes; i++) {
+      const frac = probes === 1 ? 0.5 : i / (probes - 1);
+      const km = startKm + frac * (targetKm - startKm);
+      if (hasEmpiricalData) {
+        const res = getEmpiricalSegmentWithCursor(empSegs, km, empCursor);
+        empCursor = res.nextIdx;
+        if (res.segment) {
+          sampleSum += res.segment[10];
+          habSum += res.segment[4];
+          sampleCnt++;
+        }
+      }
+      if (this.weatherLookup && pts.length > 1) {
+        const cond = this.weatherLookup(km, etaSeconds * frac, 0);
+        if (cond) {
+          if ((cond.rainMmH ?? 0) >= 0.5 || (cond.soilMoisture ?? 0) >= 0.32) {
+            hasWetConditions = true;
+          }
+          const hwKmh = Math.abs((cond.headwindMs ?? 0) * 3.6);
+          if (hwKmh > maxHeadwindKmh) {
+            maxHeadwindKmh = hwKmh;
+          }
+        }
+      }
+    }
+
+    const isSmartMode = this.settings.paceMode() === 'smart';
+    const smartConfidence =
+      isSmartMode && typeof this.settings.smartPowerEstimate === 'function'
+        ? this.settings.smartPowerEstimate().confidence
+        : undefined;
+
+    return computeEtaUncertaintyBand({
+      etaSeconds,
+      distanceKm,
+      hasEmpiricalData,
+      avgSampleCount: sampleCnt > 0 ? sampleSum / sampleCnt : undefined,
+      habFraction: sampleCnt > 0 ? habSum / sampleCnt : 0,
+      hasWetConditions,
+      headwindSpeedKmh: maxHeadwindKmh,
+      isSmartMode,
+      smartConfidence
+    });
   }
 
   queryCumulativeSeconds(segments: RouteSegment[], routeKm: number): number {
@@ -667,6 +801,134 @@ export class EtaPhysicsService {
     return this.settings.paceMode() === 'smart' ? 1.0 : this.settings.paceCalibrationFactor();
   }
 
+  /** Fatigue drift applies in fixed power mode only so Smart Auto Power never double-counts fatigue. */
+  private isEffectiveFatigueDriftEnabled(): boolean {
+    if (typeof this.settings.fatigueDriftEnabled !== 'function') return false;
+    return this.settings.fatigueDriftEnabled() && this.settings.paceMode() === 'power';
+  }
+
+  private ensureWorker(): Worker | null {
+    if (this.workerDisabled || typeof Worker === 'undefined') return null;
+    if (!this.worker) {
+      try {
+        this.worker = new Worker(new URL('./eta-simulation.worker', import.meta.url), {
+          type: 'module'
+        });
+      } catch {
+        this.workerDisabled = true;
+        return null;
+      }
+    }
+    return this.worker;
+  }
+
+  private buildWeatherGridForWorker(
+    startKm: number,
+    maxDistanceKm: number,
+    powerWatts: number
+  ): WeatherGridPoint[] | null {
+    if (!this.weatherLookup) return null;
+    const pts = this.trackPoints();
+    if (!pts.length) return null;
+    const maxRouteKm = pts[pts.length - 1][3];
+    const endKm = Math.min(maxRouteKm, startKm + maxDistanceKm);
+    const step = 5;
+    const estKmh = Math.max(10, Math.min(28, 15 * Math.pow(Math.max(50, powerWatts) / 100, 0.45)));
+    const grid: WeatherGridPoint[] = [];
+    let idx = 0;
+
+    for (let km = startKm; km <= endKm + 0.01; km += step) {
+      const clampedKm = Math.min(endKm, km);
+      while (idx < pts.length - 2 && pts[idx + 1][3] < clampedKm) idx++;
+      const bearing =
+        idx < pts.length - 1
+          ? calculateBearing(pts[idx][0], pts[idx][1], pts[idx + 1][0], pts[idx + 1][1])
+          : 0;
+      const estEtaSec = Math.max(0, ((clampedKm - startKm) / estKmh) * 3600);
+      const cond = this.weatherLookup(clampedKm, estEtaSec, bearing);
+      grid.push({
+        km: clampedKm,
+        headwindMs: cond && Number.isFinite(cond.headwindMs) ? cond.headwindMs! : 0,
+        rainMmH: cond && Number.isFinite(cond.rainMmH) ? cond.rainMmH! : 0,
+        soilMoisture: cond && Number.isFinite(cond.soilMoisture) ? cond.soilMoisture! : 0,
+        apparentTempC: cond?.apparentTempC
+      });
+    }
+    return grid;
+  }
+
+  private runViaWorker(
+    startKm: number,
+    maxDistanceKm: number,
+    powerWatts: number,
+    calibration: number,
+    fatigueDriftEnabled: boolean,
+    empirical: EmpiricalSimulationConfig | null,
+    cancelToken: { cancelled: boolean }
+  ): Promise<RouteSegment[] | null> {
+    const worker = this.ensureWorker();
+    if (!worker) return Promise.resolve(null);
+
+    if (this.workerRouteDataVersion !== this.routeDataVersion) {
+      worker.postMessage({
+        type: 'SET_ROUTE_DATA',
+        trackPoints: this.trackPoints(),
+        smoothedElevations: this.terrain.getSmoothedElevations(),
+        surfaceIntervals: this.surfaceIntervals()
+      });
+      this.workerRouteDataVersion = this.routeDataVersion;
+    }
+
+    const requestId = ++this.workerRequestSeq;
+    const context = this.pacing.getSimulationContext({
+      powerWatts,
+      fatigueDriftEnabled
+    });
+    const weatherGrid = this.buildWeatherGridForWorker(startKm, maxDistanceKm, powerWatts);
+
+    return new Promise<RouteSegment[] | null>((resolve) => {
+      const cleanup = (): void => {
+        worker.removeEventListener('message', onMsg);
+        worker.removeEventListener('error', onErr);
+      };
+
+      const onMsg = (ev: MessageEvent): void => {
+        const msg = ev.data as { type?: string; requestId?: number; segments?: RouteSegment[] };
+        if (!msg || msg.requestId !== requestId) return;
+        cleanup();
+        if (cancelToken.cancelled) {
+          resolve(null);
+          return;
+        }
+        if (msg.type === 'RESULT' && Array.isArray(msg.segments)) {
+          resolve(msg.segments);
+        } else {
+          resolve(null);
+        }
+      };
+
+      const onErr = (): void => {
+        cleanup();
+        this.workerDisabled = true;
+        resolve(null);
+      };
+
+      worker.addEventListener('message', onMsg);
+      worker.addEventListener('error', onErr);
+      worker.postMessage({
+        type: 'SIMULATE',
+        requestId,
+        startKm,
+        maxDistanceKm,
+        context,
+        calibration,
+        fatigueDriftEnabled,
+        empirical,
+        weatherGrid
+      });
+    });
+  }
+
   private buildCacheKey(startKm: number, powerOverride?: number): string {
     const power = powerOverride ?? this.getCommittedSimulationPowerWatts();
     const paceMode = this.settings.paceMode();
@@ -680,6 +942,18 @@ export class EtaPhysicsService {
     const empKey = this.settings.useEmpiricalCalibration() && this.empirical.hasEmpiricalData()
       ? `_e${this.empirical.revision()}`
       : '_e0';
-    return `${startKm.toFixed(2)}_${paceMode}_${power}_${surgePct}_${surgeDurMin}_${hikeThreshKmh}_${hikeBaseKmh}_${massKg.toFixed(1)}_${flatSpeedKmh.toFixed(1)}_${cal.toFixed(3)}_w${this.weatherLookupRevision}${empKey}`;
+    const fatigueKey = this.isEffectiveFatigueDriftEnabled() ? '_f1' : '_f0';
+    const pcEnabled =
+      typeof this.settings.personalCalibrationEnabled === 'function'
+        ? this.settings.personalCalibrationEnabled()
+        : false;
+    const pc =
+      pcEnabled && typeof this.settings.personalCalibration === 'function'
+        ? this.settings.personalCalibration()
+        : null;
+    const pcKey = pc
+      ? `_pc${pc.cdaM2.toFixed(3)}_${pc.descentSkillFactor.toFixed(2)}_${pc.hikeSpeedFactor.toFixed(2)}`
+      : '_pc0';
+    return `${startKm.toFixed(2)}_${paceMode}_${power}_${surgePct}_${surgeDurMin}_${hikeThreshKmh}_${hikeBaseKmh}_${massKg.toFixed(1)}_${flatSpeedKmh.toFixed(1)}_${cal.toFixed(3)}_w${this.weatherLookupRevision}${empKey}${fatigueKey}${pcKey}`;
   }
 }

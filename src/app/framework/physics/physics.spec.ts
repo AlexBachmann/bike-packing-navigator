@@ -465,4 +465,51 @@ describe('framework physics services', () => {
     expect(simSpy).toHaveBeenCalledTimes(1);
     eta.invalidateCache();
   });
+
+  it('applies opt-in fatigue drift in power mode and personal calibration multipliers', () => {
+    const eta = TestBed.inject(EtaPhysicsService);
+    const settings = TestBed.inject(SettingsService);
+    settings.setPaceMode('power');
+    settings.setPower(120);
+    settings.setUseEmpiricalCalibration(false);
+    settings.resetPersonalCalibration();
+    settings.setFatigueDriftEnabled(false);
+
+    eta.setTrackPoints([
+      [45.0, -110.0, 1500, 0, 0],
+      [45.0, -108.0, 1500, 200, 124.274]
+    ]);
+    eta.setSurfaceIntervals([[0, 200, 'track', 'gravel', 'grade2']]);
+
+    const freshEta = eta.calculateEtaSeconds(0, 120);
+    settings.setFatigueDriftEnabled(true);
+    eta.invalidateCache();
+    const fatiguedEta = eta.calculateEtaSeconds(0, 120);
+    expect(fatiguedEta).toBeGreaterThan(freshEta);
+
+    // Lower CdA should make flat riding strictly faster
+    settings.setFatigueDriftEnabled(false);
+    settings.setPersonalCalibration({
+      cdaM2: 0.35,
+      descentSkillFactor: 1.15,
+      hikeSpeedFactor: 1.15,
+      cdaSamples: 10,
+      descentSamples: 10,
+      hikeSamples: 10,
+      updatedAtMs: Date.now()
+    });
+    eta.invalidateCache();
+    const aeroEta = eta.calculateEtaSeconds(0, 120);
+    expect(aeroEta).toBeLessThan(freshEta);
+
+    // Uncertainty band API returns sane P10 < P50 < P90 bounds
+    const band = eta.calculateEtaWithUncertainty(0, 120);
+    expect(band.p10Seconds).toBeLessThan(band.p50Seconds);
+    expect(band.p90Seconds).toBeGreaterThan(band.p50Seconds);
+    expect(band.label).toContain('–');
+
+    settings.resetPersonalCalibration();
+    settings.setFatigueDriftEnabled(false);
+    eta.invalidateCache();
+  });
 });

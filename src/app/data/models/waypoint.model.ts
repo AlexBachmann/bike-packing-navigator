@@ -56,6 +56,9 @@ export interface WaypointViewModel extends Place {
   distanceAheadMiles: number;
   estimatedHours: number;
   estimatedTimeFormatted: string;
+  etaRangeLabel?: string;
+  etaP10Hours?: number;
+  etaP90Hours?: number;
   openStatus?: PlaceOpenStatus;
   waterSafetyLabel?: string;
   isWaterTreatmentRequired?: boolean;

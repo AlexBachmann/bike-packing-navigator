@@ -432,13 +432,27 @@ export function estimateSmartPower(input: EstimateSmartPowerInput): SmartPowerEs
     const accMult = iv.avgAccuracyM <= 15 ? 1.0 : iv.avgAccuracyM <= 30 ? 0.8 : 0.5;
     const ageMs = Math.max(0, nowMs - iv.midTs);
 
+    // Up-weight climbs where gravity dominates aerodynamic/wind error; down-weight windy flats.
+    const terrainSignalMult =
+      iv.grade >= 0.03
+        ? 1.35
+        : iv.grade >= 0.015
+          ? 1.15
+          : Math.abs(iv.grade) < 0.015
+            ? Math.abs(headwindMs) >= 5
+              ? 0.55
+              : Math.abs(headwindMs) >= 3
+                ? 0.75
+                : 0.90
+            : 0.90;
+
     const sample: PowerSample = {
       midTs: iv.midTs,
       dtSec: iv.dtSec,
       mechWatts,
       normWatts,
-      recencyWeight: iv.dtSec * accMult * Math.exp(-ageMs / tauRecentMs),
-      priorWeight: iv.dtSec * accMult * Math.exp(-ageMs / tauPriorMs)
+      recencyWeight: iv.dtSec * accMult * terrainSignalMult * Math.exp(-ageMs / tauRecentMs),
+      priorWeight: iv.dtSec * accMult * terrainSignalMult * Math.exp(-ageMs / tauPriorMs)
     };
 
     if (iv.midTs >= windowCutoffMs) {

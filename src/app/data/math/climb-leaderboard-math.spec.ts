@@ -115,4 +115,24 @@ describe('climb-leaderboard-math', () => {
     expect(fasterChallenge.projectedTotalSeconds).toBe(3700);
     expect(slowerChallenge.chasingTarget.rank).toBeGreaterThan(fasterChallenge.chasingTarget.rank);
   });
+
+  it('damps live speed multiplier on hike-a-bike remaining segments so fast approaches stay realistic', () => {
+    // Lower approach rode at 2x predicted speed (livePaceMultiplier = 0.50),
+    // but 5000s of remaining time is unrideable hike-a-bike (habPaceMultiplier = 1 + (0.5-1)*0.25 = 0.875)
+    const habAware = buildClimbLiveChallenge({
+      isClimbing: true,
+      baseRemainingSeconds: 6000,
+      baseElapsedSpanSeconds: 1200,
+      baseRemainingHikeBikeSeconds: 5000,
+      baseElapsedHikeBikeSeconds: 0,
+      trackedElapsedSeconds: 600,
+      liveSpeedKph: 16.0,
+      predictedSpeedAtLocationKmh: 8.0,
+      empiricalStats: SAMPLE_STATS
+    })!;
+
+    // Rideable portion: 1000 * 0.5 = 500s; HAB portion: 5000 * 0.875 = 4375s -> 4875s remaining (vs 3000s undamped)
+    expect(habAware.estimatedRemainingSeconds).toBe(4875);
+    expect(habAware.projectedTotalSeconds).toBe(5475);
+  });
 });

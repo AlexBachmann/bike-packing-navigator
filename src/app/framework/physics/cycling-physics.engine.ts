@@ -1,12 +1,18 @@
 import { Injectable } from '@angular/core';
 import {
+  applyFatigueDriftCore,
+  applyHeatDeratingCore,
+  calculateHikeSpeedCore,
+  getMaxSafeDescentSpeedCore,
+  solveRidingSpeedCore
+} from '../../data/math/pacing-simulation-core';
+import {
   G,
   ETA,
   DEFAULT_CDA,
   DEFAULT_RHO,
   STEP_METERS,
   barometricAirDensity,
-  computeHeatDeratingMultiplier,
   computePowerNeededForSpeed
 } from '../../data/math/physics-constants';
 
@@ -24,12 +30,8 @@ export class CyclingPhysicsEngine {
   readonly CDA = CDA;
   readonly STEP_METERS = STEP_METERS;
 
-  getMaxSafeDescentSpeed(grade: number, crr: number): number {
-    if (crr <= 0.008) return 62.0;
-    if (crr <= 0.016) return 45.0;
-    if (crr <= 0.024) return 38.0;
-    if (crr <= 0.035) return 28.0;
-    return 22.0;
+  getMaxSafeDescentSpeed(grade: number, crr: number, descentSkillFactor: number = 1.0): number {
+    return getMaxSafeDescentSpeedCore(grade, crr, descentSkillFactor);
   }
 
   /**
@@ -37,7 +39,7 @@ export class CyclingPhysicsEngine {
    * Linear reduction above 28 C (-2% per C), floored at 0.70x.
    */
   applyHeatDerating(watts: number, apparentTempC?: number): number {
-    return watts * computeHeatDeratingMultiplier(apparentTempC);
+    return applyHeatDeratingCore(watts, apparentTempC);
   }
 
   /**
@@ -45,11 +47,7 @@ export class CyclingPhysicsEngine {
    * No penalty up to 4 cumulative riding hours; linear decay (-0.8%/h) floored at 0.75x.
    */
   applyFatigueDrift(watts: number, cumulativeRidingHours: number): number {
-    if (!Number.isFinite(cumulativeRidingHours) || cumulativeRidingHours <= 4) {
-      return watts;
-    }
-    const factor = Math.max(0.75, 1 - (cumulativeRidingHours - 4) * 0.008);
-    return watts * factor;
+    return applyFatigueDriftCore(watts, cumulativeRidingHours);
   }
 
   solveRidingSpeed(
@@ -62,133 +60,22 @@ export class CyclingPhysicsEngine {
     eta: number = this.ETA,
     headwindMs: number = 0,
     elevationMeters?: number,
-    descentCapCrr?: number
+    descentCapCrr?: number,
+    descentSkillFactor: number = 1.0
   ): number {
-    const capCrr =
-      descentCapCrr !== undefined && Number.isFinite(descentCapCrr) ? descentCapCrr : crr;
-    const effectiveRho =
-      rho !== undefined && Number.isFinite(rho)
-        ? rho
-        : elevationMeters !== undefined && Number.isFinite(elevationMeters)
-          ? barometricAirDensity(elevationMeters)
-          : this.RHO;
-
-    const theta = Math.atan(grade);
-    const sinTheta = Math.sin(theta);
-    const cosTheta = Math.cos(theta);
-
-    const A = 0.5 * effectiveRho * cda;
-    const B = massKg * this.G * (sinTheta + crr * cosTheta);
-    const pWheel = Math.max(0, powerWatts * eta);
-    const w = Number.isFinite(headwindMs) ? headwindMs : 0;
-
-    const residual = (v: number): number => {
-      const vRel = v + w;
-      return A * vRel * Math.abs(vRel) * v + B * v - pWheel;
-    };
-
-    const derivative = (v: number): number => {
-      const vRel = v + w;
-      const absRel = Math.abs(vRel);
-      return A * (2 * absRel * v + vRel * absRel) + B;
-    };
-
-    // Fast path for zero-wind coasting descent
-    if (w === 0 && B < 0 && pWheel <= 0) {
-      const vTerm = Math.sqrt(Math.abs(B) / A);
-      return Math.round(Math.min(this.getMaxSafeDescentSpeed(grade, capCrr), vTerm * 3.6) * 100) / 100;
-    }
-
-    let v: number;
-    if (B < 0) {
-      const vTerm = Math.sqrt(Math.abs(B) / A);
-      v = Math.max(0.5, vTerm + (w < 0 ? Math.abs(w) : 0) + 1.0);
-    } else if (w < 0) {
-      v = Math.max(1.0, Math.abs(w) + 1.0);
-    } else {
-      v = Math.max(1.0, pWheel / (B + 1.0));
-    }
-
-    let newtonConverged = false;
-    for (let iter = 0; iter < 12; iter++) {
-      const f = residual(v);
-      const fPrime = derivative(v);
-      if (!Number.isFinite(f) || !Number.isFinite(fPrime) || fPrime <= 1e-6) {
-        break;
-      }
-
-      const vNext = v - f / fPrime;
-      if (!Number.isFinite(vNext) || vNext <= 0.1) {
-        break;
-      }
-      if (Math.abs(vNext - v) < 1e-5) {
-        v = vNext;
-        newtonConverged = Math.abs(residual(v)) < 0.5;
-        break;
-      }
-      v = vNext;
-    }
-
-    if (!newtonConverged) {
-      v = this.solveSpeedByBisection(residual, w);
-    }
-
-    let speedKmh = Math.max(0.1, v) * 3.6;
-
-    if (grade < 0) {
-      speedKmh = Math.min(this.getMaxSafeDescentSpeed(grade, capCrr), speedKmh);
-    }
-
-    return Math.round(speedKmh * 100) / 100;
-  }
-
-  private solveSpeedByBisection(residual: (v: number) => number, headwindMs: number): number {
-    const minV = 0.1;
-    let hi = Math.max(10.0, Math.abs(headwindMs) + 20.0);
-    let fHi = residual(hi);
-    let guard = 0;
-    while (fHi < 0 && hi < 120.0 && guard < 12) {
-      hi *= 1.6;
-      fHi = residual(hi);
-      guard++;
-    }
-
-    if (fHi <= 0) {
-      return hi;
-    }
-
-    // For strong tailwinds where residual can dip negative above a local peak,
-    // pick a lower bound where residual is strictly negative so we land on the
-    // physically stable high-speed equilibrium root.
-    let lo = minV;
-    if (headwindMs < 0) {
-      const tailwindEq = Math.max(minV, Math.abs(headwindMs));
-      if (tailwindEq < hi && residual(tailwindEq) < 0) {
-        lo = tailwindEq;
-      }
-    }
-
-    if (residual(lo) >= 0) {
-      if (residual(minV) >= 0) {
-        return minV;
-      }
-      lo = minV;
-    }
-
-    for (let i = 0; i < 40; i++) {
-      const mid = 0.5 * (lo + hi);
-      const fMid = residual(mid);
-      if (Math.abs(fMid) < 1e-4 || hi - lo < 1e-5) {
-        return mid;
-      }
-      if (fMid < 0) {
-        lo = mid;
-      } else {
-        hi = mid;
-      }
-    }
-
-    return 0.5 * (lo + hi);
+    return solveRidingSpeedCore(
+      powerWatts,
+      grade,
+      crr,
+      massKg,
+      cda,
+      rho,
+      eta,
+      headwindMs,
+      elevationMeters,
+      descentCapCrr,
+      descentSkillFactor
+    );
   }
 
   powerNeededForSpeed(
@@ -219,22 +106,9 @@ export class CyclingPhysicsEngine {
     grade: number,
     tracktype: string,
     massKg: number,
-    baseHikeKmh: number
+    baseHikeKmh: number,
+    hikeSpeedFactor: number = 1.0
   ): number {
-    const positiveGrade = Math.max(0, grade);
-    const gradeFactor = 1.0 / (1.0 + 3.0 * positiveGrade);
-
-    const tt = (tracktype || '').toLowerCase();
-    let firmnessFactor = 0.95;
-    if (tt === 'grade1') firmnessFactor = 1.00;
-    else if (tt === 'grade2') firmnessFactor = 0.96;
-    else if (tt === 'grade3') firmnessFactor = 0.90;
-    else if (tt === 'grade4') firmnessFactor = 0.82;
-    else if (tt === 'grade5') firmnessFactor = 0.72;
-
-    const weightFactor = Math.max(0.75, Math.min(1.20, (85.0 / Math.max(40, massKg)) ** 0.25));
-
-    const speed = baseHikeKmh * gradeFactor * firmnessFactor * weightFactor;
-    return Math.max(0.8, Math.round(speed * 100) / 100);
+    return calculateHikeSpeedCore(grade, tracktype, massKg, baseHikeKmh, hikeSpeedFactor);
   }
 }

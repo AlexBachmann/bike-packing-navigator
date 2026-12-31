@@ -117,6 +117,8 @@ export class ClimbAttemptTrackerService implements OnDestroy {
     currentMile: number;
     baseRemainingSeconds: number;
     baseElapsedSpanSeconds: number;
+    baseRemainingHikeBikeSeconds?: number;
+    baseElapsedHikeBikeSeconds?: number;
     liveSpeedKph: number | null;
     predictedSpeedAtLocationKmh: number | null;
   }): ClimbLiveChallenge | null {
@@ -133,6 +135,8 @@ export class ClimbAttemptTrackerService implements OnDestroy {
       isClimbing,
       baseRemainingSeconds: params.baseRemainingSeconds,
       baseElapsedSpanSeconds: params.baseElapsedSpanSeconds,
+      baseRemainingHikeBikeSeconds: params.baseRemainingHikeBikeSeconds,
+      baseElapsedHikeBikeSeconds: params.baseElapsedHikeBikeSeconds,
       trackedElapsedSeconds,
       liveSpeedKph: params.liveSpeedKph,
       predictedSpeedAtLocationKmh: params.predictedSpeedAtLocationKmh,
