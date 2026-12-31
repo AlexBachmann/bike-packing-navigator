@@ -257,6 +257,29 @@ export class EtaPhysicsService {
     this.cacheKey = currentKey;
     this.cachedStartKm = startKm;
     this.cachedSegments = segments;
+
+    const fullTargetKm = this.totalDistanceKm() || maxDistanceKm;
+    if (
+      startKm <= 0.1 &&
+      this.inFlightCacheKey === currentKey &&
+      segments.length > 0 &&
+      segments[segments.length - 1].endKm >= fullTargetKm - 0.5
+    ) {
+      if (this.debounceTimer !== null) {
+        clearTimeout(this.debounceTimer);
+        this.debounceTimer = null;
+      }
+      if (this.activeCancelToken) {
+        this.activeCancelToken.cancelled = true;
+        this.activeCancelToken = null;
+      }
+      this.inFlightCacheKey = null;
+      queueMicrotask(() => {
+        if (this.activeCancelToken === null) {
+          this.isCalculating.set(false);
+        }
+      });
+    }
     return segments;
   }
 
@@ -348,7 +371,7 @@ export class EtaPhysicsService {
     }
 
     const simStartKm = cacheValid ? Math.min(0, startKm) : 0;
-    const targetEnd = Math.max(requestedEndKm + 10, 100);
+    const targetEnd = this.getFullRouteTargetKm(requestedEndKm);
     this.simulateSegments(simStartKm, Math.max(0, targetEnd - simStartKm));
   }
 
@@ -378,7 +401,7 @@ export class EtaPhysicsService {
       }
     }
 
-    const synSegments = this.simulateSegments(0, Math.max(targetKm + 10.0, 100.0));
+    const synSegments = this.simulateSegments(0, this.getFullRouteTargetKm(targetKm));
     const tStart = this.pacing.queryCumulativeSeconds(synSegments, startKm);
     const tEnd = this.pacing.queryCumulativeSeconds(synSegments, targetKm);
     const delta = Math.max(0, tEnd - tStart);
@@ -426,7 +449,7 @@ export class EtaPhysicsService {
     const startsBefore = cacheValid && segments[0].startKm <= startKm + 0.1;
     const coversEnd = cacheValid && segments[segments.length - 1].endKm >= endKm - 0.1;
     if (!startsBefore || !coversEnd) {
-      segments = this.simulateSegments(0, Math.max(endKm + 10.0, 100.0));
+      segments = this.simulateSegments(0, this.getFullRouteTargetKm(endKm));
     }
 
     if (!segments.length) {
@@ -600,6 +623,11 @@ export class EtaPhysicsService {
     const w = Math.max(50, powerWatts ?? this.getCommittedSimulationPowerWatts());
     const estKmh = Math.max(10, Math.min(28, 15 * Math.pow(w / 100, 0.45)));
     return 1 + Math.max(0, routeKm) / (estKmh * 14);
+  }
+
+  private getFullRouteTargetKm(requestedEndKm: number): number {
+    const routeKm = this.totalDistanceKm();
+    return Math.max(requestedEndKm + 10.0, routeKm > 0 ? routeKm : 100.0);
   }
 
   private getTargetSimulationPowerWatts(): number {

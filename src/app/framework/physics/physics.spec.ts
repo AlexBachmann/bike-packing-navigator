@@ -441,4 +441,28 @@ describe('framework physics services', () => {
     empirical.clear();
     eta.invalidateCache();
   });
+
+  it('builds full-route cache once instead of O(N^2) partial rebuilds across ascending climbs', () => {
+    const eta = TestBed.inject(EtaPhysicsService);
+    const settings = TestBed.inject(SettingsService);
+    settings.setPaceMode('power');
+    settings.setPower(120);
+    settings.setUseEmpiricalCalibration(false);
+
+    eta.setTrackPoints([
+      [45.0, -110.0, 1500, 0, 0],
+      [40.5, -106.0, 2000, 500, 310.686]
+    ]);
+    eta.setSurfaceIntervals([[0, 500, 'track', 'gravel', 'grade2']]);
+
+    const simSpy = vi.spyOn(eta, 'simulateSegments');
+    for (let i = 0; i < 10; i++) {
+      const startMile = i * 28 + 2;
+      const stats = eta.getClimbPhysicsStats(startMile, startMile + 5);
+      expect(stats.estimatedSeconds).toBeGreaterThan(0);
+    }
+
+    expect(simSpy).toHaveBeenCalledTimes(1);
+    eta.invalidateCache();
+  });
 });
